@@ -146,14 +146,14 @@ class _CardBackgroundSheetState extends ConsumerState<CardBackgroundSheet> {
       if (picked == null) return;
       if (picked.kind != MediaKind.image) {
         await library.discard(picked);
-        if (mounted) showToast(context, 'Choose a photo (JPEG, PNG or WebP)', icon: Icons.info_outline_rounded);
+        if (mounted) showToast(context, 'تصویری با فرمت JPEG، PNG یا WebP انتخاب کنید', icon: Icons.info_outline_rounded);
         return;
       }
       _set((current ?? _last)?.copyWith(photo: picked) ?? TextCardBackground(photo: picked));
     } on UnsupportedMediaException {
-      if (mounted) showToast(context, 'Choose a photo (JPEG, PNG or WebP)', icon: Icons.info_outline_rounded);
+      if (mounted) showToast(context, 'تصویری با فرمت JPEG، PNG یا WebP انتخاب کنید', icon: Icons.info_outline_rounded);
     } on Object catch (e) {
-      if (mounted) showToast(context, 'Could not open the picker: $e', icon: Icons.error_outline_rounded);
+      if (mounted) showToast(context, 'باز کردن انتخابگر فایل ناموفق بود: $e', icon: Icons.error_outline_rounded);
     } finally {
       if (mounted) setState(() => _picking = false);
     }
@@ -182,7 +182,7 @@ class _CardBackgroundSheetState extends ConsumerState<CardBackgroundSheet> {
       return Semantics(
         button: true,
         selected: selected,
-        label: m.fileName ?? 'Photo',
+        label: m.fileName ?? 'تصویر',
         child: InkWell(
           onTap: () => _set((current ?? _last)?.copyWith(photo: m) ?? TextCardBackground(photo: m)),
           child: Container(
@@ -233,8 +233,8 @@ class _CardBackgroundSheetState extends ConsumerState<CardBackgroundSheet> {
     final controls = Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
       SegmentedButton<bool>(
         segments: const [
-          ButtonSegment(value: false, icon: Icon(Icons.format_color_fill_rounded, size: 18), label: Text('Colour')),
-          ButtonSegment(value: true, icon: Icon(Icons.image_outlined, size: 18), label: Text('Photo')),
+          ButtonSegment(value: false, icon: Icon(Icons.format_color_fill_rounded, size: 18), label: Text('رنگ')),
+          ButtonSegment(value: true, icon: Icon(Icons.image_outlined, size: 18), label: Text('تصویر')),
         ],
         selected: {current != null},
         onSelectionChanged: (s) {
@@ -277,7 +277,7 @@ class _CardBackgroundSheetState extends ConsumerState<CardBackgroundSheet> {
               key: const Key('card-background-reset'),
               onPressed: () => _edit((b) => b.withDefaultEffects()),
               icon: const Icon(Icons.restart_alt_rounded, size: 18),
-              label: const Text('Reset placement, adjustments and overlays'),
+              label: const Text('بازنشانی موقعیت، تنظیمات و لایه‌ها'),
               style: TextButton.styleFrom(foregroundColor: nf.textMuted),
             ),
           ),
@@ -289,9 +289,9 @@ class _CardBackgroundSheetState extends ConsumerState<CardBackgroundSheet> {
       Padding(
         padding: const EdgeInsets.fromLTRB(Space.xxl, Space.xl, Space.lg, Space.sm),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text('Card background', style: context.text.headlineSmall),
+          Text('پس‌زمینه کارت', style: context.text.headlineSmall),
           const SizedBox(height: 2),
-          Text('For every text card of this post.', style: context.text.bodySmall),
+          Text('برای تمام کارت‌های متنی این پست.', style: context.text.bodySmall),
         ]),
       ),
       Flexible(
@@ -311,7 +311,7 @@ class _CardBackgroundSheetState extends ConsumerState<CardBackgroundSheet> {
       Divider(height: 1, color: nf.border),
       Padding(
         padding: const EdgeInsets.fromLTRB(Space.xxl, Space.md, Space.xxl, Space.lg),
-        child: Align(alignment: Alignment.centerRight, child: FilledButton(onPressed: () => Navigator.pop(context), child: const Text('Done'))),
+        child: Align(alignment: Alignment.centerRight, child: FilledButton(onPressed: () => Navigator.pop(context), child: const Text('تأیید'))),
       ),
     ]);
   }
@@ -327,13 +327,13 @@ class _CardBackgroundSheetState extends ConsumerState<CardBackgroundSheet> {
     final nf = context.nf;
     String percent(double v) => '${(v * 100).round()}';
     return [
-      _label(context, 'Photo'),
+      _label(context, 'تصویر'),
       Wrap(spacing: Space.sm, runSpacing: Space.sm, crossAxisAlignment: WrapCrossAlignment.center, children: [
         ...thumbs,
         OutlinedButton.icon(
           onPressed: _picking ? null : () => _pick(current),
           icon: const Icon(Icons.add_photo_alternate_outlined, size: 18),
-          label: Text(_picking ? 'Opening…' : 'Pick a photo'),
+          label: Text(_picking ? 'در حال باز کردن…' : 'انتخاب تصویر'),
         ),
       ]),
       const SizedBox(height: Space.xs),
@@ -362,19 +362,19 @@ class _CardBackgroundSheetState extends ConsumerState<CardBackgroundSheet> {
           key: const Key('card-background-rotate'),
           onPressed: () => _edit((b) => b.copyWith(quarterTurns: b.quarterTurns + 1)),
           icon: const Icon(Icons.rotate_90_degrees_cw_outlined, size: 18),
-          label: Text(current.quarterTurns == 0 ? 'Turn' : 'Turned ${current.quarterTurns * 90}°'),
+          label: Text(current.quarterTurns == 0 ? 'چرخش' : 'چرخش ${current.quarterTurns * 90} درجه'),
         ),
         FilterChip(
           key: const Key('card-background-flip'),
           avatar: current.flipHorizontal ? null : const Icon(Icons.flip_rounded, size: 16),
-          label: const Text('Mirror'),
+          label: const Text('قرینه'),
           selected: current.flipHorizontal,
           onSelected: (v) => _edit((b) => b.copyWith(flipHorizontal: v)),
         ),
         if (current.offsetX != 0 || current.offsetY != 0 || current.zoom != 1)
           TextButton(
             onPressed: () => _edit((b) => b.copyWith(offsetX: 0, offsetY: 0, zoom: 1)),
-            child: const Text('Centre'),
+            child: const Text('مرکز'),
           ),
       ]),
     ];
@@ -402,7 +402,7 @@ class _CardBackgroundSheetState extends ConsumerState<CardBackgroundSheet> {
       SwitchListTile(
         key: const Key('card-background-black-and-white'),
         contentPadding: EdgeInsets.zero,
-        title: Text('Black and white', style: context.text.bodyMedium),
+        title: Text('سیاه و سفید', style: context.text.bodyMedium),
         value: current.blackAndWhite,
         onChanged: (v) => _edit((b) => b.copyWith(blackAndWhite: v)),
       ),
@@ -414,16 +414,16 @@ class _CardBackgroundSheetState extends ConsumerState<CardBackgroundSheet> {
     String percent(double v) => '${(v * 100).round()}%';
     double hundredths(double v) => (v * 100).round() / 100;
     return [
-      _label(context, 'Tint'),
-      _colorChoice(current.tintColor, (c) => _edit((b) => b.copyWith(tintColor: c, tintStrength: b.tintStrength > 0 ? null : 0.4)), label: 'Tint'),
+      _label(context, 'رنگ پوششی'),
+      _colorChoice(current.tintColor, (c) => _edit((b) => b.copyWith(tintColor: c, tintStrength: b.tintStrength > 0 ? null : 0.4)), label: 'رنگ پوششی'),
       _slider(context, 'Strength', current.tintStrength, 0, 1, percent(current.tintStrength), (v) => _edit((b) => b.copyWith(tintStrength: hundredths(v))),
           key: const Key('card-background-tint')),
       _label(context, 'Gradient'),
       _colorChoice(current.gradientStart, (c) => _edit((b) => b.copyWith(gradientStart: c, gradientStrength: b.gradientStrength > 0 ? null : 0.6)),
-          label: 'Gradient start'),
+          label: 'شروع گرادیان'),
       const SizedBox(height: Space.sm),
       _colorChoice(current.gradientEnd, (c) => _edit((b) => b.copyWith(gradientEnd: c, gradientStrength: b.gradientStrength > 0 ? null : 0.6)),
-          label: 'Gradient end'),
+          label: 'پایان گرادیان'),
       _slider(context, 'Angle', current.gradientAngle, 0, 360, '${current.gradientAngle.round()}°',
           (v) => _edit((b) => b.copyWith(gradientAngle: (v / 15).round() * 15.0)),
           key: const Key('card-background-gradient-angle')),
@@ -473,19 +473,19 @@ class _CardBackgroundSheetState extends ConsumerState<CardBackgroundSheet> {
         ChoiceChip(
           key: const Key('card-background-text-own'),
           avatar: own ? CircleAvatar(backgroundColor: Color(colour)) : const Icon(Icons.palette_outlined, size: 16),
-          label: Text(own ? 'Own ${hexColor(colour)}' : 'Other…'),
+          label: Text(own ? 'Own ${hexColor(colour)}' : 'سایر…'),
           selected: own,
           onSelected: (_) async {
             final choice = await showCardColourDialog(context,
-                title: 'Colour of the words', current: own ? colour : null, fallback: Color(colour ?? 0xFFFFFFFF), defaultLabel: 'Automatic');
+                title: 'رنگ متن', current: own ? colour : null, fallback: Color(colour ?? 0xFFFFFFFF), defaultLabel: 'خودکار');
             if (choice != null) composer.setTextCardWordsColour(choice.color);
           },
         ),
       ]),
         SwitchListTile(
           contentPadding: EdgeInsets.zero,
-          title: Text('Box behind the words', style: context.text.bodyMedium),
-          subtitle: Text('Helps the words stand out on a busy photo.', style: context.text.bodySmall),
+          title: Text('کادر پشت متن', style: context.text.bodyMedium),
+          subtitle: Text('خوانایی متن را روی تصاویر شلوغ افزایش می‌دهد.', style: context.text.bodySmall),
           value: current.textBox,
           onChanged: (v) => _edit((b) => b.copyWith(textBox: v)),
         ),
@@ -510,7 +510,7 @@ class _CardBackgroundSheetState extends ConsumerState<CardBackgroundSheet> {
 
 /// The groups of the background editor's photo controls.
 enum _Group {
-  photo('Photo'),
+  photo('تصویر'),
   adjust('Adjust'),
   overlay('Overlay'),
   words('Words');

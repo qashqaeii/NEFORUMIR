@@ -61,14 +61,14 @@ class _ArticleMediaChooserState extends ConsumerState<_ArticleMediaChooser> {
     try {
       pick = await ref.read(mediaPickerProvider)(context);
     } on Object catch (e) {
-      if (mounted) showToast(context, 'Could not open the picker: $e', icon: Icons.error_outline_rounded);
+      if (mounted) showToast(context, 'باز کردن انتخابگر فایل ناموفق بود: $e', icon: Icons.error_outline_rounded);
       return;
     }
     if (pick == null || !mounted) return;
     ref.read(composerProvider.notifier).addMedia(pick.added);
     final fitting = [for (final m in pick.added) if (widget.kind.accepts(m)) m.id];
     if (fitting.length < pick.added.length || pick.rejected.isNotEmpty) {
-      showToast(context, 'Added to the post. Only ${widget.kind.many} can go in this block.', icon: Icons.info_outline_rounded);
+      showToast(context, 'به پست اضافه شد. فقط ${widget.kind.many} در این بلوک قرار می‌گیرند.', icon: Icons.info_outline_rounded);
     }
     if (fitting.isEmpty) return;
     if (!widget.multiple) {
@@ -134,14 +134,14 @@ class _ArticleMediaChooserState extends ConsumerState<_ArticleMediaChooser> {
                 key: const ValueKey('article-media-add-new'),
                 onPressed: _addNew,
                 icon: const Icon(Icons.add_photo_alternate_outlined, size: 18),
-                label: const Text('Add from this device'),
+                label: const Text('افزودن از دستگاه'),
               ),
               const Spacer(),
               if (widget.multiple)
                 FilledButton(
                   key: const ValueKey('article-media-use'),
                   onPressed: _picked.isEmpty ? null : () => Navigator.pop(context, _picked),
-                  child: Text(_picked.isEmpty ? 'Use' : 'Use ${_picked.length}'),
+                  child: Text(_picked.isEmpty ? 'استفاده' : 'استفاده از ${_picked.length} مورد'),
                 ),
             ]),
           ]),

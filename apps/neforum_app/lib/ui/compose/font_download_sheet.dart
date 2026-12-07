@@ -34,13 +34,13 @@ Future<bool> ensureFontDownloadConsent(BuildContext context, WidgetRef ref) asyn
     context: context,
     builder: (c) => AlertDialog(
       icon: const Icon(Icons.font_download_outlined),
-      title: const Text('Find more fonts?'),
+      title: const Text('فونت‌های بیشتری جست‌وجو شوند؟'),
       content: const SingleChildScrollView(
         child: Text('$kFontDownloadDisclosure\n\nFonts in the list have open licences. You can turn this off any time in Settings > Data and privacy.'),
       ),
       actions: [
-        TextButton(key: const Key('font-consent-not-now'), onPressed: () => Navigator.of(c).pop(false), child: const Text('Not now')),
-        FilledButton(key: const Key('font-consent-allow'), onPressed: () => Navigator.of(c).pop(true), child: const Text('Allow')),
+        TextButton(key: const Key('font-consent-not-now'), onPressed: () => Navigator.of(c).pop(false), child: const Text('فعلاً نه')),
+        FilledButton(key: const Key('font-consent-allow'), onPressed: () => Navigator.of(c).pop(true), child: const Text('اجازه دادن')),
       ],
     ),
   );
@@ -75,20 +75,20 @@ Future<CaptionFont?> downloadFontWithPrompts(BuildContext context, WidgetRef ref
       final ok = await showDialog<bool>(
         context: context,
         builder: (c) => AlertDialog(
-          title: Text('Download ${plan.detail.family}?'),
+          title: Text('فونت ${plan.detail.family} دانلود شود؟'),
           content: Text(known == null
               ? '${plan.detail.family} covers a large script, so this download can be well over ${formatBytes(kLargeFontBytes)}.'
               : '${plan.detail.family} covers a large script, so this download is about ${formatBytes(known)}.'),
           actions: [
-            TextButton(onPressed: () => Navigator.of(c).pop(false), child: const Text('Cancel')),
-            FilledButton(key: const Key('font-large-confirm'), onPressed: () => Navigator.of(c).pop(true), child: const Text('Download')),
+            TextButton(onPressed: () => Navigator.of(c).pop(false), child: const Text('انصراف')),
+            FilledButton(key: const Key('font-large-confirm'), onPressed: () => Navigator.of(c).pop(true), child: const Text('دانلود')),
           ],
         ),
       );
       if (ok != true) return null;
     }
     final font = await notifier.install(plan);
-    if (font != null && context.mounted) showToast(context, '${font.family} is ready to use', icon: Icons.check_rounded);
+    if (font != null && context.mounted) showToast(context, 'فونت ${font.family} آماده استفاده است', icon: Icons.check_rounded);
     return font;
   } on FontDownloadException catch (e) {
     if (context.mounted) showToast(context, e.message, icon: Icons.error_outline_rounded);
@@ -110,14 +110,14 @@ Future<void> showAddFontWeightsDialog(BuildContext context, WidgetRef ref, Downl
   final have = font.weights.toSet();
   final more = [for (final w in detail.weights) if (!have.contains(w)) w];
   if (more.isEmpty) {
-    showToast(context, '${font.family} has no more weights', icon: Icons.info_outline_rounded);
+    showToast(context, 'وزن دیگری برای ${font.family} وجود ندارد', icon: Icons.info_outline_rounded);
     return;
   }
   final chosen = await showDialog<Set<int>>(context: context, builder: (_) => _AddWeightsDialog(family: font.family, weights: more));
   if (chosen == null || chosen.isEmpty) return;
   try {
     await notifier.addWeights(font, detail, chosen);
-    if (context.mounted) showToast(context, '${font.family} has more weights now', icon: Icons.check_rounded);
+    if (context.mounted) showToast(context, 'وزن‌های بیشتری برای ${font.family} آماده است', icon: Icons.check_rounded);
   } on FontDownloadException catch (e) {
     if (context.mounted) showToast(context, e.message, icon: Icons.error_outline_rounded);
   }
@@ -137,7 +137,7 @@ class _AddWeightsDialogState extends State<_AddWeightsDialog> {
 
   @override
   Widget build(BuildContext context) => AlertDialog(
-        title: Text('More weights of ${widget.family}'),
+        title: Text('وزن‌های بیشتر ${widget.family}'),
         content: SizedBox(
           width: 320,
           child: ListView(shrinkWrap: true, children: [
@@ -152,11 +152,11 @@ class _AddWeightsDialogState extends State<_AddWeightsDialog> {
           ]),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Cancel')),
+          TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('انصراف')),
           FilledButton(
             key: const Key('font-weights-add'),
             onPressed: _chosen.isEmpty ? null : () => Navigator.of(context).pop(_chosen),
-            child: const Text('Download'),
+            child: const Text('دانلود'),
           ),
         ],
       );
@@ -170,8 +170,8 @@ Future<void> showFontLicenseDialog(BuildContext context, WidgetRef ref, Download
     context: context,
     builder: (c) => AlertDialog(
       title: Text('${font.family}: ${fontLicenseLabel(font.license)}'),
-      content: SizedBox(width: 480, child: SingleChildScrollView(child: SelectableText(text ?? 'The licence text could not be read.'))),
-      actions: [TextButton(onPressed: () => Navigator.of(c).pop(), child: const Text('Close'))],
+      content: SizedBox(width: 480, child: SingleChildScrollView(child: SelectableText(text ?? 'خواندن متن مجوز ناموفق بود.'))),
+      actions: [TextButton(onPressed: () => Navigator.of(c).pop(), child: const Text('بستن'))],
     ),
   );
 }
@@ -197,7 +197,7 @@ class MissingFontDownloadButton extends ConsumerWidget {
           key: const Key('font-missing-download'),
           onPressed: busy ? null : () => downloadFontWithPrompts(context, ref, id: source.id, family: font.family),
           icon: const Icon(Icons.download_rounded, size: 18),
-          label: Text(busy ? 'Downloading ${font.family}…' : fontDownloadLabel(font), overflow: TextOverflow.ellipsis),
+          label: Text(busy ? 'در حال دانلود ${font.family}…' : fontDownloadLabel(font), overflow: TextOverflow.ellipsis),
         ),
       ),
     );

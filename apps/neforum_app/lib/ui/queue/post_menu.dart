@@ -37,7 +37,7 @@ List<PostMenuAction> postMenuActions(BuildContext context, WidgetRef ref, Post p
         if (when == null || !context.mounted) return;
         if (when == kClearSchedule) {
           final done = await guardHeldCopies(context, () => actions.unschedule(p));
-          if (done != null && context.mounted) showToast(context, 'Moved to drafts', icon: Icons.inventory_2_outlined);
+          if (done != null && context.mounted) showToast(context, 'به پیش‌نویس منتقل شد', icon: Icons.inventory_2_outlined);
         } else {
           // Nothing moves to where it misses a network without the person being told.
           final risks = signInRisksOfReschedule(
@@ -53,14 +53,14 @@ List<PostMenuAction> postMenuActions(BuildContext context, WidgetRef ref, Post p
           final done = await guardHeldCopies(context, () => actions.reschedule(p, when));
           if (done != null && context.mounted) {
             final format = TimeFormatting.from(ref.read(settingsProvider), context);
-            showToast(context, 'Scheduled for ${format.scheduled(when)}', icon: Icons.event_available_rounded);
+            showToast(context, 'زمان‌بندی برای ${format.scheduled(when)}', icon: Icons.event_available_rounded);
           }
         }
       }),
     if (p.status == PostStatus.scheduled)
       PostMenuAction('Move to drafts', Icons.inventory_2_outlined, () async {
         final done = await guardHeldCopies(context, () => actions.unschedule(p));
-        if (done != null && context.mounted) showToast(context, 'Moved to drafts', icon: Icons.inventory_2_outlined);
+        if (done != null && context.mounted) showToast(context, 'به پیش‌نویس منتقل شد', icon: Icons.inventory_2_outlined);
       }),
     PostMenuAction('Duplicate as new post', Icons.copy_all_rounded, () {
       duplicatePostInComposer(context, ref, p);
@@ -74,7 +74,7 @@ Future<bool> confirmDeletePost(BuildContext context, WidgetRef ref, Post p) asyn
   final published = p.targets.any((t) => t.status == TargetStatus.published);
   final ok = await confirmDialog(
     context,
-    title: 'Delete this post?',
+    title: 'این پست حذف شود؟',
     message: published
         ? 'This removes it from NEFORUM only. Copies already published on your networks stay online; delete those on each network.'
         : 'This cannot be undone.',
@@ -86,7 +86,7 @@ Future<bool> confirmDeletePost(BuildContext context, WidgetRef ref, Post p) asyn
   // Taking back the copies the networks hold for their own scheduling goes
   // over the network and can take a few seconds: say so at once.
   if (p.hasHeldTargets && context.mounted) {
-    showToast(context, 'Deleting: taking the scheduled copies back from the networks…', icon: Icons.hourglass_top_rounded);
+    showToast(context, 'در حال حذف نسخه‌های زمان‌بندی‌شده از شبکه‌ها…', icon: Icons.hourglass_top_rounded);
   }
   try {
     await actions.delete(p);
@@ -94,7 +94,7 @@ Future<bool> confirmDeletePost(BuildContext context, WidgetRef ref, Post p) asyn
     if (!context.mounted) return false;
     final anyway = await confirmDialog(
       context,
-      title: 'Still scheduled on ${e.platforms.join(', ')}',
+      title: 'هنوز در ${e.platforms.join(', ')} زمان‌بندی شده است',
       message: '${e.message}\n\nDelete it from NEFORUM anyway? The copy on ${e.platforms.length == 1 ? 'that site' : 'those sites'} will still be published.',
       confirmLabel: 'Delete here anyway',
       destructive: true,
@@ -102,7 +102,7 @@ Future<bool> confirmDeletePost(BuildContext context, WidgetRef ref, Post p) asyn
     if (!anyway) return false;
     await actions.delete(p, force: true);
   }
-  if (context.mounted) showToast(context, 'Post deleted', icon: Icons.delete_outline_rounded);
+  if (context.mounted) showToast(context, 'پست حذف شد', icon: Icons.delete_outline_rounded);
   return true;
 }
 
@@ -121,9 +121,9 @@ Future<void> showHeldCopiesDialog(BuildContext context, HeldCopiesException e) =
       context: context,
       builder: (context) => AlertDialog(
         icon: const Icon(Icons.cloud_off_rounded),
-        title: Text('Still scheduled on ${e.platforms.join(', ')}'),
+        title: Text('هنوز در ${e.platforms.join(', ')} زمان‌بندی شده است'),
         content: Text(e.message),
-        actions: [TextButton(onPressed: () => Navigator.pop(context), child: const Text('OK'))],
+        actions: [TextButton(onPressed: () => Navigator.pop(context), child: const Text('باشه'))],
       ),
     );
 

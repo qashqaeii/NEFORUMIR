@@ -152,7 +152,7 @@ class _ArticlePreviewSectionState extends ConsumerState<ArticlePreviewSection> {
               key: ValueKey('article-choose-${p.account.id}'),
               onPressed: () => setState(() => _choosing = !_choosing),
               icon: Icon(_choosing ? Icons.expand_less_rounded : Icons.checklist_rounded, size: 16),
-              label: Text(_choosing ? 'Done' : 'Choose what goes to ${d.name}'),
+              label: Text(_choosing ? 'تأیید' : 'انتخاب محتوا برای ${d.name}'),
               style: TextButton.styleFrom(foregroundColor: nf.textMuted, textStyle: t.labelMedium, padding: const EdgeInsets.symmetric(horizontal: Space.sm)),
             ),
             const Spacer(),
@@ -161,7 +161,7 @@ class _ArticlePreviewSectionState extends ConsumerState<ArticlePreviewSection> {
                 key: ValueKey('article-include-all-${p.account.id}'),
                 onPressed: () => setExcluded(const {}),
                 style: TextButton.styleFrom(foregroundColor: nf.textMuted, textStyle: t.labelMedium),
-                child: const Text('Everything'),
+                child: const Text('همه موارد'),
               ),
           ]),
           if (_choosing)

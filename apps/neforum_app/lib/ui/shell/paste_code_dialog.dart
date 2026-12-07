@@ -43,7 +43,7 @@ class _PasteDialogState extends State<_PasteDialog> {
     final nf = context.nf;
     final valid = _c.text.trim().isNotEmpty;
     return AlertDialog(
-      title: const Text('Finish signing in'),
+      title: const Text('تکمیل ورود'),
       content: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 480),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -68,7 +68,7 @@ class _PasteDialogState extends State<_PasteDialog> {
             style: monoStyle(context, color: nf.text),
             decoration: InputDecoration(
               hintText: '${widget.redirectUri}?code=…',
-              suffixIcon: IconButton(icon: const Icon(Icons.content_paste_rounded), tooltip: 'Paste', onPressed: _paste),
+              suffixIcon: IconButton(icon: const Icon(Icons.content_paste_rounded), tooltip: 'جای‌گذاری', onPressed: _paste),
             ),
           ),
         ]),
@@ -78,9 +78,9 @@ class _PasteDialogState extends State<_PasteDialog> {
         TextButton(
           onPressed: () => Navigator.pop(context),
           style: TextButton.styleFrom(foregroundColor: nf.textMuted),
-          child: const Text('Cancel'),
+          child: const Text('انصراف'),
         ),
-        FilledButton(onPressed: valid ? () => Navigator.pop(context, _c.text.trim()) : null, child: const Text('Continue')),
+        FilledButton(onPressed: valid ? () => Navigator.pop(context, _c.text.trim()) : null, child: const Text('ادامه')),
       ],
     );
   }

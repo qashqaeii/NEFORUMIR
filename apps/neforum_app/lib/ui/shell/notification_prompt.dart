@@ -71,7 +71,7 @@ class NotificationExplanation extends StatelessWidget {
       child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
         Icon(Icons.notifications_none_rounded, size: 32, color: context.nf.accent),
         const SizedBox(height: Space.md),
-        Text(ios ? "Don't miss a scheduled post" : 'Know how your post went', style: context.text.headlineSmall),
+        Text(ios ? "پست زمان‌بندی‌شده را از دست ندهید" : 'از نتیجه انتشار مطلع شوید', style: context.text.headlineSmall),
         const SizedBox(height: Space.sm),
         Text(
           ios
@@ -80,15 +80,15 @@ class NotificationExplanation extends StatelessWidget {
           style: context.text.bodyMedium,
         ),
         const SizedBox(height: Space.sm),
-        Text('These notifications are made on this device. NEFORUM has no server.', style: context.text.bodySmall),
+        Text('اعلان‌ها روی همین دستگاه ایجاد می‌شوند و به سرور مرکزی وابسته نیستند.', style: context.text.bodySmall),
         if (ios) ...[
           const SizedBox(height: Space.sm),
-          Text('iOS asks only once. If you say no, you can change it later in Settings.', style: context.text.bodySmall),
+          Text('سیستم iOS فقط یک بار اجازه می‌خواهد. بعداً می‌توانید آن را در تنظیمات تغییر دهید.', style: context.text.bodySmall),
         ],
         const SizedBox(height: Space.xl),
         Wrap(alignment: WrapAlignment.end, spacing: Space.sm, runSpacing: Space.sm, children: [
-          TextButton(onPressed: () => Navigator.of(context).pop(false), child: const Text('Not now')),
-          FilledButton(onPressed: () => Navigator.of(context).pop(true), child: const Text('Turn on notifications')),
+          TextButton(onPressed: () => Navigator.of(context).pop(false), child: const Text('فعلاً نه')),
+          FilledButton(onPressed: () => Navigator.of(context).pop(true), child: const Text('فعال‌سازی اعلان‌ها')),
         ]),
       ]),
     );
@@ -110,13 +110,13 @@ Future<void> turnOnNotifications(BuildContext context, WidgetRef ref) async {
   final on = await notifier.ask();
   if (!context.mounted) return;
   if (on) {
-    showToast(context, 'Notifications are on', icon: Icons.check_rounded);
+    showToast(context, 'اعلان‌ها فعال هستند', icon: Icons.check_rounded);
   } else if (view.access == NotificationAccess.askedUnclear || ref.read(notificationAccessProvider).access == NotificationAccess.blocked) {
     // Android may not have shown anything, and cannot say whether it did.
-    showToast(context, 'Notifications are still off. If $notificationOsName did not ask, turn them on in its settings.',
+    showToast(context, 'اعلان‌ها هنوز غیرفعال هستند. اگر $notificationOsName اجازه نخواست، آن‌ها را از تنظیمات فعال کنید.',
         icon: Icons.info_outline_rounded, actionLabel: 'Open settings', onAction: NotificationAccessPlatform.instance.openSettings);
   } else {
-    showToast(context, 'Posting still works. Open Activity to see how it went.', icon: Icons.info_outline_rounded);
+    showToast(context, 'انتشار همچنان انجام می‌شود. نتیجه را در بخش فعالیت‌ها ببینید.', icon: Icons.info_outline_rounded);
   }
 }
 
@@ -185,14 +185,14 @@ class NotificationsOffPill extends ConsumerWidget {
     if (!ref.watch(notificationAccessProvider).needsAttention) return const SizedBox.shrink();
     return Semantics(
       button: true,
-      label: 'Notifications off',
+      label: 'اعلان‌ها غیرفعال',
       excludeSemantics: true,
       child: InkWell(
         borderRadius: Radii.rPill,
         onTap: () => turnOnNotifications(context, ref),
         child: const SizedBox(
           height: 48,
-          child: Center(child: StatusPill('Notifications off', tone: Tone.warning, icon: Icons.notifications_off_outlined, dense: true)),
+          child: Center(child: StatusPill('اعلان‌ها غیرفعال', tone: Tone.warning, icon: Icons.notifications_off_outlined, dense: true)),
         ),
       ),
     );
@@ -216,7 +216,7 @@ Future<void> showUnseenResultsIfAny(BuildContext context, WidgetRef ref) async {
   final goToActivity = await showDialog<bool>(
     context: context,
     builder: (c) => AlertDialog(
-      title: const Text('While you were away'),
+      title: const Text('در زمان غیبت شما'),
       content: SizedBox(
         width: 420,
         child: SingleChildScrollView(
@@ -230,8 +230,8 @@ Future<void> showUnseenResultsIfAny(BuildContext context, WidgetRef ref) async {
         ),
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.of(c).pop(false), child: const Text('Close')),
-        FilledButton(onPressed: () => Navigator.of(c).pop(true), child: const Text('See Activity')),
+        TextButton(onPressed: () => Navigator.of(c).pop(false), child: const Text('بستن')),
+        FilledButton(onPressed: () => Navigator.of(c).pop(true), child: const Text('مشاهده فعالیت‌ها')),
       ],
     ),
   );

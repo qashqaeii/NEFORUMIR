@@ -209,7 +209,7 @@ class _FontPickerSheetState extends ConsumerState<FontPickerSheet> {
     } on FontImportException catch (e) {
       if (mounted) showToast(context, e.message, icon: Icons.info_outline_rounded);
     } on Object catch (e) {
-      if (mounted) showToast(context, 'Could not import the font: $e', icon: Icons.error_outline_rounded);
+      if (mounted) showToast(context, 'وارد کردن فونت ناموفق بود: $e', icon: Icons.error_outline_rounded);
     } finally {
       if (mounted) setState(() => _importing = false);
     }
@@ -292,7 +292,7 @@ class _FontPickerSheetState extends ConsumerState<FontPickerSheet> {
               key: const Key('font-search'),
               controller: _search,
               autofocus: Env.isDesktop,
-              decoration: const InputDecoration(isDense: true, prefixIcon: Icon(Icons.search_rounded, size: 18), hintText: 'Search fonts'),
+              decoration: const InputDecoration(isDense: true, prefixIcon: Icon(Icons.search_rounded, size: 18), hintText: 'جست‌وجوی فونت'),
               onChanged: (_) => setState(() {}),
             ),
           ),
@@ -301,7 +301,7 @@ class _FontPickerSheetState extends ConsumerState<FontPickerSheet> {
             key: const Key('font-import'),
             onPressed: _importing ? null : _import,
             icon: const Icon(Icons.upload_file_rounded, size: 18),
-            label: Text(_importing ? 'Importing…' : (context.isCompact ? 'Import…' : 'Import a font file…')),
+            label: Text(_importing ? 'در حال وارد کردن…' : (context.isCompact ? 'وارد کردن…' : 'وارد کردن فایل فونت…')),
           ),
         ]),
       ),
@@ -314,20 +314,20 @@ class _FontPickerSheetState extends ConsumerState<FontPickerSheet> {
               key: const Key('font-find-more'),
               onPressed: _findMore,
               icon: Icon(_onlyDownloads ? Icons.list_rounded : Icons.travel_explore_rounded, size: 18),
-              label: Text(_onlyDownloads ? 'Show all my fonts' : 'Find more fonts'),
+              label: Text(_onlyDownloads ? 'نمایش همه فونت‌های من' : 'یافتن فونت‌های بیشتر'),
             ),
           ),
         ),
       if (installed.isLoading && Env.isDesktop)
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: Space.xxl),
-          child: Text('Looking for installed fonts…', style: context.text.bodySmall?.copyWith(color: nf.textFaint)),
+          child: Text('در حال جست‌وجوی فونت‌های نصب‌شده…', style: context.text.bodySmall?.copyWith(color: nf.textFaint)),
         ),
       Flexible(
         child: entries.isEmpty
             ? Padding(
                 padding: const EdgeInsets.all(Space.xxl),
-                child: Text('No font matches “${_search.text.trim()}”.', textAlign: TextAlign.center, style: context.text.bodyMedium),
+                child: Text('فونتی مطابق «${_search.text.trim()}» یافت نشد.', textAlign: TextAlign.center, style: context.text.bodyMedium),
               )
             : NotificationListener<ScrollNotification>(
                 onNotification: (n) {
@@ -388,7 +388,7 @@ class _FontPickerSheetState extends ConsumerState<FontPickerSheet> {
       Divider(height: 1, color: nf.border),
       Padding(
         padding: const EdgeInsets.fromLTRB(Space.xxl, Space.md, Space.xxl, Space.lg),
-        child: Align(alignment: Alignment.centerRight, child: TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel'))),
+        child: Align(alignment: Alignment.centerRight, child: TextButton(onPressed: () => Navigator.pop(context), child: const Text('انصراف'))),
       ),
     ]);
   }
@@ -440,7 +440,7 @@ class _DownloadedFontMenu extends ConsumerWidget {
     }
     return PopupMenuButton<String>(
       key: Key('font-menu-${font.id}'),
-      tooltip: 'More about ${font.family}',
+      tooltip: 'اطلاعات بیشتر درباره ${font.family}',
       icon: const Icon(Icons.more_vert_rounded, size: 20),
       onSelected: (action) async {
         switch (action) {
@@ -453,9 +453,9 @@ class _DownloadedFontMenu extends ConsumerWidget {
         }
       },
       itemBuilder: (_) => [
-        if (canDownload) const PopupMenuItem(value: 'weights', child: Text('Add more weights…')),
-        const PopupMenuItem(value: 'licence', child: Text('Licence')),
-        const PopupMenuItem(value: 'remove', child: Text('Remove from this device')),
+        if (canDownload) const PopupMenuItem(value: 'weights', child: Text('افزودن وزن‌های بیشتر…')),
+        const PopupMenuItem(value: 'licence', child: Text('مجوز')),
+        const PopupMenuItem(value: 'remove', child: Text('حذف از دستگاه')),
       ],
     );
   }
@@ -522,7 +522,7 @@ class _CatalogFontRowState extends ConsumerState<_CatalogFontRow> {
             )
           : IconButton(
               key: Key('font-cancel-${e.id}'),
-              tooltip: 'Stop downloading',
+              tooltip: 'توقف دانلود',
               icon: const Icon(Icons.close_rounded, size: 20),
               onPressed: () => ref.read(fontDownloadsProvider.notifier).cancelInstall(e.id),
             ),
@@ -570,8 +570,8 @@ class _CatalogStatusRow extends ConsumerWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: Space.sm),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text('Free fonts from Fontsource, with open licences. Tap one to download it.', style: small),
-        if (loading) Padding(padding: const EdgeInsets.only(top: Space.xs), child: Text('Getting the font list…', style: small)),
+        Text('فونت‌های رایگان Fontsource با مجوز آزاد؛ برای دانلود انتخاب کنید.', style: small),
+        if (loading) Padding(padding: const EdgeInsets.only(top: Space.xs), child: Text('در حال دریافت فهرست فونت‌ها…', style: small)),
         if (problem != null)
           Padding(
             padding: const EdgeInsets.only(top: Space.xs),
@@ -580,7 +580,7 @@ class _CatalogStatusRow extends ConsumerWidget {
               TextButton(
                 key: const Key('font-catalog-retry'),
                 onPressed: loading ? null : () => ref.read(fontDownloadsProvider.notifier).openCatalog(refresh: true),
-                child: const Text('Try again'),
+                child: const Text('تلاش مجدد'),
               ),
             ]),
           ),
@@ -590,21 +590,21 @@ class _CatalogStatusRow extends ConsumerWidget {
             child: Wrap(spacing: Space.xs, runSpacing: Space.xs, children: [
               _FilterMenu(
                 filterKey: const Key('font-filter-category'),
-                label: category == null ? 'Any kind' : fontCategoryLabel(category!),
+                label: category == null ? 'همه انواع' : fontCategoryLabel(category!),
                 options: [for (final c in _categories) (c, fontCategoryLabel(c))],
-                anyLabel: 'Any kind',
+                anyLabel: 'همه انواع',
                 onSelected: onCategory,
               ),
               _FilterMenu(
                 filterKey: const Key('font-filter-script'),
-                label: script == null ? 'Any script' : _scripts.firstWhere((s) => s.$1 == script).$2,
+                label: script == null ? 'همه خط‌ها' : _scripts.firstWhere((s) => s.$1 == script).$2,
                 options: _scripts,
-                anyLabel: 'Any script',
+                anyLabel: 'همه خط‌ها',
                 onSelected: onScript,
               ),
             ]),
           ),
-        if (empty) Padding(padding: const EdgeInsets.only(top: Space.sm), child: Text('No font in the list matches.', style: small)),
+        if (empty) Padding(padding: const EdgeInsets.only(top: Space.sm), child: Text('فونت مطابق جست‌وجو یافت نشد.', style: small)),
       ]),
     );
   }

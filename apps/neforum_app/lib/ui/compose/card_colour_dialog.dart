@@ -72,7 +72,7 @@ class _CardColourDialogState extends State<CardColourDialog> {
       TextField(
         key: const Key('card-colour-hex'),
         controller: _hex,
-        decoration: InputDecoration(labelText: 'Hex colour', hintText: '#7D00FF', errorText: _error),
+        decoration: InputDecoration(labelText: 'کد هگز رنگ', hintText: '#7D00FF', errorText: _error),
         inputFormatters: [FilteringTextInputFormatter.allow(RegExp('[#0-9a-fA-F]')), LengthLimitingTextInputFormatter(7)],
         onChanged: _typed,
         onSubmitted: (_) {
@@ -81,7 +81,7 @@ class _CardColourDialogState extends State<CardColourDialog> {
       ),
       const SizedBox(height: Space.lg),
       Semantics(
-        label: 'The colour picked, ${hexColor(_color)}',
+        label: 'رنگ انتخاب‌شده، ${hexColor(_color)}',
         child: Container(
           height: 40,
           decoration: BoxDecoration(color: Color(_color), borderRadius: Radii.rSm, border: Border.all(color: nf.borderStrong)),
@@ -94,7 +94,7 @@ class _CardColourDialogState extends State<CardColourDialog> {
         constraints: const BoxConstraints(maxWidth: 440),
         child: SingleChildScrollView(
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('Pick a colour on the wheel or below it, or type its hex code.', style: context.text.bodySmall),
+            Text('رنگ را از چرخه یا گزینه‌های پایین انتخاب کنید یا کد هگز را وارد کنید.', style: context.text.bodySmall),
             const SizedBox(height: Space.lg),
             Wrap(spacing: Space.sm, runSpacing: Space.sm, children: [
               for (final c in swatches)
@@ -117,8 +117,8 @@ class _CardColourDialogState extends State<CardColourDialog> {
       actions: [
         if (widget.current != null)
           TextButton(key: const Key('card-colour-default'), onPressed: () => Navigator.pop(context, (color: null)), child: Text(widget.defaultLabel)),
-        TextButton(onPressed: () => Navigator.pop(context), style: TextButton.styleFrom(foregroundColor: nf.textMuted), child: const Text('Cancel')),
-        FilledButton(key: const Key('card-colour-use'), onPressed: () => Navigator.pop(context, (color: _color)), child: const Text('Use this colour')),
+        TextButton(onPressed: () => Navigator.pop(context), style: TextButton.styleFrom(foregroundColor: nf.textMuted), child: const Text('انصراف')),
+        FilledButton(key: const Key('card-colour-use'), onPressed: () => Navigator.pop(context, (color: _color)), child: const Text('استفاده از این رنگ')),
       ],
     );
   }

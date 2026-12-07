@@ -40,7 +40,7 @@ class PostDetailScreen extends ConsumerWidget {
       child: TextButton.icon(
         onPressed: back,
         icon: const Icon(Icons.arrow_back_rounded, size: 18),
-        label: const Text('Activity'),
+        label: const Text('فعالیت‌ها'),
         style: TextButton.styleFrom(foregroundColor: nf.textMuted),
       ),
     );
@@ -51,7 +51,7 @@ class PostDetailScreen extends ConsumerWidget {
         backButton,
         const EmptyState(
           icon: Icons.search_off_rounded,
-          title: 'This post is no longer in NEFORUM',
+          title: 'این پست دیگر در برنامه وجود ندارد',
           body: 'It was deleted, by you or because every network has it (Settings > Activity and history).',
         ),
       ]);
@@ -125,7 +125,7 @@ class PostDetailScreen extends ConsumerWidget {
           ]),
         ),
         const SizedBox(height: Space.x3),
-        SectionHeader('Networks', subtitle: '${post.targets.length} ${post.targets.length == 1 ? 'destination' : 'destinations'}'),
+        SectionHeader('شبکه‌ها', subtitle: '${post.targets.length} ${post.targets.length == 1 ? 'destination' : 'destinations'}'),
         const SizedBox(height: Space.md),
         NfCard(
           padding: EdgeInsets.zero,
@@ -142,7 +142,7 @@ class PostDetailScreen extends ConsumerWidget {
             OutlinedButton.icon(
               onPressed: publishing.isCancelled ? null : () => ref.read(postActionsProvider).cancelPublishing(post.id),
               icon: const Icon(Icons.block_rounded, size: 18),
-              label: Text(publishing.isCancelled ? 'Cancelling…' : 'Cancel publishing'),
+              label: Text(publishing.isCancelled ? 'در حال لغو…' : 'لغو انتشار'),
             ),
           for (final a in postMenuActions(context, ref, post).where((a) => !a.destructive))
             OutlinedButton.icon(onPressed: a.onSelected, icon: Icon(a.icon, size: 18), label: Text(a.label)),
@@ -151,7 +151,7 @@ class PostDetailScreen extends ConsumerWidget {
               if (await confirmDeletePost(context, ref, post)) back();
             },
             icon: Icon(Icons.delete_outline_rounded, size: 18, color: nf.danger),
-            label: Text('Delete', style: TextStyle(color: nf.danger)),
+            label: Text('حذف', style: TextStyle(color: nf.danger)),
           ),
         ]),
       ]),
@@ -166,7 +166,7 @@ class PostDetailScreen extends ConsumerWidget {
         clipBehavior: Clip.antiAlias,
         child: Stack(children: [
           InteractiveViewer(child: MediaThumb(m, size: MediaQuery.sizeOf(context).height * 0.7, aspect: m.aspectRatio ?? 1, fit: BoxFit.contain, radius: BorderRadius.zero)),
-          Positioned(right: 8, top: 8, child: IconButton(onPressed: () => Navigator.pop(context), icon: const Icon(Icons.close_rounded, color: Colors.white), tooltip: 'Close')),
+          Positioned(right: 8, top: 8, child: IconButton(onPressed: () => Navigator.pop(context), icon: const Icon(Icons.close_rounded, color: Colors.white), tooltip: 'بستن')),
           if ((m.altText ?? '').isNotEmpty)
             Positioned(
               left: 0,
@@ -223,7 +223,7 @@ class _TargetRowState extends ConsumerState<_TargetRow> {
     } on HeldCopiesException catch (e) {
       if (mounted) await showHeldCopiesDialog(context, e);
     } on Object catch (e) {
-      if (mounted) showToast(context, 'Could not do that: $e', icon: Icons.error_outline_rounded);
+      if (mounted) showToast(context, 'انجام عملیات ناموفق بود: $e', icon: Icons.error_outline_rounded);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -261,18 +261,18 @@ class _TargetRowState extends ConsumerState<_TargetRow> {
 
     final buttons = <Widget>[
       if (url != null && t.status == TargetStatus.published)
-        TextButton.icon(onPressed: () => launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication), icon: const Icon(Icons.open_in_new_rounded, size: 16), label: const Text('Open')),
+        TextButton.icon(onPressed: () => launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication), icon: const Icon(Icons.open_in_new_rounded, size: 16), label: const Text('باز کردن')),
       if (t.status == TargetStatus.awaitingHandoff) ...[
-        FilledButton.icon(onPressed: _busy ? null : () => _run(() => actions.runHandoff(widget.post.id, t.accountId)), icon: const Icon(Icons.ios_share_rounded, size: 16), label: const Text('Hand off now')),
-        TextButton(onPressed: _busy ? null : () => _run(() => actions.markHandedOff(widget.post.id, t.accountId)), child: const Text('Mark as posted')),
+        FilledButton.icon(onPressed: _busy ? null : () => _run(() => actions.runHandoff(widget.post.id, t.accountId)), icon: const Icon(Icons.ios_share_rounded, size: 16), label: const Text('انتشار دستی اکنون')),
+        TextButton(onPressed: _busy ? null : () => _run(() => actions.markHandedOff(widget.post.id, t.accountId)), child: const Text('علامت‌گذاری به‌عنوان منتشرشده')),
       ],
       if (t.status == TargetStatus.handedOff)
-        TextButton(onPressed: _busy ? null : () => _run(() => actions.markHandedOff(widget.post.id, t.accountId, done: false)), child: const Text('Mark as not posted')),
+        TextButton(onPressed: _busy ? null : () => _run(() => actions.markHandedOff(widget.post.id, t.accountId, done: false)), child: const Text('علامت‌گذاری به‌عنوان منتشرنشده')),
       if (needsRetry(t) && !busyElsewhere)
         OutlinedButton.icon(
           onPressed: _busy ? null : () => _run(() => actions.publishExisting(widget.post.id, accountIds: {t.accountId})),
           icon: const Icon(Icons.refresh_rounded, size: 16),
-          label: const Text('Retry'),
+          label: const Text('تلاش مجدد'),
         ),
     ];
 
@@ -285,7 +285,7 @@ class _TargetRowState extends ConsumerState<_TargetRow> {
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Wrap(spacing: Space.sm, runSpacing: Space.xs, crossAxisAlignment: WrapCrossAlignment.center, children: [
-                Text(d?.name ?? 'Removed account', style: context.text.titleSmall),
+                Text(d?.name ?? 'حساب حذف‌شده', style: context.text.titleSmall),
                 StatusPill(label, tone: tone, icon: icon, dense: true),
               ]),
               Text(a?.handle ?? a?.displayName ?? '', style: context.text.bodySmall?.copyWith(color: nf.textFaint)),
@@ -345,7 +345,7 @@ class _TargetRowState extends ConsumerState<_TargetRow> {
             child: TextButton.icon(
               onPressed: () => setState(() => _details = !_details),
               icon: Icon(_details ? Icons.expand_less_rounded : Icons.expand_more_rounded, size: 18),
-              label: const Text('Technical details'),
+              label: const Text('جزئیات فنی'),
               style: TextButton.styleFrom(foregroundColor: nf.textMuted),
             ),
           ),
@@ -365,7 +365,7 @@ class _TargetRowState extends ConsumerState<_TargetRow> {
                         ),
                         ToolButton(
                           icon: Icons.copy_rounded,
-                          tooltip: 'Copy',
+                          tooltip: 'کپی',
                           size: 32,
                           onPressed: () => Clipboard.setData(ClipboardData(text: '${err.message}\n${err.kind.name} ${err.statusCode ?? ''}\n${err.raw ?? ''}')),
                         ),
