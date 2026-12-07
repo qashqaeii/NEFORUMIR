@@ -15,3 +15,6 @@ This iteration: fixed malformed shared handoff label getter (stray English suffi
 
 ## Remaining phases
 2 Design system; 3 stability/security/CI; 4 Iranian networks; 5 central backend; 6 cloud scheduling; 7 AI; 8 content studio; 9 analytics; 10 teams; 11 subscriptions; 12 commercial readiness. Each requires working code, tests, docs and acceptance evidence. No phase marked complete without verification.
+
+## 2026-12-07 — iteration 2
+Previous Android APK run 47934369415: Persian localization regression passed; core handoff tests failed on stale English expectation for Snapchat intro; APK skipped. Localized remaining Snapchat and WhatsApp adapter instructions, notes and validation, and updated affected assertions while retaining functional checks. New CI not yet verified. Phase 1 remains 0/7 fully verified. Next: other handoff adapters, remaining dynamic strings, extension and CI follow-up.

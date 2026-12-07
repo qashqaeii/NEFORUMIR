@@ -58,8 +58,7 @@ class SnapchatAdapter extends HandoffOnlyAdapter {
     ),
     personalAccountOk: true,
     accountRequirements: 'هر حساب اسنپ‌چت همراه برنامه آن روی گوشی؛ نشرینو وارد حساب شما نمی‌شود و انتشار در خود اسنپ‌چت انجام می‌شود.',
-    apiCostSummary: "Free. Snapchat's posting API is only for approved partners posting for brands and "
-        'creators, so NEFORUM hands your photo or video to the Snapchat app and you tap Send.',
+    apiCostSummary: 'رایگان؛ رابط انتشار فقط برای شرکای تأییدشده برندها و تولیدکنندگان محتوا است. نشرینو رسانه را به اسنپ‌چت منتقل می‌کند و شما ارسال را تأیید می‌کنید.',
     setupGuide: 'docs/platforms/snapchat.md',
   );
 
@@ -104,14 +103,13 @@ class SnapchatAdapter extends HandoffOnlyAdapter {
       iosScheme: iosScheme,
       desktopUrl: 'https://www.snapchat.com/web/',
       instructions: hasMedia
-          ? '1. Pick **Snapchat** in the share sheet; your photo or video opens in Snapchat.\n'
-              '2. Tap the caption tool (**T**) and paste: your text is on the clipboard.\n'
-              '3. Tap **Send To**, choose **My Story**, **Spotlight** or friends, and send.'
-          : '1. Snapchat posts need a photo or video: add one in NEFORUM, or take one in Snapchat.\n'
-              '2. Your text is on the clipboard: paste it with the caption tool (**T**).\n'
-              '3. Tap **Send To** and choose **My Story**, **Spotlight** or friends.',
-      mediaNote: 'Only the photo or video can be handed to Snapchat; it ignores shared text, so your caption is on '
-          'the clipboard. Posting a Story from a computer is limited; use the phone app.',
+          ? '1. در پنجره اشتراک‌گذاری **اسنپ‌چت** را انتخاب کنید.\n'
+              '2. ابزار کپشن (**T**) را بزنید و متن کلیپ‌بورد را جای‌گذاری کنید.\n'
+              '3. ارسال به (Send To) را بزنید و داستان من، اسپات‌لایت یا دوستان را انتخاب کنید.'
+          : '1. پست اسنپ‌چت به تصویر یا ویدیو نیاز دارد؛ در نشرینو اضافه کنید یا در اسنپ‌چت بگیرید.\n'
+              '2. متن کلیپ‌بورد را با ابزار کپشن (**T**) جای‌گذاری کنید.\n'
+              '3. ارسال به (Send To) را بزنید و مقصد را انتخاب کنید.',
+      mediaNote: 'فقط تصویر یا ویدیو منتقل می‌شود؛ اسنپ‌چت متن اشتراکی را نادیده می‌گیرد و کپشن در کلیپ‌بورد است. انتشار استوری از رایانه محدود است؛ از گوشی استفاده کنید.',
     );
   }
 }

@@ -70,7 +70,7 @@ void main() {
             expect(field.required, isFalse, reason: field.key);
             expect(field.secret, isFalse, reason: field.key);
           }
-          expect(spec.intro, contains('hand-off only'));
+          expect(spec.intro, contains(['snapchat', 'whatsapp'].contains(a.id) ? 'انتشار دستی' : 'hand-off only'));
           expect(spec.intro.toLowerCase(), contains('api'));
         });
 
@@ -169,7 +169,7 @@ void main() {
       expect(plan.shareFiles, [img]);
       expect(plan.shareText, 'Look');
       expect(plan.webIntent, isNotNull);
-      expect(plan.instructions, contains('My status'));
+      expect(plan.instructions, contains('وضعیت من'));
     });
 
     test('media-only hand-off has no web intent', () {
@@ -233,13 +233,13 @@ void main() {
       expect(plan.androidPackage, 'com.snapchat.android');
       expect(plan.iosScheme, 'snapchat://');
       expect(plan.desktopUrl, 'https://www.snapchat.com/web/');
-      expect(plan.mediaNote, contains('Only the photo or video'));
+      expect(plan.mediaNote, contains('فقط تصویر یا ویدیو'));
     });
 
     test('hand-off without media is manual', () {
       final plan = a.buildHandoff(const PostVariant(text: 'Just text'))!;
       expect(plan.preferred, HandoffMethod.manual);
-      expect(plan.instructions, contains('need a photo or video'));
+      expect(plan.instructions, contains('به تصویر یا ویدیو نیاز دارد'));
     });
   });
 

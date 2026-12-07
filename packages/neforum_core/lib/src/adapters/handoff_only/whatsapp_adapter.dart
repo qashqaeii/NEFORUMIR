@@ -39,8 +39,7 @@ class WhatsAppAdapter extends HandoffOnlyAdapter {
       maxLength: null,
       counting: CountingRule.utf16,
       supportsHashtags: false,
-      notes: 'WhatsApp publishes no text limit for messages. NEFORUM prefills a message; '
-          'you choose a chat, My status or a Channel inside WhatsApp.',
+      notes: 'واتساپ سقف متن پیام را اعلام نکرده است. نشرینو متن را آماده می‌کند و شما گفتگو، وضعیت من یا کانال را انتخاب می‌کنید.',
     ),
     media: MediaRules(
       // WhatsApp Help Center (web/desktop): up to 100 photos or videos at once.
@@ -49,14 +48,11 @@ class WhatsAppAdapter extends HandoffOnlyAdapter {
       allowsMixedImageVideo: true,
       imageMimeTypes: {'image/jpeg', 'image/png', 'image/webp', 'image/gif'},
       videoMimeTypes: {'video/mp4', 'video/quicktime', 'video/3gpp'},
-      notes: 'Shared through the share sheet; WhatsApp compresses photos and videos. '
-          'Status shows one photo or video per update.',
+      notes: 'رسانه از پنجره اشتراک‌گذاری منتقل می‌شود؛ واتساپ تصاویر و ویدیوها را فشرده می‌کند. هر وضعیت یک تصویر یا ویدیو دارد.',
     ),
     personalAccountOk: true,
-    accountRequirements: 'Any WhatsApp account with the WhatsApp app on your phone, or WhatsApp Web / '
-        'WhatsApp Desktop on a computer. NEFORUM never signs in to WhatsApp.',
-    apiCostSummary: 'Free. WhatsApp has no API for Status or Channels, and its paid Business Platform only '
-        'sends messages to customers, so NEFORUM opens WhatsApp for you and you tap Send.',
+    accountRequirements: 'هر حساب واتساپ با برنامه گوشی یا نسخه وب و دسکتاپ؛ نشرینو وارد حساب نمی‌شود.',
+    apiCostSummary: 'رایگان؛ واتساپ برای وضعیت و کانال رابط انتشار ندارد. رابط تجاری پولی فقط برای پیام مشتریان است. نشرینو واتساپ را باز می‌کند و شما ارسال را تأیید می‌کنید.',
     setupGuide: 'docs/platforms/whatsapp.md',
   );
 
@@ -68,14 +64,11 @@ class WhatsAppAdapter extends HandoffOnlyAdapter {
 
   @override
   String get connectIntro => '''
-**WhatsApp works by hand-off only.** There is nothing to create or sign in to.
+**واتساپ فقط از طریق انتشار دستی کار می‌کند.** نیازی به ساخت برنامه یا ورود در نشرینو نیست.
 
-WhatsApp has no public API for posting to **Status** or **Channels**. The WhatsApp Business Platform (Cloud API) is a paid
-service for businesses to message their customers; it needs a Meta business portfolio and a dedicated phone number, and it
-cannot post Status or Channel updates either.
+واتساپ برای وضعیت و کانال API عمومی انتشار ندارد. رابط تجاری ابری پولی برای پیام به مشتریان است و به حساب تجاری متا و شماره اختصاصی نیاز دارد؛ وضعیت و کانال را منتشر نمی‌کند.
 
-When you publish, NEFORUM opens WhatsApp with your text already filled in (or shares your photos and videos to the
-WhatsApp app). You then pick a chat, **My status** or one of your **Channels**, and tap **Send**.''';
+نشرینو متن را آماده یا رسانه را به واتساپ منتقل می‌کند. گفتگو، وضعیت من یا کانال را انتخاب کنید و ارسال را بزنید.''';
 
   @override
   List<ValidationIssue> validate(PostVariant variant, ConnectedAccount account) {
@@ -85,14 +78,14 @@ WhatsApp app). You then pick a chat, **My status** or one of your **Channels**, 
     if (longVideo) {
       issues.add(const ValidationIssue.info(
         'whatsapp.status_video_length',
-        'WhatsApp Status may cut videos longer than about $statusVideoSeconds seconds; chats and Channels take longer ones',
+        'واتساپ ممکن است ویدیوهای وضعیت طولانی‌تر از حدود $statusVideoSeconds ثانیه را کوتاه کند؛ گفتگو و کانال ویدیوی طولانی‌تر می‌پذیرند',
         field: 'media',
       ));
     }
     if (variant.media.length > 1) {
       issues.add(const ValidationIssue.info(
         'whatsapp.status_multiple',
-        'On Status every photo or video becomes its own update',
+        'در وضعیت، هر تصویر یا ویدیو یک به‌روزرسانی جداگانه است',
         field: 'media',
       ));
     }
@@ -119,24 +112,21 @@ WhatsApp app). You then pick a chat, **My status** or one of your **Channels**, 
       iosScheme: iosScheme,
       desktopUrl: webUrl,
       instructions: hasMedia
-          ? '1. Pick **WhatsApp** in the share sheet (on a computer, open WhatsApp Web or Desktop and attach the files).\n'
-              '2. Choose **My status**, one of your **Channels**, or a chat.\n'
-              '3. Your text is on the clipboard; paste it as the caption if it is not there already.\n'
-              '4. Tap **Send**.'
-          : '1. WhatsApp opens with your text filled in.\n'
-              '2. Choose a chat or one of your **Channels** and tap **Send**.\n'
-              '3. For a text **Status**: open **Updates**, tap the pencil, paste the text (it is on the clipboard) and send.',
-      mediaNote: 'WhatsApp decides where the post goes: NEFORUM cannot preselect Status or a Channel. '
-          'Your text is also on the clipboard in case WhatsApp drops it.',
+          ? '1. در پنجره اشتراک‌گذاری **واتساپ** را انتخاب کنید؛ در رایانه نسخه وب یا دسکتاپ را باز و فایل‌ها را اضافه کنید.\n'
+              '2. وضعیت من، کانال یا گفتگو را انتخاب کنید.\n'
+              '3. در صورت نیاز متن کلیپ‌بورد را به‌عنوان کپشن جای‌گذاری کنید.\n'
+              '4. ارسال را بزنید.'
+          : '1. واتساپ با متن آماده باز می‌شود.\n'
+              '2. گفتگو یا کانال را انتخاب و ارسال کنید.\n'
+              '3. برای وضعیت متنی، به به‌روزرسانی‌ها بروید، مداد را بزنید و متن کلیپ‌بورد را جای‌گذاری و ارسال کنید.',
+      mediaNote: 'انتخاب مقصد در واتساپ انجام می‌شود؛ نشرینو نمی‌تواند وضعیت یا کانال را از پیش انتخاب کند. متن در کلیپ‌بورد نیز موجود است.',
       // On a computer: WhatsApp Web, where the browser extension adds the
       // text and files to the chat the user opens (wa.me forwards there).
       composerUrl: text.isEmpty ? Uri.parse(webUrl) : webIntentFor(text),
-      composerInstructions: '1. WhatsApp Web opens (if WhatsApp offers its desktop app, choose **use WhatsApp Web**; '
-          'link your phone if asked).\n'
-          '2. Choose a chat or one of your **Channels**.\n'
-          '3. The NEFORUM browser extension adds ${hasMedia && text.isNotEmpty ? 'your text and files' : hasMedia ? 'your files' : 'your text'}. '
-          'If it did so before the chat was open, click **Fill in again** in its panel.\n'
-          '4. Check it and select **Send**.',
+      composerInstructions: '1. واتساپ وب باز می‌شود؛ در صورت درخواست گوشی را متصل کنید.\n'
+          '2. گفتگو یا کانال را انتخاب کنید.\n'
+          '3. افزونه نشرینو ${hasMedia && text.isNotEmpty ? 'متن و فایل‌ها' : hasMedia ? 'فایل‌ها' : 'متن'} را اضافه می‌کند. اگر گفتگو هنوز باز نبود، در پنل افزونه دوباره درج کنید.\n'
+          '4. بررسی کنید و ارسال را بزنید.',
     );
   }
 
