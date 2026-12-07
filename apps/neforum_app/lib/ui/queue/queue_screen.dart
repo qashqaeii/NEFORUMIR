@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:intl/intl.dart';
 import 'package:neforum_core/neforum_core.dart' hide Visibility;
 
 import '../../platform/env.dart';
@@ -14,6 +13,7 @@ import '../../widgets/layout.dart';
 import '../../widgets/post_card.dart';
 import '../accounts/sign_in_risk_notes.dart';
 import '../activity/time_format.dart';
+import '../activity/persian_date.dart';
 import '../compose/open_in_composer.dart';
 import '../router.dart';
 import 'post_menu.dart';
@@ -92,7 +92,7 @@ class _QueueScreenState extends ConsumerState<QueueScreen> {
         EmptyState(
           compact: true,
           icon: Icons.event_busy_outlined,
-          title: 'موردی در ${DateFormat.MMMMEEEEd().format(_selectedDay!)} وجود ندارد',
+          title: 'موردی در ${persianDate(_selectedDay!, year: false)} وجود ندارد',
           body: 'روز دیگری انتخاب کنید یا دوباره روی همین روز بزنید تا همه موارد نمایش داده شوند.',
         )
       else
@@ -194,7 +194,7 @@ class _DayCell extends StatelessWidget {
     // theme too, where the plain accent is too light for it.
     final fg = selected ? nf.onSelectedFill : (today ? nf.accent : nf.text);
     return Tooltip(
-      message: '${DateFormat.MMMMEEEEd().format(day)}: ${count == 0 ? 'nothing scheduled' : '$count scheduled'}',
+      message: '${persianDate(day, year: false)}: ${count == 0 ? 'بدون پست زمان‌بندی‌شده' : '${persianDigits(count)} پست زمان‌بندی‌شده'}',
       child: Material(
         color: selected ? nf.selectedFill : nf.surface,
         shape: RoundedRectangleBorder(borderRadius: Radii.rMd, side: BorderSide(color: selected ? nf.selectedFill : (today ? nf.accent.withValues(alpha: 0.5) : nf.border))),
@@ -205,11 +205,11 @@ class _DayCell extends StatelessWidget {
             padding: const EdgeInsets.symmetric(vertical: Space.md),
             child: Column(children: [
               Text(
-                (context.isCompact ? DateFormat.EEEEE() : DateFormat.E()).format(day).toUpperCase(),
+                persianWeekday(day, short: context.isCompact),
                 style: context.text.labelSmall?.copyWith(color: selected ? Colors.white70 : nf.textFaint, letterSpacing: context.isCompact ? 0 : 1),
               ),
               const SizedBox(height: Space.xs),
-              Text('${day.day}', style: context.text.titleLarge?.copyWith(color: fg)),
+              Text(persianDigits(localJalali(day).day), style: context.text.titleLarge?.copyWith(color: fg)),
               const SizedBox(height: Space.xs),
               SizedBox(
                 height: 6,
