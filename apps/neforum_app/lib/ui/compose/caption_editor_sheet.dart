@@ -245,7 +245,7 @@ class _CaptionEditorSheetState extends ConsumerState<CaptionEditorSheet> {
           ];
     final post = composer.toPost(id: 'preview', status: PostStatus.draft, now: DateTime.now());
     final caption = widget.defaults ? '' : captionWords(post, PostTarget(accountId: ''));
-    final sample = caption.isEmpty ? 'Your caption, on your photo.' : caption;
+    final sample = caption.isEmpty ? 'کپشن شما روی تصویر شما.' : caption;
     final photo = widget.defaults ? null : composer.media.where((m) => m.kind == MediaKind.image).firstOrNull;
     final storyMode = platform == 'instagram' &&
         accounts.any((a) =>
@@ -314,7 +314,7 @@ class _CaptionEditorSheetState extends ConsumerState<CaptionEditorSheet> {
               : null,
         ),
       if (!widget.defaults) ...[
-        label('Words on the photo'),
+        label('متن روی تصویر'),
         Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Expanded(
             child: EmojiTargetField(
@@ -328,7 +328,7 @@ class _CaptionEditorSheetState extends ConsumerState<CaptionEditorSheet> {
                 maxLines: 4,
                 decoration: InputDecoration(
                   hintText: 'مطابق کپشن',
-                  helperText: 'Leave empty to use your caption, without trailing hashtags and links.',
+                  helperText: 'برای استفاده از کپشن بدون هشتگ‌ها و لینک‌های انتهایی خالی بگذارید.',
                   helperMaxLines: 2,
                   suffixIcon: _words.text.isEmpty
                       ? null
@@ -362,7 +362,7 @@ class _CaptionEditorSheetState extends ConsumerState<CaptionEditorSheet> {
             ),
           ),
       ]),
-      label('Text size'),
+      label('اندازه متن'),
       Row(children: [
         FilterChip(
           key: const Key('caption-size-automatic'),
@@ -382,7 +382,7 @@ class _CaptionEditorSheetState extends ConsumerState<CaptionEditorSheet> {
             ),
           ),
       ]),
-      label('Text colour'),
+      label('رنگ متن'),
       swatches(_style.textColor, (c) => _apply(_style.copyWith(textColor: c)), what: 'Text'),
       label('Background'),
       Wrap(spacing: Space.xs, runSpacing: Space.xs, children: [
@@ -466,7 +466,7 @@ class _CaptionEditorSheetState extends ConsumerState<CaptionEditorSheet> {
           onSelected: (v) => _apply(_style.copyWith(shadow: v)),
         ),
       ]),
-      _slider(context, 'Line spacing', _style.lineSpacing, CaptionStyle.minLineSpacing, CaptionStyle.maxLineSpacing,
+      _slider(context, 'فاصله خطوط', _style.lineSpacing, CaptionStyle.minLineSpacing, CaptionStyle.maxLineSpacing,
           _style.lineSpacing.toStringAsFixed(2), (v) => _apply(_style.copyWith(lineSpacing: v))),
       _slider(context, 'Padding', _style.padding, 0, CaptionStyle.maxPadding, '${_style.padding.round()} px',
           (v) => _apply(_style.copyWith(padding: v.roundToDouble()))),
@@ -480,8 +480,8 @@ class _CaptionEditorSheetState extends ConsumerState<CaptionEditorSheet> {
           const SizedBox(height: 2),
           Text(
             widget.defaults
-                ? 'How new posts write the caption on TikTok and Instagram photos. Each post can change it.'
-                : 'Your caption, written on the first photo for TikTok and Instagram. It is still posted as text too.',
+                ? 'نحوه درج کپشن روی تصاویر پست‌های جدید تیک‌تاک و اینستاگرام؛ هر پست قابل شخصی‌سازی است.'
+                : 'کپشن روی اولین تصویر تیک‌تاک و اینستاگرام درج می‌شود و همچنان به‌صورت متن نیز منتشر خواهد شد.',
             style: context.text.bodySmall,
           ),
         ]),

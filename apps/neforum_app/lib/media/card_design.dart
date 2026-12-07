@@ -20,10 +20,10 @@ import 'text_card.dart' show TextCardFont;
 /// Which card a design is for.
 enum CardKind {
   /// A text-only post as a picture ([TextCardFont] cards, 1.0.5).
-  text('Text card'),
+  text('کارت متنی'),
 
   /// The still picture of a sound file's video (audio_card.dart).
-  audio('Audio card');
+  audio('کارت صوتی');
 
   const CardKind(this.label);
   final String label;
@@ -32,8 +32,8 @@ enum CardKind {
 /// What fills the card behind everything else.
 enum CardFillKind {
   solid('Colour'),
-  linear('Linear gradient'),
-  radial('Radial gradient'),
+  linear('گرادیان خطی'),
+  radial('گرادیان شعاعی'),
 
   /// The card's photo: a text card's background photo, an audio card's
   /// cover art.
@@ -61,7 +61,7 @@ enum CardCoverShape {
   circle('Circle'),
 
   /// A black record with the cover as its label and a hole in the middle.
-  vinyl('Vinyl record');
+  vinyl('صفحه گرامافون');
 
   const CardCoverShape(this.label);
   final String label;
@@ -81,23 +81,23 @@ enum CardWaveformStyle {
 /// What a text block says.
 enum CardBlockRole {
   /// A text card's words: the post as written for the network.
-  postText('Post text'),
+  postText('متن پست'),
 
   /// The account's @handle.
   handle('@handle'),
 
   /// The NEFORUM mark and wordmark.
-  signature('NEFORUM signature'),
+  signature('امضای نشرینو'),
 
   /// An audio card's track title.
   title('Title'),
   artist('Artist'),
 
   /// "Album · 2024".
-  albumYear('Album and year'),
+  albumYear('آلبوم و سال'),
 
   /// Words the user types into the block itself ([CardTextBlock.text]).
-  custom('Your own words');
+  custom('متن دلخواه');
 
   const CardBlockRole(this.label);
   final String label;
@@ -110,15 +110,15 @@ enum CardBlockRole {
 
 /// A point on the frame's 3 x 3 grid: an element's same point goes there.
 enum CardAnchor {
-  topLeft('Top left'),
+  topLeft('بالا چپ'),
   topCenter('Top'),
-  topRight('Top right'),
+  topRight('بالا راست'),
   centerLeft('Left'),
   center('Middle'),
   centerRight('Right'),
-  bottomLeft('Bottom left'),
+  bottomLeft('پایین چپ'),
   bottomCenter('Bottom'),
-  bottomRight('Bottom right');
+  bottomRight('پایین راست');
 
   const CardAnchor(this.label);
   final String label;

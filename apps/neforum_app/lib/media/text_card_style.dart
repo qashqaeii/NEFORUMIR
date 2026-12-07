@@ -31,13 +31,13 @@ enum TextCardShape {
 /// 1.4.3: how a classic card is laid out.
 enum TextCardLayout {
   /// The words on the whole card, as cards always were.
-  full('Full card'),
+  full('کارت کامل'),
 
   /// The words on a card with rounded corners, set in regular weight with
   /// room around them, on a slightly darker (or lighter) shade of the card's
   /// colour or on the background photo: the look of a quote shared as a
   /// picture.
-  panel('Quote card');
+  panel('کارت نقل‌قول');
 
   const TextCardLayout(this.label);
   final String label;
@@ -54,12 +54,12 @@ enum TextCardHandlePosition {
   /// As cards had it before 1.3.5: at the bottom right beside the NEFORUM
   /// signature, at the bottom left on a plain card.
   automatic('Automatic'),
-  bottomLeft('Bottom left'),
-  bottomCenter('Bottom centre'),
-  bottomRight('Bottom right'),
-  topLeft('Top left'),
-  topCenter('Top centre'),
-  topRight('Top right');
+  bottomLeft('پایین چپ'),
+  bottomCenter('پایین وسط'),
+  bottomRight('پایین راست'),
+  topLeft('بالا چپ'),
+  topCenter('بالا وسط'),
+  topRight('بالا راست');
 
   const TextCardHandlePosition(this.label);
   final String label;

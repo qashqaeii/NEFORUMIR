@@ -492,8 +492,8 @@ class _CardDesignerSheetState extends ConsumerState<CardDesignerSheet> {
             padding: const EdgeInsets.only(top: Space.sm),
             child: Text(
                 _post
-                    ? 'The card\'s background photo, with its placement, colours, blur, dimming, tint and gradient.'
-                    : 'Each post\'s card background photo. Without one, the card is the colour below.',
+                    ? 'تصویر پس‌زمینه کارت همراه تنظیم موقعیت، رنگ، محوشدگی، تیرگی و گرادیان.'
+                    : 'تصویر پس‌زمینه هر پست؛ بدون تصویر، رنگ انتخاب‌شده استفاده می‌شود.',
                 style: context.text.bodySmall),
           ),
           if (_post)
@@ -509,7 +509,7 @@ class _CardDesignerSheetState extends ConsumerState<CardDesignerSheet> {
         ] else ...[
           Padding(
             padding: const EdgeInsets.only(top: Space.sm),
-            child: Text('The track\'s cover art, or the post\'s photo. Without either, the card is the colour below.', style: context.text.bodySmall),
+            child: Text('کاور آهنگ یا تصویر پست؛ در نبود هر دو، رنگ انتخاب‌شده استفاده می‌شود.', style: context.text.bodySmall),
           ),
           _slider(context, 'محو کردن', b.photoBlur, 0, 30, _px(b.photoBlur), (v) => set((x) => x.copyWith(photoBlur: v.roundToDouble()))),
           _slider(context, 'تیرگی', b.photoDimming, 0, 0.8, _pct(b.photoDimming), (v) => set((x) => x.copyWith(photoDimming: _r(v)))),
@@ -561,8 +561,8 @@ class _CardDesignerSheetState extends ConsumerState<CardDesignerSheet> {
       _switch(context, _kind == CardKind.text ? 'نمایش تصویر در قاب' : 'نمایش کاور', c.visible, (v) => set((x) => x.copyWith(visible: v)),
           key: const Key('card-cover-visible'),
           subtitle: _kind == CardKind.text
-              ? 'The card\'s background photo, framed. A record shows even without one.'
-              : 'The track\'s cover art, else the post\'s photo. A record shows even without one.'),
+              ? 'تصویر پس‌زمینه کارت در قاب؛ صفحه گرامافون حتی بدون تصویر نمایش داده می‌شود.'
+              : 'کاور آهنگ یا تصویر پست؛ صفحه گرامافون حتی بدون تصویر نمایش داده می‌شود.'),
       if (c.visible) ...[
         _label(context, 'شکل'),
         _chips(CardCoverShape.values, c.shape, (s) => s.label, (s) => set((x) => x.copyWith(shape: s)), keyPrefix: 'card-cover-shape'),
@@ -590,22 +590,22 @@ class _CardDesignerSheetState extends ConsumerState<CardDesignerSheet> {
     final sound = _post ? ref.watch(composerProvider).audio : null;
     final measured = sound != null && measuresWaveformOf(sound.mimeType);
     return [
-      _switch(context, 'Show the waveform', w.visible, (v) => set((x) => x.copyWith(visible: v)),
+      _switch(context, 'نمایش موج صوتی', w.visible, (v) => set((x) => x.copyWith(visible: v)),
           key: const Key('card-waveform-visible'),
           subtitle: _kind == CardKind.text
-              ? 'A decorative wave, shaped by your words.'
+              ? 'موج تزئینی متناسب با متن شما.'
               : sound == null
-                  ? 'Measured from WAV and AIFF files; a decorative wave for other formats.'
+                  ? 'موج واقعی برای WAV و AIFF و موج تزئینی برای سایر فرمت‌ها.'
                   : measured
-                      ? 'Measured from ${sound.fileName ?? 'the sound file'}.'
-                      : 'Decorative: NEFORUM measures WAV and AIFF files, and draws a wave shaped by this file for other formats.'),
+                      ? 'محاسبه‌شده از ${sound.fileName ?? 'فایل صوتی'}.'
+                      : 'تزئینی؛ نشرینو موج واقعی WAV و AIFF و موج متناسب با فایل را برای سایر فرمت‌ها ترسیم می‌کند.'),
       if (w.visible) ...[
         _label(context, 'Style'),
         _chips(CardWaveformStyle.values, w.style, (s) => s.label, (s) => set((x) => x.copyWith(style: s)), keyPrefix: 'card-waveform-style'),
         ..._colorWithOpacity(context, 'رنگ', (w.color & 0xFFFFFF) | ((w.opacity * 255).round() << 24),
             (c) => set((x) => x.copyWith(color: c | 0xFF000000, opacity: _r((c >>> 24) / 255)))),
         _slider(context, 'ضخامت', w.thickness, 1, 60, _px(w.thickness), (v) => set((x) => x.copyWith(thickness: v.roundToDouble()))),
-        _slider(context, 'Bars', w.bars.toDouble(), 8, 256, '${w.bars}', (v) => set((x) => x.copyWith(bars: v.round())), key: const Key('card-waveform-bars')),
+        _slider(context, 'میله‌ها', w.bars.toDouble(), 8, 256, '${w.bars}', (v) => set((x) => x.copyWith(bars: v.round())), key: const Key('card-waveform-bars')),
         _slider(context, 'Height', w.height, 0.03, 0.8, _pct(w.height), (v) => set((x) => x.copyWith(height: _r(v)))),
         _slider(context, 'عرض', w.width, 0.1, 1, _pct(w.width), (v) => set((x) => x.copyWith(width: _r(v)))),
         const SizedBox(height: Space.sm),
@@ -648,7 +648,7 @@ class _CardDesignerSheetState extends ConsumerState<CardDesignerSheet> {
             ...d.blocks,
             CardTextBlock(
               role: role,
-              text: role == CardBlockRole.custom ? 'Your words' : '',
+              text: role == CardBlockRole.custom ? 'متن شما' : '',
               anchor: last?.anchor ?? CardAnchor.bottomLeft,
               color: last?.color ?? 0xFFFFFFFF,
               size: role == CardBlockRole.postText ? 80 : 40,
@@ -668,13 +668,13 @@ class _CardDesignerSheetState extends ConsumerState<CardDesignerSheet> {
         ),
       ),
     ]);
-    if (index < 0) return [_label(context, 'Text blocks'), chips];
+    if (index < 0) return [_label(context, 'بلوک‌های متن'), chips];
     final b = d.blocks[index];
     final weights = [for (var w = 100; w <= 900; w += 100) w];
     return [
-      _label(context, 'Text blocks'),
+      _label(context, 'بلوک‌های متن'),
       chips,
-      _switch(context, 'Show this block', b.visible, (v) => set((x) => x.copyWith(visible: v)), key: const Key('card-block-visible')),
+      _switch(context, 'نمایش این بلوک', b.visible, (v) => set((x) => x.copyWith(visible: v)), key: const Key('card-block-visible')),
       if (b.role == CardBlockRole.custom)
         Padding(
           padding: const EdgeInsets.only(top: Space.xs),
@@ -705,12 +705,12 @@ class _CardDesignerSheetState extends ConsumerState<CardDesignerSheet> {
       if (b.customFont != null && ref.watch(captionFontReadyProvider(b.customFont)).value == false)
         Padding(
           padding: const EdgeInsets.only(top: Space.xs),
-          child: Text('${b.customFont!.family} is not on this device, so ${b.font.label} is drawn instead.',
+          child: Text('فونت ${b.customFont!.family} روی دستگاه موجود نیست؛ ${b.font.label} جایگزین می‌شود.',
               style: context.text.bodySmall?.copyWith(color: nf.warning)),
         ),
       if (b.customFont != null && ref.watch(captionFontReadyProvider(b.customFont)).value == false) MissingFontDownloadButton(font: b.customFont!),
       _slider(context, 'اندازه', b.size, 12, 320, _px(b.size), (v) => set((x) => x.copyWith(size: v.roundToDouble())), key: const Key('card-block-size')),
-      _switch(context, 'Shrink to fit', b.autoFit, (v) => set((x) => x.copyWith(autoFit: v)),
+      _switch(context, 'کوچک کردن برای تطبیق', b.autoFit, (v) => set((x) => x.copyWith(autoFit: v)),
           key: const Key('card-block-autofit'), subtitle: 'کلمات طولانی به جای بریده شدن کوچک‌تر می‌شوند.'),
       _slider(context, 'Weight', b.weight.toDouble(), 100, 900, '${b.weight}', (v) => set((x) => x.copyWith(weight: weights.reduce((a, c) => (c - v).abs() < (a - v).abs() ? c : a))),
           key: const Key('card-block-weight')),
@@ -719,9 +719,9 @@ class _CardDesignerSheetState extends ConsumerState<CardDesignerSheet> {
         FilterChip(
             key: const Key('card-block-uppercase'), label: const Text('حروف بزرگ'), selected: b.uppercase, onSelected: (v) => set((x) => x.copyWith(uppercase: v))),
       ]),
-      _slider(context, 'Letter spacing', b.letterSpacing, -0.1, 0.5, (b.letterSpacing * 100).round().toString(),
+      _slider(context, 'فاصله حروف', b.letterSpacing, -0.1, 0.5, (b.letterSpacing * 100).round().toString(),
           (v) => set((x) => x.copyWith(letterSpacing: _r(v)))),
-      _slider(context, 'Line height', b.lineHeight, 0.8, 2.5, b.lineHeight.toStringAsFixed(2), (v) => set((x) => x.copyWith(lineHeight: _r(v)))),
+      _slider(context, 'ارتفاع خط', b.lineHeight, 0.8, 2.5, b.lineHeight.toStringAsFixed(2), (v) => set((x) => x.copyWith(lineHeight: _r(v)))),
       _label(context, 'Alignment'),
       Wrap(spacing: Space.xs, runSpacing: Space.xs, children: [
         for (final a in TextCardAlignment.values)
@@ -738,7 +738,7 @@ class _CardDesignerSheetState extends ConsumerState<CardDesignerSheet> {
           ),
       ]),
       _label(context, 'رنگ'),
-      ..._colorWithOpacity(context, 'Words', b.color, (c) => set((x) => x.copyWith(color: c))),
+      ..._colorWithOpacity(context, 'متن', b.color, (c) => set((x) => x.copyWith(color: c))),
       _label(context, 'Outline'),
       _slider(context, 'عرض', b.outlineWidth, 0, 24, _px(b.outlineWidth), (v) => set((x) => x.copyWith(outlineWidth: v.roundToDouble())),
           key: const Key('card-block-outline')),
@@ -749,9 +749,9 @@ class _CardDesignerSheetState extends ConsumerState<CardDesignerSheet> {
       _slider(context, 'Drop', b.shadowOffsetY, -40, 40, _px(b.shadowOffsetY), (v) => set((x) => x.copyWith(shadowOffsetY: v.roundToDouble()))),
       if (b.shadowBlur > 0 || b.shadowOffsetY != 0) ..._colorWithOpacity(context, 'سایه', b.shadowColor, (c) => set((x) => x.copyWith(shadowColor: c))),
       _label(context, 'Room'),
-      _slider(context, 'Most lines', b.maxLines.toDouble(), 0, 20, b.maxLines == 0 ? 'Any' : '${b.maxLines}', (v) => set((x) => x.copyWith(maxLines: v.round()))),
-      _slider(context, 'Most height', b.maxHeight, 0.05, 1, _pct(b.maxHeight), (v) => set((x) => x.copyWith(maxHeight: _r(v)))),
-      _slider(context, 'Gap above', b.gapBefore, 0, 200, _px(b.gapBefore), (v) => set((x) => x.copyWith(gapBefore: v.roundToDouble()))),
+      _slider(context, 'حداکثر خطوط', b.maxLines.toDouble(), 0, 20, b.maxLines == 0 ? 'بدون محدودیت' : '${b.maxLines}', (v) => set((x) => x.copyWith(maxLines: v.round()))),
+      _slider(context, 'حداکثر ارتفاع', b.maxHeight, 0.05, 1, _pct(b.maxHeight), (v) => set((x) => x.copyWith(maxHeight: _r(v)))),
+      _slider(context, 'فاصله بالا', b.gapBefore, 0, 200, _px(b.gapBefore), (v) => set((x) => x.copyWith(gapBefore: v.roundToDouble()))),
       const SizedBox(height: Space.sm),
       Wrap(spacing: Space.xs, runSpacing: Space.xs, children: [
         OutlinedButton.icon(
@@ -846,22 +846,21 @@ class _CardDesignerSheetState extends ConsumerState<CardDesignerSheet> {
           _edit((x) => x.withBlock(element, (b) => b.copyWith(anchor: anchor, offsetX: offsetX, offsetY: offsetY, width: width)));
     }
     return [
-      _label(context, 'Margin'),
-      _slider(context, 'Margin', d.margin, 0, 240, _px(d.margin), (v) => _edit((x) => x.copyWith(margin: v.roundToDouble())), key: const Key('card-margin')),
-      Text('Room around everything. Full-screen stories also keep clear of the network\'s buttons.', style: context.text.bodySmall),
+      _label(context, 'حاشیه'),
+      _slider(context, 'حاشیه', d.margin, 0, 240, _px(d.margin), (v) => _edit((x) => x.copyWith(margin: v.roundToDouble())), key: const Key('card-margin')),
+      Text('فضای اطراف عناصر؛ در استوری تمام‌صفحه فضای دکمه‌های شبکه نیز حفظ می‌شود.', style: context.text.bodySmall),
       // 1.3.5: the text card editor's placement of the words and @handle.
       if (_kind == CardKind.text)
         _switch(
           context,
-          'Keep the words and handle clear of the pictures',
+          'جلوگیری از هم‌پوشانی متن و شناسه با تصاویر',
           d.placeWords || d.placeHandle,
           (on) => _edit((x) => x.copyWith(
                 placeWords: on && x.blocks.any((b) => b.role == CardBlockRole.postText),
                 placeHandle: on && x.blocks.any((b) => b.role == CardBlockRole.handle),
               )),
           key: const Key('card-place-clear'),
-          subtitle: 'On: the words and the handle go where no picture or other text is (set by Top, Middle, Bottom and the handle\'s place in the text card editor). '
-              'Off: they stay where their place and offsets put them.',
+          subtitle: 'فعال: متن و شناسه در فضای خالی تصاویر و سایر متن‌ها قرار می‌گیرند. غیرفعال: موقعیت تعیین‌شده و جابه‌جایی دستی حفظ می‌شود.',
         ),
       if (element >= -2) ...[
         _label(context, 'Place'),
@@ -872,7 +871,7 @@ class _CardDesignerSheetState extends ConsumerState<CardDesignerSheet> {
           const SizedBox(width: Space.lg),
           Expanded(
             child: Text(
-              element >= 0 ? 'Blocks at the same spot stack in their order. Change it in Text.' : 'Where it sits in the card.',
+              element >= 0 ? 'بلوک‌های هم‌موقعیت به‌ترتیب روی هم قرار می‌گیرند؛ ترتیب را در بخش متن تغییر دهید.' : 'موقعیت عنصر روی کارت.',
               style: context.text.bodySmall,
             ),
           ),
@@ -921,10 +920,10 @@ class _CardDesignerSheetState extends ConsumerState<CardDesignerSheet> {
         },
     ]);
 
-    final title = _kind == CardKind.text ? 'Design the text card' : 'Design the audio card';
+    final title = _kind == CardKind.text ? 'طراحی کارت متنی' : 'طراحی کارت صوتی';
     final subtitle = _post
-        ? (_kind == CardKind.text ? 'For every text card of this post.' : 'The picture of this post\'s sound file, on networks that take only video.')
-        : 'What new posts start with. Each post can change it.';
+        ? (_kind == CardKind.text ? 'برای تمام کارت‌های متنی این پست.' : 'تصویر فایل صوتی این پست برای شبکه‌هایی که فقط ویدیو می‌پذیرند.')
+        : 'تنظیمات اولیه پست‌های جدید؛ هر پست قابل شخصی‌سازی است.';
     return Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       Padding(
         padding: const EdgeInsets.fromLTRB(Space.xxl, Space.xl, Space.lg, Space.sm),
@@ -975,7 +974,7 @@ class _CardDesignerSheetState extends ConsumerState<CardDesignerSheet> {
               key: const Key('card-designer-reset'),
               onPressed: () => _apply(cardTemplateById(d!.template)?.design(_kind)),
               icon: const Icon(Icons.restart_alt_rounded, size: 18),
-              label: const Text('Back to the template'),
+              label: const Text('بازگشت به الگو'),
               style: TextButton.styleFrom(foregroundColor: nf.textMuted),
             ),
           if (_post)
@@ -984,11 +983,11 @@ class _CardDesignerSheetState extends ConsumerState<CardDesignerSheet> {
               onPressed: () {
                 final json = d?.toJson() ?? const <String, dynamic>{};
                 ref.read(settingsProvider.notifier).update((x) => _kind == CardKind.text ? x.copyWith(textCardDesign: json) : x.copyWith(audioCardDesign: json));
-                showToast(context, 'New posts start with this design', icon: Icons.check_rounded);
+                showToast(context, 'این طرح برای پست‌های جدید ذخیره شد', icon: Icons.check_rounded);
               },
-              child: const Text('Use for new posts'),
+              child: const Text('استفاده برای پست‌های جدید'),
             ),
-          FilledButton(key: const Key('card-designer-done'), onPressed: () => Navigator.pop(context), child: const Text('Done')),
+          FilledButton(key: const Key('card-designer-done'), onPressed: () => Navigator.pop(context), child: const Text('تأیید')),
         ]),
       ),
     ]);
@@ -1036,7 +1035,7 @@ class _BlockWordsFieldState extends State<_BlockWordsField> {
               controller: _words,
               minLines: 1,
               maxLines: 3,
-              decoration: const InputDecoration(labelText: 'Words', isDense: true),
+              decoration: const InputDecoration(labelText: 'متن', isDense: true),
               onChanged: widget.onChanged,
             ),
           ),
@@ -1067,17 +1066,17 @@ class _PresetNameDialogState extends State<_PresetNameDialog> {
 
   @override
   Widget build(BuildContext context) => AlertDialog(
-        title: const Text('Save as preset'),
+        title: const Text('ذخیره به‌عنوان الگو'),
         content: TextField(
           key: const Key('card-preset-name'),
           controller: _name,
           autofocus: true,
-          decoration: const InputDecoration(labelText: 'Name'),
+          decoration: const InputDecoration(labelText: 'نام'),
           onSubmitted: (v) => Navigator.pop(context, v),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
-          FilledButton(onPressed: () => Navigator.pop(context, _name.text), child: const Text('Save')),
+          TextButton(onPressed: () => Navigator.pop(context), child: const Text('انصراف')),
+          FilledButton(onPressed: () => Navigator.pop(context, _name.text), child: const Text('ذخیره')),
         ],
       );
 }
