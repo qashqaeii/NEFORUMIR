@@ -130,7 +130,7 @@ class _ComposeScreenState extends ConsumerState<ComposeScreen> with WidgetsBindi
     if (!r.canPublish || c.isEmpty || _busy) return;
     final targets = r.ready + r.handoff;
     if (settings.confirmBeforePosting && c.scheduledAt == null) {
-      final ok = await confirmDialog(context, title: 'Post to $targets ${targets == 1 ? 'network' : 'networks'}?', message: 'Your post goes out right away.', confirmLabel: 'Post now');
+      final ok = await confirmDialog(context, title: 'Post to $targets ${targets == 1 ? 'network' : 'networks'}?', message: 'پست شما بلافاصله منتشر می‌شود.', confirmLabel: 'انتشار فوری');
       if (!ok || !mounted) return;
     }
     // Nothing is scheduled to miss a network without the person being told.
@@ -224,8 +224,8 @@ class _ComposeScreenState extends ConsumerState<ComposeScreen> with WidgetsBindi
             width: double.infinity,
             child: SegmentedButton<_Pane>(
               segments: [
-                const ButtonSegment(value: _Pane.write, label: Text('Write'), icon: Icon(Icons.edit_outlined, size: 18)),
-                ButtonSegment(value: _Pane.preview, label: Text('Preview (${previews.length})'), icon: const Icon(Icons.visibility_outlined, size: 18)),
+                const ButtonSegment(value: _Pane.write, label: Text('نوشتن'), icon: Icon(Icons.edit_outlined, size: 18)),
+                ButtonSegment(value: _Pane.preview, label: Text('پیش‌نمایش (${previews.length})'), icon: const Icon(Icons.visibility_outlined, size: 18)),
               ],
               selected: {_pane},
               onSelectionChanged: (s) {
@@ -334,7 +334,7 @@ class _WriteColumn extends ConsumerWidget {
             child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text('COMPOSE', style: context.text.labelSmall?.copyWith(
+                  Text('ایجاد محتوا', style: context.text.labelSmall?.copyWith(
                     // Over a background picture, a shade of the accent that stays readable.
                     color: BackdropScope.activeOf(context) ? legibleOverBackdrop(nf.accent, nf) : nf.accent,
                     letterSpacing: 1.6,
@@ -350,7 +350,7 @@ class _WriteColumn extends ConsumerWidget {
                     context.go(AppSection.compose.path);
                   },
                   icon: const Icon(Icons.close_rounded, size: 18),
-                  label: const Text('Discard changes'),
+                  label: const Text('لغو تغییرات'),
                   style: TextButton.styleFrom(foregroundColor: nf.textMuted),
                 ),
             ]),
