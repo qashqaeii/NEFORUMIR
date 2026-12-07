@@ -16,7 +16,7 @@ class ActivitySettingsSection extends ConsumerWidget {
     final n = ref.read(settingsProvider.notifier);
     return SettingsSection(title: 'Activity and history', icon: Icons.history_rounded, children: [
       SettingChoice<PublishedPostRetention>(
-        title: 'After a post is published everywhere',
+        title: 'پس از انتشار پست در همه شبکه‌ها',
         value: s.publishedPostRetention,
         onChanged: (v) async {
           await n.update((x) => x.copyWith(publishedPostRetention: v));
@@ -24,20 +24,20 @@ class ActivitySettingsSection extends ConsumerWidget {
           await ref.read(schedulerProvider).applyRetention();
         },
         options: const [
-          (PublishedPostRetention.discardOnCompletion, 'Delete it right away', 'Recommended. NEFORUM keeps no copy of the post, its text or its photos once every network has it.'),
-          (PublishedPostRetention.retainSevenDays, 'Keep it for 7 days', 'Then it is deleted with its photos.'),
-          (PublishedPostRetention.retainThirtyDays, 'Keep it for 30 days', 'Then it is deleted with its photos.'),
-          (PublishedPostRetention.retainIndefinitely, 'Keep it', 'Published posts stay in Activity until you delete them.'),
+          (PublishedPostRetention.discardOnCompletion, 'حذف فوری', 'پیشنهادی؛ پس از انتشار در همه شبکه‌ها، نسخه محلی پست و رسانه‌های آن حذف می‌شود.'),
+          (PublishedPostRetention.retainSevenDays, 'نگهداری ۷ روز', 'سپس همراه تصاویر حذف می‌شود.'),
+          (PublishedPostRetention.retainThirtyDays, 'نگهداری ۳۰ روز', 'سپس همراه تصاویر حذف می‌شود.'),
+          (PublishedPostRetention.retainIndefinitely, 'نگهداری دائمی', 'پست‌ها تا زمان حذف دستی در فعالیت‌ها باقی می‌مانند.'),
         ],
       ),
       SettingRow(
-        title: 'Times',
+        title: 'نمایش زمان',
         description: 'In Activity, the Queue and post details. Exact shows the weekday, date and time, for example "Saturday, 24 October 2026, 14:05".',
         stackOnCompact: true,
         trailing: SegmentedButton<TimestampDisplay>(
           segments: const [
-            ButtonSegment(value: TimestampDisplay.relative, label: Text('Relative')),
-            ButtonSegment(value: TimestampDisplay.exact, label: Text('Exact')),
+            ButtonSegment(value: TimestampDisplay.relative, label: Text('نسبی')),
+            ButtonSegment(value: TimestampDisplay.exact, label: Text('دقیق')),
           ],
           selected: {s.timestampDisplay},
           onSelectionChanged: (v) => n.update((x) => x.copyWith(timestampDisplay: v.first)),
@@ -45,14 +45,14 @@ class ActivitySettingsSection extends ConsumerWidget {
         ),
       ),
       SettingRow(
-        title: 'Clock',
-        description: 'System follows the setting of this device.',
+        title: 'ساعت',
+        description: 'مطابق تنظیمات دستگاه.',
         stackOnCompact: true,
         trailing: SegmentedButton<ClockFormat>(
           segments: const [
-            ButtonSegment(value: ClockFormat.system, label: Text('System')),
-            ButtonSegment(value: ClockFormat.twelveHour, label: Text('12-hour')),
-            ButtonSegment(value: ClockFormat.twentyFourHour, label: Text('24-hour')),
+            ButtonSegment(value: ClockFormat.system, label: Text('سیستم')),
+            ButtonSegment(value: ClockFormat.twelveHour, label: Text('۱۲ ساعته')),
+            ButtonSegment(value: ClockFormat.twentyFourHour, label: Text('۲۴ ساعته')),
           ],
           selected: {s.clockFormat},
           onSelectionChanged: (v) => n.update((x) => x.copyWith(clockFormat: v.first)),
