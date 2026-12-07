@@ -72,10 +72,10 @@ class TierBadge extends StatelessWidget {
 }
 
 String tierShortLabel(PlatformTier t) => switch (t) {
-      PlatformTier.openApi => 'Auto',
-      PlatformTier.byokApi => 'Your keys',
-      PlatformTier.handoff => 'Hand-off',
-      PlatformTier.webSession => 'Web session',
+      PlatformTier.openApi => 'خودکار',
+      PlatformTier.byokApi => 'کلیدهای شما',
+      PlatformTier.handoff => 'انتشار دستی',
+      PlatformTier.webSession => 'نشست وب',
     };
 
 String tierDescription(PlatformTier t) => switch (t) {
@@ -101,13 +101,13 @@ IconData tierIcon(PlatformTier t) => switch (t) {
 
 /// Labels and tones for post and target status.
 (String, Tone, IconData) postStatusStyle(PostStatus s) => switch (s) {
-      PostStatus.draft => ('Draft', Tone.neutral, Icons.edit_note_rounded),
-      PostStatus.scheduled => ('Scheduled', Tone.accent, Icons.schedule_rounded),
-      PostStatus.publishing => ('Publishing', Tone.info, Icons.sync_rounded),
-      PostStatus.published => ('Published', Tone.success, Icons.check_circle_rounded),
-      PostStatus.partial => ('Needs you', Tone.warning, Icons.pending_actions_rounded),
-      PostStatus.failed => ('Failed', Tone.danger, Icons.error_rounded),
-      PostStatus.cancelled => ('Cancelled', Tone.neutral, Icons.block_rounded),
+      PostStatus.draft => ('پیش‌نویس', Tone.neutral, Icons.edit_note_rounded),
+      PostStatus.scheduled => ('زمان‌بندی‌شده', Tone.accent, Icons.schedule_rounded),
+      PostStatus.publishing => ('در حال انتشار', Tone.info, Icons.sync_rounded),
+      PostStatus.published => ('منتشرشده', Tone.success, Icons.check_circle_rounded),
+      PostStatus.partial => ('نیازمند اقدام', Tone.warning, Icons.pending_actions_rounded),
+      PostStatus.failed => ('ناموفق', Tone.danger, Icons.error_rounded),
+      PostStatus.cancelled => ('لغوشده', Tone.neutral, Icons.block_rounded),
     };
 
 /// A scheduled post some of whose networks already have it (the earlier
@@ -118,16 +118,16 @@ bool isPartlyPublished(Post p) =>
 /// [postStatusStyle] for [p] itself: a post that [isPartlyPublished] reads
 /// "Partly published".
 (String, Tone, IconData) postStatusStyleOf(Post p) =>
-    isPartlyPublished(p) ? ('Partly published', Tone.accent, Icons.timelapse_rounded) : postStatusStyle(p.status);
+    isPartlyPublished(p) ? ('انتشار جزئی', Tone.accent, Icons.timelapse_rounded) : postStatusStyle(p.status);
 
 (String, Tone, IconData) targetStatusStyle(TargetStatus s) => switch (s) {
-      TargetStatus.pending => ('Queued', Tone.neutral, Icons.more_horiz_rounded),
-      TargetStatus.publishing => ('Posting', Tone.info, Icons.sync_rounded),
-      TargetStatus.published => ('Live', Tone.success, Icons.check_rounded),
-      TargetStatus.failed => ('Failed', Tone.danger, Icons.close_rounded),
-      TargetStatus.awaitingHandoff => ('Tap to post', Tone.warning, Icons.touch_app_rounded),
-      TargetStatus.handedOff => ('Handed off', Tone.success, Icons.ios_share_rounded),
-      TargetStatus.skipped => ('Skipped', Tone.neutral, Icons.remove_rounded),
-      TargetStatus.heldByPlatform => ('Held by platform', Tone.accent, Icons.cloud_done_rounded),
-      TargetStatus.cancelled => ('Cancelled', Tone.neutral, Icons.block_rounded),
+      TargetStatus.pending => ('در صف', Tone.neutral, Icons.more_horiz_rounded),
+      TargetStatus.publishing => ('در حال انتشار', Tone.info, Icons.sync_rounded),
+      TargetStatus.published => ('منتشرشده', Tone.success, Icons.check_rounded),
+      TargetStatus.failed => ('ناموفق', Tone.danger, Icons.close_rounded),
+      TargetStatus.awaitingHandoff => ('برای انتشار بزنید', Tone.warning, Icons.touch_app_rounded),
+      TargetStatus.handedOff => ('تحویل داده شد', Tone.success, Icons.ios_share_rounded),
+      TargetStatus.skipped => ('رد شده', Tone.neutral, Icons.remove_rounded),
+      TargetStatus.heldByPlatform => ('زمان‌بندی در شبکه', Tone.accent, Icons.cloud_done_rounded),
+      TargetStatus.cancelled => ('لغوشده', Tone.neutral, Icons.block_rounded),
     };
