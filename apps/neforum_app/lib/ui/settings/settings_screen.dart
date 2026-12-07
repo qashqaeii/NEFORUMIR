@@ -186,7 +186,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     final current = _current ?? _titles.first;
 
     final content = Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      const PageHeader(eyebrow: 'Settings', title: 'Make NEFORUM yours'),
+      const PageHeader(eyebrow: 'تنظیمات', title: 'شخصی‌سازی برنامه'),
       const SizedBox(height: Space.x3),
       for (final s in sections) ...[
         KeyedSubtree(key: _key(s.title), child: s.body),
@@ -295,12 +295,12 @@ class _TableOfContents extends StatelessWidget {
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Padding(
           padding: const EdgeInsets.only(left: Space.md),
-          child: Text('ON THIS PAGE', style: context.text.labelSmall?.copyWith(color: nf.textFaint, letterSpacing: 1.4)),
+          child: Text('در این صفحه', style: context.text.labelSmall?.copyWith(color: nf.textFaint, letterSpacing: 1.4)),
         ),
         const SizedBox(height: Space.xs),
         Wrap(children: [
-          TextButton(onPressed: anyCollapsed ? onExpandAll : null, style: small, child: const Text('Expand all')),
-          TextButton(onPressed: allCollapsed ? null : onCollapseAll, style: small, child: const Text('Collapse all')),
+          TextButton(onPressed: anyCollapsed ? onExpandAll : null, style: small, child: const Text('باز کردن همه')),
+          TextButton(onPressed: allCollapsed ? null : onCollapseAll, style: small, child: const Text('بستن همه')),
         ]),
         const SizedBox(height: Space.sm),
         for (final s in sections) _TableOfContentsEntry(section: s, current: s.title == current, collapsed: collapsed.contains(s.title), onTap: () => onJump(s.title)),
@@ -395,7 +395,7 @@ class _SectionBar extends StatelessWidget {
         Container(width: 1, height: 24, color: nf.border),
         Padding(
           padding: EdgeInsets.only(left: Space.xs, right: gutter - Space.sm),
-          child: TextButton.icon(onPressed: onOpenList, icon: const Icon(Icons.toc_rounded, size: 18), label: const Text('Jump to')),
+          child: TextButton.icon(onPressed: onOpenList, icon: const Icon(Icons.toc_rounded, size: 18), label: const Text('رفتن به بخش')),
         ),
       ]),
     );
@@ -429,12 +429,12 @@ class _JumpSheet extends ConsumerWidget {
               crossAxisAlignment: WrapCrossAlignment.center,
               spacing: Space.sm,
               children: [
-                Text('Jump to', style: context.text.titleLarge),
+                Text('رفتن به بخش', style: context.text.titleLarge),
                 // A Wrap, not a Row: at large text sizes the buttons stack
                 // instead of running past the edge of the sheet.
                 Wrap(children: [
-                  TextButton(onPressed: anyCollapsed ? onExpandAll : null, child: const Text('Expand all')),
-                  TextButton(onPressed: allCollapsed ? null : onCollapseAll, child: const Text('Collapse all')),
+                  TextButton(onPressed: anyCollapsed ? onExpandAll : null, child: const Text('باز کردن همه')),
+                  TextButton(onPressed: allCollapsed ? null : onCollapseAll, child: const Text('بستن همه')),
                 ]),
               ],
             ),
@@ -448,7 +448,7 @@ class _JumpSheet extends ConsumerWidget {
                   ListTile(
                     leading: Icon(s.icon, size: 20),
                     title: Text(s.title),
-                    subtitle: collapsed.contains(s.title) ? const Text('Collapsed') : null,
+                    subtitle: collapsed.contains(s.title) ? const Text('بسته') : null,
                     selected: s.title == current,
                     trailing: s.title == current ? Icon(Icons.check_rounded, color: nf.accent) : null,
                     onTap: () => Navigator.of(context).pop(s.title),
