@@ -127,51 +127,49 @@ class MatrixAdapter extends PlatformAdapter {
           fields: [
             ConnectField(
               key: 'homeserver',
-              label: 'Homeserver',
+              label: 'سرور اصلی',
               kind: FieldKind.url,
               required: false,
               placeholder: 'matrix.org',
-              help: 'Your server name or URL. Leave empty to use the server part of your user id.',
+              help: 'نام یا آدرس سرور؛ برای استفاده از بخش سرور شناسه کاربری خالی بگذارید.',
             ),
             ConnectField(
               key: 'user_id',
-              label: 'User id',
+              label: 'شناسه کاربر',
               required: false,
               placeholder: '@you:matrix.org',
-              help: 'Needed with a password; optional with an access token.',
+              help: 'با رمز عبور الزامی و با توکن دسترسی اختیاری است.',
             ),
             ConnectField(
               key: 'access_token',
-              label: 'Access token',
+              label: 'توکن دسترسی',
               kind: FieldKind.password,
               required: false,
               secret: true,
-              help: 'Preferred. Element: Settings > Help & About > Advanced > Access Token.',
+              help: 'روش پیشنهادی؛ در Element به Settings > Help & About > Advanced > Access Token بروید.',
             ),
             ConnectField(
               key: 'password',
-              label: 'Password (instead of a token)',
+              label: 'رمز عبور (به‌جای توکن)',
               kind: FieldKind.password,
               required: false,
               secret: true,
-              help: 'Used once to sign in; never stored. Servers that only offer browser (OAuth) sign-in, such as '
-                  'some matrix.org setups, need a token instead.',
+              help: 'فقط یک‌بار برای ورود استفاده می‌شود و ذخیره نخواهد شد. سرورهایی که فقط ورود مرورگر (OAuth) دارند به توکن نیاز دارند.',
             ),
             ConnectField(
               key: 'room',
-              label: 'Room',
+              label: 'اتاق',
               placeholder: '#myroom:matrix.org',
-              help: 'Room alias (`#name:server`) or room id (`!abc123:server`; rooms created with room version 12 '
-                  'or later have ids without the `:server` part).',
+              help: 'نام مستعار اتاق (`#name:server`) یا شناسه اتاق (`!abc123:server`)؛ در نسخه ۱۲ به بعد ممکن است بخش `:server` وجود نداشته باشد.',
             ),
             ConnectField(
               key: 'formatting',
-              label: 'Formatting',
+              label: 'قالب‌بندی',
               kind: FieldKind.select,
               required: false,
               options: ['markdown', 'plain'],
               defaultValue: 'markdown',
-              help: '`markdown` sends **bold**, *italic*, `code` and [links](https://…) as formatted text.',
+              help: 'حالت `markdown` متن ضخیم، مورب، کد و لینک‌ها را قالب‌بندی می‌کند.',
             ),
           ],
         ),
@@ -420,16 +418,16 @@ class MatrixAdapter extends PlatformAdapter {
     final bytes = utf8.encode(text).length + (html == null ? 0 : utf8.encode(html).length);
     if (bytes > matrixMaxContentBytes) {
       issues.add(ValidationIssue.error('text.event_too_large',
-          'The message is ${(bytes / 1000).toStringAsFixed(0)} KB; Matrix messages must stay under about 60 KB',
+          'حجم پیام ${(bytes / 1000).toStringAsFixed(0)} کیلوبایت است؛ پیام ماتریکس باید کمتر از حدود ۶۰ کیلوبایت باشد',
           field: 'text'));
     }
     if (variant.media.length > matrixMaxFiles) {
       issues.add(ValidationIssue.error('media.too_many',
-          '${variant.media.length} files; NEFORUM sends at most $matrixMaxFiles to Matrix at once', field: 'media'));
+          '${variant.media.length} فایل؛ نشرینو حداکثر $matrixMaxFiles فایل را یک‌جا به ماتریکس می‌فرستد', field: 'media'));
     }
     if (variant.hasMedia) {
       issues.add(ValidationIssue.info('media.separate_events',
-          'Each file is posted as its own message after the text (${variant.media.length + (text.trim().isEmpty ? 0 : 1)} messages)',
+          'هر فایل پس از متن در پیام جداگانه ارسال می‌شود (${variant.media.length + (text.trim().isEmpty ? 0 : 1)} پیام)',
           field: 'media'));
     }
     return issues;

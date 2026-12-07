@@ -101,10 +101,10 @@ const tiktokConnectSpecs = <ConnectSpec>[
     fields: [
       ConnectField(
         key: 'display_name',
-        label: 'Name for this account',
+        label: 'نام نمایشی حساب',
         required: false,
         placeholder: 'My TikTok',
-        help: 'Only shown inside NEFORUM.',
+        help: 'فقط در نشرینو نمایش داده می‌شود.',
       ),
     ],
     loopbackRedirectOk: false,
@@ -120,16 +120,16 @@ const tiktokConnectSpecs = <ConnectSpec>[
     fields: [
       ConnectField(
         key: 'client_key',
-        label: 'Client key',
+        label: 'کلید کلاینت',
         placeholder: 'aw1b2c3d4e5f6g7h',
-        help: 'From your TikTok app (use the sandbox credentials until the app is approved).',
+        help: 'از برنامه توسعه‌دهنده تیک‌تاک؛ تا زمان تأیید برنامه از اطلاعات محیط آزمایشی استفاده کنید.',
       ),
       ConnectField(
         key: 'client_secret',
-        label: 'Client secret',
+        label: 'رمز کلاینت',
         kind: FieldKind.password,
         secret: true,
-        help: 'Shown next to the client key. Stored only in this device\'s secure storage.',
+        help: 'کنار کلید کلاینت نمایش داده می‌شود و فقط در حافظه امن دستگاه ذخیره خواهد شد.',
       ),
     ],
   ),

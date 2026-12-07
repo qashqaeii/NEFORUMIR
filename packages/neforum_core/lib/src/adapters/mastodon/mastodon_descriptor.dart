@@ -86,12 +86,11 @@ const mastodonDescriptor = PlatformDescriptor(
 
 const _instanceField = ConnectField(
   key: 'instance',
-  label: 'Server address',
+  label: 'آدرس سرور',
   kind: FieldKind.url,
   placeholder: 'mastodon.social',
   help:
-      'The server your account lives on, e.g. `mastodon.social`, `fosstodon.org` or `pixelfed.social`. '
-      'You can also paste your full handle (`@you@mastodon.social`).',
+      'سرور حساب شما، مانند `mastodon.social` یا `pixelfed.social`؛ شناسه کامل مانند `@you@mastodon.social` نیز قابل استفاده است.',
 );
 
 /// Connect forms: OAuth (open API) and hand-off.
@@ -118,7 +117,7 @@ const mastodonConnectSpecs = [
       _instanceField,
       ConnectField(
         key: 'client_id',
-        label: 'Client ID (advanced, optional)',
+        label: 'شناسه کلاینت (پیشرفته، اختیاری)',
         required: false,
         help:
             'Only needed if your server blocks automatic app registration. Create an app under '
@@ -128,11 +127,11 @@ const mastodonConnectSpecs = [
       ),
       ConnectField(
         key: 'client_secret',
-        label: 'Client secret (advanced, optional)',
+        label: 'رمز کلاینت (پیشرفته، اختیاری)',
         kind: FieldKind.password,
         required: false,
         secret: true,
-        help: 'The "Client secret" of the app you created yourself. Leave empty to let NEFORUM register itself.',
+        help: 'رمز کلاینت برنامه‌ای که ساخته‌اید؛ برای ثبت خودکار توسط نشرینو خالی بگذارید.',
       ),
     ],
   ),
@@ -148,10 +147,10 @@ const mastodonConnectSpecs = [
       _instanceField,
       ConnectField(
         key: 'handle',
-        label: 'Your handle (optional)',
+        label: 'شناسه حساب (اختیاری)',
         required: false,
         placeholder: '@you@mastodon.social',
-        help: 'Only used as a label in NEFORUM.',
+        help: 'فقط برای نام نمایشی در نشرینو.',
       ),
     ],
   ),

@@ -544,7 +544,7 @@ class FacebookAdapter extends PlatformAdapter {
         : validatePlacements(variant, (copy) => _validateCopy(copy, account));
     if (placement.includesStory && variant.scheduledAt != null) {
       issues.add(const ValidationIssue.error('schedule.story',
-          'Facebook cannot hold a story until later; NEFORUM publishes this one itself at its time.',
+          'فیسبوک زمان‌بندی مستقیم استوری را پشتیبانی نمی‌کند؛ نشرینو در زمان مقرر آن را منتشر می‌کند.',
           field: 'scheduledAt'));
     }
     return issues;
@@ -556,19 +556,19 @@ class FacebookAdapter extends PlatformAdapter {
     if (account.tier == PlatformTier.handoff) {
       if (variant.text.trim().isNotEmpty) {
         issues.add(const ValidationIssue.info('handoff.paste_text',
-            'Facebook does not let other apps prefill your text; NEFORUM copies it to the clipboard for you to paste.',
+            'فیسبوک اجازه تکمیل خودکار متن را نمی‌دهد؛ نشرینو متن را برای جای‌گذاری در کلیپ‌بورد کپی می‌کند.',
             field: 'text'));
       }
       return issues;
     }
     if (account.configString(cfgPageId).isEmpty) {
-      issues.add(const ValidationIssue.error('account.no_page', 'No Facebook Page selected; reconnect the account.',
+      issues.add(const ValidationIssue.error('account.no_page', 'صفحه فیسبوک انتخاب نشده؛ حساب را دوباره متصل کنید.',
           field: 'account'));
     }
     final link = (variant.link ?? '').trim();
     if (variant.media.isNotEmpty && link.isNotEmpty && !_textHasLink(variant.text, link)) {
       issues.add(const ValidationIssue.info('link.in_caption',
-          'Photo and video posts cannot carry a link preview on Facebook; the link is added to the text.',
+          'پست تصویری یا ویدیویی فیسبوک پیش‌نمایش لینک ندارد؛ لینک به متن اضافه می‌شود.',
           field: 'link'));
     }
     final at = variant.scheduledAt;
@@ -620,29 +620,29 @@ class FacebookAdapter extends PlatformAdapter {
         if (!_feedOnlyCodes.contains(i.code)) i,
     ];
     if (v.media.isEmpty) {
-      issues.add(const ValidationIssue.error('facebook.story_media', 'A Facebook story needs a photo or video', field: 'media'));
+      issues.add(const ValidationIssue.error('facebook.story_media', 'استوری فیسبوک به تصویر یا ویدیو نیاز دارد', field: 'media'));
     } else if (v.media.length > 1) {
-      issues.add(ValidationIssue.info('facebook.story_frames', 'Each of the ${v.media.length} files becomes a story frame of its own',
+      issues.add(ValidationIssue.info('facebook.story_frames', 'هر یک از ${v.media.length} فایل به یک قاب استوری جداگانه تبدیل می‌شود',
           field: 'media'));
     }
     for (final m in v.media) {
       final name = m.fileName ?? m.id;
       if (m.isImage && m.sizeBytes > storyPhotoMaxBytes) {
-        issues.add(ValidationIssue.error('facebook.story_photo_too_large', '$name is larger than 10 MB, the limit for story photos',
+        issues.add(ValidationIssue.error('facebook.story_photo_too_large', 'حجم $name بیش از محدودیت ۱۰ مگابایتی تصویر استوری است',
             field: 'media'));
       }
       final ms = m.durationMs;
       if (m.isVideo && ms != null && ms > storyVideoMaxSeconds * 1000) {
         issues.add(ValidationIssue.error('facebook.story_video_too_long',
-            '$name is longer than $storyVideoMaxSeconds seconds, the limit for story videos', field: 'media'));
+            'مدت $name بیش از محدودیت $storyVideoMaxSeconds ثانیه‌ای استوری است', field: 'media'));
       }
       if (m.isVideo && ms != null && ms < storyVideoMinSeconds * 1000) {
         issues.add(ValidationIssue.error('facebook.story_video_too_short',
-            '$name is shorter than $storyVideoMinSeconds seconds, the minimum for story videos', field: 'media'));
+            'مدت $name کمتر از حداقل $storyVideoMinSeconds ثانیه‌ای استوری است', field: 'media'));
       }
       final r = m.aspectRatio;
       if (m.isVideo && r != null && (r - 9 / 16).abs() > 0.02) {
-        issues.add(const ValidationIssue.warning('facebook.story_ratio', 'Facebook story videos should be 9:16 (vertical)',
+        issues.add(const ValidationIssue.warning('facebook.story_ratio', 'ویدیوی استوری فیسبوک باید عمودی با نسبت ۹:۱۶ باشد',
             field: 'media'));
       }
     }
@@ -662,7 +662,7 @@ class FacebookAdapter extends PlatformAdapter {
       }
       final pageId = account.configString(cfgPageId);
       if (pageId.isEmpty) {
-        return PublishResult.failure(const PublishError.configuration('No Facebook Page selected; reconnect the account.'));
+        return PublishResult.failure(const PublishError.configuration('صفحه فیسبوک انتخاب نشده؛ حساب را دوباره متصل کنید.'));
       }
       final tokens = OAuthTokens.fromSecrets(secrets);
       if (tokens == null) {

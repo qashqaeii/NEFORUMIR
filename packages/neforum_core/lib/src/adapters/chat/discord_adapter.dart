@@ -171,27 +171,25 @@ class DiscordAdapter extends PlatformAdapter {
           fields: [
             ConnectField(
               key: 'webhook_url',
-              label: 'Webhook URL',
+              label: 'آدرس وب‌هوک',
               kind: FieldKind.password,
               secret: true,
               placeholder: 'https://discord.com/api/webhooks/123456789012345678/AbCdEf…',
-              help: 'Edit Channel > Integrations > Webhooks > Copy Webhook URL.',
+              help: 'در تنظیمات کانال، Integrations، سپس Webhooks و Copy Webhook URL را انتخاب کنید.',
             ),
             ConnectField(
               key: 'username',
-              label: 'Post as (optional)',
+              label: 'نام ارسال‌کننده (اختیاری)',
               required: false,
-              help: 'Overrides the webhook\'s name for NEFORUM posts (up to 80 characters, without "discord" or '
-                  '"clyde"). Leave empty to use the webhook\'s own name.',
+              help: 'نام وب‌هوک برای پست‌های نشرینو تغییر می‌کند (حداکثر ۸۰ کاراکتر، بدون discord یا clyde). برای استفاده از نام اصلی خالی بگذارید.',
             ),
             ConnectField(
               key: 'forum',
-              label: 'Forum or media channel',
+              label: 'کانال انجمن یا رسانه',
               kind: FieldKind.boolean,
               required: false,
               defaultValue: 'false',
-              help: 'Turn on when the webhook belongs to a forum/media channel: every post then starts a new '
-                  'forum post, named after the title (or the first line).',
+              help: 'اگر وب‌هوک متعلق به کانال انجمن یا رسانه است فعال کنید؛ هر پست موضوع جداگانه‌ای با عنوان یا خط اول متن ایجاد می‌کند.',
             ),
           ],
         ),
@@ -268,29 +266,29 @@ class DiscordAdapter extends PlatformAdapter {
     final issues = RulesValidator.validate(variant, descriptor, tier: account.tier);
     if (variant.media.length > discordMaxFiles) {
       issues.add(ValidationIssue.error('media.too_many',
-          '${variant.media.length} files; Discord allows $discordMaxFiles per message', field: 'media'));
+          '${variant.media.length} فایل؛ حداکثر مجاز دیسکورد در هر پیام: $discordMaxFiles', field: 'media'));
     }
     // The 25 MB cap is per message: with linked paragraphs each message
     // carries its own files.
     final total = discordMessages(variant).fold<int>(0, (most, m) => math.max(most, m.media.fold<int>(0, (s, x) => s + x.sizeBytes)));
     if (total > discordRequestMaxBytes) {
       issues.add(ValidationIssue.error('media.total_too_large',
-          'Files add up to ${(total / (1024 * 1024)).toStringAsFixed(1)} MB; Discord takes 25 MB per message',
+          'حجم مجموع فایل‌ها ${(total / (1024 * 1024)).toStringAsFixed(1)} مگابایت؛ حداکثر مجاز دیسکورد در هر پیام ۲۵ مگابایت است',
           field: 'media'));
     }
     if (variant.media.any((m) => (m.altText ?? '').length > discordMaxAltText)) {
       issues.add(const ValidationIssue.warning('media.alt_too_long',
-          'Alt text longer than 1024 characters will be shortened', field: 'media'));
+          'متن جایگزین بیش از ۱۰۲۴ کاراکتر کوتاه می‌شود', field: 'media'));
     }
     if (account.config['forum'] == true && (variant.title ?? '').trim().isEmpty) {
       issues.add(const ValidationIssue.info('title.forum',
-          'Forum post title: the first line of the text will be used', field: 'title'));
+          'عنوان پست انجمن از خط اول متن ساخته می‌شود', field: 'title'));
     }
     if (variant.extra['mentionEveryone'] == true) {
       final parts = variant.isThread ? variant.threadParts : [variant.text];
       issues.add(parts.any(_everyoneOrHere.hasMatch)
-          ? const ValidationIssue.info('mention.everyone', 'Your @everyone or @here notifies the channel', field: 'text')
-          : const ValidationIssue.info('mention.everyone', 'Starts with @everyone, which notifies everyone in the channel',
+          ? const ValidationIssue.info('mention.everyone', 'منشن @everyone یا @here به اعضای کانال اطلاع می‌دهد', field: 'text')
+          : const ValidationIssue.info('mention.everyone', 'پیام با @everyone آغاز می‌شود و همه اعضای کانال را مطلع می‌کند',
               field: 'text'));
     }
     return issues;
