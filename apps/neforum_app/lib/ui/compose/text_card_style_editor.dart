@@ -31,12 +31,12 @@ String? textCardFitWarning(TextCardWordsFit fit) {
   if (fit.dropped) {
     return 'No room for the words on $net: ${fit.fitsAt != null ? '${fit.fitsAt} shows them, or ' : ''}smaller margins or a smaller handle make room';
   }
-  if (fit.handleDropped) return 'No room for the handle on $net: smaller margins or a smaller handle make room';
+  if (fit.handleDropped) return 'فضای کافی برای شناسه در $net نیست؛ حاشیه یا اندازه شناسه را کاهش دهید.';
   if (fit.cut) {
     final px = '${fit.drawn.round()} px';
     return fit.fitsAt != null
-        ? 'Too long for this place on $net: cut at $px. ${fit.fitsAt} shows every word'
-        : 'Too long for this card on $net: cut at $px. Shorter words or smaller margins make room';
+        ? 'متن برای فضای $net طولانی است؛ در اندازه $px بریده می‌شود. اندازه ${fit.fitsAt} همه متن را نشان می‌دهد.'
+        : 'متن برای کارت $net طولانی است؛ در اندازه $px بریده می‌شود. متن یا حاشیه را کوتاه‌تر کنید.';
   }
   return null;
 }
@@ -157,13 +157,13 @@ class _TextCardStyleEditorState extends ConsumerState<TextCardStyleEditor> {
       if (s.layout != TextCardLayout.full) s.layout.label.toLowerCase(),
       if (s.attribution != null) 'attribution',
       if (s.textSize != 1) 'words ${(s.textSize * 100).round()}%',
-      if (s.hasCardColours) 'own colours',
+      if (s.hasCardColours) 'رنگ‌های سفارشی',
       if (s.textPosition != null) 'words at the ${s.textPosition!.label.toLowerCase()}',
       if (s.lineSpacing != TextCardStyle.defaultLineSpacing) 'spacing ${s.lineSpacing.toStringAsFixed(2)}',
       if (s.margin != TextCardStyle.defaultMargin) 'margins ${s.margin.round()} px',
-      if (s.handleSize != 1 || s.handlePosition != TextCardHandlePosition.automatic || s.handleColor != null) 'handle styled',
+      if (s.handleSize != 1 || s.handlePosition != TextCardHandlePosition.automatic || s.handleColor != null) 'شناسه شخصی‌سازی‌شده',
     ];
-    return set.isEmpty ? 'Shape, size, colours, line spacing, place and margins' : set.join(' · ');
+    return set.isEmpty ? 'شکل، اندازه، رنگ، فاصله خطوط، موقعیت و حاشیه‌ها' : set.join(' · ');
   }
 
   @override
@@ -270,7 +270,7 @@ class _TextCardStyleEditorState extends ConsumerState<TextCardStyleEditor> {
             label,
             Row(
               children: [
-                if (step != null) stepButton('smaller', Icons.text_decrease_rounded, 'Smaller', -step),
+                if (step != null) stepButton('smaller', Icons.text_decrease_rounded, 'کوچک‌تر', -step),
                 Expanded(
                   child: SliderTheme(
                     data: SliderTheme.of(context).copyWith(
@@ -281,7 +281,7 @@ class _TextCardStyleEditorState extends ConsumerState<TextCardStyleEditor> {
                     child: Slider(key: _key(name), value: value.clamp(min, max), min: min, max: max, semanticFormatterCallback: (_) => shown, onChanged: onChanged),
                   ),
                 ),
-                if (step != null) stepButton('larger', Icons.text_increase_rounded, 'Larger', step),
+                if (step != null) stepButton('larger', Icons.text_increase_rounded, 'بزرگ‌تر', step),
                 SizedBox(
                   width: 48,
                   child: Text(shown, textAlign: TextAlign.end, style: context.text.bodySmall),
@@ -385,76 +385,76 @@ class _TextCardStyleEditorState extends ConsumerState<TextCardStyleEditor> {
     final List<Widget> controls;
     if (design == null) {
       controls = [
-        section('Handle', Icons.alternate_email_rounded),
-        slider('handle-size', 'Size', style.handleSize, TextCardStyle.minHandleSize, TextCardStyle.maxHandleSize, percent(style.handleSize),
+        section('شناسه حساب', Icons.alternate_email_rounded),
+        slider('handle-size', 'اندازه', style.handleSize, TextCardStyle.minHandleSize, TextCardStyle.maxHandleSize, percent(style.handleSize),
             (v) => _edit((s) => s.copyWith(handleSize: (v * 20).round() / 20))),
-        labelled('Place', chips('handle-corner', TextCardHandlePosition.values, style.handlePosition, (p) => p.label, (p) => _edit((s) => s.copyWith(handlePosition: p)))),
+        labelled('موقعیت', chips('handle-corner', TextCardHandlePosition.values, style.handlePosition, (p) => p.label, (p) => _edit((s) => s.copyWith(handlePosition: p)))),
         labelled(
-          'Colour',
+          'رنگ',
           Align(
             alignment: Alignment.centerLeft,
             child: colour(
               'handle-colour',
-              'Handle',
+              'شناسه حساب',
               style.handleColor == null ? words : Color(style.handleColor!),
               own: style.handleColor != null,
-              defaultName: 'like the words',
+              defaultName: 'هم‌رنگ متن',
               onTap: () => _pickColour(
-                title: 'Handle colour',
+                title: 'رنگ شناسه حساب',
                 current: style.handleColor,
                 fallback: words,
-                defaultLabel: 'Like the words',
+                defaultLabel: 'هم‌رنگ متن',
                 apply: (c) => _edit((s) => c == null ? s.copyWith(clearHandleColor: true) : s.copyWith(handleColor: c)),
               ),
             ),
           ),
         ),
-        section('Words', Icons.text_fields_rounded),
-        slider('text-size', 'Size', style.textSize, TextCardStyle.minTextSize, TextCardStyle.maxTextSize, percent(style.textSize),
+        section('متن', Icons.text_fields_rounded),
+        slider('text-size', 'اندازه', style.textSize, TextCardStyle.minTextSize, TextCardStyle.maxTextSize, percent(style.textSize),
             (v) => _edit((s) => s.copyWith(textSize: (v * 20).round() / 20)),
             step: 0.1, note: fitNote),
-        slider('line-spacing', 'Line spacing', style.lineSpacing, TextCardStyle.minLineSpacing, TextCardStyle.maxLineSpacing, style.lineSpacing.toStringAsFixed(2),
+        slider('line-spacing', 'فاصله خطوط', style.lineSpacing, TextCardStyle.minLineSpacing, TextCardStyle.maxLineSpacing, style.lineSpacing.toStringAsFixed(2),
             (v) => _edit((s) => s.copyWith(lineSpacing: (v * 20).round() / 20))),
-        labelled('Position', chips('position', TextCardTextPosition.values, textCardWordsPosition(style, background), (p) => p.label, _composer.setTextCardWordsPosition)),
+        labelled('موقعیت', chips('position', TextCardTextPosition.values, textCardWordsPosition(style, background), (p) => p.label, _composer.setTextCardWordsPosition)),
         labelled(
-          'Colours',
+          'رنگ‌ها',
           Wrap(
             spacing: Space.xs,
             runSpacing: Space.xs,
             children: [
               colour(
                 'text-colour',
-                'Words',
+                'متن',
                 words,
                 own: ownWords != null,
-                defaultName: background == null ? "theme's" : 'automatic',
+                defaultName: background == null ? 'پوسته' : 'خودکار',
                 onTap: () => _pickColour(
-                  title: 'Colour of the words',
+                  title: 'رنگ متن',
                   current: ownWords,
                   fallback: words,
-                  defaultLabel: background == null ? "The theme's" : 'Automatic',
+                  defaultLabel: background == null ? 'مطابق پوسته' : 'خودکار',
                   apply: _composer.setTextCardWordsColour,
                 ),
               ),
               if (cardColourShows)
                 colour(
                   'background-colour',
-                  'Card',
+                  'کارت',
                   style.backgroundColorOr(widget.theme.background),
                   own: style.backgroundColor != null,
-                  defaultName: "theme's",
+                  defaultName: 'پوسته',
                   onTap: () => _pickColour(
-                    title: 'Colour of the card',
+                    title: 'رنگ کارت',
                     current: style.backgroundColor,
                     fallback: widget.theme.background,
-                    defaultLabel: "The theme's",
+                    defaultLabel: 'مطابق پوسته',
                     apply: (c) => _edit((s) => c == null ? s.copyWith(clearBackgroundColor: true) : s.copyWith(backgroundColor: c)),
                   ),
                 ),
             ],
           ),
         ),
-        slider('margin', 'Margins', style.margin, TextCardStyle.minMargin, TextCardStyle.maxMargin, px(style.margin),
+        slider('margin', 'حاشیه‌ها', style.margin, TextCardStyle.minMargin, TextCardStyle.maxMargin, px(style.margin),
             (v) => _edit((s) => s.copyWith(margin: (v / 4).round() * 4.0))),
       ];
     } else {
@@ -468,51 +468,51 @@ class _TextCardStyleEditorState extends ConsumerState<TextCardStyleEditor> {
             style: context.text.bodySmall?.copyWith(color: nf.textFaint),
           ),
         ),
-        section('Handle', Icons.alternate_email_rounded),
-        slider('handle-size', 'Size', design.handleSize, kDesignHandleSizeMin, kDesignHandleSizeMax, px(design.handleSize),
+        section('شناسه حساب', Icons.alternate_email_rounded),
+        slider('handle-size', 'اندازه', design.handleSize, kDesignHandleSizeMin, kDesignHandleSizeMax, px(design.handleSize),
             (v) => _editDesign((d) => d.withHandleSize(v))),
-        labelled('Place', chips('handle-corner', kDesignHandlePositions, design.handlePosition, (p) => p.label, (p) => _editDesign((d) => d.withHandlePosition(p)))),
+        labelled('موقعیت', chips('handle-corner', kDesignHandlePositions, design.handlePosition, (p) => p.label, (p) => _editDesign((d) => d.withHandlePosition(p)))),
         labelled(
-          'Colour',
+          'رنگ',
           Align(
             alignment: Alignment.centerLeft,
             child: colour(
               'handle-colour',
-              'Handle',
+              'شناسه حساب',
               Color(design.handleColor),
               own: true,
               onTap: () => _pickColour(
-                title: 'Handle colour',
+                title: 'رنگ شناسه حساب',
                 current: design.handleColor | 0xFF000000,
                 fallback: Color(design.handleColor | 0xFF000000),
-                defaultLabel: 'Like the words',
+                defaultLabel: 'هم‌رنگ متن',
                 apply: (c) => _editDesign((d) => c == null ? d.withHandleColorLikeWords() : d.withHandleColor(c)),
               ),
             ),
           ),
         ),
-        section('Words', Icons.text_fields_rounded),
+        section('متن', Icons.text_fields_rounded),
         if (!hasWords)
-          Text('This design has no block for your words; add one in Design card.', style: context.text.bodySmall?.copyWith(color: nf.textFaint))
+          Text('این طرح بلوک متن ندارد؛ در طراح کارت یک بلوک اضافه کنید.', style: context.text.bodySmall?.copyWith(color: nf.textFaint))
         else ...[
-          slider('text-size', 'Size', design.wordsSize, kDesignWordsSizeMin, kDesignWordsSizeMax, px(design.wordsSize), (v) => _editDesign((d) => d.withWordsSize(v)),
+          slider('text-size', 'اندازه', design.wordsSize, kDesignWordsSizeMin, kDesignWordsSizeMax, px(design.wordsSize), (v) => _editDesign((d) => d.withWordsSize(v)),
               step: 8, note: fitNote),
-          slider('line-spacing', 'Line spacing', design.wordsLineHeight, kDesignLineHeightMin, kDesignLineHeightMax, design.wordsLineHeight.toStringAsFixed(2),
+          slider('line-spacing', 'فاصله خطوط', design.wordsLineHeight, kDesignLineHeightMin, kDesignLineHeightMax, design.wordsLineHeight.toStringAsFixed(2),
               (v) => _editDesign((d) => d.withWordsLineHeight((v * 20).round() / 20))),
-          labelled('Position', chips('position', TextCardTextPosition.values, design.wordsPosition, (p) => p.label, (p) => _editDesign((d) => d.withWordsPosition(p)))),
+          labelled('موقعیت', chips('position', TextCardTextPosition.values, design.wordsPosition, (p) => p.label, (p) => _editDesign((d) => d.withWordsPosition(p)))),
           labelled(
-            'Colours',
+            'رنگ‌ها',
             Wrap(
               spacing: Space.xs,
               runSpacing: Space.xs,
               children: [
                 colour(
                   'text-colour',
-                  'Words',
+                  'متن',
                   Color(design.wordsColor | 0xFF000000),
                   own: true,
                   onTap: () => _pickColour(
-                    title: 'Colour of the words',
+                    title: 'رنگ متن',
                     current: null,
                     fallback: Color(design.wordsColor | 0xFF000000),
                     defaultLabel: '',
@@ -524,11 +524,11 @@ class _TextCardStyleEditorState extends ConsumerState<TextCardStyleEditor> {
                 if (design.cardColorEditable)
                   colour(
                     'background-colour',
-                    'Card',
+                    'کارت',
                     Color(design.cardColor | 0xFF000000),
                     own: true,
                     onTap: () => _pickColour(
-                      title: design.background.kind == CardFillKind.solid ? 'Colour of the card' : 'Colour of the card (in place of the gradient)',
+                      title: design.background.kind == CardFillKind.solid ? 'رنگ کارت' : 'رنگ کارت (به‌جای گرادیان)',
                       current: null,
                       fallback: Color(design.cardColor | 0xFF000000),
                       defaultLabel: '',
@@ -541,7 +541,7 @@ class _TextCardStyleEditorState extends ConsumerState<TextCardStyleEditor> {
             ),
           ),
         ],
-        slider('margin', 'Margins', design.margin, kDesignMarginMin, kDesignMarginMax, px(design.margin), (v) => _editDesign((d) => d.withMargin((v / 4).round() * 4.0))),
+        slider('margin', 'حاشیه‌ها', design.margin, kDesignMarginMin, kDesignMarginMax, px(design.margin), (v) => _editDesign((d) => d.withMargin((v / 4).round() * 4.0))),
       ];
     }
 
@@ -554,13 +554,13 @@ class _TextCardStyleEditorState extends ConsumerState<TextCardStyleEditor> {
     final card = design != null
         ? const <Widget>[]
         : [
-            section('Card', Icons.crop_landscape_rounded),
+            section('کارت', Icons.crop_landscape_rounded),
             // Remembered for new posts, as the theme, font and alignment are.
-            labelled('Shape', chips('shape', TextCardShape.values, style.shape, (s) => s.label, (s) {
+            labelled('شکل', chips('shape', TextCardShape.values, style.shape, (s) => s.label, (s) {
               _edit((x) => x.copyWith(shape: s));
               ref.read(settingsProvider.notifier).update((x) => x.textCardShape == s ? x : x.copyWith(textCardShape: s));
             })),
-            labelled('Layout', chips('layout', TextCardLayout.values, style.layout, (l) => l.label, (l) {
+            labelled('چیدمان', chips('layout', TextCardLayout.values, style.layout, (l) => l.label, (l) {
               _edit((x) => x.copyWith(layout: l));
               ref.read(settingsProvider.notifier).update((x) => x.textCardLayout == l ? x : x.copyWith(textCardLayout: l));
             })),
@@ -574,15 +574,15 @@ class _TextCardStyleEditorState extends ConsumerState<TextCardStyleEditor> {
                 decoration: InputDecoration(
                   isDense: true,
                   counterText: '',
-                  labelText: 'Attribution under the words',
-                  hintText: '- Ada Lovelace',
-                  helperText: 'In bold, below the words. Put words between ** for bold or * for italic, like **this**.',
+                  labelText: 'نام منبع زیر متن',
+                  hintText: '— نام نویسنده',
+                  helperText: 'زیر متن به‌صورت ضخیم نمایش داده می‌شود. برای ضخیم از ** و برای مورب از * استفاده کنید.',
                   helperMaxLines: 3,
                   suffixIcon: style.attribution == null
                       ? null
                       : IconButton(
                           key: _key('attribution-clear'),
-                          tooltip: 'Remove the attribution',
+                          tooltip: 'حذف نام منبع',
                           icon: const Icon(Icons.close_rounded, size: 18),
                           onPressed: () {
                             _attribution.clear();
@@ -606,7 +606,7 @@ class _TextCardStyleEditorState extends ConsumerState<TextCardStyleEditor> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisSize: MainAxisSize.min,
         children: [
-          section('Your @handle', Icons.alternate_email_rounded),
+          section('شناسه حساب شما', Icons.alternate_email_rounded),
           TextField(
             key: _key('handle'),
             controller: _handle,
@@ -615,19 +615,19 @@ class _TextCardStyleEditorState extends ConsumerState<TextCardStyleEditor> {
             decoration: InputDecoration(
               isDense: true,
               counterText: '',
-              labelText: widget.master ? 'Handle on every card' : 'Handle on the card',
+              labelText: widget.master ? 'شناسه روی همه کارت‌ها' : 'شناسه روی کارت',
               hintText: widget.ownHandles.join(', '),
               hintMaxLines: 1,
               helperText: [
                 ?hidden,
-                style.handle == null ? 'Empty: each network shows its own handle.' : replaced,
+                style.handle == null ? 'در صورت خالی بودن، شناسه اختصاصی هر شبکه نمایش داده می‌شود.' : replaced,
               ].join('\n'),
               helperMaxLines: 4,
               suffixIcon: style.handle == null
                   ? null
                   : IconButton(
                       key: _key('handle-reset'),
-                      tooltip: "Back to each network's own handle",
+                      tooltip: 'بازگشت به شناسه اختصاصی هر شبکه',
                       icon: const Icon(Icons.restart_alt_rounded, size: 18),
                       onPressed: () {
                         _handle.clear();
@@ -660,9 +660,9 @@ class _TextCardStyleEditorState extends ConsumerState<TextCardStyleEditor> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Text('Style the words and the handle', style: context.text.labelLarge),
+                          Text('استایل متن و شناسه حساب', style: context.text.labelLarge),
                           Text(
-                            design == null ? _summary(style) : 'Size, colours, line spacing, place and margins of the design',
+                            design == null ? _summary(style) : 'اندازه، رنگ‌ها، فاصله خطوط، موقعیت و حاشیه طرح',
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             style: context.text.bodySmall?.copyWith(color: nf.textFaint),
@@ -712,14 +712,14 @@ class _TextCardStyleEditorState extends ConsumerState<TextCardStyleEditor> {
                         }
                       },
                 icon: const Icon(Icons.restart_alt_rounded, size: 18),
-                label: const Text('Reset handle and words'),
+                label: const Text('بازنشانی متن و شناسه'),
               ),
               TextButton.icon(
                 key: _key('guide'),
                 onPressed: () => showGuideSheet(context, 'text-cards', asset: 'text-cards.md'),
                 style: TextButton.styleFrom(foregroundColor: nf.textMuted),
                 icon: const Icon(Icons.help_outline_rounded, size: 18),
-                label: const Text('How it works'),
+                label: const Text('راهنما'),
               ),
             ],
           ),

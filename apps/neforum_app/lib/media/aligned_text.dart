@@ -10,19 +10,19 @@ import 'emoji_text.dart';
 /// show them.
 extension TextCardAlignmentLabels on TextCardAlignment {
   String get label => switch (this) {
-        TextCardAlignment.left => 'Left',
-        TextCardAlignment.center => 'Centre',
-        TextCardAlignment.right => 'Right',
-        TextCardAlignment.justify => 'Justify',
-        TextCardAlignment.distributed => 'Distributed',
+        TextCardAlignment.left => 'چپ',
+        TextCardAlignment.center => 'وسط',
+        TextCardAlignment.right => 'راست',
+        TextCardAlignment.justify => 'تراز دوطرفه',
+        TextCardAlignment.distributed => 'توزیع‌شده',
       };
 
   String get description => switch (this) {
-        TextCardAlignment.left => 'Lines start at the left edge',
-        TextCardAlignment.center => 'Lines are centred',
-        TextCardAlignment.right => 'Lines end at the right edge',
-        TextCardAlignment.justify => 'Lines fill the width, except the last one',
-        TextCardAlignment.distributed => 'Every line fills the width, the last one too',
+        TextCardAlignment.left => 'خطوط از لبه چپ شروع می‌شوند',
+        TextCardAlignment.center => 'خطوط در مرکز قرار می‌گیرند',
+        TextCardAlignment.right => 'خطوط در لبه راست تراز می‌شوند',
+        TextCardAlignment.justify => 'همه خطوط به‌جز خط آخر عرض کارت را پر می‌کنند',
+        TextCardAlignment.distributed => 'همه خطوط از جمله خط آخر عرض کارت را پر می‌کنند',
       };
 
   IconData get icon => switch (this) {

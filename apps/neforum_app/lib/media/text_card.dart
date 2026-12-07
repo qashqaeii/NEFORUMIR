@@ -43,8 +43,8 @@ export 'text_card_style.dart';
 /// before 1.2.0 carry their theme, font, signature and safe area as markers in
 /// the file name, which the readers below still understand.
 enum TextCardTheme {
-  dark('White on black', Color(0xFF000000), Color(0xFFFFFFFF)),
-  light('Black on white', Color(0xFFFFFFFF), Color(0xFF000000));
+  dark('سفید روی مشکی', Color(0xFF000000), Color(0xFFFFFFFF)),
+  light('مشکی روی سفید', Color(0xFFFFFFFF), Color(0xFF000000));
 
   const TextCardTheme(this.label, this.background, this.foreground);
   final String label;
@@ -61,11 +61,11 @@ enum TextCardTheme {
 /// with Windows, macOS and iOS; elsewhere the closest installed face is used
 /// (Liberation or Noto on Linux and Android).
 enum TextCardFont {
-  original('NEFORUM (Inter)', Fonts.body, [], FontWeight.w600, -0.012),
+  original('نشرینو (وزیرمتن)', Fonts.body, [], FontWeight.w600, -0.012),
 
   /// Picks each network's own font: TikTok Sans on TikTok, Instagram Sans on
   /// Instagram, NEFORUM's elsewhere (see [resolve]).
-  platform("Each network's own", Fonts.body, [], FontWeight.w600, -0.012),
+  platform('فونت اختصاصی شبکه', Fonts.body, [], FontWeight.w600, -0.012),
   tiktokSans('TikTok Sans', 'TikTok Sans', [Fonts.body], FontWeight.w700, -0.01, [FontVariation('wght', 700)]),
   // No plain "Helvetica": on Windows that name can match a condensed face.
   instagramSans('Instagram Sans', 'Instagram Sans', ['Instagram Sans Headline', 'Helvetica Neue', 'Arial', 'Roboto'],
@@ -170,7 +170,7 @@ String? textCardFrameNote(String network, TextCardShape shape, Size frame) {
   if (aspect == null || frame.height <= 0) return null;
   final framed = frame.width / frame.height;
   if ((framed - aspect).abs() <= 0.02) return null;
-  return '$network gets a ${PhotoFit.ratioLabel(framed)} picture with your ${PhotoFit.ratioLabel(aspect)} card whole inside it';
+  return 'شبکه $network تصویر ${PhotoFit.ratioLabel(framed)} را همراه کارت کامل ${PhotoFit.ratioLabel(aspect)} دریافت می‌کند';
 }
 
 /// The safe area of [platformId]'s card: only full-screen (9:16) cards
@@ -912,7 +912,7 @@ class TextCardPainter extends CustomPainter {
       paintNeforumMark(canvas, Rect.fromLTWH(pad, footerY, markSize, markSize));
       final word = TextPainter(
         text: TextSpan(
-          text: 'NEFORUM',
+          text: 'نشرینو',
           style: TextStyle(fontFamily: Fonts.display, fontWeight: FontWeight.w800, fontSize: 30 * u, letterSpacing: 1.6 * u, color: fg, height: 1),
         ),
         textDirection: TextDirection.ltr,

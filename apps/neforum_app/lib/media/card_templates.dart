@@ -112,23 +112,23 @@ class CardTemplate {
 
 /// The designer's templates, in the order it shows them.
 final List<CardTemplate> kCardTemplates = [
-  CardTemplate('minimal', 'Minimal', 'Dark words on warm white, lots of room', _minimal),
-  CardTemplate('boldPoster', 'Bold poster', 'Huge capitals on NEFORUM yellow', _boldPoster),
-  CardTemplate('vinyl', 'Vinyl', 'A record with your cover as its label', _vinyl),
-  CardTemplate('gradientWave', 'Gradient wave', 'A three-colour gradient and the sound across it', _gradientWave),
-  CardTemplate('photoOverlay', 'Photo overlay', 'Your photo or cover, dimmed, words over it', _photoOverlay),
-  CardTemplate('newspaper', 'Newspaper', 'Serif type on grainy newsprint', _newspaper),
-  CardTemplate('neon', 'Neon', 'Glowing colour on a dark grid', _neon),
-  CardTemplate('polaroid', 'Polaroid', 'A tilted instant photo with a caption', _polaroid),
-  CardTemplate('sunset', 'Sunset', 'A warm radial glow with soft stripes', _sunset),
-  CardTemplate('mono', 'Monospace', 'Terminal green on black, with grain', _mono),
+  CardTemplate('minimal', 'مینیمال', 'متن تیره روی سفید گرم با فضای باز', _minimal),
+  CardTemplate('boldPoster', 'پوستر جسورانه', 'نوشته‌های بزرگ روی رنگ برند', _boldPoster),
+  CardTemplate('vinyl', 'صفحه گرامافون', 'صفحه گرامافون با تصویر کاور شما', _vinyl),
+  CardTemplate('gradientWave', 'موج گرادیانی', 'گرادیان سه‌رنگ همراه موج صوتی', _gradientWave),
+  CardTemplate('photoOverlay', 'متن روی تصویر', 'تصویر یا کاور تیره‌شده با متن روی آن', _photoOverlay),
+  CardTemplate('newspaper', 'روزنامه', 'فونت سریف روی بافت کاغذ روزنامه', _newspaper),
+  CardTemplate('neon', 'نئون', 'رنگ درخشان روی شبکه تیره', _neon),
+  CardTemplate('polaroid', 'عکس فوری', 'تصویر مایل همراه کپشن', _polaroid),
+  CardTemplate('sunset', 'غروب', 'درخشش شعاعی گرم با نوارهای ملایم', _sunset),
+  CardTemplate('mono', 'تک‌عرض', 'سبز ترمینال روی مشکی با بافت', _mono),
 ];
 
 /// The template called [id], if any.
 CardTemplate? cardTemplateById(String? id) => id == null ? null : kCardTemplates.where((t) => t.id == id).firstOrNull;
 
 /// What to call [d] in a short label: its template's name, or "Custom".
-String cardTemplateLabel(CardDesign d) => cardTemplateById(d.template)?.name ?? 'Custom';
+String cardTemplateLabel(CardDesign d) => cardTemplateById(d.template)?.name ?? 'سفارشی';
 
 // Shorthands for the templates' blocks.
 

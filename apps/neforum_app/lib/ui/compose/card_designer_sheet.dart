@@ -59,12 +59,12 @@ Future<void> showCardDesignerSheet(BuildContext context, {required CardKind kind
 
 /// The designer's groups of controls.
 enum _Group {
-  template('Template', Icons.dashboard_customize_outlined),
-  background('Background', Icons.format_color_fill_rounded),
-  cover('Cover', Icons.album_outlined),
-  waveform('Waveform', Icons.graphic_eq_rounded),
-  text('Text', Icons.text_fields_rounded),
-  layout('Layout', Icons.grid_view_rounded);
+  template('الگو', Icons.dashboard_customize_outlined),
+  background('پس‌زمینه', Icons.format_color_fill_rounded),
+  cover('کاور', Icons.album_outlined),
+  waveform('موج صوتی', Icons.graphic_eq_rounded),
+  text('متن', Icons.text_fields_rounded),
+  layout('چیدمان', Icons.grid_view_rounded);
 
   const _Group(this.label, this.icon);
   final String label;
@@ -73,9 +73,9 @@ enum _Group {
 
 /// The preview sizes the designer offers.
 enum _Frame {
-  square('Square', 'bluesky', Size(1080, 1080)),
+  square('مربع', 'bluesky', Size(1080, 1080)),
   portrait('4:5', 'instagram', Size(1080, 1350)),
-  story('9:16 story', 'tiktok', Size(1080, 1920)),
+  story('استوری ۹:۱۶', 'tiktok', Size(1080, 1920)),
   landscape('16:9', 'youtube', Size(1920, 1080));
 
   const _Frame(this.label, this.platformId, this.size);
@@ -195,7 +195,7 @@ class _CardDesignerSheetState extends ConsumerState<CardDesignerSheet> {
         platformId: frame.platformId,
         size: frame.size,
         safe: safe,
-        text: words.isEmpty ? 'One app, one message, every platform.' : words,
+        text: words.isEmpty ? 'یک محتوا، بی‌نهایت مقصد.' : words,
         byline: account?.handle ?? account?.displayName ?? '@you',
         signed: settings.textCardBranded(frame.platformId),
         background: _post ? TextCardBackground.tryParse(c.textCardBackground) : null,
@@ -230,8 +230,8 @@ class _CardDesignerSheetState extends ConsumerState<CardDesignerSheet> {
           alignment: Alignment.center,
           child: Text(
             _kind == CardKind.text
-                ? 'The classic NEFORUM card. Pick a template to design your own.'
-                : 'The classic audio card. Pick a template to design your own.',
+                ? 'کارت کلاسیک نشرینو؛ برای طراحی اختصاصی یک الگو انتخاب کنید.'
+                : 'کارت صوتی کلاسیک؛ برای طراحی اختصاصی الگو انتخاب کنید.',
             textAlign: TextAlign.center,
             style: context.text.bodySmall,
           ),
@@ -307,7 +307,7 @@ class _CardDesignerSheetState extends ConsumerState<CardDesignerSheet> {
   /// A see-through colour: the colour, and how opaque it is.
   List<Widget> _colorWithOpacity(BuildContext context, String label, int argb, ValueChanged<int> onChanged) => [
         _color(label, argb | 0xFF000000, (c) => onChanged((argb & 0xFF000000) | (c & 0xFFFFFF))),
-        _slider(context, 'Opacity', (argb >>> 24) / 255, 0, 1, '${((argb >>> 24) / 255 * 100).round()}%',
+        _slider(context, 'شفافیت', (argb >>> 24) / 255, 0, 1, '${((argb >>> 24) / 255 * 100).round()}%',
             (v) => onChanged(((v * 255).round() << 24) | (argb & 0xFFFFFF))),
       ];
 
@@ -377,7 +377,7 @@ class _CardDesignerSheetState extends ConsumerState<CardDesignerSheet> {
                         aspectRatio: 4 / 5,
                         child: ColoredBox(
                           color: const Color(0xFF000000),
-                          child: Center(child: Text('NEFORUM', style: TextStyle(fontFamily: Fonts.display, fontWeight: FontWeight.w800, fontSize: 13, color: Brand.yellow))),
+                          child: Center(child: Text('نشرینو', style: TextStyle(fontFamily: Fonts.display, fontWeight: FontWeight.w800, fontSize: 13, color: Brand.yellow))),
                         ),
                       )
                     : CardDesignView(
@@ -398,14 +398,14 @@ class _CardDesignerSheetState extends ConsumerState<CardDesignerSheet> {
 
     final current = _design;
     return [
-      _label(context, 'Templates'),
+      _label(context, 'الگوها'),
       Text('یک الگو انتخاب کنید و آن را شخصی‌سازی کنید.', style: context.text.bodySmall),
       const SizedBox(height: Space.sm),
       Wrap(spacing: Space.sm, runSpacing: Space.sm, children: [
         tile(
           key: const Key('card-template-classic'),
-          name: 'Classic',
-          description: _kind == CardKind.text ? 'The NEFORUM card' : 'The NEFORUM audio card',
+          name: 'کلاسیک',
+          description: _kind == CardKind.text ? 'کارت نشرینو' : 'کارت صوتی نشرینو',
           selected: current == null,
           onTap: () => _apply(null),
         ),
@@ -419,7 +419,7 @@ class _CardDesignerSheetState extends ConsumerState<CardDesignerSheet> {
             design: t.design(_kind),
           ),
       ]),
-      _label(context, 'Your presets'),
+      _label(context, 'الگوهای ذخیره‌شده'),
       if (presets.isEmpty) Text('طرح دلخواه را برای استفاده مجدد ذخیره کنید.', style: context.text.bodySmall),
       Wrap(spacing: Space.xs, runSpacing: Space.xs, children: [
         for (final p in presets)
@@ -468,22 +468,22 @@ class _CardDesignerSheetState extends ConsumerState<CardDesignerSheet> {
     final b = d.background;
     void set(CardBackground Function(CardBackground b) change) => _edit((x) => x.copyWith(background: change(x.background)));
     return [
-      _label(context, 'Fill'),
+      _label(context, 'پر کردن'),
       _chips(CardFillKind.values, b.kind, (k) => k.label, (k) => set((x) => x.copyWith(kind: k)), keyPrefix: 'card-fill'),
-      if (b.kind == CardFillKind.solid) _color('Colour', b.color, (c) => set((x) => x.copyWith(color: c))),
+      if (b.kind == CardFillKind.solid) _color('رنگ', b.color, (c) => set((x) => x.copyWith(color: c))),
       if (b.kind == CardFillKind.linear || b.kind == CardFillKind.radial) ...[
         for (var i = 0; i < b.colors.length; i++)
-          _color('Colour ${i + 1}', b.colors[i], (c) => set((x) => x.copyWith(colors: [for (var k = 0; k < x.colors.length; k++) k == i ? c : x.colors[k]]))),
-        _switch(context, 'Three colours', b.colors.length == 3,
+          _color('رنگ ${i + 1}', b.colors[i], (c) => set((x) => x.copyWith(colors: [for (var k = 0; k < x.colors.length; k++) k == i ? c : x.colors[k]]))),
+        _switch(context, 'سه رنگ', b.colors.length == 3,
             (on) => set((x) => x.copyWith(colors: on ? [x.colors[0], x.colors[1], x.colors.length > 2 ? x.colors[2] : 0xFF000000] : x.colors.take(2).toList())),
             key: const Key('card-gradient-three')),
         if (b.kind == CardFillKind.linear)
-          _slider(context, 'Angle', b.angle, 0, 360, '${b.angle.round()}°', (v) => set((x) => x.copyWith(angle: (v / 5).round() * 5.0)),
+          _slider(context, 'زاویه', b.angle, 0, 360, '${b.angle.round()}°', (v) => set((x) => x.copyWith(angle: (v / 5).round() * 5.0)),
               key: const Key('card-gradient-angle')),
         if (b.kind == CardFillKind.radial) ...[
-          _slider(context, 'Centre across', b.centerX, 0, 1, _pct(b.centerX), (v) => set((x) => x.copyWith(centerX: _r(v)))),
-          _slider(context, 'Centre down', b.centerY, 0, 1, _pct(b.centerY), (v) => set((x) => x.copyWith(centerY: _r(v)))),
-          _slider(context, 'Radius', b.radius, 0.2, 2, _pct(b.radius), (v) => set((x) => x.copyWith(radius: _r(v)))),
+          _slider(context, 'مرکز افقی', b.centerX, 0, 1, _pct(b.centerX), (v) => set((x) => x.copyWith(centerX: _r(v)))),
+          _slider(context, 'مرکز عمودی', b.centerY, 0, 1, _pct(b.centerY), (v) => set((x) => x.copyWith(centerY: _r(v)))),
+          _slider(context, 'شعاع', b.radius, 0.2, 2, _pct(b.radius), (v) => set((x) => x.copyWith(radius: _r(v)))),
         ],
       ],
       if (b.kind == CardFillKind.image) ...[
@@ -511,27 +511,27 @@ class _CardDesignerSheetState extends ConsumerState<CardDesignerSheet> {
             padding: const EdgeInsets.only(top: Space.sm),
             child: Text('The track\'s cover art, or the post\'s photo. Without either, the card is the colour below.', style: context.text.bodySmall),
           ),
-          _slider(context, 'Blur', b.photoBlur, 0, 30, _px(b.photoBlur), (v) => set((x) => x.copyWith(photoBlur: v.roundToDouble()))),
-          _slider(context, 'Dimming', b.photoDimming, 0, 0.8, _pct(b.photoDimming), (v) => set((x) => x.copyWith(photoDimming: _r(v)))),
-          _slider(context, 'Zoom', b.photoZoom, 1, 4, '${b.photoZoom.toStringAsFixed(1)}×', (v) => set((x) => x.copyWith(photoZoom: _r(v, 1)))),
-          _slider(context, 'Across', b.photoOffsetX, -1, 1, _pct(b.photoOffsetX), (v) => set((x) => x.copyWith(photoOffsetX: _r(v)))),
-          _slider(context, 'Down', b.photoOffsetY, -1, 1, _pct(b.photoOffsetY), (v) => set((x) => x.copyWith(photoOffsetY: _r(v)))),
+          _slider(context, 'محو کردن', b.photoBlur, 0, 30, _px(b.photoBlur), (v) => set((x) => x.copyWith(photoBlur: v.roundToDouble()))),
+          _slider(context, 'تیرگی', b.photoDimming, 0, 0.8, _pct(b.photoDimming), (v) => set((x) => x.copyWith(photoDimming: _r(v)))),
+          _slider(context, 'بزرگ‌نمایی', b.photoZoom, 1, 4, '${b.photoZoom.toStringAsFixed(1)}×', (v) => set((x) => x.copyWith(photoZoom: _r(v, 1)))),
+          _slider(context, 'افقی', b.photoOffsetX, -1, 1, _pct(b.photoOffsetX), (v) => set((x) => x.copyWith(photoOffsetX: _r(v)))),
+          _slider(context, 'عمودی', b.photoOffsetY, -1, 1, _pct(b.photoOffsetY), (v) => set((x) => x.copyWith(photoOffsetY: _r(v)))),
         ],
-        _color('Colour', b.color, (c) => set((x) => x.copyWith(color: c))),
+        _color('رنگ', b.color, (c) => set((x) => x.copyWith(color: c))),
       ],
-      _label(context, 'Pattern'),
+      _label(context, 'بافت'),
       _chips(CardPattern.values, b.pattern, (p) => p.label, (p) => set((x) => x.copyWith(pattern: p)), keyPrefix: 'card-pattern'),
       if (b.pattern != CardPattern.none) ...[
-        ..._colorWithOpacity(context, 'Pattern', b.patternColor, (c) => set((x) => x.copyWith(patternColor: c))),
-        _slider(context, 'Spacing', b.patternScale, 8, 240, _px(b.patternScale), (v) => set((x) => x.copyWith(patternScale: v.roundToDouble()))),
-        _slider(context, b.pattern == CardPattern.dots ? 'Dot size' : 'Thickness', b.patternThickness, 1, 80, _px(b.patternThickness),
+        ..._colorWithOpacity(context, 'بافت', b.patternColor, (c) => set((x) => x.copyWith(patternColor: c))),
+        _slider(context, 'فاصله', b.patternScale, 8, 240, _px(b.patternScale), (v) => set((x) => x.copyWith(patternScale: v.roundToDouble()))),
+        _slider(context, b.pattern == CardPattern.dots ? 'اندازه نقطه' : 'ضخامت', b.patternThickness, 1, 80, _px(b.patternThickness),
             (v) => set((x) => x.copyWith(patternThickness: v.roundToDouble()))),
         if (b.pattern == CardPattern.stripes)
-          _slider(context, 'Angle', b.patternAngle, 0, 180, '${b.patternAngle.round()}°', (v) => set((x) => x.copyWith(patternAngle: (v / 5).round() * 5.0))),
+          _slider(context, 'زاویه', b.patternAngle, 0, 180, '${b.patternAngle.round()}°', (v) => set((x) => x.copyWith(patternAngle: (v / 5).round() * 5.0))),
       ],
-      _label(context, 'Finish'),
-      _slider(context, 'Grain', b.grain, 0, 1, _pct(b.grain), (v) => set((x) => x.copyWith(grain: _r(v))), key: const Key('card-grain')),
-      _slider(context, 'Vignette', b.vignette, 0, 1, _pct(b.vignette), (v) => set((x) => x.copyWith(vignette: _r(v))), key: const Key('card-vignette')),
+      _label(context, 'پرداخت نهایی'),
+      _slider(context, 'دانه‌بندی', b.grain, 0, 1, _pct(b.grain), (v) => set((x) => x.copyWith(grain: _r(v))), key: const Key('card-grain')),
+      _slider(context, 'تیرگی لبه‌ها', b.vignette, 0, 1, _pct(b.vignette), (v) => set((x) => x.copyWith(vignette: _r(v))), key: const Key('card-vignette')),
     ];
   }
 
@@ -558,24 +558,24 @@ class _CardDesignerSheetState extends ConsumerState<CardDesignerSheet> {
     final c = d.cover;
     void set(CardCoverLayer Function(CardCoverLayer c) change) => _edit((x) => x.copyWith(cover: change(x.cover)));
     return [
-      _switch(context, _kind == CardKind.text ? 'Show the photo as a framed picture' : 'Show the cover art', c.visible, (v) => set((x) => x.copyWith(visible: v)),
+      _switch(context, _kind == CardKind.text ? 'نمایش تصویر در قاب' : 'نمایش کاور', c.visible, (v) => set((x) => x.copyWith(visible: v)),
           key: const Key('card-cover-visible'),
           subtitle: _kind == CardKind.text
               ? 'The card\'s background photo, framed. A record shows even without one.'
               : 'The track\'s cover art, else the post\'s photo. A record shows even without one.'),
       if (c.visible) ...[
-        _label(context, 'Shape'),
+        _label(context, 'شکل'),
         _chips(CardCoverShape.values, c.shape, (s) => s.label, (s) => set((x) => x.copyWith(shape: s)), keyPrefix: 'card-cover-shape'),
-        _slider(context, 'Size', c.size, 0.1, 1, _pct(c.size), (v) => set((x) => x.copyWith(size: _r(v))), key: const Key('card-cover-size')),
+        _slider(context, 'اندازه', c.size, 0.1, 1, _pct(c.size), (v) => set((x) => x.copyWith(size: _r(v))), key: const Key('card-cover-size')),
         if (c.shape == CardCoverShape.rounded)
-          _slider(context, 'Corners', c.cornerRadius, 0, 0.5, _pct(c.cornerRadius), (v) => set((x) => x.copyWith(cornerRadius: _r(v)))),
-        _slider(context, 'Rotation', c.rotation, -180, 180, '${c.rotation.round()}°', (v) => set((x) => x.copyWith(rotation: v.roundToDouble())),
+          _slider(context, 'گوشه‌ها', c.cornerRadius, 0, 0.5, _pct(c.cornerRadius), (v) => set((x) => x.copyWith(cornerRadius: _r(v)))),
+        _slider(context, 'چرخش', c.rotation, -180, 180, '${c.rotation.round()}°', (v) => set((x) => x.copyWith(rotation: v.roundToDouble())),
             key: const Key('card-cover-rotation')),
-        _label(context, 'Border'),
-        _slider(context, 'Width', c.borderWidth, 0, 80, _px(c.borderWidth), (v) => set((x) => x.copyWith(borderWidth: v.roundToDouble()))),
-        if (c.borderWidth > 0) _color('Colour', c.borderColor, (v) => set((x) => x.copyWith(borderColor: v))),
-        _label(context, 'Shadow'),
-        _slider(context, 'Strength', c.shadow, 0, 1, _pct(c.shadow), (v) => set((x) => x.copyWith(shadow: _r(v)))),
+        _label(context, 'حاشیه'),
+        _slider(context, 'عرض', c.borderWidth, 0, 80, _px(c.borderWidth), (v) => set((x) => x.copyWith(borderWidth: v.roundToDouble()))),
+        if (c.borderWidth > 0) _color('رنگ', c.borderColor, (v) => set((x) => x.copyWith(borderColor: v))),
+        _label(context, 'سایه'),
+        _slider(context, 'شدت', c.shadow, 0, 1, _pct(c.shadow), (v) => set((x) => x.copyWith(shadow: _r(v)))),
         _slider(context, 'Softness', c.shadowBlur, 0, 120, _px(c.shadowBlur), (v) => set((x) => x.copyWith(shadowBlur: v.roundToDouble()))),
         _slider(context, 'Drop', c.shadowOffsetY, -120, 120, _px(c.shadowOffsetY), (v) => set((x) => x.copyWith(shadowOffsetY: v.roundToDouble()))),
         const SizedBox(height: Space.sm),
@@ -602,12 +602,12 @@ class _CardDesignerSheetState extends ConsumerState<CardDesignerSheet> {
       if (w.visible) ...[
         _label(context, 'Style'),
         _chips(CardWaveformStyle.values, w.style, (s) => s.label, (s) => set((x) => x.copyWith(style: s)), keyPrefix: 'card-waveform-style'),
-        ..._colorWithOpacity(context, 'Colour', (w.color & 0xFFFFFF) | ((w.opacity * 255).round() << 24),
+        ..._colorWithOpacity(context, 'رنگ', (w.color & 0xFFFFFF) | ((w.opacity * 255).round() << 24),
             (c) => set((x) => x.copyWith(color: c | 0xFF000000, opacity: _r((c >>> 24) / 255)))),
-        _slider(context, 'Thickness', w.thickness, 1, 60, _px(w.thickness), (v) => set((x) => x.copyWith(thickness: v.roundToDouble()))),
+        _slider(context, 'ضخامت', w.thickness, 1, 60, _px(w.thickness), (v) => set((x) => x.copyWith(thickness: v.roundToDouble()))),
         _slider(context, 'Bars', w.bars.toDouble(), 8, 256, '${w.bars}', (v) => set((x) => x.copyWith(bars: v.round())), key: const Key('card-waveform-bars')),
         _slider(context, 'Height', w.height, 0.03, 0.8, _pct(w.height), (v) => set((x) => x.copyWith(height: _r(v)))),
-        _slider(context, 'Width', w.width, 0.1, 1, _pct(w.width), (v) => set((x) => x.copyWith(width: _r(v)))),
+        _slider(context, 'عرض', w.width, 0.1, 1, _pct(w.width), (v) => set((x) => x.copyWith(width: _r(v)))),
         const SizedBox(height: Space.sm),
         Text('موقعیت را در چیدمان تغییر دهید.', style: context.text.bodySmall),
       ],
@@ -709,7 +709,7 @@ class _CardDesignerSheetState extends ConsumerState<CardDesignerSheet> {
               style: context.text.bodySmall?.copyWith(color: nf.warning)),
         ),
       if (b.customFont != null && ref.watch(captionFontReadyProvider(b.customFont)).value == false) MissingFontDownloadButton(font: b.customFont!),
-      _slider(context, 'Size', b.size, 12, 320, _px(b.size), (v) => set((x) => x.copyWith(size: v.roundToDouble())), key: const Key('card-block-size')),
+      _slider(context, 'اندازه', b.size, 12, 320, _px(b.size), (v) => set((x) => x.copyWith(size: v.roundToDouble())), key: const Key('card-block-size')),
       _switch(context, 'Shrink to fit', b.autoFit, (v) => set((x) => x.copyWith(autoFit: v)),
           key: const Key('card-block-autofit'), subtitle: 'کلمات طولانی به جای بریده شدن کوچک‌تر می‌شوند.'),
       _slider(context, 'Weight', b.weight.toDouble(), 100, 900, '${b.weight}', (v) => set((x) => x.copyWith(weight: weights.reduce((a, c) => (c - v).abs() < (a - v).abs() ? c : a))),
@@ -737,17 +737,17 @@ class _CardDesignerSheetState extends ConsumerState<CardDesignerSheet> {
             ),
           ),
       ]),
-      _label(context, 'Colour'),
+      _label(context, 'رنگ'),
       ..._colorWithOpacity(context, 'Words', b.color, (c) => set((x) => x.copyWith(color: c))),
       _label(context, 'Outline'),
-      _slider(context, 'Width', b.outlineWidth, 0, 24, _px(b.outlineWidth), (v) => set((x) => x.copyWith(outlineWidth: v.roundToDouble())),
+      _slider(context, 'عرض', b.outlineWidth, 0, 24, _px(b.outlineWidth), (v) => set((x) => x.copyWith(outlineWidth: v.roundToDouble())),
           key: const Key('card-block-outline')),
-      if (b.outlineWidth > 0) _color('Colour', b.outlineColor, (c) => set((x) => x.copyWith(outlineColor: c))),
-      _label(context, 'Shadow'),
+      if (b.outlineWidth > 0) _color('رنگ', b.outlineColor, (c) => set((x) => x.copyWith(outlineColor: c))),
+      _label(context, 'سایه'),
       _slider(context, 'Softness', b.shadowBlur, 0, 60, _px(b.shadowBlur), (v) => set((x) => x.copyWith(shadowBlur: v.roundToDouble())),
           key: const Key('card-block-shadow')),
       _slider(context, 'Drop', b.shadowOffsetY, -40, 40, _px(b.shadowOffsetY), (v) => set((x) => x.copyWith(shadowOffsetY: v.roundToDouble()))),
-      if (b.shadowBlur > 0 || b.shadowOffsetY != 0) ..._colorWithOpacity(context, 'Shadow', b.shadowColor, (c) => set((x) => x.copyWith(shadowColor: c))),
+      if (b.shadowBlur > 0 || b.shadowOffsetY != 0) ..._colorWithOpacity(context, 'سایه', b.shadowColor, (c) => set((x) => x.copyWith(shadowColor: c))),
       _label(context, 'Room'),
       _slider(context, 'Most lines', b.maxLines.toDouble(), 0, 20, b.maxLines == 0 ? 'Any' : '${b.maxLines}', (v) => set((x) => x.copyWith(maxLines: v.round()))),
       _slider(context, 'Most height', b.maxHeight, 0.05, 1, _pct(b.maxHeight), (v) => set((x) => x.copyWith(maxHeight: _r(v)))),
@@ -823,8 +823,8 @@ class _CardDesignerSheetState extends ConsumerState<CardDesignerSheet> {
 
   List<Widget> _layoutControls(BuildContext context, CardDesign d) {
     final elements = <int, String>{
-      if (d.cover.visible) -2: _kind == CardKind.text ? 'Photo' : 'Cover',
-      if (d.waveform.visible) -1: 'Waveform',
+      if (d.cover.visible) -2: _kind == CardKind.text ? 'Photo' : 'کاور',
+      if (d.waveform.visible) -1: 'موج صوتی',
       for (var i = 0; i < d.blocks.length; i++) i: _blockName(d, i),
     };
     final element = elements.containsKey(_element) ? _element : (elements.keys.firstOrNull ?? -3);
@@ -877,9 +877,9 @@ class _CardDesignerSheetState extends ConsumerState<CardDesignerSheet> {
             ),
           ),
         ]),
-        _slider(context, 'Across', offsetX, -1, 1, _pct(offsetX), (v) => set(offsetX: _r(v)), key: const Key('card-layout-x')),
-        _slider(context, 'Down', offsetY, -1, 1, _pct(offsetY), (v) => set(offsetY: _r(v)), key: const Key('card-layout-y')),
-        if (width != null) _slider(context, 'Width', width, element >= 0 ? 0.2 : 0.1, 1, _pct(width), (v) => set(width: _r(v))),
+        _slider(context, 'افقی', offsetX, -1, 1, _pct(offsetX), (v) => set(offsetX: _r(v)), key: const Key('card-layout-x')),
+        _slider(context, 'عمودی', offsetY, -1, 1, _pct(offsetY), (v) => set(offsetY: _r(v)), key: const Key('card-layout-y')),
+        if (width != null) _slider(context, 'عرض', width, element >= 0 ? 0.2 : 0.1, 1, _pct(width), (v) => set(width: _r(v))),
       ],
     ];
   }
