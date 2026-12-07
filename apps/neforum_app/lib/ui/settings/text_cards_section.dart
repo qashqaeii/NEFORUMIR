@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../brand/platform_brand.dart';
+import '../../l10n/fa.dart';
 import '../../media/aligned_text.dart';
 import '../../media/caption_fonts.dart';
 import '../../media/caption_style.dart';
@@ -23,7 +24,7 @@ class TextCardSettingsSection extends ConsumerWidget {
 
   static String _designLabel(Map<String, dynamic> json) {
     final d = CardDesign.tryParse(json);
-    return d == null ? 'the classic card' : cardTemplateLabel(d);
+    return d == null ? 'کارت کلاسیک' : cardTemplateLabel(d);
   }
 
   @override
@@ -66,7 +67,7 @@ class TextCardSettingsSection extends ConsumerWidget {
                   child: ClipRRect(
                     borderRadius: Radii.rSm,
                     child: TextCardView(
-                        text: 'One app, one message, every platform.',
+                        text: 'یک محتوا، بی‌نهایت مقصد.',
                         theme: theme,
                         font: font,
                         customFont: custom,
@@ -82,14 +83,14 @@ class TextCardSettingsSection extends ConsumerWidget {
           ),
         );
     Widget option(TextCardTheme t) => swatch(
-        label: t.label,
+        label: faLabel(t.label),
         selected: s.textCardTheme == t,
         onTap: () => n.update((x) => x.copyWith(textCardTheme: t)),
         theme: t,
         font: s.textCardFont,
         custom: customFont);
     Widget fontOption(TextCardFont f) => swatch(
-        label: f.label,
+        label: faLabel(f.label),
         selected: customFont == null && s.textCardFont == f,
         onTap: () => n.update((x) => x.copyWith(textCardFont: f, textCardCustomFont: const {})),
         theme: s.textCardTheme,
@@ -120,23 +121,20 @@ class TextCardSettingsSection extends ConsumerWidget {
       children: [
         SettingSwitch(
           title: 'تبدیل پست متنی به تصویر',
-          description: 'Your words, set large on a plain card with the NEFORUM signature. The caption still carries the full text, hashtags and link.',
+          description: 'متن شما با اندازه بزرگ روی یک کارت همراه امضای نشرینو نمایش داده می‌شود. کپشن همچنان شامل متن کامل، هشتگ و لینک است.',
           value: s.textCards,
           onChanged: (v) => n.update((x) => x.copyWith(textCards: v)),
         ),
         SettingSwitch(
           key: const Key('text-card-every-network-setting'),
           title: 'استفاده از کارت متنی در همه شبکه‌ها',
-          description: 'Text-only posts get the same card on every network that takes images, at each network\'s usual size, '
-              'with your words as its description. Networks without images get plain text. Each post can change it with the card button '
-              'in the toolbar, and under each card you choose whether your text goes along.',
+          description: 'پست‌های صرفاً متنی در شبکه‌های پذیرنده تصویر به کارت متناسب با اندازه همان شبکه تبدیل می‌شوند. سایر شبکه‌ها متن ساده دریافت می‌کنند. در ویرایشگر می‌توانید کارت و ارسال متن همراه آن را برای هر پست تنظیم کنید.',
           value: s.textCardEveryNetwork,
           onChanged: !s.textCards ? null : (v) => n.update((x) => x.copyWith(textCardEveryNetwork: v)),
         ),
         SettingRow(
-          title: 'امضای NEFORUM',
-          description: 'The purple rule, mark and name on the card. Turn it off for a plain card with just your words and handle. '
-              'You can also switch it per post under the preview.',
+          title: 'امضای نشرینو',
+          description: 'خط رنگی، نشان و نام نشرینو روی کارت درج می‌شود. با غیرفعال کردن آن، فقط متن و شناسه حساب نمایش داده می‌شود. این گزینه در پیش‌نمایش هر پست نیز قابل تغییر است.',
           enabled: s.textCards,
           below: Wrap(spacing: Space.sm, runSpacing: Space.sm, children: [
             for (final id in const ['instagram', 'tiktok', 'pinterest', 'snapchat'])
@@ -154,8 +152,7 @@ class TextCardSettingsSection extends ConsumerWidget {
         ),
         SettingRow(
           title: 'نمایش شناسه حساب',
-          description: 'Your account\'s handle in the corner of the card. Turn it off where you would rather not show it. '
-              'You can also switch it per post under the preview.',
+          description: 'شناسه حساب در گوشه کارت نمایش داده می‌شود. برای هر شبکه یا پست می‌توانید آن را پنهان کنید.',
           enabled: s.textCards,
           below: Wrap(spacing: Space.sm, runSpacing: Space.sm, children: [
             for (final id in const ['instagram', 'tiktok', 'pinterest', 'snapchat'])
@@ -177,9 +174,7 @@ class TextCardSettingsSection extends ConsumerWidget {
         // picture of a sound file's video.
         SettingRow(
           title: 'طراح کارت',
-          description: 'Templates, gradients, patterns, grain, a framed photo or cover art, the waveform of a sound, and every text block '
-              'in any font. Text cards: ${_designLabel(s.textCardDesign)}. Sound videos: ${_designLabel(s.audioCardDesign)}. '
-              'Each post can change it under its preview.',
+          description: 'الگوها، گرادیان، بافت، تصویر قاب‌شده، کاور صوت و بلوک‌های متن با فونت دلخواه را طراحی کنید. کارت متنی: ${_designLabel(s.textCardDesign)}. ویدیوی صوتی: ${_designLabel(s.audioCardDesign)}. هر پست نیز قابل شخصی‌سازی است.',
           enabled: s.textCards,
           stackOnCompact: true,
           below: Wrap(spacing: Space.sm, runSpacing: Space.sm, children: [
@@ -199,7 +194,7 @@ class TextCardSettingsSection extends ConsumerWidget {
         ),
         SettingRow(
           title: 'استایل کارت',
-          description: 'You can also switch it per post under the preview, or set your words over a photo there.',
+          description: 'استایل هر پست را از پیش‌نمایش تغییر دهید یا متن را روی تصویر قرار دهید.',
           enabled: s.textCards,
           below: Opacity(
             opacity: s.textCards ? 1 : 0.45,
@@ -208,8 +203,7 @@ class TextCardSettingsSection extends ConsumerWidget {
         ),
         SettingRow(
           title: 'فونت',
-          description: 'The typeface of your words on the card: a built-in font, one installed on this device, or a font file you import. '
-              'The NEFORUM signature keeps its own. You can also switch it per post under the preview.',
+          description: 'فونت متن کارت را از فونت‌های داخلی، فونت‌های نصب‌شده یا فایل واردشده انتخاب کنید. امضای نشرینو فونت مستقل خود را دارد. فونت هر پست نیز قابل تغییر است.',
           enabled: s.textCards,
           below: Opacity(
             opacity: s.textCards ? 1 : 0.45,
@@ -218,18 +212,17 @@ class TextCardSettingsSection extends ConsumerWidget {
         ),
         SettingRow(
           title: 'تراز متن',
-          description: 'How the lines of your words are lined up. Distributed spreads every line across the card, the last one too. '
-              'You can also switch it per post under the preview.',
+          description: 'نحوه تراز خطوط متن را انتخاب کنید. حالت توزیع‌شده همه خطوط، حتی خط آخر را در عرض کارت پخش می‌کند. این گزینه برای هر پست نیز قابل تغییر است.',
           enabled: s.textCards,
           below: Wrap(spacing: Space.sm, runSpacing: Space.sm, children: [
             for (final a in TextCardAlignment.values)
               Tooltip(
-                message: a.description,
+                message: faLabel(a.description),
                 child: ChoiceChip(
                   key: Key('text-card-alignment-${a.name}'),
                   // The check takes the icon's place while it is chosen.
                   avatar: s.textCardAlignment == a ? null : Icon(a.icon, size: 16),
-                  label: Text(a.label),
+                  label: Text(faLabel(a.label)),
                   selected: s.textCardAlignment == a,
                   onSelected: !s.textCards ? null : (_) => n.update((x) => x.copyWith(textCardAlignment: a)),
                 ),
@@ -239,16 +232,14 @@ class TextCardSettingsSection extends ConsumerWidget {
         // 1.4.3: cards. The shape and layout new posts' cards start with.
         SettingRow(
           title: 'شکل و چیدمان',
-          description: "Each network's own shape, square, or landscape (16:9, or 1.91:1, the widest Instagram, Facebook and LinkedIn show whole). "
-              'A network that shows pictures full screen, such as TikTok or a story, gets its own frame with your card whole inside it. '
-              'A quote card sets your words on a card with rounded corners. You can also switch them per post in the text card editor.',
+          description: 'قالب اختصاصی شبکه، مربع یا افقی (۱۶:۹ یا ۱٫۹۱:۱) را انتخاب کنید. شبکه‌های تمام‌صفحه مانند تیک‌تاک و استوری، کارت را در قاب مناسب نمایش می‌دهند. کارت نقل‌قول متن را در کادری با گوشه‌های گرد قرار می‌دهد.',
           enabled: s.textCards,
           below: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Wrap(spacing: Space.sm, runSpacing: Space.sm, children: [
               for (final shape in TextCardShape.values)
                 ChoiceChip(
                   key: Key('text-card-shape-${shape.name}'),
-                  label: Text(shape.label),
+                  label: Text(faLabel(shape.label)),
                   selected: s.textCardShape == shape,
                   onSelected: !s.textCards ? null : (_) => n.update((x) => x.copyWith(textCardShape: shape)),
                 ),
@@ -258,7 +249,7 @@ class TextCardSettingsSection extends ConsumerWidget {
               for (final layout in TextCardLayout.values)
                 ChoiceChip(
                   key: Key('text-card-layout-${layout.name}'),
-                  label: Text(layout.label),
+                  label: Text(faLabel(layout.label)),
                   selected: s.textCardLayout == layout,
                   onSelected: !s.textCards ? null : (_) => n.update((x) => x.copyWith(textCardLayout: layout)),
                 ),
@@ -267,8 +258,7 @@ class TextCardSettingsSection extends ConsumerWidget {
         ),
         SettingRow(
           title: 'کپشن روی تصاویر',
-          description: 'How your caption is written on TikTok and Instagram photos: on the photo or in a block above it, '
-              'its size, colours, background, alignment and font. Turn it on per network in Posting, or per post under the preview.',
+          description: 'محل کپشن روی تصویر یا بالای آن، اندازه، رنگ، پس‌زمینه، تراز و فونت را تنظیم کنید. فعال‌سازی برای هر شبکه در تنظیمات انتشار و برای هر پست در پیش‌نمایش انجام می‌شود.',
           trailing: OutlinedButton(
             key: const Key('caption-style-edit'),
             onPressed: () => showCaptionEditorSheet(context, defaults: true),
@@ -276,13 +266,13 @@ class TextCardSettingsSection extends ConsumerWidget {
           ),
           stackOnCompact: true,
           below: Align(
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             child: SizedBox(
               width: 132,
               child: CaptionPhotoPreview(
                 platformId: 'tiktok',
                 photo: null,
-                text: 'Your caption, on your photo.',
+                text: 'کپشن شما، روی تصویر شما.',
                 style: CaptionStyle.fromJson(s.captionStyle),
               ),
             ),

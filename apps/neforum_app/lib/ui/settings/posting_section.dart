@@ -48,30 +48,27 @@ class PostingSettingsSection extends ConsumerWidget {
         value: s.overflow,
         onChanged: (v) => n.update((x) => x.copyWith(overflow: v)),
         options: const [
-          (OverflowStrategy.threadOrError, 'Split into a thread, or ask me to shorten it', 'Recommended. Networks without threads ask you to customize the text.'),
-          (OverflowStrategy.threadOrTruncate, 'Split into a thread, or shorten it with …', 'Never blocks posting.'),
-          (OverflowStrategy.truncate, 'Always shorten it with …', 'Never makes threads.'),
-          (OverflowStrategy.error, 'Never change my text', 'You customize the text for networks where it does not fit.'),
+          (OverflowStrategy.threadOrError, 'تقسیم به رشته پست یا درخواست کوتاه‌کردن متن', 'پیشنهادی؛ برای شبکه‌های بدون پشتیبانی از رشته پست، متن را شخصی‌سازی کنید.'),
+          (OverflowStrategy.threadOrTruncate, 'تقسیم به رشته پست یا کوتاه‌کردن با سه‌نقطه', 'مانع انتشار نمی‌شود.'),
+          (OverflowStrategy.truncate, 'همیشه متن را با سه‌نقطه کوتاه کن', 'رشته پست ایجاد نمی‌کند.'),
+          (OverflowStrategy.error, 'متن من تغییر نکند', 'متن را برای شبکه‌هایی که محدودیت دارند، خودتان تنظیم کنید.'),
         ],
       ),
       SettingChoice<PhotoFitMode>(
         title: 'زمانی که تصویر متناسب با شبکه نیست',
-        description: 'Instagram takes photos from 4:5 (portrait) to 1.91:1 (wide), some networks only JPEG or files up to a size. '
-            'That network gets an adjusted copy; your photo stays as it is everywhere else.',
+        description: 'اینستاگرام تصاویر با نسبت ۴:۵ تا ۱٫۹۱:۱ را می‌پذیرد. بعضی شبکه‌ها فقط JPEG یا اندازه مشخصی را قبول می‌کنند. نسخه سازگار فقط برای همان شبکه ساخته می‌شود و تصویر اصلی بدون تغییر می‌ماند.',
         value: s.photoFit,
         onChanged: (v) => n.update((x) => x.copyWith(photoFit: v)),
         options: const [
-          (PhotoFitMode.pad, 'Add borders', 'Recommended. The whole photo stays, on a soft blur of its own colours.'),
-          (PhotoFitMode.color, 'Fill with its colours', 'The whole photo stays; the space around it is filled with its dominant colours, '
-              'flowing from its edges like Instagram stories. No black bars.'),
-          (PhotoFitMode.crop, 'Crop it to fit', 'Cuts the edges, keeping the middle.'),
-          (PhotoFitMode.off, 'Never change my photos', 'The network shows an error and you replace the photo yourself.'),
+          (PhotoFitMode.pad, 'افزودن حاشیه', 'پیشنهادی؛ تمام تصویر با پس‌زمینه محوشده از رنگ‌های خودش حفظ می‌شود.'),
+          (PhotoFitMode.color, 'پر کردن با رنگ‌های تصویر', 'تمام تصویر حفظ می‌شود و فضای اطراف با رنگ‌های غالب تصویر پر می‌شود؛ بدون نوار سیاه.'),
+          (PhotoFitMode.crop, 'برش متناسب با قاب', 'لبه‌ها برش می‌خورند و مرکز تصویر حفظ می‌شود.'),
+          (PhotoFitMode.off, 'تصاویر من تغییر نکنند', 'در صورت ناسازگاری، تصویر را خودتان جایگزین کنید.'),
         ],
       ),
       SettingRow(
         title: 'پر کردن کل قاب',
-        description: 'Fit every photo to the frame these networks show it in, the way chosen above, so nothing is cut off and there '
-            'are no black bars: TikTok 9:16, Instagram 4:5 (stories 9:16). You can also switch it under the preview.',
+        description: 'تصویر مطابق روش انتخاب‌شده با قاب شبکه هماهنگ می‌شود؛ تیک‌تاک ۹:۱۶، اینستاگرام ۴:۵ و استوری ۹:۱۶. این گزینه برای هر پست نیز قابل تغییر است.',
         enabled: s.photoFit != PhotoFitMode.off,
         below: Wrap(spacing: Space.sm, runSpacing: Space.sm, children: [
           for (final id in const ['tiktok', 'instagram'])
@@ -88,11 +85,8 @@ class PostingSettingsSection extends ConsumerWidget {
         ]),
       ),
       SettingRow(
-        title: 'Write the caption on the first photo or video',
-        description: 'Your caption, set on the photo in the network\'s own font (TikTok Sans on TikTok, Instagram Sans on Instagram), '
-            'on a label clear of the network\'s buttons or in a block above the photo (Settings > Text cards sets the style). A video '
-            'gets the block above it: NEFORUM makes a copy in the network\'s 9:16 frame on this device. The caption is still posted as '
-            'text too. You can also switch it per post under the preview.',
+        title: 'درج کپشن روی اولین تصویر یا ویدیو',
+        description: 'کپشن با فونت شبکه روی تصویر یا در کادری بالای آن درج می‌شود. برای ویدیو نسخه‌ای در قاب ۹:۱۶ روی دستگاه ساخته می‌شود. کپشن متنی نیز ارسال خواهد شد. استایل از تنظیمات کارت‌های متنی قابل تغییر است.',
         below: Wrap(spacing: Space.sm, runSpacing: Space.sm, children: [
           for (final id in const ['tiktok', 'instagram'])
             FilterChip(
@@ -107,56 +101,51 @@ class PostingSettingsSection extends ConsumerWidget {
       ),
       // 1.4.1: Instagram stories
       SettingSwitch(
-        title: 'Write the caption on the Instagram story too',
-        description: 'For Post + Story on Instagram: a story has no caption field, so its photo gets your caption written on it '
-            'as well, in the story\'s 9:16 frame and the same style. Only when the caption goes on Instagram\'s photo.',
+        title: 'درج کپشن روی استوری اینستاگرام',
+        description: 'در حالت پست و استوری اینستاگرام، چون استوری فیلد کپشن ندارد، متن با همان استایل روی تصویر استوری در قاب ۹:۱۶ درج می‌شود.',
         value: s.captionOnStory,
         onChanged: (v) => n.update((x) => x.copyWith(captionOnStory: v)),
       ),
       // 1.3: video
       SettingSwitch(
-        title: 'Shrink videos that are too big for a network',
+        title: 'کاهش حجم ویدیوهای بزرگ‌تر از حد مجاز',
         description: canShrink
-            ? 'When a video is over a network\'s size limit, NEFORUM makes a smaller copy for that network as it posts, just '
-                'under that network\'s own limit, on this device. Networks where the video fits get it as it is. A long video '
-                'takes a while to shrink.'
-            : 'This device cannot make video copies, so a video over a network\'s size limit has to be made smaller before you attach it.',
+            ? 'اگر حجم ویدیو از محدودیت شبکه بیشتر باشد، نشرینو نسخه کم‌حجم متناسب با همان شبکه را روی دستگاه می‌سازد. شبکه‌های دیگر فایل اصلی را دریافت می‌کنند. تبدیل ویدیوهای طولانی زمان‌بر است.'
+            : 'این دستگاه امکان تبدیل ویدیو ندارد؛ پیش از افزودن فایل، حجم آن را کاهش دهید.',
         value: s.shrinkOversizedVideos,
         onChanged: canShrink ? (v) => n.update((x) => x.copyWith(shrinkOversizedVideos: v)) : null,
       ),
-      SettingSwitch(title: 'شماره‌گذاری بخش‌های رشته پست', description: 'Adds (1/3), (2/3)… to each part.', value: s.threadNumbering, onChanged: (v) => n.update((x) => x.copyWith(threadNumbering: v))),
+      SettingSwitch(title: 'شماره‌گذاری بخش‌های رشته پست', description: 'شماره هر بخش مانند (۱/۳)، (۲/۳) به متن اضافه می‌شود.', value: s.threadNumbering, onChanged: (v) => n.update((x) => x.copyWith(threadNumbering: v))),
       // 1.4.3: thread media
       SettingChoice<ThreadMediaLayout>(
         key: const Key('thread-media-layout'),
         title: 'رسانه در رشته پست',
-        description: 'X, Bluesky, Mastodon and Misskey post each part with its own media. Other networks get all of it on the '
-            'first post. Switching keeps every photo and video in the part it is in.',
+        description: 'ایکس، بلواسکای، ماستودون و میس‌کی رسانه هر بخش را جداگانه منتشر می‌کنند. سایر شبکه‌ها همه رسانه‌ها را در پست اول دریافت می‌کنند. تغییر این گزینه ارتباط رسانه‌ها را حفظ می‌کند.',
         value: s.threadMediaLayout,
         onChanged: (v) => n.update((x) => x.copyWith(threadMediaLayout: v)),
         options: const [
-          (ThreadMediaLayout.perPart, 'Media for each part', 'Every part of a thread has its own Add media, and you swipe through each part\'s media under it.'),
-          (ThreadMediaLayout.singleTray, 'One media tray for the post', 'Everything is added under the first part. The Part chip on each item moves it to another part.'),
+          (ThreadMediaLayout.perPart, 'رسانه اختصاصی هر بخش', 'هر بخش رشته پست رسانه‌های مستقل خود را دارد.'),
+          (ThreadMediaLayout.singleTray, 'یک بخش رسانه برای کل پست', 'رسانه‌ها زیر بخش اول اضافه می‌شوند و می‌توانید هر مورد را به بخش دیگری منتقل کنید.'),
         ],
       ),
-      SettingSwitch(title: 'افزودن هشتگ‌ها به متن', description: 'Where the network has no separate tags field.', value: s.appendHashtags, onChanged: (v) => n.update((x) => x.copyWith(appendHashtags: v))),
-      SettingSwitch(title: 'افزودن لینک به متن', description: 'Where the network has no link field and the link is not in the text yet.', value: s.appendLink, onChanged: (v) => n.update((x) => x.copyWith(appendLink: v))),
+      SettingSwitch(title: 'افزودن هشتگ‌ها به متن', description: 'برای شبکه‌هایی که فیلد جداگانه برچسب ندارند.', value: s.appendHashtags, onChanged: (v) => n.update((x) => x.copyWith(appendHashtags: v))),
+      SettingSwitch(title: 'افزودن لینک به متن', description: 'برای شبکه‌های بدون فیلد لینک، در صورتی که لینک در متن نباشد.', value: s.appendLink, onChanged: (v) => n.update((x) => x.copyWith(appendLink: v))),
       SettingSwitch(
-        title: 'Mention @everyone on Discord',
-        description: 'Discord posts start with @everyone, which notifies everyone in the channel. '
-            'You can switch it for one post in Customize.',
+        title: 'منشن همه اعضا در دیسکورد',
+        description: 'با افزودن @everyone همه اعضای کانال دیسکورد مطلع می‌شوند. این گزینه برای هر پست در شخصی‌سازی قابل تغییر است.',
         value: s.discordMentionEveryone,
         onChanged: (v) => n.update((x) => x.copyWith(discordMentionEveryone: v)),
       ),
       SettingSwitch(
-        title: 'Hand off when an API limit is reached',
-        description: 'If an account runs out of quota, NEFORUM opens the app for you instead of failing.',
+        title: 'انتشار دستی هنگام پایان سهمیه API',
+        description: 'اگر سهمیه حساب تمام شود، نشرینو برنامه مقصد را برای انتشار دستی باز می‌کند.',
         value: s.fallbackToHandoff,
         onChanged: (v) => n.update((x) => x.copyWith(fallbackToHandoff: v)),
       ),
       SettingSwitch(title: 'تأیید پیش از انتشار', value: s.confirmBeforePosting, onChanged: (v) => n.update((x) => x.copyWith(confirmBeforePosting: v))),
       SettingRow(
         title: 'محدوده نمایش پیش‌فرض',
-        description: 'For networks that support it.',
+        description: 'برای شبکه‌هایی که از این قابلیت پشتیبانی می‌کنند.',
         trailing: DropdownButton<PostVisibility>(
           value: s.defaultVisibility,
           underline: const SizedBox.shrink(),
