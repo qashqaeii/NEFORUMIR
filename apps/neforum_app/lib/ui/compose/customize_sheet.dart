@@ -1,3 +1,4 @@
+import '../../l10n/fa.dart';
 import 'dart:async';
 import 'dart:ui' show ImageFilter;
 
@@ -175,7 +176,7 @@ class _CustomizeSheetState extends ConsumerState<CustomizeSheet> {
 
   /// Which options "Keep these" saves: up to three by name, then a count.
   String _rememberSummary() {
-    final names = _rememberable.map((opt) => opt.label).toList();
+    final names = _rememberable.map((opt) => faLabel(opt.label)).toList();
     final shown = names.length <= 3 ? names.join(', ') : '${names.take(3).join(', ')} and ${names.length - 3} more';
     return 'Saves $shown as the account\'s default for new posts. Each post can still change them.';
   }
@@ -468,8 +469,8 @@ class _CustomizeSheetState extends ConsumerState<CustomizeSheet> {
         final value = _own(opt) ?? _baseline(opt);
         return SwitchListTile(
           contentPadding: EdgeInsets.zero,
-          title: Text(opt.label, style: context.text.bodyMedium),
-          subtitle: opt.help == null ? null : Text(opt.help!, style: context.text.bodySmall),
+          title: Text(faLabel(opt.label), style: context.text.bodyMedium),
+          subtitle: opt.help == null ? null : Text(faLabel(opt.help!), style: context.text.bodySmall),
           value: value is bool && value,
           onChanged: (v) => setState(() => _extra[opt.key] = v),
         );
@@ -477,15 +478,15 @@ class _CustomizeSheetState extends ConsumerState<CustomizeSheet> {
         final current = _own(opt) as String?;
         final remembered = opt.coerce(_accountDefaults[opt.key]) as String?;
         // No choice of the post's own: the account's remembered one, else the network's default.
-        final unset = remembered != null ? 'This account\'s default: ${opt.labelOf(remembered)}' : opt.defaultLabel ?? 'Not set';
+        final unset = remembered != null ? 'This account\'s default: ${opt.labelOf(remembered)}' : opt.defaultLabel ?? 'تنظیم نشده';
         return DropdownButtonFormField<String?>(
           key: ValueKey('choice-${opt.key}-$current'),
           initialValue: current,
           isExpanded: true,
-          decoration: InputDecoration(labelText: opt.label, helperText: opt.help, helperMaxLines: 3),
+          decoration: InputDecoration(labelText: faLabel(opt.label), helperText: opt.help == null ? null : faLabel(opt.help!), helperMaxLines: 3),
           items: [
             DropdownMenuItem(value: null, child: Text(unset, overflow: TextOverflow.ellipsis)),
-            for (final choice in opt.choices) DropdownMenuItem(value: choice.value, child: Text(choice.label, overflow: TextOverflow.ellipsis)),
+            for (final choice in opt.choices) DropdownMenuItem(value: choice.value, child: Text(faLabel(choice.label), overflow: TextOverflow.ellipsis)),
           ],
           onChanged: (v) => setState(() => _extra[opt.key] = v),
         );
@@ -498,10 +499,10 @@ class _CustomizeSheetState extends ConsumerState<CustomizeSheet> {
           keyboardType: number ? TextInputType.number : null,
           inputFormatters: number ? [FilteringTextInputFormatter.digitsOnly] : null,
           decoration: InputDecoration(
-            labelText: opt.label,
+            labelText: faLabel(opt.label),
             // The account's remembered value is what an empty field means.
             hintText: remembered != null ? '$remembered' : opt.hint,
-            helperText: opt.help,
+            helperText: opt.help == null ? null : faLabel(opt.help!),
             helperMaxLines: 3,
           ),
         );
@@ -516,8 +517,8 @@ class _CustomizeSheetState extends ConsumerState<CustomizeSheet> {
     final chosen = {...((_own(opt) as List?)?.cast<String>() ?? const <String>[])};
     final media = [for (final m in c.media) if (!m.generated && !m.isAudio && _media.contains(m.id)) m];
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Text(opt.label, style: context.text.bodyMedium),
-      if (opt.help != null) Text(opt.help!, style: context.text.bodySmall),
+      Text(faLabel(opt.label), style: context.text.bodyMedium),
+      if (opt.help != null) Text(faLabel(opt.help!), style: context.text.bodySmall),
       const SizedBox(height: Space.sm),
       if (media.isEmpty)
         Text('این پست تصویر یا ویدیویی برای ${p.descriptor.name} ندارد.', style: context.text.bodySmall?.copyWith(color: nf.textFaint))
@@ -527,7 +528,7 @@ class _CustomizeSheetState extends ConsumerState<CustomizeSheet> {
             Semantics(
               selected: chosen.contains(m.id),
               button: true,
-              label: '${opt.label}: ${m.fileName ?? m.noun}',
+              label: '${faLabel(opt.label)}: ${m.fileName ?? m.noun}',
               child: GestureDetector(
                 key: ValueKey('${opt.key}-${m.id}'),
                 onTap: () => setState(() {
@@ -563,9 +564,9 @@ class _CustomizeSheetState extends ConsumerState<CustomizeSheet> {
   }
 
   static String _visLabel(PostVisibility v) => switch (v) {
-        PostVisibility.public => 'Public',
-        PostVisibility.unlisted => 'Unlisted',
-        PostVisibility.followers => 'Followers only',
-        PostVisibility.private => 'Private',
+        PostVisibility.public => 'عمومی',
+        PostVisibility.unlisted => 'فهرست‌نشده',
+        PostVisibility.followers => 'فقط دنبال‌کنندگان',
+        PostVisibility.private => 'خصوصی',
       };
 }

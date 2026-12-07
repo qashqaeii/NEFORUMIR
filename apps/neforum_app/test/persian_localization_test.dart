@@ -1,9 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:neforum_app/l10n/fa.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:neforum_app/ui/activity/persian_date.dart';
 import 'package:neforum_app/ui/activity/persian_calendar.dart';
 
 void main() {
+  test('Dynamic translations preserve unknown labels and technical values', () {
+    expect(faLabel('Client ID'), 'شناسه کلاینت');
+    expect(faLabel('  BOT TOKEN  '), 'توکن ربات');
+    expect(faLabel('https://example.com'), 'https://example.com');
+    expect(faLabel('نام کاربری'), 'نام کاربری');
+  });
   test('Persian digits preserve non-numeric characters', () {
     expect(persianDigits('12:05 / API'), '۱۲:۰۵ / API');
   });
