@@ -326,8 +326,8 @@ class _TableOfContentsEntry extends StatelessWidget {
         onPressed: onTap,
         icon: Icon(section.icon, size: 17),
         label: Row(children: [
-          Expanded(child: Text(section.title, overflow: TextOverflow.ellipsis)),
-          if (collapsed) Tooltip(message: 'Collapsed', child: Icon(Icons.chevron_right_rounded, size: 16, color: nf.textFaint)),
+          Expanded(child: Text(persianSectionTitle(section.title), overflow: TextOverflow.ellipsis)),
+          if (collapsed) Tooltip(message: 'بسته', child: Icon(Icons.chevron_right_rounded, size: 16, color: nf.textFaint)),
         ]),
         style: TextButton.styleFrom(
           foregroundColor: current ? nf.accent : nf.textMuted,
@@ -377,7 +377,7 @@ class _SectionBar extends StatelessWidget {
                   padding: const EdgeInsets.only(right: Space.sm),
                   child: ChoiceChip(
                     key: chipKey(s.title),
-                    label: Text(s.title),
+                    label: Text(persianSectionTitle(s.title)),
                     selected: s.title == current,
                     onSelected: (_) => onJump(s.title),
                     materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
@@ -447,7 +447,7 @@ class _JumpSheet extends ConsumerWidget {
                 for (final s in sections)
                   ListTile(
                     leading: Icon(s.icon, size: 20),
-                    title: Text(s.title),
+                    title: Text(persianSectionTitle(s.title)),
                     subtitle: collapsed.contains(s.title) ? const Text('بسته') : null,
                     selected: s.title == current,
                     trailing: s.title == current ? Icon(Icons.check_rounded, color: nf.accent) : null,
