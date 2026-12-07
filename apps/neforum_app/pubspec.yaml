@@ -44,6 +44,7 @@ dependencies:
   font_awesome_flutter: any
   flutter_markdown_plus: any
   intl: any
+  shamsi_date: ^1.1.1
 
   # Utilities
   collection: ^1.19.0
