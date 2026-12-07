@@ -22,15 +22,15 @@ class SchedulingSettingsSection extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final s = ref.watch(settingsProvider);
     final n = ref.read(settingsProvider.notifier);
-    return SettingsSection(title: 'Scheduling', icon: Icons.event_available_outlined, subtitle: 'No NEFORUM server: platforms or this device publish on time.', children: [
+    return SettingsSection(title: 'Scheduling', icon: Icons.event_available_outlined, subtitle: 'بدون سرور مرکزی؛ انتشار توسط شبکه‌ها یا همین دستگاه انجام می‌شود.', children: [
       SettingSwitch(
-        title: 'Let platforms hold scheduled posts',
+        title: 'واگذاری زمان‌بندی به شبکه‌ها',
         description: 'Mastodon, Facebook Pages, YouTube, Tumblr, WordPress and Ghost can publish a scheduled post themselves, even when this device is off. '
             'Editing, rescheduling or deleting the post in NEFORUM takes their copy back first.',
         value: s.delegateSchedules,
         onChanged: (v) => n.update((x) => x.copyWith(delegateSchedules: v)),
       ),
-      SettingRow(title: 'Every other network', description: _deviceText()),
+      SettingRow(title: 'سایر شبکه‌ها', description: _deviceText()),
     ]);
   }
 }
