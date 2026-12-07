@@ -68,12 +68,12 @@ class S3CompatibleMediaHost implements MediaHost, DescribesVerify {
     final publicBase = configValue(config, 'publicBaseUrl');
     return S3CompatibleMediaHost(
       http: http,
-      endpoint: parseUserUrl(requireConfig(config, 'endpoint', 'Endpoint', id), 'Endpoint', id),
-      bucket: requireConfig(config, 'bucket', 'Bucket', id),
-      accessKeyId: requireConfig(config, 'accessKeyId', 'Access key ID', id),
-      secretAccessKey: requireConfig(config, 'secretAccessKey', 'Secret access key', id),
+      endpoint: parseUserUrl(requireConfig(config, 'endpoint', 'آدرس API', id), 'آدرس API', id),
+      bucket: requireConfig(config, 'bucket', 'نام مخزن', id),
+      accessKeyId: requireConfig(config, 'accessKeyId', 'شناسه کلید دسترسی', id),
+      secretAccessKey: requireConfig(config, 'secretAccessKey', 'رمز کلید دسترسی', id),
       region: configValue(config, 'region'),
-      publicBaseUrl: publicBase == null ? null : _stripTrailingSlash(parseUserUrl(publicBase, 'Public base URL', id)),
+      publicBaseUrl: publicBase == null ? null : _stripTrailingSlash(parseUserUrl(publicBase, 'آدرس پایه عمومی', id)),
       pathPrefix: configValue(config, 'pathPrefix') ?? '',
       addressing: S3AddressingStyle.values.asNameMap()[configValue(config, 'addressing')?.toLowerCase()] ??
           S3AddressingStyle.auto,
@@ -310,54 +310,50 @@ const String s3HostId = 's3';
 
 /// Settings-screen description of [S3CompatibleMediaHost].
 const String s3Description =
-    'Your own bucket on Amazon S3, Cloudflare R2, Backblaze B2 or MinIO. Files are uploaded with your keys and '
-    'deleted after posting. Most reliable option; Backblaze B2 and R2 have free tiers.';
+    'مخزن اختصاصی شما در Amazon S3، Cloudflare R2، Backblaze B2 یا MinIO. فایل‌ها با کلیدهای شما بارگذاری و پس از انتشار حذف می‌شوند. گزینه قابل‌اعتمادتر؛ B2 و R2 سطح رایگان دارند.';
 
 /// Form fields of [S3CompatibleMediaHost].
 const List<MediaHostField> s3Fields = [
   MediaHostField(
     key: 'endpoint',
-    label: 'Endpoint',
+    label: 'آدرس API',
     placeholder: 'https://s3.us-west-004.backblazeb2.com',
-    help: 'The S3 API address. AWS: https://s3.<region>.amazonaws.com; R2: https://<account id>.r2.cloudflarestorage.com; '
-        'B2: https://s3.<region>.backblazeb2.com; MinIO: your server address.',
+    help: 'آدرس API سرویس S3؛ برای AWS از https://s3.<region>.amazonaws.com، برای R2 از https://<account id>.r2.cloudflarestorage.com، برای B2 از https://s3.<region>.backblazeb2.com و برای MinIO از آدرس سرور خود استفاده کنید.',
   ),
   MediaHostField(
     key: 'region',
-    label: 'Region',
+    label: 'منطقه سرور',
     required: false,
     placeholder: 'us-east-1',
-    help: 'Leave empty to guess from the endpoint (R2 uses "auto", MinIO "us-east-1").',
+    help: 'برای تشخیص خودکار از آدرس API خالی بگذارید (R2: auto، MinIO: us-east-1).',
   ),
-  MediaHostField(key: 'bucket', label: 'Bucket', placeholder: 'my-post-media'),
-  MediaHostField(key: 'accessKeyId', label: 'Access key ID', help: 'B2 calls this the "keyID".'),
+  MediaHostField(key: 'bucket', label: 'نام مخزن', placeholder: 'my-post-media'),
+  MediaHostField(key: 'accessKeyId', label: 'شناسه کلید دسترسی', help: 'در B2 با نام keyID نمایش داده می‌شود.'),
   MediaHostField(
     key: 'secretAccessKey',
-    label: 'Secret access key',
+    label: 'رمز کلید دسترسی',
     secret: true,
-    help: 'B2 calls this the "applicationKey". Only needs permission to write and delete in this bucket.',
+    help: 'در B2 با نام applicationKey نمایش داده می‌شود؛ فقط مجوز نوشتن و حذف در مخزن لازم است.',
   ),
   MediaHostField(
     key: 'publicBaseUrl',
-    label: 'Public base URL',
+    label: 'آدرس پایه عمومی',
     required: false,
     placeholder: 'https://media.example.com',
-    help: 'Where the bucket is publicly readable, e.g. https://<bucket>.s3.<region>.amazonaws.com, an R2 custom domain, '
-        'or https://<bucket>.s3.<region>.backblazeb2.com. Leave empty for a private bucket: NEFORUM then uses '
-        'time-limited signed links.',
+    help: 'آدرس عمومی مخزن؛ مانند https://<bucket>.s3.<region>.amazonaws.com یا دامنه اختصاصی R2 یا آدرس B2. برای مخزن خصوصی خالی بگذارید تا نشرینو لینک امضاشده موقت بسازد.',
   ),
   MediaHostField(
     key: 'pathPrefix',
-    label: 'Folder in the bucket',
+    label: 'پوشه در مخزن',
     required: false,
     placeholder: 'neforum/',
-    help: 'Optional. Tip: add a lifecycle rule that deletes this folder\'s files after 1 day as a safety net.',
+    help: 'اختیاری؛ برای اطمینان یک قانون حذف خودکار فایل‌های این پوشه پس از یک روز تنظیم کنید.',
   ),
   MediaHostField(
     key: 'addressing',
-    label: 'Addressing style',
+    label: 'روش آدرس‌دهی',
     required: false,
     placeholder: 'auto',
-    help: '"auto" (default), "path" (endpoint/bucket/key) or "virtual" (bucket.endpoint/key).',
+    help: 'auto (پیش‌فرض)، path (endpoint/bucket/key) یا virtual (bucket.endpoint/key).',
   ),
 ];

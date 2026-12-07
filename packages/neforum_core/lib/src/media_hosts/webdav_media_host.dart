@@ -62,9 +62,9 @@ class WebDavMediaHost implements MediaHost, DescribesVerify {
     const id = webDavHostId;
     return WebDavMediaHost(
       http: http,
-      folderUrl: parseUserUrl(requireConfig(config, 'webdavUrl', 'WebDAV folder URL', id), 'WebDAV folder URL', id),
-      username: requireConfig(config, 'username', 'Username', id),
-      password: requireConfig(config, 'password', 'App password', id),
+      folderUrl: parseUserUrl(requireConfig(config, 'webdavUrl', 'آدرس پوشه WebDAV', id), 'آدرس پوشه WebDAV', id),
+      username: requireConfig(config, 'username', 'نام کاربری', id),
+      password: requireConfig(config, 'password', 'رمز اختصاصی برنامه', id),
       publicUrlTemplate: configValue(config, 'publicUrlTemplate'),
       linkStyle: NextcloudLinkStyle.values.asNameMap()[configValue(config, 'linkStyle')?.toLowerCase()] ??
           NextcloudLinkStyle.download,
@@ -323,38 +323,35 @@ const String webDavHostId = 'webdav';
 
 /// Settings-screen description of [WebDavMediaHost].
 const String webDavDescription =
-    'A folder on your own Nextcloud, ownCloud or other WebDAV server. On Nextcloud NEFORUM creates a public link '
-    'for each file and removes it after posting.';
+    'پوشه‌ای در سرور اختصاصی Nextcloud، ownCloud یا WebDAV. در Nextcloud نشرینو برای هر فایل لینک عمومی می‌سازد و پس از انتشار آن را حذف می‌کند.';
 
 /// Form fields of [WebDavMediaHost].
 const List<MediaHostField> webDavFields = [
   MediaHostField(
     key: 'webdavUrl',
-    label: 'WebDAV folder URL',
+    label: 'آدرس پوشه WebDAV',
     placeholder: 'https://cloud.example.com/remote.php/dav/files/alice/NEFORUM',
-    help: 'Nextcloud: Files > Settings (bottom left) shows the WebDAV address; add a folder name such as /NEFORUM.',
+    help: 'در Nextcloud، بخش Files > Settings آدرس WebDAV را نشان می‌دهد؛ نام پوشه‌ای مانند /NEFORUM را اضافه کنید.',
   ),
-  MediaHostField(key: 'username', label: 'Username', help: 'Your login name (Nextcloud: the user ID).'),
+  MediaHostField(key: 'username', label: 'نام کاربری', help: 'نام ورود شما (شناسه کاربر در Nextcloud).'),
   MediaHostField(
     key: 'password',
-    label: 'App password',
+    label: 'رمز اختصاصی برنامه',
     secret: true,
-    help: 'Nextcloud: Settings > Security > Devices & sessions > "Create new app password". Do not use your main password.',
+    help: 'در Nextcloud از Settings > Security > Devices & sessions گزینه Create new app password را بزنید؛ رمز اصلی را وارد نکنید.',
   ),
   MediaHostField(
     key: 'publicUrlTemplate',
-    label: 'Public URL template',
+    label: 'الگوی آدرس عمومی',
     required: false,
     placeholder: 'https://files.example.com/neforum/{name}',
-    help: 'Only for plain WebDAV servers: the public web address of the folder, with {name} where the file name goes. '
-        'Leave empty on Nextcloud/ownCloud.',
+    help: 'فقط برای سرور WebDAV عادی؛ آدرس عمومی پوشه با {name} به‌جای نام فایل. در Nextcloud و ownCloud خالی بگذارید.',
   ),
   MediaHostField(
     key: 'linkStyle',
-    label: 'Nextcloud link style',
+    label: 'نوع لینک Nextcloud',
     required: false,
     placeholder: 'download',
-    help: '"download" (default: <share link>/download) or "dav" (<server>/public.php/dav/files/<token>, '
-        'avoids a redirect on Nextcloud 31 and newer).',
+    help: 'download (پیش‌فرض: <share link>/download) یا dav (<server>/public.php/dav/files/<token>؛ بدون تغییر مسیر در Nextcloud 31 به بعد).',
   ),
 ];

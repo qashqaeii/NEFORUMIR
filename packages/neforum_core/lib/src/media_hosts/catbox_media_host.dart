@@ -268,22 +268,20 @@ const String catboxHostId = 'catbox';
 
 /// Settings-screen description of litterbox.
 const String litterboxDescription =
-    'Free, no account. Files are public for 1 hour to 3 days and then deleted automatically, which is all '
-    'Instagram and Threads need. Up to 1 GB per file. Run by a volunteer: no guarantees.';
+    'رایگان و بدون حساب؛ فایل‌ها از یک ساعت تا سه روز عمومی هستند و سپس خودکار حذف می‌شوند. مناسب اینستاگرام و تردز؛ حداکثر یک گیگابایت برای هر فایل. سرویس داوطلبانه است و تضمین ندارد.';
 
 /// Settings-screen description of catbox.
 const String catboxDescription =
-    'Free and permanent, up to 200 MB per file. Anonymous files stay online (until 2 years without views); add your '
-    'catbox account hash so NEFORUM can delete files after posting. No commercial use.';
+    'رایگان و دائمی، حداکثر ۲۰۰ مگابایت برای هر فایل. فایل ناشناس تا دو سال بدون بازدید باقی می‌ماند. با وارد کردن هش حساب، نشرینو می‌تواند فایل را پس از انتشار حذف کند. استفاده تجاری مجاز نیست.';
 
 /// Form fields of the litterbox host.
 const List<MediaHostField> litterboxFields = [
   MediaHostField(
     key: 'time',
-    label: 'Keep files for',
+    label: 'مدت نگهداری فایل',
     required: false,
     placeholder: '1h',
-    help: '1h, 12h, 24h or 72h. NEFORUM picks a longer time automatically when a platform needs it (videos).',
+    help: 'مقادیر 1h، 12h، 24h یا 72h؛ در صورت نیاز شبکه، نشرینو زمان بیشتری انتخاب می‌کند.',
   ),
 ];
 
@@ -291,10 +289,9 @@ const List<MediaHostField> litterboxFields = [
 const List<MediaHostField> catboxFields = [
   MediaHostField(
     key: 'userhash',
-    label: 'Account hash (userhash)',
+    label: 'هش حساب (userhash)',
     secret: true,
     required: false,
-    help: 'Optional. Log in at catbox.moe and copy the userhash shown on your account page. Without it uploads are '
-        'anonymous and cannot be deleted.',
+    help: 'اختیاری؛ در catbox.moe وارد شوید و userhash را از صفحه حساب کپی کنید. بدون آن بارگذاری ناشناس است و فایل قابل حذف نیست.',
   ),
 ];

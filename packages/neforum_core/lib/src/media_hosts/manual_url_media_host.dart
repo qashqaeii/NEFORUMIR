@@ -89,16 +89,14 @@ const String manualHostId = 'manual';
 
 /// Settings-screen description of [ManualUrlMediaHost].
 const String manualDescription =
-    'You put each photo or video online yourself, under its own file name, and tell NEFORUM the link pattern. '
-    'The link must open the file directly (no web page, no login, no redirect).';
+    'خودتان هر تصویر یا ویدیو را با نام فایل اصلی آنلاین کنید و الگوی لینک را به نشرینو بدهید. لینک باید مستقیماً فایل را باز کند، بدون صفحه واسط، ورود یا تغییر مسیر.';
 
 /// Form fields of [ManualUrlMediaHost].
 const List<MediaHostField> manualFields = [
   MediaHostField(
     key: 'urlTemplate',
-    label: 'Link pattern',
+    label: 'الگوی لینک',
     placeholder: 'https://example.com/media/{name}',
-    help: 'Where your files are online, with {name} where the file name goes (the name the file has on this '
-        'device, e.g. IMG_1234.jpg).',
+    help: 'آدرس فایل‌های آنلاین با {name} به‌جای نام فایل روی دستگاه، مانند IMG_1234.jpg.',
   ),
 ];

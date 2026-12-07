@@ -12,9 +12,7 @@ import '../../widgets/layout.dart' show showToast;
 /// Exactly who is contacted and what they learn, in the one-time question and
 /// in Settings > Data and privacy.
 const String kFontDownloadDisclosure =
-    'NEFORUM can find free fonts in a public list and download them to this device. To do that it contacts api.fontsource.org and cdn.jsdelivr.net. '
-    'They see your IP address and the font names you look up, never your posts, accounts or keys. No key or account is needed. '
-    'A font stays on this device with its licence, and works with no network from then on.';
+    'نشرینو می‌تواند فونت‌های رایگان را از فهرست عمومی پیدا و روی دستگاه دانلود کند. برای این کار به api.fontsource.org و cdn.jsdelivr.net متصل می‌شود. این سرویس‌ها نشانی IP و نام فونت‌های جست‌وجوشده را می‌بینند، نه پست‌ها، حساب‌ها یا کلیدهای شما. به کلید یا حساب نیاز نیست. فونت همراه مجوز روی دستگاه ذخیره می‌شود و پس از آن بدون اینترنت کار می‌کند.';
 
 /// Asks once whether this device may contact the font services. True when it
 /// may. "Not now" decides nothing: the question comes back next time, and

@@ -118,7 +118,7 @@ class MediaHostRegistry {
 /// Litterbox: anonymous, temporary.
 const MediaHostDescriptor litterboxDescriptor = MediaHostDescriptor(
   id: litterboxHostId,
-  name: 'Litterbox (temporary, free)',
+  name: 'Litterbox (موقت، رایگان)',
   description: litterboxDescription,
   fields: litterboxFields,
   temporary: true,
@@ -132,7 +132,7 @@ const MediaHostDescriptor litterboxDescriptor = MediaHostDescriptor(
 /// User-owned S3-compatible bucket.
 const MediaHostDescriptor s3Descriptor = MediaHostDescriptor(
   id: s3HostId,
-  name: 'S3-compatible bucket (AWS, R2, B2, MinIO)',
+  name: 'مخزن سازگار با S3 (AWS، R2، B2، MinIO)',
   description: s3Description,
   fields: s3Fields,
   maxBytes: 5 * 1000 * 1000 * 1000,
@@ -151,7 +151,7 @@ const MediaHostDescriptor webDavDescriptor = MediaHostDescriptor(
 /// Catbox: permanent, optional account.
 const MediaHostDescriptor catboxDescriptor = MediaHostDescriptor(
   id: catboxHostId,
-  name: 'Catbox (permanent, free)',
+  name: 'Catbox (دائمی، رایگان)',
   description: catboxDescription,
   fields: catboxFields,
   needsAccount: false,
@@ -163,7 +163,7 @@ const MediaHostDescriptor catboxDescriptor = MediaHostDescriptor(
 /// Links pasted by the user.
 const MediaHostDescriptor manualDescriptor = MediaHostDescriptor(
   id: manualHostId,
-  name: 'My own links',
+  name: 'لینک‌های شخصی من',
   description: manualDescription,
   fields: manualFields,
   needsAccount: false,

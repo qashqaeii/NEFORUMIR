@@ -47,13 +47,9 @@ class InstagramRules {
     serverSideScheduling: false,
     supportsLinkField: false,
     accountRequirements:
-        'Hand-off works with any Instagram account, including personal ones: NEFORUM copies the caption and '
-        'hands the photo or video to the Instagram app. Automatic posting needs a professional (Business or '
-        'Creator) account and your own free Meta developer app; personal accounts cannot use the API.',
+        'انتشار دستی با همه حساب‌های اینستاگرام، حتی شخصی، کار می‌کند. نشرینو کپشن را کپی و تصویر یا ویدیو را به اینستاگرام منتقل می‌کند. انتشار خودکار به حساب حرفه‌ای (Business یا Creator) و برنامه رایگان توسعه‌دهنده متا نیاز دارد؛ حساب شخصی نمی‌تواند از API استفاده کند.',
     apiCostSummary:
-        'The Instagram API is free. Meta\'s docs give each account 100 API posts per rolling 24 hours in one place '
-        'and 50 in two others; NEFORUM counts up to 100 and treats Instagram\'s own limit error as a quota problem. '
-        'Photos must be put on a public media host you configure because Instagram downloads them from a link.',
+        'API اینستاگرام رایگان است. مستندات متا در یک بخش سقف ۱۰۰ پست در ۲۴ ساعت شناور و در دو بخش دیگر ۵۰ پست را اعلام کرده‌اند. نشرینو تا ۱۰۰ پست شمارش می‌کند و خطای محدودیت اینستاگرام را به‌عنوان سهمیه در نظر می‌گیرد. تصاویر باید در میزبان رسانه عمومی انتخابی شما قرار گیرند، زیرا اینستاگرام آن‌ها را از لینک دانلود می‌کند.',
     text: TextRules(
       maxLength: captionMax,
       counting: CountingRule.utf16,
@@ -92,8 +88,7 @@ class InstagramRules {
         id: 'instagram.posts_per_day',
         limit: 100,
         window: Duration(hours: 24),
-        note: 'API-published posts per account in a rolling 24 hours (a carousel counts as one). The content '
-            'publishing guide says 100; its carousel section and the content_publishing_limit reference say 50.',
+        note: 'پست‌های API هر حساب در ۲۴ ساعت شناور؛ آلبوم یک پست محسوب می‌شود. راهنمای انتشار سقف ۱۰۰ و بخش آلبوم و مرجع content_publishing_limit سقف ۵۰ را اعلام کرده‌اند.',
         appliesToTier: PlatformTier.byokApi,
       ),
     ],

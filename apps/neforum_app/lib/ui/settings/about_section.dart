@@ -51,8 +51,7 @@ class AboutSettingsSection extends StatelessWidget {
           Text('قدردانی و مشارکت‌کنندگان', style: context.text.titleSmall),
           const SizedBox(height: Space.xs),
           Text(
-            'Fonts: Inter, Bricolage Grotesque, JetBrains Mono and TikTok Sans (SIL Open Font License). Platform logos: Font Awesome Brands (CC BY 4.0); trademarks belong to their owners. Icons: Material Symbols (Apache 2.0). '
-            'Symbols, text styles and search words: the Unicode Character Database and Unicode CLDR (Unicode License v3). Kaomoji: written for NEFORUM.',
+            'فونت‌ها: وزیرمتن، Inter، Bricolage Grotesque، JetBrains Mono و TikTok Sans (مجوز SIL Open Font License). نشان شبکه‌ها: Font Awesome Brands (CC BY 4.0)؛ علائم تجاری متعلق به صاحبان آن‌ها هستند. آیکن‌ها: Material Symbols (Apache 2.0). نمادها، سبک‌های متن و واژه‌های جست‌وجو: پایگاه داده Unicode و Unicode CLDR (مجوز Unicode نسخه ۳). شکلک‌های متنی ژاپنی برای پروژه اصلی NEFORUM نوشته شده‌اند.',
             style: context.text.bodySmall,
           ),
         ]),
