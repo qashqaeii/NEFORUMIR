@@ -22,11 +22,11 @@ const String kSignInsPath = '/accounts/sign-ins';
 
 /// The five top-level sections, in navigation order.
 enum AppSection {
-  compose('/compose', 'Compose', Icons.edit_square, Icons.edit_square),
-  queue('/queue', 'Queue', Icons.event_note_outlined, Icons.event_note_rounded),
-  activity('/activity', 'Activity', Icons.insights_outlined, Icons.insights_rounded),
-  accounts('/accounts', 'Accounts', Icons.hub_outlined, Icons.hub_rounded),
-  settings('/settings', 'Settings', Icons.tune_outlined, Icons.tune_rounded);
+  compose('/compose', 'ایجاد محتوا', Icons.edit_square, Icons.edit_square),
+  queue('/queue', 'صف انتشار', Icons.event_note_outlined, Icons.event_note_rounded),
+  activity('/activity', 'فعالیت‌ها', Icons.insights_outlined, Icons.insights_rounded),
+  accounts('/accounts', 'حساب‌ها', Icons.hub_outlined, Icons.hub_rounded),
+  settings('/settings', 'تنظیمات', Icons.tune_outlined, Icons.tune_rounded);
 
   const AppSection(this.path, this.label, this.icon, this.selectedIcon);
   final String path;
