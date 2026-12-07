@@ -57,21 +57,21 @@ class _DataSettingsSectionState extends ConsumerState<DataSettingsSection> {
     if (!mounted) return;
     if (Env.isWeb) {
       await Clipboard.setData(ClipboardData(text: json));
-      if (mounted) showToast(context, 'Export copied to the clipboard', icon: Icons.check_rounded);
+      if (mounted) showToast(context, 'خروجی در کلیپ‌بورد کپی شد', icon: Icons.check_rounded);
     } else if (Env.isMobile) {
       await SharePlus.instance.share(ShareParams(files: [XFile.fromData(bytes, mimeType: 'application/json', name: 'neforum-export.json')], fileNameOverrides: const ['neforum-export.json']));
     } else {
       final where = await FilePicker.saveFile(dialogTitle: 'Export NEFORUM data', fileName: 'neforum-export.json', bytes: bytes);
-      if (where != null && mounted) showToast(context, 'Exported', icon: Icons.check_rounded);
+      if (where != null && mounted) showToast(context, 'خروجی ذخیره شد', icon: Icons.check_rounded);
     }
   }
 
   Future<void> _deleteAll() async {
     final ok = await confirmDialog(
       context,
-      title: 'Delete everything?',
-      message: 'This removes every account, key, post, draft, scheduled post and downloaded font from this device. Posts already published stay online. This cannot be undone.',
-      confirmLabel: 'Delete everything',
+      title: 'همه اطلاعات حذف شوند؟',
+      message: 'همه حساب‌ها، کلیدها، پست‌ها، پیش‌نویس‌ها، زمان‌بندی‌ها و فونت‌های دانلودشده از دستگاه حذف می‌شوند. پست‌های منتشرشده آنلاین باقی می‌مانند. این عمل برگشت‌پذیر نیست.',
+      confirmLabel: 'حذف همه اطلاعات',
       destructive: true,
     );
     if (!ok) return;
@@ -119,7 +119,7 @@ class _DataSettingsSectionState extends ConsumerState<DataSettingsSection> {
     if (mounted) {
       showToast(
         context,
-        stillHeld > 0 ? 'Everything was deleted. $stillHeld scheduled ${stillHeld == 1 ? 'copy' : 'copies'} could not be removed from the platforms; delete ${stillHeld == 1 ? 'it' : 'them'} there.' : 'Everything was deleted',
+        stillHeld > 0 ? 'Everything was deleted. $stillHeld scheduled ${stillHeld == 1 ? 'copy' : 'copies'} could not be removed from the platforms; delete ${stillHeld == 1 ? 'it' : 'them'} there.' : 'همه اطلاعات حذف شدند',
         icon: Icons.delete_outline_rounded,
       );
       setState(() => _mediaBytes = 0);
@@ -132,41 +132,41 @@ class _DataSettingsSectionState extends ConsumerState<DataSettingsSection> {
     final dir = ref.read(servicesProvider).storage.dataDir;
     return SettingsSection(title: 'Data & privacy', icon: Icons.shield_outlined, children: [
       SettingRow(
-        title: 'Everything stays on this device',
+        title: 'اطلاعات روی همین دستگاه باقی می‌ماند',
         description: 'NEFORUM has no server, no account and no analytics. Your keys and tokens live in the system keychain. Posts go straight from this device to each network. '
             'With Sync on, one encrypted file also sits in the storage you chose.',
       ),
       SettingRow(
-        title: 'Data folder',
+        title: 'پوشه اطلاعات',
         below: NfWell(
           padding: const EdgeInsets.fromLTRB(Space.md, Space.xs, Space.xs, Space.xs),
           child: Row(children: [
-            Expanded(child: SelectableText(dir ?? 'In memory (web preview)', style: monoStyle(context, size: 12, color: nf.text))),
+            Expanded(child: SelectableText(dir ?? 'در حافظه (پیش‌نمایش وب)', style: monoStyle(context, size: 12, color: nf.text))),
             if (dir != null)
               IconButton(
-                tooltip: 'Copy',
+                tooltip: 'کپی',
                 icon: const Icon(Icons.copy_rounded, size: 18),
                 onPressed: () => Clipboard.setData(ClipboardData(text: dir)),
               ),
           ]),
         ),
       ),
-      SettingRow(title: 'Media library', description: _mediaBytes == null ? 'Measuring…' : '${formatBytes(_mediaBytes!)} of attached photos and videos'),
+      SettingRow(title: 'کتابخانه رسانه', description: _mediaBytes == null ? 'در حال محاسبه…' : '${formatBytes(_mediaBytes!)} of attached photos and videos'),
       if (ref.read(fontDownloadsProvider.notifier).available) const _FontDownloadsRow(),
       const MoveDeviceRows(),
       SettingRow(
-        title: 'Export posts',
+        title: 'خروجی پست‌ها',
         description: 'A readable JSON file with your posts and account list, without keys (for your records; it cannot be imported).',
-        trailing: OutlinedButton.icon(onPressed: _export, icon: const Icon(Icons.download_rounded, size: 18), label: const Text('Export')),
+        trailing: OutlinedButton.icon(onPressed: _export, icon: const Icon(Icons.download_rounded, size: 18), label: const Text('دریافت خروجی')),
         stackOnCompact: true,
       ),
       SettingRow(
-        title: 'Delete everything',
-        description: 'Removes all accounts, keys, posts and downloaded fonts from this device.',
+        title: 'حذف همه اطلاعات',
+        description: 'تمام حساب‌ها، کلیدها، پست‌ها و فونت‌های دانلودشده را از دستگاه حذف می‌کند.',
         trailing: OutlinedButton(
           onPressed: _deleteAll,
           style: OutlinedButton.styleFrom(foregroundColor: nf.danger, side: BorderSide(color: nf.danger.withValues(alpha: 0.5))),
-          child: const Text('Delete…'),
+          child: const Text('حذف…'),
         ),
         stackOnCompact: true,
       ),
@@ -186,7 +186,7 @@ class _FontDownloadsRow extends ConsumerWidget {
     final held = fonts.isEmpty ? 'No fonts downloaded.' : '${fonts.length == 1 ? '1 font' : '${fonts.length} fonts'} downloaded, ${formatBytes(bytes)}.';
     return SettingSwitch(
       key: const Key('font-downloads-setting'),
-      title: 'Find and download fonts',
+      title: 'جست‌وجو و دانلود فونت',
       description: '$kFontDownloadDisclosure\n$held Fonts already downloaded keep working with this off.',
       value: mode == FontDownloadMode.on,
       onChanged: (v) => ref.read(fontDownloadsProvider.notifier).setMode(v ? FontDownloadMode.on : FontDownloadMode.off),
