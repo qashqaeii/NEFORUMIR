@@ -35,5 +35,11 @@ void main() {
     final f = File('${repoDocs.path}/$name');
     if (f.existsSync()) copy(f, name);
   }
+  final translated = Directory('${repoDocs.path}/fa');
+  if (translated.existsSync()) {
+    for (final f in translated.listSync().whereType<File>().where((f) => f.path.endsWith('.md'))) {
+      copy(f, 'fa-${f.uri.pathSegments.last}');
+    }
+  }
   stdout.writeln('Copied $n guide(s) into assets/docs');
 }

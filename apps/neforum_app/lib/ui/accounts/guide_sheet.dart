@@ -35,6 +35,15 @@ class GuideSheet extends ConsumerWidget {
   /// Anchor of the heading to show first, or null for the top.
   final String? section;
 
+  Future<String> _loadGuide(String file) async {
+    try {
+      return await rootBundle.loadString('assets/docs/fa-$file');
+    } on FlutterError {
+      final original = await rootBundle.loadString('assets/docs/$file');
+      return 'این راهنما هنوز به‌طور کامل فارسی نشده است؛ متن اصلی در ادامه آمده است.\n\n$original';
+    }
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final nf = context.nf;
@@ -54,14 +63,14 @@ class GuideSheet extends ConsumerWidget {
       Divider(height: 1, color: nf.border),
       Expanded(
         child: FutureBuilder<String>(
-          future: rootBundle.loadString('assets/docs/$file'),
+          future: _loadGuide(file),
           builder: (context, snap) {
             if (snap.connectionState != ConnectionState.done) return const Center(child: CircularProgressIndicator());
             if (snap.hasError || (snap.data ?? '').isEmpty) {
               return Padding(
                 padding: const EdgeInsets.all(Space.xxl),
                 child: Text(
-                  platformGuide ? 'The setup guide for $name is in docs/platforms/$file in the NEFORUM repository.' : 'This guide is $file in the docs folder of the NEFORUM repository.',
+                  platformGuide ? 'راهنمای راه‌اندازی $name در پوشه docs/platforms/$file ریپازیتوری قرار دارد.' : 'این راهنما در فایل $file پوشه docs ریپازیتوری قرار دارد.',
                   style: context.text.bodyMedium,
                 ),
               );
