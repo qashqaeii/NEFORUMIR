@@ -16,6 +16,7 @@ import '../../widgets/account_avatar.dart';
 import '../../widgets/buttons.dart';
 import '../../widgets/surfaces.dart';
 import '../activity/time_format.dart';
+import '../activity/persian_date.dart';
 import '../shell/notification_prompt.dart';
 import 'schedule_notes.dart';
 
@@ -333,7 +334,7 @@ class _ScheduleSheetState extends ConsumerState<ScheduleSheet> {
   }
 
   /// "Thu, Dec 3, 2026, 4:17 PM".
-  String _moment(DateTime t, TimeFormatting format) => '${DateFormat('EEE, MMM d, y').format(t)}, ${format.clock(t)}';
+  String _moment(DateTime t, TimeFormatting format) => '${persianDate(t)}, ${format.clock(t)}';
 
   String _rangeWords(RandomScheduleRange r, TimeFormatting format) {
     final first = r.firstMoment, last = r.lastMoment;
@@ -650,7 +651,7 @@ class _ScheduleSheetState extends ConsumerState<ScheduleSheet> {
               const SizedBox(height: Space.xs),
               if (moved) ...[
                 Text(
-                  '${_time.format(context)} does not exist on ${DateFormat.MMMd().format(picked)}: the clocks skip it. This post goes at ${format.clock(picked)}.',
+                  '${_time.format(context)} does not exist on ${persianDate(picked, year: false)}: the clocks skip it. This post goes at ${format.clock(picked)}.',
                   style: context.text.bodySmall?.copyWith(color: nf.warning),
                 ),
                 const SizedBox(height: Space.xs),
@@ -681,7 +682,7 @@ class _ScheduleSheetState extends ConsumerState<ScheduleSheet> {
                   ? 'Try another first'
                   : tooClose
                       ? (each ? 'Pick future times' : 'Pick a future time')
-                      : (context.isCompact || each ? 'زمان‌بندی' : 'زمان‌بندی برای ${DateFormat.MMMEd().add_jm().format(_when)}'),
+                      : (context.isCompact || each ? 'زمان‌بندی' : 'زمان‌بندی برای ${'${persianDate(_when, year: false)}، ${format.clock(_when)}'}'),
               overflow: TextOverflow.ellipsis,
             ),
           ),
@@ -696,8 +697,8 @@ class _ScheduleSheetState extends ConsumerState<ScheduleSheet> {
     return switch (pick.$1) {
       'In 1 hour' => clock,
       'This evening' => 'Today, $clock',
-      'Tomorrow morning' => '${DateFormat.E().format(at)}, $clock',
-      _ => '${DateFormat.MMMd().format(at)}, $clock',
+      'Tomorrow morning' => '${persianWeekday(at)}, $clock',
+      _ => '${persianDate(at, weekday: false, year: false)}, $clock',
     };
   }
 }
