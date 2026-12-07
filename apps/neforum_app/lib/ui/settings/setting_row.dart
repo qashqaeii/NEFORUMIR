@@ -4,6 +4,25 @@ import 'package:flutter/material.dart';
 import '../../theme/tokens.dart';
 import '../../widgets/surfaces.dart';
 
+/// Display names only; persisted section keys stay unchanged.
+String persianSectionTitle(String key) => const <String, String>{
+  'Appearance': 'ظاهر',
+  'Posting': 'انتشار',
+  'Scheduling': 'زمان‌بندی',
+  'Text cards': 'کارت‌های متنی',
+  'Artwork': 'آثار هنری',
+  'Activity and history': 'فعالیت و تاریخچه',
+  'Media hosting': 'میزبانی رسانه',
+  'Desktop': 'دسکتاپ',
+  'Browser extension': 'افزونه مرورگر',
+  'Notifications': 'اعلان‌ها',
+  'Sync': 'همگام‌سازی',
+  'Workspace': 'فضای کاری',
+  'Data & privacy': 'داده‌ها و حریم خصوصی',
+  'Updates': 'به‌روزرسانی‌ها',
+  'About': 'درباره برنامه',
+}[key] ?? key;
+
 /// Which settings sections are folded away, provided by the Settings screen.
 /// Sections are known by their title. Without a scope above them (a section
 /// shown on its own) sections are always open and cannot fold.
@@ -48,7 +67,7 @@ class SettingsSection extends StatelessWidget {
     Widget header = AnimatedPadding(
       duration: context.motion(Motion.medium),
       curve: Motion.standard,
-      padding: EdgeInsets.only(left: Space.xs, bottom: collapsed ? Space.xs : Space.md, top: scope == null ? 0 : Space.xs),
+      padding: EdgeInsetsDirectional.only(start: Space.xs, bottom: collapsed ? Space.xs : Space.md, top: scope == null ? 0 : Space.xs),
       child: Row(children: [
         Container(
           width: 30,
@@ -59,13 +78,13 @@ class SettingsSection extends StatelessWidget {
         const SizedBox(width: Space.md),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(title, style: context.text.titleLarge),
+            Text(persianSectionTitle(title), style: context.text.titleLarge),
             if (subtitle != null) Text(subtitle!, style: context.text.bodySmall),
           ]),
         ),
         if (scope != null)
           Padding(
-            padding: const EdgeInsets.only(left: Space.sm),
+            padding: const EdgeInsetsDirectional.only(start: Space.sm),
             child: AnimatedRotation(
               turns: collapsed ? -0.25 : 0,
               duration: context.motion(Motion.fast),
@@ -78,10 +97,10 @@ class SettingsSection extends StatelessWidget {
       header = Semantics(
         button: true,
         expanded: !collapsed,
-        label: collapsed ? 'Expand $title' : 'Collapse $title',
+        label: collapsed ? 'باز کردن ${persianSectionTitle(title)}' : 'بستن ${persianSectionTitle(title)}',
         excludeSemantics: true,
         child: Tooltip(
-          message: collapsed ? 'Expand' : 'Collapse',
+          message: collapsed ? 'باز کردن' : 'بستن',
           waitDuration: const Duration(seconds: 1),
           child: InkWell(
             borderRadius: Radii.rMd,
@@ -140,7 +159,7 @@ class SettingRow extends StatelessWidget {
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         if (stack) ...[
           text,
-          if (trailing != null) ...[const SizedBox(height: Space.md), Align(alignment: Alignment.centerLeft, child: trailing!)],
+          if (trailing != null) ...[const SizedBox(height: Space.md), Align(alignment: AlignmentDirectional.centerStart, child: trailing!)],
         ] else
           Row(children: [
             Expanded(child: text),
