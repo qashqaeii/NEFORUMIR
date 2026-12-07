@@ -1,3 +1,4 @@
+import '../../l10n/fa.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:neforum_core/neforum_core.dart' hide Visibility;
@@ -41,23 +42,20 @@ class _MediaHostSectionState extends ConsumerState<MediaHostSection> {
       children: [
         SettingRow(
           title: 'دلیل نیاز به میزبان',
-          description: 'Instagram and Threads cannot receive uploads: they fetch photos and videos from a public web address. '
-              'NEFORUM can put your media on a host you choose for a few minutes, then remove it where the host allows.',
+          description: 'اینستاگرام و تردز در این روش API رسانه را از یک آدرس عمومی دریافت می‌کنند. نشرینو می‌تواند فایل را موقتاً در میزبان انتخابی قرار دهد و در صورت پشتیبانی میزبان، پس از انتشار حذف کند.',
           trailing: active == null
               ? const StatusPill('تنظیم نشده', dense: false)
-              : StatusPill('${_short(active)} · ready', tone: Tone.success, icon: Icons.check_rounded, dense: false),
+              : StatusPill('${_short(active)} · آماده', tone: Tone.success, icon: Icons.check_rounded, dense: false),
           stackOnCompact: true,
         ),
         const _HostEditor(slot: MediaHostSlot.main),
         if (active != null) ...[
           SettingRow(
             title: 'میزبان جایگزین',
-            description: 'If ${_short(active)} can\'t store a file (for example because its server is down), NEFORUM tries this '
-                'host instead, so the post still goes out. Choose one from a different provider: Litterbox and Catbox are run '
-                'by the same people.',
+            description: 'اگر میزبان ${_short(active)} نتواند فایل را ذخیره کند، نشرینو میزبان جایگزین را امتحان می‌کند. بهتر است ارائه‌دهنده متفاوتی انتخاب کنید؛ Litterbox و Catbox متعلق به یک ارائه‌دهنده هستند.',
             trailing: fallback == null
                 ? const StatusPill('هیچ‌کدام', dense: false)
-                : StatusPill('${_short(fallback)} · ready', tone: Tone.success, icon: Icons.check_rounded, dense: false),
+                : StatusPill('${_short(fallback)} · آماده', tone: Tone.success, icon: Icons.check_rounded, dense: false),
             stackOnCompact: true,
           ),
           ValueListenableBuilder(
@@ -73,7 +71,7 @@ class _MediaHostSectionState extends ConsumerState<MediaHostSection> {
                         const SizedBox(width: Space.sm),
                         Expanded(
                           child: SelectableText(
-                            'The fallback stepped in at ${TimeOfDay.fromDateTime(last.at).format(context)}. ${last.message}',
+                            'میزبان جایگزین در ساعت ${TimeOfDay.fromDateTime(last.at).format(context)} فعال شد. ${last.message}',
                             style: context.text.bodySmall,
                           ),
                         ),
@@ -167,7 +165,7 @@ class _HostEditorState extends ConsumerState<_HostEditor> {
     final missing = mediaHostRegistry.missingFields(id, _values);
     if (missing.isNotEmpty) {
       setState(() {
-        _result = 'Fill in ${missing.join(', ')}';
+        _result = 'این موارد را تکمیل کنید: ${missing.join('، ')}';
         _resultOk = false;
       });
       return;
@@ -228,7 +226,7 @@ class _HostEditorState extends ConsumerState<_HostEditor> {
     if (!mounted) return;
     setState(() {
       final name = promoted == null ? null : mediaHostRegistry.descriptor(promoted)?.name.split(' (').first;
-      _result = name == null ? null : 'Removed. $name, the fallback, is now the main host.';
+      _result = name == null ? null : 'حذف شد؛ میزبان جایگزین $name اکنون میزبان اصلی است.';
       _resultOk = true;
     });
   }
@@ -260,10 +258,10 @@ class _HostEditorState extends ConsumerState<_HostEditor> {
                 Padding(padding: const EdgeInsets.only(right: Space.lg), child: Text(o.name, style: context.text.labelLarge)),
                 const SizedBox(height: Space.xs),
                 Wrap(spacing: Space.xs, runSpacing: Space.xs, children: [
-                  if (o.temporary) const StatusPill('Temporary links', tone: Tone.info, dense: true),
-                  if (!o.needsAccount) const StatusPill('No account', tone: Tone.success, dense: true),
-                  if (o.thirdParty) const StatusPill('Third party', tone: Tone.warning, dense: true),
-                  if (o.maxBytes != null) StatusPill('Up to ${formatBytes(o.maxBytes!)}', dense: true),
+                  if (o.temporary) const StatusPill('لینک موقت', tone: Tone.info, dense: true),
+                  if (!o.needsAccount) const StatusPill('بدون حساب', tone: Tone.success, dense: true),
+                  if (o.thirdParty) const StatusPill('سرویس شخص ثالث', tone: Tone.warning, dense: true),
+                  if (o.maxBytes != null) StatusPill('حداکثر ${formatBytes(o.maxBytes!)}', dense: true),
                 ]),
                 const SizedBox(height: Space.xs + 2),
                 Text(o.description, maxLines: 3, overflow: TextOverflow.ellipsis, style: context.text.bodySmall?.copyWith(fontSize: 11.5)),
@@ -275,7 +273,7 @@ class _HostEditorState extends ConsumerState<_HostEditor> {
           if (chosen.thirdParty)
             Padding(
               padding: const EdgeInsets.only(bottom: Space.md),
-              child: Text('Files go to a service you do not control. Do not use it for anything private.', style: context.text.bodySmall?.copyWith(color: nf.warning)),
+              child: Text('فایل‌ها به سرویس خارج از کنترل شما ارسال می‌شوند؛ از آن برای اطلاعات خصوصی استفاده نکنید.', style: context.text.bodySmall?.copyWith(color: nf.warning)),
             ),
           for (final f in chosen.fields) ...[
             TextField(
@@ -284,12 +282,12 @@ class _HostEditorState extends ConsumerState<_HostEditor> {
               autocorrect: false,
               enableSuggestions: false,
               decoration: InputDecoration(
-                labelText: f.required ? f.label : '${f.label} (optional)',
+                labelText: f.required ? faLabel(f.label) : '${faLabel(f.label)} (اختیاری)',
                 hintText: f.placeholder,
                 prefixIcon: f.secret ? const Icon(Icons.key_rounded, size: 20) : null,
                 suffixIcon: f.secret
                     ? IconButton(
-                        tooltip: _revealed.contains(f.key) ? 'Hide' : 'Show',
+                        tooltip: _revealed.contains(f.key) ? 'پنهان کردن' : 'نمایش',
                         icon: Icon(_revealed.contains(f.key) ? Icons.visibility_off_outlined : Icons.visibility_outlined, size: 20),
                         onPressed: () => setState(() => _revealed.contains(f.key) ? _revealed.remove(f.key) : _revealed.add(f.key)),
                       )
@@ -302,19 +300,19 @@ class _HostEditorState extends ConsumerState<_HostEditor> {
         ],
         Wrap(spacing: Space.sm, runSpacing: Space.sm, crossAxisAlignment: WrapCrossAlignment.center, children: [
           if (chosen != null) ...[
-            FilledButton(onPressed: _busy ? null : _save, child: Text(_slot == MediaHostSlot.main ? 'ذخیره' : 'Save fallback')),
-            OutlinedButton.icon(onPressed: _busy ? null : _test, icon: const Icon(Icons.network_check_rounded, size: 18), label: const Text('Test connection')),
+            FilledButton(onPressed: _busy ? null : _save, child: Text(_slot == MediaHostSlot.main ? 'ذخیره' : 'ذخیره میزبان جایگزین')),
+            OutlinedButton.icon(onPressed: _busy ? null : _test, icon: const Icon(Icons.network_check_rounded, size: 18), label: const Text('آزمایش اتصال')),
             TextButton.icon(
               onPressed: () => showGuideSheet(context, 'media-hosts', asset: 'media-hosts.md'),
               icon: const Icon(Icons.menu_book_outlined, size: 18),
-              label: const Text('Guide'),
+              label: const Text('راهنما'),
             ),
           ],
           if (saved != null)
             TextButton(
               onPressed: _busy ? null : _remove,
               style: TextButton.styleFrom(foregroundColor: nf.danger),
-              child: Text(_slot == MediaHostSlot.main ? 'حذف' : 'Remove fallback'),
+              child: Text(_slot == MediaHostSlot.main ? 'حذف' : 'حذف میزبان جایگزین'),
             ),
           if (_busy) const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2)),
           if (_result != null)

@@ -32,7 +32,7 @@ class ActivitySettingsSection extends ConsumerWidget {
       ),
       SettingRow(
         title: 'نمایش زمان',
-        description: 'In Activity, the Queue and post details. Exact shows the weekday, date and time, for example "Saturday, 24 October 2026, 14:05".',
+        description: 'در فعالیت‌ها، صف انتشار و جزئیات پست‌ها؛ حالت دقیق روز هفته، تاریخ شمسی و ساعت را نشان می‌دهد.',
         stackOnCompact: true,
         trailing: SegmentedButton<TimestampDisplay>(
           segments: const [

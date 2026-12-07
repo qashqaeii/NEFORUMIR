@@ -14,16 +14,16 @@ class ArtworkSettingsSection extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final s = ref.watch(settingsProvider);
     final n = ref.read(settingsProvider.notifier);
-    const subtitle = 'Defaults for posts to art sites. Turn on Artwork under Post to when you write one.';
+    const subtitle = 'تنظیمات پیش‌فرض انتشار در شبکه‌های هنری. هنگام نگارش پست، گزینه آثار هنری را در بخش مقصد انتشار فعال کنید.';
     return SettingsSection(title: 'Artwork', icon: Icons.brush_outlined, subtitle: subtitle, children: [
       SettingChoice<ArtworkMaturity>(
         title: 'رده‌بندی آثار هنری جدید',
         value: s.artworkMaturity,
         onChanged: (v) => n.update((x) => x.copyWith(artworkMaturity: v)),
         options: const [
-          (ArtworkMaturity.general, 'General', 'Suitable for everyone.'),
-          (ArtworkMaturity.mature, 'Mature', 'Suggestive themes, mild nudity or violence.'),
-          (ArtworkMaturity.adult, 'Adult', adultRatingDescription),
+          (ArtworkMaturity.general, 'عمومی', 'مناسب همه مخاطبان.'),
+          (ArtworkMaturity.mature, 'مخاطب بزرگسال', 'مضامین حساس، برهنگی یا خشونت خفیف.'),
+          (ArtworkMaturity.adult, 'ویژه بزرگسالان', adultRatingDescription),
         ],
       ),
       SettingSwitch(

@@ -11,11 +11,11 @@ class SchedulingSettingsSection extends ConsumerWidget {
 
   static String _deviceText() {
     if (Env.isIOS) {
-      return 'iOS does not let apps post on a timer. At the scheduled time you get a notification. Its Publish now button tries to post a text post in the short time iOS allows, and opens NEFORUM for a post with photos or video.';
+      return 'در iOS انتشار زمان‌بندی‌شده در پس‌زمینه محدود است. در زمان مقرر اعلان دریافت می‌کنید؛ دکمه انتشار اکنون برای پست متنی تلاش می‌کند و برای پست دارای تصویر یا ویدیو، نشرینو را باز می‌کند.';
     }
-    if (Env.isAndroid) return 'Android posts them in the background within a few minutes of their time.';
-    if (Env.isDesktop) return 'NEFORUM posts them on time while it runs. Closing the window keeps it in the tray; it can also start when you sign in.';
-    return 'The installed apps post them on time; this web preview only stores the time.';
+    if (Env.isAndroid) return 'در اندروید انتشار در پس‌زمینه معمولاً با چند دقیقه اختلاف از زمان مقرر انجام می‌شود.';
+    if (Env.isDesktop) return 'نشرینو هنگام اجرا پست‌ها را در زمان مقرر منتشر می‌کند. برنامه می‌تواند پس از بستن پنجره در پس‌زمینه فعال بماند و هنگام ورود به سیستم اجرا شود.';
+    return 'نسخه نصب‌شده انتشار را انجام می‌دهد؛ پیش‌نمایش وب فقط زمان را ذخیره می‌کند.';
   }
 
   @override
@@ -25,8 +25,7 @@ class SchedulingSettingsSection extends ConsumerWidget {
     return SettingsSection(title: 'Scheduling', icon: Icons.event_available_outlined, subtitle: 'بدون سرور مرکزی؛ انتشار توسط شبکه‌ها یا همین دستگاه انجام می‌شود.', children: [
       SettingSwitch(
         title: 'واگذاری زمان‌بندی به شبکه‌ها',
-        description: 'Mastodon, Facebook Pages, YouTube, Tumblr, WordPress and Ghost can publish a scheduled post themselves, even when this device is off. '
-            'Editing, rescheduling or deleting the post in NEFORUM takes their copy back first.',
+        description: 'ماستودون، صفحات فیسبوک، یوتیوب، تامبلر، وردپرس و گوست می‌توانند پست زمان‌بندی‌شده را حتی با دستگاه خاموش منتشر کنند. هنگام ویرایش، تغییر زمان یا حذف، نشرینو ابتدا نسخه شبکه مقصد را پس می‌گیرد.',
         value: s.delegateSchedules,
         onChanged: (v) => n.update((x) => x.copyWith(delegateSchedules: v)),
       ),

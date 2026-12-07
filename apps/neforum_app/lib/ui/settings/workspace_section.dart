@@ -17,8 +17,8 @@ class WorkspaceSettingsSection extends ConsumerWidget {
       SettingSwitch(
         title: 'فضای کاری آزمایشی',
         description: Env.isWeb
-            ? 'The web preview is always a demo. Install NEFORUM to post for real.'
-            : 'Sample accounts and posts to explore NEFORUM. Nothing is really posted. Your real accounts come back when you turn it off.',
+            ? 'پیش‌نمایش وب همیشه آزمایشی است. برای انتشار واقعی، نشرینو را نصب کنید.'
+            : 'حساب‌ها و پست‌های نمونه برای آشنایی با نشرینو. هیچ محتوایی واقعاً منتشر نمی‌شود. با غیرفعال کردن این حالت، حساب‌های واقعی بازمی‌گردند.',
         value: demo,
         onChanged: Env.isWeb ? null : (v) => NeforumRoot.of(context).setDemo(v),
       ),

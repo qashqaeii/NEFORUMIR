@@ -61,7 +61,7 @@ class _DataSettingsSectionState extends ConsumerState<DataSettingsSection> {
     } else if (Env.isMobile) {
       await SharePlus.instance.share(ShareParams(files: [XFile.fromData(bytes, mimeType: 'application/json', name: 'neforum-export.json')], fileNameOverrides: const ['neforum-export.json']));
     } else {
-      final where = await FilePicker.saveFile(dialogTitle: 'Export NEFORUM data', fileName: 'neforum-export.json', bytes: bytes);
+      final where = await FilePicker.saveFile(dialogTitle: 'دریافت خروجی اطلاعات نشرینو', fileName: 'neforum-export.json', bytes: bytes);
       if (where != null && mounted) showToast(context, 'خروجی ذخیره شد', icon: Icons.check_rounded);
     }
   }
@@ -119,7 +119,7 @@ class _DataSettingsSectionState extends ConsumerState<DataSettingsSection> {
     if (mounted) {
       showToast(
         context,
-        stillHeld > 0 ? 'Everything was deleted. $stillHeld scheduled ${stillHeld == 1 ? 'copy' : 'copies'} could not be removed from the platforms; delete ${stillHeld == 1 ? 'it' : 'them'} there.' : 'همه اطلاعات حذف شدند',
+        stillHeld > 0 ? 'اطلاعات محلی حذف شدند؛ حذف $stillHeld نسخه زمان‌بندی‌شده از شبکه‌های مقصد ممکن نبود. آن‌ها را در شبکه مقصد حذف کنید.' : 'همه اطلاعات حذف شدند',
         icon: Icons.delete_outline_rounded,
       );
       setState(() => _mediaBytes = 0);
@@ -133,8 +133,7 @@ class _DataSettingsSectionState extends ConsumerState<DataSettingsSection> {
     return SettingsSection(title: 'Data & privacy', icon: Icons.shield_outlined, children: [
       SettingRow(
         title: 'اطلاعات روی همین دستگاه باقی می‌ماند',
-        description: 'NEFORUM has no server, no account and no analytics. Your keys and tokens live in the system keychain. Posts go straight from this device to each network. '
-            'With Sync on, one encrypted file also sits in the storage you chose.',
+        description: 'نشرینو در معماری فعلی سرور مرکزی، حساب کاربری مرکزی یا تحلیل‌گر رفتار ندارد. کلیدها و توکن‌ها در فضای امن سیستم نگهداری می‌شوند و پست‌ها مستقیماً به مقصد ارسال می‌شوند. در صورت فعال بودن همگام‌سازی، فایل رمزگذاری‌شده در فضای انتخابی شما نیز ذخیره می‌شود.',
       ),
       SettingRow(
         title: 'پوشه اطلاعات',
@@ -151,12 +150,12 @@ class _DataSettingsSectionState extends ConsumerState<DataSettingsSection> {
           ]),
         ),
       ),
-      SettingRow(title: 'کتابخانه رسانه', description: _mediaBytes == null ? 'در حال محاسبه…' : '${formatBytes(_mediaBytes!)} of attached photos and videos'),
+      SettingRow(title: 'کتابخانه رسانه', description: _mediaBytes == null ? 'در حال محاسبه…' : '${formatBytes(_mediaBytes!)} تصویر و ویدیوی پیوست‌شده'),
       if (ref.read(fontDownloadsProvider.notifier).available) const _FontDownloadsRow(),
       const MoveDeviceRows(),
       SettingRow(
         title: 'خروجی پست‌ها',
-        description: 'A readable JSON file with your posts and account list, without keys (for your records; it cannot be imported).',
+        description: 'فایل خوانای JSON شامل پست‌ها و فهرست حساب‌ها، بدون کلیدها؛ برای بایگانی است و قابلیت درون‌ریزی ندارد.',
         trailing: OutlinedButton.icon(onPressed: _export, icon: const Icon(Icons.download_rounded, size: 18), label: const Text('دریافت خروجی')),
         stackOnCompact: true,
       ),
@@ -183,11 +182,11 @@ class _FontDownloadsRow extends ConsumerWidget {
     final mode = ref.watch(settingsProvider.select((s) => s.fontDownloads));
     final fonts = ref.watch(downloadedFontsProvider).value ?? const <DownloadedFont>[];
     final bytes = fonts.fold<int>(0, (a, f) => a + f.totalBytes);
-    final held = fonts.isEmpty ? 'No fonts downloaded.' : '${fonts.length == 1 ? '1 font' : '${fonts.length} fonts'} downloaded, ${formatBytes(bytes)}.';
+    final held = fonts.isEmpty ? 'فونتی دانلود نشده است.' : '${fonts.length} فونت دانلودشده، ${formatBytes(bytes)}.';
     return SettingSwitch(
       key: const Key('font-downloads-setting'),
       title: 'جست‌وجو و دانلود فونت',
-      description: '$kFontDownloadDisclosure\n$held Fonts already downloaded keep working with this off.',
+      description: '$kFontDownloadDisclosure\n$held فونت‌های قبلاً دانلودشده با غیرفعال کردن این گزینه همچنان کار می‌کنند.',
       value: mode == FontDownloadMode.on,
       onChanged: (v) => ref.read(fontDownloadsProvider.notifier).setMode(v ? FontDownloadMode.on : FontDownloadMode.off),
     );
