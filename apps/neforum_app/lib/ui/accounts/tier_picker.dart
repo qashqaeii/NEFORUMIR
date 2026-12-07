@@ -83,7 +83,7 @@ class _TierPickerState extends State<TierPicker> {
       const SizedBox(height: Space.sm),
       Align(
         alignment: Alignment.centerRight,
-        child: PrimaryAction(label: 'Continue', icon: Icons.arrow_forward_rounded, onPressed: () => widget.onPick(_tier)),
+        child: PrimaryAction(label: 'ادامه', icon: Icons.arrow_forward_rounded, onPressed: () => widget.onPick(_tier)),
       ),
     ]);
   }
