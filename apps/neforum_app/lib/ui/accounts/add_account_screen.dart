@@ -148,15 +148,15 @@ class _AddAccountScreenState extends ConsumerState<AddAccountScreen> {
     };
 
     final title = switch (step) {
-      _Step.platform => 'Pick a platform',
-      _Step.tier => 'How should NEFORUM post to ${d?.name}?',
+      _Step.platform => 'انتخاب شبکه اجتماعی',
+      _Step.tier => 'روش انتشار در ${d?.name} را انتخاب کنید',
       _Step.connect => '',
       _Step.done => '',
     };
 
     return PageBody(controller: _scroll, maxWidth: step == _Step.platform ? 1100 : Breakpoints.readable, children: [
       Row(children: [
-        IconButton(onPressed: () => _back(place), tooltip: 'Back', icon: const Icon(Icons.arrow_back_rounded)),
+        IconButton(onPressed: () => _back(place), tooltip: 'بازگشت', icon: const Icon(Icons.arrow_back_rounded)),
         const SizedBox(width: Space.sm),
         Expanded(child: _Stepper(step: step)),
       ]),
@@ -194,7 +194,7 @@ class _Stepper extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final nf = context.nf;
-    const labels = ['Platform', 'How to post', 'Connect'];
+    const labels = ['شبکه', 'روش انتشار', 'اتصال'];
     final current = step.index.clamp(0, 2);
     return Wrap(crossAxisAlignment: WrapCrossAlignment.center, spacing: Space.xs, children: [
       for (var i = 0; i < labels.length; i++) ...[
@@ -268,7 +268,7 @@ class _Success extends ConsumerWidget {
         const SizedBox(height: Space.xxl),
         Wrap(alignment: WrapAlignment.center, spacing: Space.md, runSpacing: Space.md, children: [
           PrimaryAction(
-            label: 'Write a post',
+            label: 'ایجاد پست',
             icon: Icons.edit_rounded,
             onPressed: () {
               final c = ref.read(composerProvider);
@@ -281,11 +281,11 @@ class _Success extends ConsumerWidget {
               context.go(AppSection.compose.path);
             },
           ),
-          OutlinedButton.icon(onPressed: onAnother, icon: const Icon(Icons.add_rounded, size: 18), label: const Text('Add another')),
+          OutlinedButton.icon(onPressed: onAnother, icon: const Icon(Icons.add_rounded, size: 18), label: const Text('افزودن حساب دیگر')),
           TextButton.icon(
             onPressed: onAnotherHere,
             icon: const Icon(Icons.person_add_alt_outlined, size: 18),
-            label: Text('Another ${d?.name ?? account.platformId} account'),
+            label: Text('حساب دیگری از ${d?.name ?? account.platformId}'),
           ),
         ]),
       ]),
