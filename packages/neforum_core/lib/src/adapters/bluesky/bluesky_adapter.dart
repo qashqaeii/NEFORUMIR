@@ -98,22 +98,20 @@ class BlueskyAdapter extends PlatformAdapter {
         id: 'bluesky.posts_per_hour',
         limit: 1666,
         window: Duration(hours: 1),
-        note: 'posts per hour (5,000 write points, 3 per post)',
+        note: 'پست در ساعت (۵۰۰۰ امتیاز نوشتن؛ سه امتیاز برای هر پست)',
         appliesToTier: PlatformTier.openApi,
       ),
       QuotaRule(
         id: 'bluesky.posts_per_day',
         limit: 11666,
         window: Duration(days: 1),
-        note: 'posts per day (35,000 write points, 3 per post)',
+        note: 'پست در روز (۳۵٬۰۰۰ امتیاز نوشتن؛ سه امتیاز برای هر پست)',
         appliesToTier: PlatformTier.openApi,
       ),
     ],
     personalAccountOk: true,
-    accountRequirements: 'Any free Bluesky account, including ones on a self-hosted AT Protocol server. '
-        'You only need to create an app password in Bluesky settings; no developer account or app review.',
-    apiCostSummary: 'Free with no paid tiers. Bluesky only caps how fast you post (about 1,600 posts an hour) '
-        'and how many videos you upload per day.',
+    accountRequirements: 'هر حساب رایگان بلواسکای، حتی روی سرور اختصاصی AT Protocol. فقط رمز اختصاصی برنامه را در تنظیمات بلواسکای بسازید؛ حساب توسعه‌دهنده یا بررسی لازم نیست.',
+    apiCostSummary: 'رایگان و بدون اشتراک پولی؛ بلواسکای فقط سرعت انتشار (حدود ۱۶۰۰ پست در ساعت) و تعداد بارگذاری ویدیو در روز را محدود می‌کند.',
     setupGuide: 'docs/platforms/bluesky.md',
     serverSideScheduling: false,
     supportsLinkField: false,
@@ -143,11 +141,7 @@ class BlueskyAdapter extends PlatformAdapter {
           tier: PlatformTier.openApi,
           loopbackRedirectOk: false,
           customSchemeRedirectOk: false,
-          intro: '**Connect Bluesky with an app password** (free, takes a minute):\n\n'
-              '1. Open https://bsky.app/settings/app-passwords (Settings > Privacy and security > App passwords).\n'
-              '2. Tap **Add App Password**, name it `NEFORUM`, leave **"Allow access to your direct messages"** off, and create it.\n'
-              '3. Copy the password (it looks like `abcd-efgh-ijkl-mnop`) and paste it below together with your handle.\n\n'
-              'Never use your main Bluesky password here. You can revoke the app password at any time on the same page.',
+          intro: '**اتصال بلواسکای با رمز اختصاصی برنامه** (رایگان):\n\n1. به https://bsky.app/settings/app-passwords بروید.\n2. Add App Password را بزنید، نام نشرینو را انتخاب کنید و مجوز دسترسی پیام مستقیم را خاموش نگه دارید.\n3. رمز ساخته‌شده را همراه شناسه حساب وارد کنید.\n\nرمز اصلی حساب را وارد نکنید؛ رمز اختصاصی را هر زمان می‌توانید لغو کنید.',
           fields: [
             ConnectField(
               key: 'identifier',
@@ -177,8 +171,7 @@ class BlueskyAdapter extends PlatformAdapter {
           tier: PlatformTier.handoff,
           loopbackRedirectOk: false,
           customSchemeRedirectOk: false,
-          intro: 'No sign-in needed: NEFORUM opens the Bluesky composer with your text filled in '
-              'and you tap **Post** yourself. Media goes through the share sheet on phones.',
+          intro: 'نیازی به ورود نیست؛ نشرینو ویرایشگر بلواسکای را با متن آماده باز می‌کند و شما انتشار را می‌زنید. رسانه روی گوشی از طریق اشتراک‌گذاری منتقل می‌شود.',
           fields: [
             ConnectField(
               key: 'handle',

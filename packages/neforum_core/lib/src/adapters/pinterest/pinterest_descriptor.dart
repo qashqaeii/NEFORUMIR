@@ -70,26 +70,20 @@ const PlatformDescriptor pinterestDescriptor = PlatformDescriptor(
       id: 'pinterest.trial.writes_per_day',
       limit: PinterestLimits.trialWritesPerDay,
       window: Duration(days: 1),
-      note: 'Trial access: 300 Pin/board/media writes per app per day (a video Pin uses 2). '
-          'Raise this if your app has Standard access (100 per minute).',
+      note: 'دسترسی آزمایشی: ۳۰۰ عملیات نوشتن پین، برد یا رسانه در روز برای هر برنامه؛ پین ویدیویی دو عملیات محسوب می‌شود. برای دسترسی Standard سقف ۱۰۰ در دقیقه است.',
       appliesToTier: PlatformTier.byokApi,
     ),
     QuotaRule(
       id: 'pinterest.trial.requests_per_day',
       limit: PinterestLimits.trialRequestsPerDay,
       window: Duration(days: 1),
-      note: 'Trial access: 1000 API calls per app per day in total.',
+      note: 'دسترسی آزمایشی: مجموعاً ۱۰۰۰ درخواست API روزانه برای هر برنامه.',
       appliesToTier: PlatformTier.byokApi,
     ),
   ],
   personalAccountOk: false,
-  accountRequirements: 'Automatic posting needs a Pinterest business account (converting a personal account is free '
-      'and keeps your profile) and your own Pinterest developer app, which Pinterest must approve before it works. '
-      'Until Pinterest also grants the app Standard access, it can only make test Pins in Pinterest\'s API Sandbox, '
-      'which only you can see.',
-  apiCostSummary: 'Free. With Trial access Pinterest allows about 300 new Pins and 1000 API calls per day, as test Pins '
-      'in its API Sandbox that only you can see (no video Pins); Standard access (after a video review by Pinterest) '
-      'makes them public.',
+  accountRequirements: 'انتشار خودکار به حساب تجاری پینترست و برنامه توسعه‌دهنده تأییدشده نیاز دارد. تبدیل حساب شخصی رایگان است و نمایه حفظ می‌شود. تا دریافت دسترسی Standard، فقط پین آزمایشی در محیط Sandbox قابل مشاهده برای خودتان ساخته می‌شود.',
+  apiCostSummary: 'رایگان؛ دسترسی آزمایشی حدود ۳۰۰ پین جدید و ۱۰۰۰ درخواست روزانه در Sandbox برای خودتان فراهم می‌کند (بدون پین ویدیویی). دسترسی Standard پس از بررسی ویدیویی پین‌ها را عمومی می‌کند.',
   setupGuide: 'docs/platforms/pinterest.md',
   serverSideScheduling: false,
   supportsLinkField: true,

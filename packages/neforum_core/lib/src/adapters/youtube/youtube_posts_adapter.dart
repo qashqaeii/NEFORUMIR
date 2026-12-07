@@ -67,11 +67,8 @@ class YouTubePostsAdapter extends HandoffOnlyAdapter {
       notes: 'Up to 10 images or GIFs, JPG/PNG/GIF/WEBP, 16 MB each; square (1:1) shows best in the feed. '
           'A post cannot upload a video: paste a YouTube video link instead.',
     ),
-    accountRequirements: 'Any channel with advanced features turned on (YouTube Studio > Settings > Channel > Feature '
-        'eligibility) that is not set as "Made for Kids". There is no subscriber minimum. NEFORUM never signs in '
-        'to YouTube; you post on youtube.com or in the YouTube app.',
-    apiCostSummary: "Free. YouTube's API can upload videos but cannot create posts, so NEFORUM uses hand-off: it "
-        'copies your text and opens YouTube, where you choose Create > Create post. For videos, connect "YouTube".',
+    accountRequirements: 'هر کانالی که امکانات پیشرفته آن در YouTube Studio > Settings > Channel > Feature eligibility فعال باشد و مخصوص کودکان نباشد. حداقل تعداد مشترک ندارد. نشرینو وارد حساب نمی‌شود؛ انتشار در خود یوتیوب انجام می‌شود.',
+    apiCostSummary: 'رایگان؛ API یوتیوب ویدیو بارگذاری می‌کند اما پست متنی نمی‌سازد. نشرینو متن را کپی و یوتیوب را باز می‌کند؛ گزینه Create > Create post را انتخاب کنید. برای ویدیو، حساب یوتیوب ویدیو را متصل کنید.',
     setupGuide: 'docs/platforms/youtube_posts.md',
     // YouTube Help "Create a post": text poll answers within 65 characters,
     // up to 4; image poll captions within 36 characters, up to 4 images;

@@ -73,17 +73,13 @@ const youtubeDescriptor = PlatformDescriptor(
       id: 'youtube.uploads_per_day',
       limit: 100,
       window: Duration(days: 1),
-      note: '100 videos.insert calls/day per Google Cloud project (own bucket since 2026-06-01; '
-          'other calls share 10,000 units/day). Resets at midnight Pacific.',
+      note: '۱۰۰ درخواست videos.insert روزانه برای هر پروژه Google Cloud (سهمیه مستقل از ۱ ژوئن ۲۰۲۶)؛ سایر درخواست‌ها مجموعاً ۱۰٬۰۰۰ واحد در روز. بازنشانی در نیمه‌شب به وقت اقیانوس آرام.',
       appliesToTier: PlatformTier.byokApi,
     ),
   ],
   personalAccountOk: true,
-  accountRequirements: 'A Google account with a YouTube channel. "Your own API keys" also needs a free Google Cloud '
-      'project with an OAuth client that you create yourself (about 10 minutes); hand-off only needs the YouTube app '
-      'or website.',
-  apiCostSummary: 'Free: Google gives every project 100 uploads a day and sells no paid plan. Uploads from a project '
-      'Google has not audited (yours) may be locked to PRIVATE by YouTube; if that happens, use hand-off for public videos.',
+  accountRequirements: 'حساب گوگل دارای کانال یوتیوب لازم است. انتشار با کلیدهای اختصاصی به پروژه رایگان Google Cloud و کلاینت OAuth نیاز دارد (حدود ۱۰ دقیقه)؛ انتشار دستی فقط به برنامه یا وب‌سایت یوتیوب نیاز دارد.',
+  apiCostSummary: 'رایگان؛ گوگل به هر پروژه ۱۰۰ بارگذاری روزانه اختصاص می‌دهد و طرح پولی ندارد. ممکن است بارگذاری پروژه تأییدنشده به حالت خصوصی محدود شود؛ در این صورت برای ویدیوی عمومی از انتشار دستی استفاده کنید.',
   setupGuide: 'docs/platforms/youtube.md',
   serverSideScheduling: true,
   supportsLinkField: false,
@@ -158,8 +154,7 @@ const youtubeConnectSpecs = <ConnectSpec>[
     tier: PlatformTier.byokApi,
     usesBrowser: true,
     intro: _byokIntro,
-    redirectNote: 'Create a "Desktop app" OAuth client; it accepts $youtubeLoopbackRedirect without registration. '
-        'Google rejects neforum:// (custom schemes must contain a dot and belong to an iOS/Android client).',
+    redirectNote: 'کلاینت OAuth از نوع Desktop app بسازید؛ آدرس $youtubeLoopbackRedirect بدون ثبت پذیرفته می‌شود. گوگل neforum:// را نمی‌پذیرد؛ طرح آدرس سفارشی باید نقطه داشته باشد و متعلق به کلاینت اندروید یا iOS باشد.',
     loopbackRedirectOk: true,
     customSchemeRedirectOk: false,
     fields: [
@@ -181,9 +176,7 @@ const youtubeConnectSpecs = <ConnectSpec>[
   ),
   ConnectSpec(
     tier: PlatformTier.handoff,
-    intro: 'Nothing to set up. When you publish, NEFORUM copies your title and description to the clipboard and '
-        'hands the video to the YouTube app (phones) or opens the YouTube upload page (desktop). You paste the text, '
-        'choose the visibility and tap Publish.',
+    intro: 'نیازی به تنظیمات نیست. نشرینو عنوان و توضیحات را کپی و ویدیو را به برنامه یوتیوب منتقل می‌کند یا صفحه بارگذاری را در رایانه باز می‌کند. متن را جای‌گذاری، محدوده نمایش را انتخاب و انتشار را بزنید.',
     fields: [
       ConnectField(
         key: 'display_name',

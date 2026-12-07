@@ -61,24 +61,22 @@ const mastodonDescriptor = PlatformDescriptor(
       limit: 300,
       window: Duration(minutes: 5),
       note:
-          'Mastodon allows 300 API calls per account every 5 minutes; each post uses one call plus one per media file.',
+          'ماستودون برای هر حساب ۳۰۰ درخواست API در پنج دقیقه اجازه می‌دهد؛ هر پست یک درخواست به‌علاوه یک درخواست برای هر رسانه مصرف می‌کند.',
       appliesToTier: PlatformTier.openApi,
     ),
     QuotaRule(
       id: 'mastodon.posts_per_day',
       limit: 1000,
       window: Duration(days: 1),
-      note: 'Pixelfed caps posts at 1000 per day; vanilla Mastodon has no daily post cap.',
+      note: 'پیکسل‌فد سقف ۱۰۰۰ پست روزانه دارد؛ ماستودون اصلی سقف روزانه پست ندارد.',
       appliesToTier: PlatformTier.openApi,
     ),
   ],
   personalAccountOk: true,
   accountRequirements:
-      'Any normal account on a Mastodon-compatible server (Mastodon, Pleroma, Akkoma, GoToSocial, '
-      'Friendica, Pixelfed, Mitra). You only type your server address and approve NEFORUM in the browser.',
+      'هر حساب عادی روی سرور سازگار با ماستودون (Mastodon، Pleroma، Akkoma، GoToSocial، Friendica، Pixelfed، Mitra). فقط آدرس سرور را وارد و مجوز نشرینو را در مرورگر تأیید کنید.',
   apiCostSummary:
-      'Free on every server, with no developer account or app review. Mastodon allows about 300 API calls '
-      'per 5 minutes, 30 media uploads per 30 minutes and 25 scheduled posts per day.',
+      'رایگان روی همه سرورها، بدون حساب توسعه‌دهنده یا بررسی برنامه. ماستودون حدود ۳۰۰ درخواست API در پنج دقیقه، ۳۰ بارگذاری رسانه در ۳۰ دقیقه و ۲۵ پست زمان‌بندی‌شده در روز اجازه می‌دهد.',
   setupGuide: 'docs/platforms/mastodon.md',
   serverSideScheduling: true,
   supportsLinkField: false,

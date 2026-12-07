@@ -63,16 +63,13 @@ const PlatformDescriptor redditDescriptor = PlatformDescriptor(
       id: 'reddit.requests_per_minute',
       limit: 100,
       window: Duration(minutes: 1),
-      note: 'Reddit allows 100 API requests per minute per app (client ID). NEFORUM counts one per post; '
-          'a post with media uses up to 6 requests',
+      note: 'ردیت برای هر برنامه ۱۰۰ درخواست API در دقیقه مجاز می‌داند. نشرینو هر پست را یک درخواست می‌شمارد؛ پست رسانه‌ای تا شش درخواست مصرف می‌کند.',
       appliesToTier: PlatformTier.byokApi,
     ),
   ],
   personalAccountOk: true,
-  accountRequirements: 'Any Reddit account. Automatic posting needs your own Reddit "installed app" (client ID). '
-      'Since November 2025 Reddit approves new API apps by hand, so if you do not have one yet use hand-off.',
-  apiCostSummary: 'The Reddit API is free for personal, non-commercial use, up to 100 requests per minute per app. '
-      'Hand-off is free because you press Post yourself.',
+  accountRequirements: 'هر حساب ردیت؛ انتشار خودکار نیازمند برنامه نصب‌شدنی اختصاصی و شناسه کلاینت است. از نوامبر ۲۰۲۵ برنامه‌های جدید API به‌صورت دستی تأیید می‌شوند؛ اگر برنامه ندارید از انتشار دستی استفاده کنید.',
+  apiCostSummary: 'API ردیت برای استفاده شخصی و غیرتجاری رایگان است، تا ۱۰۰ درخواست در دقیقه برای هر برنامه. انتشار دستی رایگان است زیرا خودتان انتشار را تأیید می‌کنید.',
   setupGuide: 'docs/platforms/reddit.md',
   serverSideScheduling: false,
   supportsLinkField: true,

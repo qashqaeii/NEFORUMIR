@@ -54,14 +54,14 @@ const tiktokDescriptor = PlatformDescriptor(
       id: 'tiktok.posts_per_day',
       limit: 15,
       window: Duration(days: 1),
-      note: 'TikTok caps API posts per creator per day (shared by every app; the exact number varies by account, ~15 is typical).',
+      note: 'سقف روزانه پست‌های API برای هر تولیدکننده، مشترک میان برنامه‌ها و وابسته به حساب است؛ معمولاً حدود ۱۵ پست.',
       appliesToTier: PlatformTier.byokApi,
     ),
     QuotaRule(
       id: 'tiktok.init_per_minute',
       limit: 6,
       window: Duration(minutes: 1),
-      note: 'Each access token may start at most 6 uploads per minute.',
+      note: 'هر توکن دسترسی حداکثر ۶ بارگذاری در دقیقه آغاز می‌کند.',
       appliesToTier: PlatformTier.byokApi,
     ),
     // TikTok also limits pending inbox drafts (about 5 per 24 h), but that
@@ -69,11 +69,8 @@ const tiktokDescriptor = PlatformDescriptor(
     // locally; the API's spam_risk_too_many_pending_share maps to quota.
   ],
   personalAccountOk: true,
-  accountRequirements: 'Hand-off works with any TikTok account: NEFORUM opens TikTok with your video and copies the caption. '
-      '"Your own API keys" needs your own TikTok developer app, and UNTIL TIKTOK AUDITS THAT APP EVERY POST IS PRIVATE '
-      '("Only me") and your TikTok account itself must be set to private.',
-  apiCostSummary: 'Free: TikTok sells no API plan. But an unaudited app (which is what you get) can only post PRIVATE videos '
-      'that nobody else sees, and TikTok allows roughly 15 API posts per account per day.',
+  accountRequirements: 'انتشار دستی با هر حساب تیک‌تاک کار می‌کند؛ نشرینو ویدیو را منتقل و کپشن را کپی می‌کند. انتشار با کلید اختصاصی نیازمند برنامه توسعه‌دهنده است؛ تا تأیید تیک‌تاک همه پست‌ها فقط برای خودتان هستند و حساب نیز باید خصوصی باشد.',
+  apiCostSummary: 'رایگان؛ تیک‌تاک طرح پولی API ندارد. برنامه تأییدنشده فقط ویدیوی خصوصی منتشر می‌کند و سقف تقریبی انتشار API هر حساب ۱۵ پست در روز است.',
   setupGuide: 'docs/platforms/tiktok.md',
   serverSideScheduling: false,
   supportsLinkField: false,
@@ -96,8 +93,7 @@ TikTok does not accept `neforum://` redirects, so connect this account from NEFO
 const tiktokConnectSpecs = <ConnectSpec>[
   ConnectSpec(
     tier: PlatformTier.handoff,
-    intro: 'Nothing to set up. When you publish, NEFORUM copies your caption and opens TikTok (app share sheet on '
-        'phones, TikTok Studio upload page on desktop) with your video attached. You paste the caption and tap Post.',
+    intro: 'نیازی به تنظیمات نیست. نشرینو کپشن را کپی و تیک‌تاک را با ویدیوی پیوست‌شده باز می‌کند؛ روی گوشی از اشتراک‌گذاری و در رایانه از صفحه بارگذاری TikTok Studio استفاده کنید. کپشن را جای‌گذاری و انتشار را بزنید.',
     fields: [
       ConnectField(
         key: 'display_name',
@@ -114,7 +110,7 @@ const tiktokConnectSpecs = <ConnectSpec>[
     tier: PlatformTier.byokApi,
     usesBrowser: true,
     intro: _byokIntro,
-    redirectNote: 'Register http://127.0.0.1:52771/callback under Login Kit > Desktop (TikTok rejects custom schemes).',
+    redirectNote: 'آدرس http://127.0.0.1:52771/callback را در Login Kit > Desktop ثبت کنید؛ تیک‌تاک طرح آدرس سفارشی را نمی‌پذیرد.',
     loopbackRedirectOk: true,
     customSchemeRedirectOk: false,
     fields: [

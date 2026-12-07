@@ -107,14 +107,13 @@ class TelegramAdapter extends PlatformAdapter {
         id: 'telegram.messages_per_minute_per_chat',
         limit: 20,
         window: Duration(minutes: 1),
-        note: 'Bot FAQ: about 20 messages per minute to the same group (and ~1 per second per chat)',
+        note: 'طبق راهنمای ربات، حدود ۲۰ پیام در دقیقه به هر گروه و حدود یک پیام در ثانیه به هر گفتگو.',
         appliesToTier: PlatformTier.openApi,
       ),
     ],
     personalAccountOk: true,
-    accountRequirements: 'Any Telegram account can create a bot with @BotFather in a minute. The bot then has to be '
-        'an administrator (with "Post Messages") of your channel, or a member of your group.',
-    apiCostSummary: 'Free, with no app review. Telegram only slows down bots that send many messages per minute.',
+    accountRequirements: 'هر حساب تلگرام می‌تواند با @BotFather ربات بسازد. ربات باید مدیر کانال با مجوز ارسال پیام یا عضو گروه شما باشد.',
+    apiCostSummary: 'رایگان و بدون بررسی برنامه؛ تلگرام فقط سرعت ربات‌های پرارسال را محدود می‌کند.',
     setupGuide: 'docs/platforms/telegram.md',
     serverSideScheduling: false,
     supportsLinkField: false,
@@ -132,15 +131,7 @@ class TelegramAdapter extends PlatformAdapter {
           tier: PlatformTier.openApi,
           loopbackRedirectOk: false,
           customSchemeRedirectOk: false,
-          intro: '**Telegram posts through a bot that you own. No developer account or review is needed.**\n\n'
-              '1. In Telegram, open a chat with **@BotFather** and send `/newbot`. Pick a name and a username '
-              'ending in `bot`. BotFather replies with a **token** like `110201543:AAH…`; copy it.\n'
-              '2. Open your channel > **Administrators** > **Add Admin**, search for your bot and add it with the '
-              '**Post Messages** right. For a group, just add the bot as a member.\n'
-              '3. Paste the token below and enter the channel as `@channelusername`. For a private channel or '
-              'group enter its numeric id (channels and supergroups start with `-100`; a small basic group has a '
-              'shorter negative id).\n\n'
-              'Keep the token secret: anyone who has it controls your bot.',
+          intro: '**انتشار تلگرام با ربات اختصاصی شما انجام می‌شود؛ حساب توسعه‌دهنده یا بررسی لازم نیست.**\n\n1. در تلگرام به @BotFather پیام `/newbot` بدهید. نام و شناسه‌ای با پایان bot انتخاب کنید و توکن دریافتی را کپی کنید.\n2. در کانال، بخش Administrators > Add Admin، ربات را با مجوز Post Messages اضافه کنید؛ در گروه کافی است عضو باشد.\n3. توکن و شناسه کانال یا گروه را در فیلدهای زیر وارد کنید.',
           redirectNote: 'Nothing to register: Telegram bots do not use redirect URIs.',
           fields: [
             ConnectField(
@@ -172,8 +163,7 @@ class TelegramAdapter extends PlatformAdapter {
           tier: PlatformTier.handoff,
           loopbackRedirectOk: false,
           customSchemeRedirectOk: false,
-          intro: 'NEFORUM opens Telegram\'s share page (or the share sheet when you attach media); you pick the chat '
-              'and press **Send**. Nothing to set up.',
+          intro: 'نشرینو صفحه اشتراک‌گذاری تلگرام یا پنجره اشتراک رسانه را باز می‌کند؛ گفتگو را انتخاب و ارسال را بزنید. نیازی به تنظیمات نیست.',
         ),
       ];
 
