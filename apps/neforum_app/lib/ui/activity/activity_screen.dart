@@ -83,19 +83,19 @@ class _ActivityScreenState extends ConsumerState<ActivityScreen> {
     return PageBody(maxWidth: 1080, children: [
       PageHeader(
         eyebrow: 'Activity',
-        title: "Everything you've posted",
+        title: 'همه محتواهای منتشرشده',
         actions: [
           const NotificationsOffPill(),
           if (failedPosts.isNotEmpty)
             PopupMenuButton<int>(
-              tooltip: 'More',
+              tooltip: 'بیشتر',
               icon: const Icon(Icons.more_vert_rounded),
               position: PopupMenuPosition.under,
               onSelected: (_) => _clearFailed(failedPosts),
               itemBuilder: (_) => [
                 const PopupMenuItem(
                   value: 0,
-                  child: Row(children: [Icon(Icons.delete_sweep_outlined, size: 18), SizedBox(width: Space.md), Text('Clear failed')]),
+                  child: Row(children: [Icon(Icons.delete_sweep_outlined, size: 18), SizedBox(width: Space.md), Text('پاک کردن موارد ناموفق')]),
                 ),
               ],
             ),
@@ -107,10 +107,10 @@ class _ActivityScreenState extends ConsumerState<ActivityScreen> {
         for (final p in history.where((p) => closedRunAccounts(p).isNotEmpty && !ref.watch(activePublishingProvider).containsKey(p.id))) ClosedRunBanner(post: p),
       const SizedBox(height: Space.xxl),
       ResponsiveGrid(minItemWidth: 200, spacing: Space.md, children: [
-        _Stat(label: 'Posts this week', value: '${recent.length}', icon: Icons.edit_note_rounded, tone: Tone.accent, spark: _perDay(history, (p) => 1)),
-        _Stat(label: 'Networks reached', value: '$reached', icon: Icons.hub_outlined, tone: Tone.info, spark: _perDay(history, (p) => p.targets.where((t) => t.status == TargetStatus.published || t.status == TargetStatus.handedOff).length)),
-        _Stat(label: 'Waiting for you', value: '$waiting', icon: Icons.touch_app_outlined, tone: waiting > 0 ? Tone.warning : Tone.neutral, onTap: waiting > 0 ? () => setState(() => _filter = _Filter.attention) : null),
-        _Stat(label: 'Failed', value: '$failed', icon: Icons.error_outline_rounded, tone: failed > 0 ? Tone.danger : Tone.neutral, onTap: failed > 0 ? () => setState(() => _filter = _Filter.failed) : null),
+        _Stat(label: 'پست‌های این هفته', value: '${recent.length}', icon: Icons.edit_note_rounded, tone: Tone.accent, spark: _perDay(history, (p) => 1)),
+        _Stat(label: 'شبکه‌های مقصد', value: '$reached', icon: Icons.hub_outlined, tone: Tone.info, spark: _perDay(history, (p) => p.targets.where((t) => t.status == TargetStatus.published || t.status == TargetStatus.handedOff).length)),
+        _Stat(label: 'در انتظار اقدام شما', value: '$waiting', icon: Icons.touch_app_outlined, tone: waiting > 0 ? Tone.warning : Tone.neutral, onTap: waiting > 0 ? () => setState(() => _filter = _Filter.attention) : null),
+        _Stat(label: 'ناموفق', value: '$failed', icon: Icons.error_outline_rounded, tone: failed > 0 ? Tone.danger : Tone.neutral, onTap: failed > 0 ? () => setState(() => _filter = _Filter.failed) : null),
       ]),
       const SizedBox(height: Space.xxl),
       Align(
@@ -119,10 +119,10 @@ class _ActivityScreenState extends ConsumerState<ActivityScreen> {
           scrollDirection: Axis.horizontal,
           child: SegmentedButton<_Filter>(
             segments: [
-              const ButtonSegment(value: _Filter.all, label: Text('All')),
+              const ButtonSegment(value: _Filter.all, label: Text('همه')),
               ButtonSegment(value: _Filter.attention, label: Text(waiting > 0 ? 'Needs you ($waiting)' : 'Needs you')),
               ButtonSegment(value: _Filter.failed, label: Text(failed > 0 ? 'Failed ($failed)' : 'Failed')),
-              const ButtonSegment(value: _Filter.published, label: Text('Published')),
+              const ButtonSegment(value: _Filter.published, label: Text('منتشرشده')),
             ],
             selected: {_filter},
             onSelectionChanged: (s) => setState(() => _filter = s.first),
@@ -137,22 +137,22 @@ class _ActivityScreenState extends ConsumerState<ActivityScreen> {
           child: OutlinedButton.icon(
             onPressed: () => _clearFailed(failedPosts),
             icon: const Icon(Icons.delete_sweep_outlined, size: 18),
-            label: const Text('Clear failed'),
+            label: const Text('پاک کردن موارد ناموفق'),
           ),
         ),
       ],
       const SizedBox(height: Space.lg),
       if (history.isEmpty)
         EmptyState(
-          title: 'No posts yet',
+          title: 'هنوز پستی وجود ندارد',
           body: ref.watch(settingsProvider).publishedPostRetention == PublishedPostRetention.discardOnCompletion
               ? 'Posts show up here while they go out and while a network still needs you. Once every network has a post, NEFORUM deletes '
                   'its copy (Settings > Activity and history).'
               : 'Everything you publish shows up here, with a live link for every network.',
-          action: PrimaryAction(label: 'Write your first post', icon: Icons.edit_rounded, onPressed: newPost),
+          action: PrimaryAction(label: 'ایجاد اولین پست', icon: Icons.edit_rounded, onPressed: newPost),
         )
       else if (list.isEmpty)
-        EmptyState(compact: true, icon: Icons.filter_alt_off_outlined, title: 'Nothing here', body: 'No posts match this filter.', action: TextButton(onPressed: () => setState(() => _filter = _Filter.all), child: const Text('Show all')))
+        EmptyState(compact: true, icon: Icons.filter_alt_off_outlined, title: 'موردی یافت نشد', body: 'پستی مطابق این فیلتر وجود ندارد.', action: TextButton(onPressed: () => setState(() => _filter = _Filter.all), child: const Text('نمایش همه')))
       else
         for (final p in list)
           Padding(
@@ -199,7 +199,7 @@ class ClosedRunBanner extends ConsumerWidget {
           const SizedBox(width: Space.md),
           FilledButton(
             onPressed: () => ref.read(postActionsProvider).publishExisting(post.id, accountIds: closedRunAccounts(post)).then((_) {}, onError: (Object _) {}),
-            child: const Text('Continue'),
+            child: const Text('ادامه'),
           ),
         ]),
       ),
