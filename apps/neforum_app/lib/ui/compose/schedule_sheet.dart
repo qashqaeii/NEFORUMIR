@@ -353,12 +353,12 @@ class _ScheduleSheetState extends ConsumerState<ScheduleSheet> {
   String _whichOfTwo(DateTime at) => otherMomentWithSameWallClock(at, zone: _env.zone) == null ? '' : ' (${at.timeZoneName})';
 
   static String _presetLabel(RandomSchedulePreset p) => switch (p) {
-        RandomSchedulePreset.next24Hours => 'Next 24 hours',
-        RandomSchedulePreset.next7Days => 'Next 7 days',
-        RandomSchedulePreset.next30Days => 'Next 30 days',
-        RandomSchedulePreset.next90Days => 'Next 90 days',
-        RandomSchedulePreset.next365Days => 'Next 365 days',
-        RandomSchedulePreset.custom => 'Custom',
+        RandomSchedulePreset.next24Hours => '۲۴ ساعت آینده',
+        RandomSchedulePreset.next7Days => '۷ روز آینده',
+        RandomSchedulePreset.next30Days => '۳۰ روز آینده',
+        RandomSchedulePreset.next90Days => '۹۰ روز آینده',
+        RandomSchedulePreset.next365Days => '۳۶۵ روز آینده',
+        RandomSchedulePreset.custom => 'بازه دلخواه',
       };
 
   Widget _randomPanel(List<(ConnectedAccount, String)> rows, List<ConnectedAccount> accounts, bool each, TimeFormatting format) {
@@ -369,7 +369,7 @@ class _ScheduleSheetState extends ConsumerState<ScheduleSheet> {
       Row(children: [
         Icon(Icons.casino_outlined, color: nf.textMuted, size: 20),
         const SizedBox(width: Space.sm),
-        Expanded(child: Text('Pick a random time', style: context.text.titleSmall)),
+        Expanded(child: Text('انتخاب زمان تصادفی', style: context.text.titleSmall)),
         TextButton(
           onPressed: () {
             setState(() {
@@ -378,7 +378,7 @@ class _ScheduleSheetState extends ConsumerState<ScheduleSheet> {
             });
             _toTop();
           },
-          child: const Text('Choose a date'),
+          child: const Text('انتخاب تاریخ'),
         ),
       ]),
       const SizedBox(height: Space.sm),
@@ -390,7 +390,7 @@ class _ScheduleSheetState extends ConsumerState<ScheduleSheet> {
       if (range != null)
         Text(_rangeWords(range, format), style: context.text.bodySmall)
       else
-        Text('No time fits this range. Choose another one.', style: context.text.bodySmall?.copyWith(color: nf.danger)),
+        Text('زمان مناسبی در این بازه وجود ندارد. بازه دیگری انتخاب کنید.', style: context.text.bodySmall?.copyWith(color: nf.danger)),
       const SizedBox(height: Space.md),
       if (draw != null && !each)
         NfWell(
@@ -417,7 +417,7 @@ class _ScheduleSheetState extends ConsumerState<ScheduleSheet> {
               ToolButton(
                 icon: Icons.casino_outlined,
                 size: 48,
-                tooltip: 'Another time for $name',
+                tooltip: 'زمان دیگری برای $name',
                 onPressed: range == null ? null : () => setState(() => _drawAgainFor(a.id)),
               ),
             ]),
@@ -428,12 +428,12 @@ class _ScheduleSheetState extends ConsumerState<ScheduleSheet> {
         child: OutlinedButton.icon(
           onPressed: () => setState(() => _drawAgain(accounts)),
           icon: const Icon(Icons.refresh_rounded, size: 18),
-          label: const Text('Try another'),
+          label: const Text('انتخاب مجدد'),
         ),
       ),
       if (_refused) ...[
         const SizedBox(height: Space.sm),
-        Text('That time is too close now. Try another.', style: context.text.bodySmall?.copyWith(color: nf.danger)),
+        Text('زمان انتخابی بسیار نزدیک است. زمان دیگری انتخاب کنید.', style: context.text.bodySmall?.copyWith(color: nf.danger)),
       ],
       const SizedBox(height: Space.lg),
     ]);
@@ -514,16 +514,16 @@ class _ScheduleSheetState extends ConsumerState<ScheduleSheet> {
         _toTop();
       },
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text('Pick a random time', style: context.text.labelLarge),
+        Text('انتخاب زمان تصادفی', style: context.text.labelLarge),
         const SizedBox(height: 2),
-        Text('Any minute in a range', style: context.text.bodySmall),
+        Text('هر دقیقه در بازه انتخابی', style: context.text.bodySmall),
       ]),
     );
 
     return Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       Padding(
         padding: const EdgeInsets.fromLTRB(Space.xxl, Space.xl, Space.xxl, Space.sm),
-        child: Text('Schedule post', style: context.text.headlineSmall),
+        child: Text('زمان‌بندی پست', style: context.text.headlineSmall),
       ),
       const NotificationHintLine(scheduling: true),
       Flexible(
@@ -534,7 +534,7 @@ class _ScheduleSheetState extends ConsumerState<ScheduleSheet> {
             if (canEach) ...[
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,
-                title: Text('Different time per network', style: context.text.titleSmall),
+                title: Text('زمان اختصاصی برای هر شبکه', style: context.text.titleSmall),
                 // NEFORUM 1.2 knows only the post's time, which is the earliest.
                 subtitle: Text(
                     each
@@ -580,10 +580,10 @@ class _ScheduleSheetState extends ConsumerState<ScheduleSheet> {
                   ]),
                 ),
               const SizedBox(height: Space.xs),
-              Text('Time zone: ${_timeOf(accounts.first.id).timeZoneName}', style: context.text.bodySmall?.copyWith(color: nf.textFaint)),
+              Text('منطقه زمانی: ${_timeOf(accounts.first.id).timeZoneName}', style: context.text.bodySmall?.copyWith(color: nf.textFaint)),
               if (_refused) ...[
                 const SizedBox(height: Space.xs),
-                Text('A time is too close now. Pick a later one.', style: context.text.bodySmall?.copyWith(color: nf.danger)),
+                Text('یکی از زمان‌ها بسیار نزدیک است؛ زمان دیرتری انتخاب کنید.', style: context.text.bodySmall?.copyWith(color: nf.danger)),
               ],
               const SizedBox(height: Space.lg),
             ] else ...[
@@ -630,7 +630,7 @@ class _ScheduleSheetState extends ConsumerState<ScheduleSheet> {
               Row(children: [
                 Icon(Icons.schedule_rounded, color: nf.textMuted, size: 20),
                 const SizedBox(width: Space.sm),
-                Text('Time', style: context.text.titleSmall),
+                Text('زمان', style: context.text.titleSmall),
                 const Spacer(),
                 OutlinedButton(
                   onPressed: () async {
@@ -658,7 +658,7 @@ class _ScheduleSheetState extends ConsumerState<ScheduleSheet> {
               Text(_zoneWords(picked), style: context.text.bodySmall?.copyWith(color: nf.textFaint)),
               if (_refused) ...[
                 const SizedBox(height: Space.xs),
-                Text('That time is too close now. Pick a later one.', style: context.text.bodySmall?.copyWith(color: nf.danger)),
+                Text('زمان انتخابی بسیار نزدیک است؛ زمان دیرتری انتخاب کنید.', style: context.text.bodySmall?.copyWith(color: nf.danger)),
               ],
               const SizedBox(height: Space.lg),
             ],
@@ -672,8 +672,8 @@ class _ScheduleSheetState extends ConsumerState<ScheduleSheet> {
         // Stacks rather than overflows with a large text size on a phone.
         child: Wrap(alignment: WrapAlignment.end, crossAxisAlignment: WrapCrossAlignment.center, spacing: Space.sm, runSpacing: Space.xs, children: [
           if (widget.initial != null)
-            TextButton(onPressed: () => Navigator.pop(context, kClearSchedule), style: TextButton.styleFrom(foregroundColor: nf.danger), child: const Text('Remove schedule')),
-          TextButton(onPressed: () => Navigator.pop(context), style: TextButton.styleFrom(foregroundColor: nf.textMuted), child: const Text('Cancel')),
+            TextButton(onPressed: () => Navigator.pop(context, kClearSchedule), style: TextButton.styleFrom(foregroundColor: nf.danger), child: const Text('حذف زمان‌بندی')),
+          TextButton(onPressed: () => Navigator.pop(context), style: TextButton.styleFrom(foregroundColor: nf.textMuted), child: const Text('انصراف')),
           FilledButton(
             onPressed: tooClose || (_randomOpen && _draw == null) ? null : () => _confirm(accounts, done, each),
             child: Text(
@@ -681,7 +681,7 @@ class _ScheduleSheetState extends ConsumerState<ScheduleSheet> {
                   ? 'Try another first'
                   : tooClose
                       ? (each ? 'Pick future times' : 'Pick a future time')
-                      : (context.isCompact || each ? 'Schedule' : 'Schedule for ${DateFormat.MMMEd().add_jm().format(_when)}'),
+                      : (context.isCompact || each ? 'زمان‌بندی' : 'زمان‌بندی برای ${DateFormat.MMMEd().add_jm().format(_when)}'),
               overflow: TextOverflow.ellipsis,
             ),
           ),
