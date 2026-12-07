@@ -59,9 +59,9 @@ class _QueueScreenState extends ConsumerState<QueueScreen> {
     return PageBody(maxWidth: 980, children: [
       PageHeader(
         eyebrow: 'Queue',
-        title: "What's coming up",
+        title: 'برنامه انتشار پیش رو',
         subtitle: '${scheduled.length} scheduled · ${drafts.length} ${drafts.length == 1 ? 'draft' : 'drafts'}',
-        actions: [PrimaryAction(label: 'New post', icon: Icons.add_rounded, onPressed: newPost, compact: true)],
+        actions: [PrimaryAction(label: 'پست جدید', icon: Icons.add_rounded, onPressed: newPost, compact: true)],
       ),
       const SizedBox(height: Space.md),
       Row(children: [
@@ -84,9 +84,9 @@ class _QueueScreenState extends ConsumerState<QueueScreen> {
       const SizedBox(height: Space.xxl),
       if (scheduled.isEmpty)
         EmptyState(
-          title: 'Nothing scheduled yet',
+          title: 'هنوز پستی زمان‌بندی نشده است',
           body: 'Write a post and pick a time. NEFORUM sends it to every network on schedule, even while it sits in your tray.',
-          action: PrimaryAction(label: 'Write a post', icon: Icons.edit_rounded, onPressed: newPost),
+          action: PrimaryAction(label: 'ایجاد پست', icon: Icons.edit_rounded, onPressed: newPost),
         )
       else if (visible.isEmpty)
         EmptyState(
@@ -110,7 +110,7 @@ class _QueueScreenState extends ConsumerState<QueueScreen> {
         ],
       if (drafts.isNotEmpty) ...[
         const SizedBox(height: Space.lg),
-        SectionHeader('Drafts', subtitle: 'Saved but not scheduled.', icon: Icons.inventory_2_outlined),
+        SectionHeader('پیش‌نویس‌ها', subtitle: 'ذخیره شده اما زمان‌بندی نشده است.', icon: Icons.inventory_2_outlined),
         const SizedBox(height: Space.md),
         ResponsiveGrid(
           minItemWidth: 360,
@@ -153,7 +153,7 @@ class _WeekStrip extends StatelessWidget {
     final days = [for (var i = 0; i < 7; i++) start.add(Duration(days: i))];
     final arrow = context.isCompact ? 30.0 : 38.0;
     return Row(children: [
-      ToolButton(icon: Icons.chevron_left_rounded, tooltip: 'Earlier', size: arrow, onPressed: start.isAfter(today) ? () => onShift(-1) : null),
+      ToolButton(icon: Icons.chevron_left_rounded, tooltip: 'قبل', size: arrow, onPressed: start.isAfter(today) ? () => onShift(-1) : null),
       const SizedBox(width: Space.xs),
       Expanded(
         child: Row(children: [
@@ -174,7 +174,7 @@ class _WeekStrip extends StatelessWidget {
         ]),
       ),
       const SizedBox(width: Space.xs),
-      ToolButton(icon: Icons.chevron_right_rounded, tooltip: 'Later', size: arrow, onPressed: () => onShift(1)),
+      ToolButton(icon: Icons.chevron_right_rounded, tooltip: 'بعد', size: arrow, onPressed: () => onShift(1)),
     ]);
   }
 }
