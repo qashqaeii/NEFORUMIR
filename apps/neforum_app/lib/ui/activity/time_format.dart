@@ -8,7 +8,9 @@ import 'persian_date.dart';
 
 /// "14:05" or "2:05 PM". Explicit patterns: intl's own 12-hour pattern puts
 /// a narrow no-break space before AM/PM.
-DateFormat clockFormat({required bool use24Hour}) => DateFormat(use24Hour ? 'HH:mm' : 'h:mm a', 'fa');
+DateFormat clockFormat({required bool use24Hour}) => DateFormat(use24Hour ? 'HH:mm' : 'h:mm a', 'en_US');
+
+String _faClock(DateTime t, bool use24Hour) => persianDigits(clockFormat(use24Hour: use24Hour).format(t)).replaceAll('AM', 'ق.ظ').replaceAll('PM', 'ب.ظ');
 
 /// "now", "5 min ago", "3 h ago", "Yesterday, 14:05", "Tuesday, 14:05",
 /// "Tue 14 Oct". Times are shown in local time whatever [t] holds.
@@ -20,11 +22,10 @@ String relativeTime(DateTime t, {DateTime? now, bool use24Hour = false}) {
   if (d.inSeconds < 60) return 'همین حالا';
   if (d.inMinutes < 60) return '${persianDigits(d.inMinutes)} دقیقه پیش';
   if (d.inHours < 24 && n.day == t.day) return '${persianDigits(d.inHours)} ساعت پیش';
-  final clock = clockFormat(use24Hour: use24Hour);
-  final yesterday = DateTime(n.year, n.month, n.day).subtract(const Duration(days: 1));
-  if (!t.isBefore(yesterday)) return 'دیروز، ${persianDigits(clock.format(t))}';
-  if (n.difference(t).inDays < 7) return '${persianWeekday(t)}، ${persianDigits(clock.format(t))}';
-  if (t.year == n.year) return persianDate(t, year: false);
+  final yesterday = DateTime(n.year, n.month, n.day - 1);
+  if (!t.isBefore(yesterday)) return 'دیروز، ${_faClock(t, use24Hour)}';
+  if (n.difference(t).inDays < 7) return '${persianWeekday(t)}، ${_faClock(t, use24Hour)}';
+  if (localJalali(t).year == localJalali(n).year) return persianDate(t, year: false);
   return persianDate(t);
 }
 
@@ -42,8 +43,8 @@ String inFuture(DateTime t, {DateTime? now, bool use24Hour = false}) {
 String dayLabel(DateTime t, {DateTime? now, bool withTime = false, bool use24Hour = false}) {
   t = t.toLocal();
   final n = (now ?? DateTime.now()).toLocal();
-  final today = DateTime(n.year, n.month, n.day);
-  final day = DateTime(t.year, t.month, t.day);
+  final today = DateTime.utc(n.year, n.month, n.day);
+  final day = DateTime.utc(t.year, t.month, t.day);
   final diff = day.difference(today).inDays;
   final time = withTime ? '، ${persianDigits(clockFormat(use24Hour: use24Hour).format(t))}' : '';
   if (diff == 0) return 'امروز$time';
@@ -82,7 +83,7 @@ class TimeFormatting {
   final bool use24Hour;
 
   /// "14:05" or "2:05 PM".
-  String clock(DateTime t) => persianDigits(clockFormat(use24Hour: use24Hour).format(t.toLocal()));
+  String clock(DateTime t) => _faClock(t.toLocal(), use24Hour);
 
   /// "Saturday, 24 October 2026".
   String date(DateTime t) => persianDate(t);

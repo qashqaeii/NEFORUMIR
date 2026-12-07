@@ -98,7 +98,7 @@ List<ResultNotice> publishResultNotices(
     ];
   }
 
-  String nameOf(String accountId) => networks[accountId]?.name ?? 'A removed account';
+  String nameOf(String accountId) => networks[accountId]?.name ?? 'حساب حذف‌شده';
   final open = discarded ? null : 'post:${p.id}';
   final groupKey = 'neforum.result.${p.id}';
 
@@ -211,12 +211,12 @@ String _summaryTitle(Post p, {required bool notifyOnPublish, required List<Strin
   final reached = p.targets.where((t) => t.status != TargetStatus.pending && t.status != TargetStatus.publishing).length;
   final ok = p.targets.where((t) => t.status == TargetStatus.published || t.status == TargetStatus.handedOff).length;
   if (!notifyOnPublish || (ok == 0 && waitingNames.isNotEmpty)) return 'زمان انتشار در ${_joinNames(waitingNames)}';
-  if (ok == 0) return p.targets.any((t) => t.status == TargetStatus.heldByPlatform) ? 'Scheduled on its networks' : 'منتشر نشد';
-  return ok == reached ? 'Posted to $ok ${ok == 1 ? 'network' : 'networks'}' : 'Posted to $ok of $reached';
+  if (ok == 0) return p.targets.any((t) => t.status == TargetStatus.heldByPlatform) ? 'در شبکه‌های مقصد زمان‌بندی شد' : 'منتشر نشد';
+  return ok == reached ? 'در $ok شبکه منتشر شد' : 'در $ok از $reached مقصد منتشر شد';
 }
 
 /// What [publishInterruptedNotice] says when a network may have the post.
-const String kMaybeLiveMessage = 'A network may have it. Check before you retry.';
+const String kMaybeLiveMessage = 'ممکن است پست در شبکه مقصد منتشر شده باشد؛ قبل از تلاش مجدد بررسی کنید.';
 
 /// The notification for a run a closed NEFORUM left unfinished, sent when
 /// recovery settles it. [p] is the settled post.

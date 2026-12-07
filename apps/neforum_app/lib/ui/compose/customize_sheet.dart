@@ -178,7 +178,7 @@ class _CustomizeSheetState extends ConsumerState<CustomizeSheet> {
   String _rememberSummary() {
     final names = _rememberable.map((opt) => faLabel(opt.label)).toList();
     final shown = names.length <= 3 ? names.join(', ') : '${names.take(3).join(', ')} and ${names.length - 3} more';
-    return 'Saves $shown as the account\'s default for new posts. Each post can still change them.';
+    return 'تنظیمات $shown برای پست‌های جدید این حساب ذخیره می‌شوند و در هر پست قابل تغییر هستند.';
   }
 
   /// Writes this sheet's values of [_rememberable] into the account's
@@ -258,7 +258,7 @@ class _CustomizeSheetState extends ConsumerState<CustomizeSheet> {
                   minLines: 5,
                   maxLines: 12,
                   onChanged: (_) => setState(() {}),
-                  decoration: const InputDecoration(labelText: 'متن', alignLabelWithHint: true, contentPadding: EdgeInsets.fromLTRB(Space.lg, Space.lg, Space.x4, Space.lg)),
+                  decoration: const InputDecoration(labelText: 'متن', alignLabelWithHint: true, contentPadding: EdgeInsetsDirectional.fromSTEB(Space.lg, Space.lg, Space.x4, Space.lg)),
                 ),
               ),
               Positioned(right: 10, bottom: 10, child: CharRing(used: used, max: rules.maxLength, size: 22)),
@@ -478,7 +478,7 @@ class _CustomizeSheetState extends ConsumerState<CustomizeSheet> {
         final current = _own(opt) as String?;
         final remembered = opt.coerce(_accountDefaults[opt.key]) as String?;
         // No choice of the post's own: the account's remembered one, else the network's default.
-        final unset = remembered != null ? 'This account\'s default: ${opt.labelOf(remembered)}' : opt.defaultLabel ?? 'تنظیم نشده';
+        final unset = remembered != null ? 'پیش‌فرض این حساب: ${faLabel(opt.labelOf(remembered))}' : faLabel(opt.defaultLabel ?? 'تنظیم نشده');
         return DropdownButtonFormField<String?>(
           key: ValueKey('choice-${opt.key}-$current'),
           initialValue: current,

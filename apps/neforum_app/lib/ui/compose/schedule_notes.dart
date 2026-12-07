@@ -314,7 +314,7 @@ class _SignInEnd {
   ScheduleNote note(String name) {
     if (deadline) {
       return ScheduleNote(ScheduleNoteKind.signInDeadlineFirst, ScheduleNoteTone.danger,
-          "$name stops accepting this way of signing in on $_date, before this post. Reconnect it first or this post fails there.");
+          '$name: اعتبار این روش ورود در $_date پایان می‌یابد؛ پیش از انتشار دوباره متصل شوید.');
     }
     if (renews) {
       return ScheduleNote(ScheduleNoteKind.signInRenewsFirst, ScheduleNoteTone.warning,

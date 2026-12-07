@@ -108,7 +108,7 @@ class _ConnectFormState extends ConsumerState<ConnectForm> {
     if (!(_form.currentState?.validate() ?? true)) return;
     setState(() {
       _busy = true;
-      _progress = _usesBrowser ? 'Waiting for you to approve in the browser…' : 'Checking…';
+      _progress = _usesBrowser ? 'در انتظار تأیید شما در مرورگر…' : 'در حال بررسی…';
     });
     final s = ref.read(servicesProvider);
     try {
