@@ -145,26 +145,24 @@ class LinkedInAdapter extends PlatformAdapter {
           fields: [
             ConnectField(
               key: 'clientId',
-              label: 'Client ID',
-              help: 'Developer Portal > your app > **Auth** tab > "Client ID".',
+              label: 'شناسه کلاینت',
+              help: 'در Developer Portal، برنامه خود و تب **Auth**، گزینه Client ID را باز کنید.',
               placeholder: '86abcdefghij12',
             ),
             ConnectField(
               key: 'clientSecret',
-              label: 'Primary Client Secret',
+              label: 'رمز اصلی کلاینت',
               kind: FieldKind.password,
               secret: true,
-              help: 'Same **Auth** tab, "Primary Client Secret" (click the eye icon to reveal it). '
-                  'It stays on this device.',
+              help: 'در همان تب **Auth**، گزینه Primary Client Secret را با آیکن چشم نمایش دهید. فقط روی دستگاه ذخیره می‌شود.',
             ),
             ConnectField(
               key: 'apiVersion',
-              label: 'LinkedIn API version',
+              label: 'نسخه API لینکدین',
               required: false,
               defaultValue: LinkedInApi.defaultVersion,
               placeholder: LinkedInApi.defaultVersion,
-              help: 'Month of the LinkedIn API to use (YYYYMM). Each version works for at least a year; '
-                  'only change this if NEFORUM tells you the version is no longer supported.',
+              help: 'ماه نسخه API لینکدین به قالب YYYYMM؛ هر نسخه حداقل یک سال کار می‌کند. فقط در صورت اعلام عدم پشتیبانی تغییر دهید.',
             ),
           ],
         ),
@@ -175,7 +173,7 @@ class LinkedInAdapter extends PlatformAdapter {
           fields: [
             ConnectField(
               key: 'displayName',
-              label: 'Name to show in NEFORUM',
+              label: 'نام نمایشی در نشرینو',
               required: false,
               placeholder: 'My LinkedIn',
             ),
@@ -398,25 +396,24 @@ LinkedIn sign-ins expire after **60 days**; NEFORUM will ask you to reconnect th
 
     if (variant.isThread) {
       issues.add(const ValidationIssue.error(
-          'thread.unsupported', 'LinkedIn has no threads; shorten the text to 3000 characters', field: 'text'));
+          'thread.unsupported', 'لینکدین رشته پست ندارد؛ متن را به ۳۰۰۰ کاراکتر محدود کنید', field: 'text'));
     }
 
     if (account.tier == PlatformTier.byokApi) {
       if (account.configString(cfgPersonUrn).isEmpty && account.configString(cfgSub).isEmpty) {
         issues.add(const ValidationIssue.error(
-            'account.not_connected', 'This LinkedIn account is not fully connected; reconnect it', field: 'account'));
+            'account.not_connected', 'اتصال حساب لینکدین کامل نیست؛ دوباره متصل شوید', field: 'account'));
       }
       final commentary = commentaryFor(variant);
       final raw = TextCounter.count(commentary, t);
       if (raw > t.maxLength! && !issues.any((i) => i.code == 'text.too_long')) {
         issues.add(ValidationIssue.error('text.too_long',
-            'Text plus link is $raw/${t.maxLength} characters for LinkedIn', field: 'text'));
+            'متن همراه لینک برای لینکدین: $raw/${t.maxLength} کاراکتر', field: 'text'));
       } else {
         final escaped = LittleText.escape(commentary).length;
         if (raw <= t.maxLength! && escaped > t.maxLength!) {
           issues.add(const ValidationIssue.warning('text.escape_budget',
-              'Special characters ( ) [ ] { } < > @ | ~ _ * need escaping on LinkedIn and may push the post over '
-              '3000 characters; LinkedIn might refuse it',
+              'کاراکترهای خاص در لینکدین به رمزگذاری نیاز دارند و ممکن است طول پست را از ۳۰۰۰ کاراکتر بیشتر کنند؛ احتمال رد انتشار وجود دارد.',
               field: 'text'));
         }
       }
@@ -426,38 +423,38 @@ LinkedIn sign-ins expire after **60 days**; NEFORUM will ask you to reconnect th
     for (final m in variant.media) {
       if (m.isImage && m.width != null && m.height != null && m.width! * m.height! >= maxImagePixels) {
         issues.add(ValidationIssue.error('media.image_pixels',
-            '${m.fileName ?? m.id} has ${m.width! * m.height!} pixels; LinkedIn allows fewer than 36,152,320',
+            '${m.fileName ?? m.id} دارای ${m.width! * m.height!} پیکسل است؛ محدودیت لینکدین کمتر از ۳۶٬۱۵۲٬۳۲۰ پیکسل است',
             field: 'media'));
       }
       if (m.isVideo) {
         if (m.sizeBytes < minVideoBytes) {
           issues.add(ValidationIssue.error(
-              'media.video_too_small', '${m.fileName ?? m.id} is smaller than LinkedIn\'s 75 KB minimum', field: 'media'));
+              'media.video_too_small', 'حجم ${m.fileName ?? m.id} کمتر از حداقل ۷۵ کیلوبایت لینکدین است', field: 'media'));
         }
         if (m.durationMs != null && m.durationMs! < minVideoSeconds * 1000) {
           issues.add(const ValidationIssue.error(
-              'media.video_too_short', 'LinkedIn videos must be at least 3 seconds long', field: 'media'));
+              'media.video_too_short', 'مدت ویدیوهای لینکدین باید حداقل ۳ ثانیه باشد', field: 'media'));
         }
       }
       if ((m.altText ?? '').length > maxAltTextLength) {
         issues.add(const ValidationIssue.error(
-            'media.alt_too_long', 'Alt text is longer than LinkedIn\'s 4086 characters', field: 'media'));
+            'media.alt_too_long', 'متن جایگزین بیش از محدودیت ۴۰۸۶ کاراکتری لینکدین است', field: 'media'));
       }
     }
 
     // --- visibility / title ---------------------------------------------
     if (variant.visibility == Visibility.unlisted) {
       issues.add(const ValidationIssue.warning(
-          'visibility.unlisted', 'LinkedIn has no unlisted posts; this will be public', field: 'visibility'));
+          'visibility.unlisted', 'لینکدین پست فهرست‌نشده ندارد؛ این پست عمومی خواهد بود', field: 'visibility'));
     } else if (variant.visibility == Visibility.private) {
       issues.add(const ValidationIssue.warning('visibility.private',
-          'LinkedIn has no private posts; this will be visible to your connections', field: 'visibility'));
+          'لینکدین پست خصوصی ندارد؛ این پست برای ارتباطات شما نمایش داده می‌شود', field: 'visibility'));
     }
     final hasTitle = (variant.title ?? '').trim().isNotEmpty;
     final usesTitle = (_hasLink(variant) && !variant.hasMedia) || variant.media.any((m) => m.isVideo);
     if (hasTitle && !usesTitle) {
       issues.add(const ValidationIssue.info('title.unused',
-          'LinkedIn only shows a title on link cards and videos; it will not appear in this post', field: 'title'));
+          'لینکدین عنوان را فقط روی کارت لینک و ویدیو نمایش می‌دهد؛ عنوان در این پست نمایش داده نمی‌شود', field: 'title'));
     }
     return issues;
   }
@@ -484,7 +481,7 @@ LinkedIn sign-ins expire after **60 days**; NEFORUM will ask you to reconnect th
     }
     if (variant.isThread) {
       return PublishResult.failure(
-          const PublishError.validation('LinkedIn has no threads; shorten the text to 3000 characters'));
+          const PublishError.validation('لینکدین رشته پست ندارد؛ متن را به ۳۰۰۰ کاراکتر محدود کنید'));
     }
     final tokens = OAuthTokens.fromSecrets(secrets);
     if (tokens == null) return PublishResult.failure(const PublishError.auth(_reconnectMessage));

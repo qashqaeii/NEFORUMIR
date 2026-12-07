@@ -197,41 +197,34 @@ class ThreadsAdapter extends PlatformAdapter {
     fields: [
       ConnectField(
         key: fieldAccessToken,
-        label: 'Access token from the User Token Generator',
+        label: 'توکن دسترسی از User Token Generator',
         kind: FieldKind.password,
         required: false,
         secret: true,
-        help: '**Recommended.** Use cases > Access the Threads API > **Settings** > User Token Generator > '
-            '**Generate Access Token**, for a public profile that has accepted its Threads Tester invite. The token '
-            'is long-lived; NEFORUM checks it and renews it before it expires (60 days). With a token, the fields '
-            'below can stay empty.',
+        help: '**پیشنهادی.** از Use cases > Access the Threads API > Settings > User Token Generator، برای حساب عمومی که دعوت Threads Tester را پذیرفته، Generate Access Token را بزنید. توکن ۶۰ روزه پیش از انقضا تمدید می‌شود؛ فیلدهای پایین می‌توانند خالی بمانند.',
       ),
       ConnectField(
         key: 'app_id',
-        label: 'Threads app ID',
+        label: 'شناسه برنامه تردز',
         required: false,
         placeholder: '1234567890123456',
-        help: 'Use cases > Access the Threads API > **Settings** > Threads app ID (not the Facebook App ID). '
-            'Only needed for browser sign-in.',
+        help: 'از Use cases > Access the Threads API > Settings، شناسه برنامه تردز (نه فیسبوک). فقط برای ورود مرورگر لازم است.',
       ),
       ConnectField(
         key: secretAppSecret,
-        label: 'Threads app secret',
+        label: 'رمز برنامه تردز',
         kind: FieldKind.password,
         required: false,
         secret: true,
-        help: 'Same Settings page, next to the Threads app ID (click **Show**). Needed for browser sign-in. Not '
-            'needed for a User Token Generator token (already long-lived); NEFORUM only asks for it if a pasted '
-            'token lasts about an hour. Stays on this device.',
+        help: 'در همان تنظیمات کنار شناسه تردز Show را بزنید؛ برای ورود مرورگر لازم است. توکن بلندمدت نیازی ندارد؛ برای توکن کوتاه‌مدت ممکن است درخواست شود. روی دستگاه باقی می‌ماند.',
       ),
       ConnectField(
         key: configRedirectUri,
-        label: 'Redirect URI you registered',
+        label: 'آدرس بازگشت ثبت‌شده',
         kind: FieldKind.url,
         required: false,
         defaultValue: 'https://127.0.0.1:52771/callback',
-        help: 'Only for browser sign-in. Must match the address under Redirect Callback URLs (some screens: '
-            'Client OAuth Settings) exactly (watch for a trailing slash) and start with https://.',
+        help: 'فقط برای ورود مرورگر؛ باید دقیقاً با Redirect Callback URLs (یا Client OAuth Settings) یکسان باشد، شامل اسلش انتهایی و پیشوند https://.',
       ),
     ],
   );
@@ -246,10 +239,10 @@ Images and videos cannot be prefilled on the web; on a phone they go through the
     fields: [
       ConnectField(
         key: 'username',
-        label: 'Threads username (optional)',
+        label: 'نام کاربری تردز (اختیاری)',
         required: false,
         placeholder: 'yourname',
-        help: 'Only used to label this account in NEFORUM.',
+        help: 'فقط برای نام نمایشی حساب در نشرینو.',
       ),
     ],
   );
@@ -514,7 +507,7 @@ Images and videos cannot be prefilled on the web; on a phone they go through the
 
     if (variant.media.length > maxCarouselItems) {
       issues.add(ValidationIssue.error('threads.too_many_items',
-          '${variant.media.length} media items; a Threads carousel holds at most $maxCarouselItems', field: 'media'));
+          '${variant.media.length} رسانه؛ حداکثر مجاز آلبوم تردز: $maxCarouselItems', field: 'media'));
     }
     for (final m in variant.media) {
       final ratio = m.aspectRatio;
@@ -523,16 +516,16 @@ Images and videos cannot be prefilled on the web; on a phone they go through the
         final bad = m.isVideo ? (ratio > 10 || ratio < 0.01) : (ratio > 10 || ratio < 0.1);
         if (bad) {
           issues.add(ValidationIssue.error('threads.aspect_ratio',
-              '$name has an aspect ratio Threads does not accept (limit 10:1)', field: 'media'));
+              'نسبت ابعاد $name در تردز پشتیبانی نمی‌شود (حداکثر ۱۰:۱)', field: 'media'));
         }
       }
       if (m.isImage && m.width != null && m.width! < 320) {
         issues.add(ValidationIssue.warning('threads.image_narrow',
-            '$name is ${m.width} px wide; Threads scales images narrower than 320 px up', field: 'media'));
+            'عرض $name برابر ${m.width} پیکسل است؛ تردز تصاویر باریک‌تر از ۳۲۰ پیکسل را بزرگ می‌کند', field: 'media'));
       }
       if ((m.altText ?? '').length > maxAltText) {
         issues.add(ValidationIssue.error('threads.alt_too_long',
-            'Alt text for $name is ${m.altText!.length}/$maxAltText characters', field: 'media'));
+            'متن جایگزین $name: ${m.altText!.length}/$maxAltText کاراکتر', field: 'media'));
       }
     }
 
@@ -541,12 +534,12 @@ Images and videos cannot be prefilled on the web; on a phone they go through the
       final links = _uniqueLinks(parts[i], i == _linkPartIndex(variant, parts) ? variant.link : null);
       if (links > maxLinks) {
         issues.add(ValidationIssue.error('threads.too_many_links',
-            '$label has $links links; Threads allows at most $maxLinks', field: 'text'));
+            '$label دارای $links لینک است؛ حداکثر مجاز تردز: $maxLinks', field: 'text'));
       }
       final strict = metaCount(parts[i]);
       if (strict > maxChars && parts[i].length <= maxChars) {
         issues.add(ValidationIssue.warning('threads.emoji_bytes',
-            '$label counts as $strict/$maxChars on Threads, which counts each emoji as its UTF-8 bytes; it may be rejected',
+            'طول $label در تردز $strict/$maxChars است؛ ایموجی بر اساس بایت UTF-8 شمارش می‌شود و ممکن است پست رد شود',
             field: 'text'));
       }
     }
@@ -554,14 +547,14 @@ Images and videos cannot be prefilled on the web; on a phone they go through the
     final replyControl = variant.extraAs<String>(extraReplyControl);
     if (replyControl != null && !replyControlValues.contains(replyControl)) {
       issues.add(ValidationIssue.error('threads.reply_control',
-          'Unknown reply setting "$replyControl" (use ${replyControlValues.join(', ')})', field: 'extra'));
+          'تنظیم پاسخ نامعتبر: «$replyControl»؛ از ${replyControlValues.join('، ')} استفاده کنید', field: 'extra'));
     }
     final topic = variant.extraAs<String>(extraTopicTag);
     if (topic != null && topicTagProblem(topic) != null) {
       issues.add(ValidationIssue.error('threads.topic_tag', topicTagProblem(topic)!, field: 'extra'));
     }
     if (variant.isThread && variant.hasMedia && account.tier == PlatformTier.byokApi) {
-      issues.add(const ValidationIssue.info('threads.thread_media', 'Media will be attached to the first post of the thread',
+      issues.add(const ValidationIssue.info('threads.thread_media', 'رسانه به اولین پست رشته پیوست می‌شود',
           field: 'media'));
     }
     return issues;

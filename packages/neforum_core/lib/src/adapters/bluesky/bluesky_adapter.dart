@@ -151,25 +151,25 @@ class BlueskyAdapter extends PlatformAdapter {
           fields: [
             ConnectField(
               key: 'identifier',
-              label: 'Handle',
+              label: 'شناسه حساب',
               placeholder: 'alice.bsky.social',
-              help: 'Your Bluesky handle without the @ (or the email address you sign in with).',
+              help: 'شناسه بلواسکای بدون @ یا ایمیل ورود خود را وارد کنید.',
             ),
             ConnectField(
               key: 'app_password',
-              label: 'App password',
+              label: 'رمز اختصاصی برنامه',
               kind: FieldKind.password,
               secret: true,
               placeholder: 'xxxx-xxxx-xxxx-xxxx',
-              help: 'Created at bsky.app > Settings > Privacy and security > App passwords.',
+              help: 'از بخش Settings، سپس Privacy and security و App passwords در bsky.app ایجاد کنید.',
             ),
             ConnectField(
               key: 'service',
-              label: 'Hosting provider',
+              label: 'ارائه‌دهنده میزبانی',
               kind: FieldKind.url,
               required: false,
               defaultValue: 'https://bsky.social',
-              help: 'Leave as https://bsky.social unless your account lives on your own AT Protocol server (PDS).',
+              help: 'مقدار https://bsky.social را حفظ کنید، مگر اینکه حساب روی سرور اختصاصی AT Protocol باشد.',
             ),
           ],
         ),
@@ -182,10 +182,10 @@ class BlueskyAdapter extends PlatformAdapter {
           fields: [
             ConnectField(
               key: 'handle',
-              label: 'Handle (optional)',
+              label: 'شناسه حساب (اختیاری)',
               required: false,
               placeholder: 'alice.bsky.social',
-              help: 'Only used as a label in NEFORUM.',
+              help: 'فقط برای نام نمایشی در نشرینو.',
             ),
           ],
         ),
@@ -342,7 +342,7 @@ class BlueskyAdapter extends PlatformAdapter {
       final bytes = utf8.encode(parts[i]).length;
       if (bytes > blueskyTextMaxBytes) {
         issues.add(ValidationIssue.error('bluesky.text_bytes',
-            '${parts.length > 1 ? 'Part ${i + 1}' : 'Text'} is $bytes bytes; Bluesky allows $blueskyTextMaxBytes UTF-8 bytes per post',
+            '${parts.length > 1 ? 'بخش ${i + 1}' : 'متن'} دارای $bytes بایت است؛ حداکثر بلواسکای: $blueskyTextMaxBytes بایت UTF-8',
             field: 'text'));
       }
       for (final tag in BlueskyRichText.overlongTags(parts[i])) {
@@ -353,29 +353,29 @@ class BlueskyAdapter extends PlatformAdapter {
     }
     if (variant.visibility != Visibility.public) {
       issues.add(const ValidationIssue.warning(
-          'bluesky.always_public', 'Bluesky has no private or followers-only posts; this will be public', field: 'text'));
+          'bluesky.always_public', 'بلواسکای پست خصوصی یا ویژه دنبال‌کنندگان ندارد؛ این پست عمومی خواهد بود', field: 'text'));
     }
     if ((variant.contentWarning ?? '').trim().isNotEmpty) {
       issues.add(const ValidationIssue.warning('bluesky.no_cw',
-          'Bluesky has no content-warning text; only media can carry an adult/graphic label', field: 'text'));
+          'بلواسکای متن هشدار محتوا ندارد؛ فقط رسانه می‌تواند برچسب محتوای حساس داشته باشد', field: 'text'));
     }
     if (variant.sensitive && !variant.hasMedia) {
       issues.add(const ValidationIssue.info(
-          'bluesky.label_media_only', 'Bluesky content labels only apply to images and video', field: 'media'));
+          'bluesky.label_media_only', 'برچسب محتوای بلواسکای فقط برای تصویر و ویدیو اعمال می‌شود', field: 'media'));
     }
     final label = variant.extraAs<String>(extraSelfLabel);
     if (label != null && !selfLabels.contains(label)) {
-      issues.add(ValidationIssue.error('bluesky.bad_label', 'Unknown Bluesky label "$label"; use one of ${selfLabels.join(', ')}',
+      issues.add(ValidationIssue.error('bluesky.bad_label', 'برچسب بلواسکای نامعتبر: «$label»؛ یکی از ${selfLabels.join('، ')} را انتخاب کنید',
           field: 'media'));
     }
     if (variant.hasMedia && _cardLink(variant) != null) {
       issues.add(const ValidationIssue.info('bluesky.no_link_card',
-          'A Bluesky post holds one attachment, so the link stays a plain link without a preview card',
+          'پست بلواسکای یک پیوست دارد؛ لینک به‌صورت ساده و بدون کارت پیش‌نمایش باقی می‌ماند',
           field: 'link'));
     }
     if (account.tier == PlatformTier.handoff && variant.hasMedia) {
       issues.add(const ValidationIssue.info('bluesky.handoff_media',
-          'The Bluesky compose link cannot carry media; attach it in the composer or use the share sheet',
+          'لینک ایجاد پست بلواسکای رسانه منتقل نمی‌کند؛ رسانه را در ویرایشگر یا پنجره اشتراک‌گذاری اضافه کنید',
           field: 'media'));
     }
     return issues;

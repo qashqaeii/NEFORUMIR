@@ -104,15 +104,14 @@ abstract final class YouTubeLongUploads {
 
   static const SubscriptionPlans plans = SubscriptionPlans(
     fieldLabel: 'Verified YouTube channel',
-    help: 'YouTube takes videos over 15 minutes (up to 12 hours) only from channels verified by phone. NEFORUM reads '
-        'it from YouTube when you connect.',
+    help: 'یوتیوب ویدیوهای بیش از ۱۵ دقیقه (تا ۱۲ ساعت) را فقط از کانال‌های تأییدشده تلفنی می‌پذیرد. وضعیت هنگام اتصال از یوتیوب دریافت می‌شود.',
     detectedBy: 'YouTube',
     // Channels connected before 1.4.4 keep their 12 hours until a reconnect
     // reads the real answer.
     assumedId: allowedId,
     tiers: [
-      SubscriptionTier(id: SubscriptionTier.freeId, label: 'Standard channel', summary: 'Videos up to 15 minutes'),
-      SubscriptionTier(id: allowedId, label: 'Verified channel', summary: 'Videos up to 12 hours and 256 GB'),
+      SubscriptionTier(id: SubscriptionTier.freeId, label: 'کانال استاندارد', summary: 'ویدیو تا ۱۵ دقیقه'),
+      SubscriptionTier(id: allowedId, label: 'کانال تأییدشده', summary: 'ویدیو تا ۱۲ ساعت و ۲۵۶ گیگابایت'),
     ],
   );
 
@@ -166,18 +165,17 @@ const youtubeConnectSpecs = <ConnectSpec>[
     fields: [
       ConnectField(
         key: 'client_id',
-        label: 'Client ID',
+        label: 'شناسه کلاینت',
         placeholder: '1234567890-abc123.apps.googleusercontent.com',
-        help: 'From Google Auth Platform > Clients (type "Desktop app").',
+        help: 'از بخش Clients در Google Auth Platform، نوع Desktop app.',
       ),
       ConnectField(
         key: 'client_secret',
-        label: 'Client secret',
+        label: 'رمز کلاینت',
         kind: FieldKind.password,
         required: false,
         secret: true,
-        help: 'Shown when you create the Desktop app client (or under the client\'s details). '
-            'Stored only in this device\'s secure storage.',
+        help: 'هنگام ایجاد کلاینت Desktop app یا در جزئیات آن نمایش داده می‌شود؛ فقط در فضای امن همین دستگاه ذخیره می‌شود.',
       ),
     ],
   ),
@@ -189,10 +187,10 @@ const youtubeConnectSpecs = <ConnectSpec>[
     fields: [
       ConnectField(
         key: 'display_name',
-        label: 'Name for this account',
+        label: 'نام نمایشی حساب',
         required: false,
         placeholder: 'My channel',
-        help: 'Only shown inside NEFORUM.',
+        help: 'فقط داخل نشرینو نمایش داده می‌شود.',
       ),
     ],
     loopbackRedirectOk: false,

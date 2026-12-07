@@ -92,10 +92,10 @@ class InstagramAdapter extends PlatformAdapter {
           fields: [
             ConnectField(
               key: 'username',
-              label: 'Instagram username (optional)',
+              label: 'نام کاربری اینستاگرام (اختیاری)',
               required: false,
               placeholder: 'yourname',
-              help: 'Only used to label this account in NEFORUM.',
+              help: 'فقط برای نمایش نام حساب در نشرینو استفاده می‌شود.',
             ),
           ],
         ),
@@ -113,40 +113,34 @@ class InstagramAdapter extends PlatformAdapter {
           fields: const [
             ConnectField(
               key: 'access_token',
-              label: 'Access token from "Generate token"',
+              label: 'توکن دسترسی از بخش Generate token',
               kind: FieldKind.password,
               required: false,
               secret: true,
-              help: 'App Dashboard > **API setup with Instagram login** > **Generate access tokens** > '
-                  '**Generate token** next to your account (listed once it has accepted its Instagram Tester '
-                  'invite). Lasts 60 days; NEFORUM renews it when it posts. With a token, leave the fields below '
-                  'empty.',
+              help: 'در App Dashboard، بخش **API setup with Instagram login** و **Generate access tokens**، کنار حسابی که دعوت Instagram Tester را پذیرفته، **Generate token** را بزنید. اعتبار ۶۰ روزه است و هنگام انتشار تمدید می‌شود؛ در صورت داشتن توکن، فیلدهای پایین را خالی بگذارید.',
             ),
             ConnectField(
               key: 'app_id',
-              label: 'Instagram app ID',
+              label: 'شناسه برنامه اینستاگرام',
               required: false,
               placeholder: '1234567890123456',
-              help: 'Only for browser sign-in. Top of **API setup with Instagram login**: the ID of the `-IG` '
-                  'app Meta created for you (not the Meta App ID under App settings > Basic).',
+              help: 'فقط برای ورود مرورگر؛ شناسه برنامه `-IG` ساخته‌شده توسط متا در بالای بخش **API setup with Instagram login**، نه Meta App ID.',
             ),
             ConnectField(
               key: 'app_secret',
-              label: 'Instagram app secret',
+              label: 'رمز برنامه اینستاگرام',
               kind: FieldKind.password,
               required: false,
               secret: true,
-              help: 'Only for browser sign-in. Next to the Instagram app ID, click **Show**. Used once while '
-                  'connecting, never stored.',
+              help: 'فقط برای ورود مرورگر؛ کنار شناسه برنامه اینستاگرام **Show** را بزنید. هنگام اتصال یک‌بار استفاده می‌شود و ذخیره نمی‌شود.',
             ),
             ConnectField(
               key: 'redirect_uri',
-              label: 'Redirect URI',
+              label: 'آدرس بازگشت',
               kind: FieldKind.url,
               required: false,
               defaultValue: defaultRedirectUri,
-              help: 'Only for browser sign-in. Must match an address under **Business login settings > OAuth '
-                  'redirect URIs** character for character (https only).',
+              help: 'فقط برای ورود مرورگر؛ باید دقیقاً با آدرس **Business login settings > OAuth redirect URIs** یکسان و HTTPS باشد.',
             ),
           ],
         ),
@@ -430,7 +424,7 @@ class InstagramAdapter extends PlatformAdapter {
       } else {
         containerId = await _carousel(api, igUserId, token, v, urls, caption, ctx);
       }
-      mediaId = await api.publish(igUserId, token, containerId, label: 'Publishing to Instagram…');
+      mediaId = await api.publish(igUserId, token, containerId, label: 'در حال انتشار در اینستاگرام…');
       link = await api.permalink(mediaId, token);
     }
 
@@ -441,7 +435,7 @@ class InstagramAdapter extends PlatformAdapter {
       final label = frames.length == 1 ? 'your story' : 'story frame ${i + 1} of ${frames.length}';
       try {
         final containerId = await _single(api, igUserId, token, {'media_type': 'STORIES', _urlField(m): urlOf[m.id]!}, label);
-        storyIds.add(await api.publish(igUserId, token, containerId, label: 'Publishing $label to Instagram…'));
+        storyIds.add(await api.publish(igUserId, token, containerId, label: 'در حال انتشار $label در اینستاگرام…'));
       } on Object catch (e) {
         final error = _errorOf(e);
         if (error == null || (mediaId == null && storyIds.isEmpty)) rethrow;
@@ -495,7 +489,7 @@ class InstagramAdapter extends PlatformAdapter {
         HttpFailure() => mapHttpFailure(e),
         TimeoutException() => const PublishError.network('Timed out talking to Instagram'),
         http.ClientException(:final message) => PublishError.network(message, raw: NeforumHttp.transportDetails(e)),
-        OperationCancelledException() => const PublishError(kind: PublishErrorKind.cancelled, message: 'Cancelled'),
+        OperationCancelledException() => const PublishError(kind: PublishErrorKind.cancelled, message: 'لغو شد'),
         _ => null,
       };
 

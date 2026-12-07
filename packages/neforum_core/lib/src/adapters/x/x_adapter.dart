@@ -261,51 +261,47 @@ Photos and videos are attached through the share sheet on Android and iOS. On Wi
             // from browser sign-in to Connect as soon as one is filled in.
             ConnectField(
               key: fieldApiKey,
-              label: 'API Key',
+              label: 'کلید API',
               required: false,
-              help: 'For staying connected on every device. console.x.com > your app > Keys and tokens > '
-                  '**API Key and Secret** (also called Consumer Key and Secret). Leave the four keys empty to sign '
-                  'in with the browser instead.',
+              help: 'برای اتصال پایدار در دستگاه‌ها: console.x.com، برنامه شما، Keys and tokens، بخش **API Key and Secret**. برای ورود مرورگر، چهار کلید را خالی بگذارید.',
             ),
             ConnectField(
               key: fieldApiKeySecret,
-              label: 'API Key Secret',
+              label: 'رمز کلید API',
               kind: FieldKind.password,
               required: false,
               secret: true,
             ),
             ConnectField(
               key: fieldAccessToken,
-              label: 'Access Token',
+              label: 'توکن دسترسی',
               kind: FieldKind.password,
               required: false,
               secret: true,
               placeholder: 'starts with your numeric user id and a dash',
-              help: 'Same page > **Access Token and Secret** > Generate. X must show them as made with **Read and '
-                  'write** permission; regenerate them after changing the permission. Not the Bearer Token.',
+              help: 'در همان صفحه، **Access Token and Secret > Generate**؛ مجوز باید **Read and write** باشد. پس از تغییر مجوز دوباره تولید کنید. از Bearer Token استفاده نکنید.',
             ),
             ConnectField(
               key: fieldAccessTokenSecret,
-              label: 'Access Token Secret',
+              label: 'رمز توکن دسترسی',
               kind: FieldKind.password,
               required: false,
               secret: true,
             ),
             ConnectField(
               key: 'client_id',
-              label: 'OAuth 2.0 Client ID',
+              label: 'شناسه کلاینت OAuth 2.0',
               required: false,
               placeholder: 'e.g. M1M5R3BMVy13QmpScXkzTUt5OE46MTpjaQ',
-              help: 'Only for browser sign-in, with the four keys above left empty. console.x.com > your app > '
-                  'Keys and tokens > OAuth 2.0 Client ID and Client Secret.',
+              help: 'فقط برای ورود مرورگر با چهار کلید خالی: console.x.com، برنامه شما، Keys and tokens، بخش OAuth 2.0 Client ID and Client Secret.',
             ),
             ConnectField(
               key: 'client_secret',
-              label: 'Client Secret (only for Web App / Bot apps)',
+              label: 'رمز کلاینت (فقط برنامه وب یا ربات)',
               kind: FieldKind.password,
               required: false,
               secret: true,
-              help: 'Leave empty for a Native App (recommended). Confidential apps send it with HTTP Basic auth.',
+              help: 'برای برنامه بومی (پیشنهادی) خالی بگذارید؛ برنامه‌های محرمانه آن را با HTTP Basic ارسال می‌کنند.',
             ),
           ],
         ),
@@ -315,10 +311,10 @@ Photos and videos are attached through the share sheet on Android and iOS. On Wi
           fields: [
             ConnectField(
               key: 'handle',
-              label: 'Your X username (optional)',
+              label: 'نام کاربری ایکس (اختیاری)',
               required: false,
               placeholder: '@yourname',
-              help: 'Only used to label this account in NEFORUM.',
+              help: 'فقط برای نام نمایشی حساب در نشرینو.',
             ),
             // 1.4.4: a paid plan takes posts up to 25,000 characters.
             XSubscription.handoff.connectField,
@@ -398,10 +394,10 @@ Photos and videos are attached through the share sheet on Android and iOS. On Wi
   static OAuth1Credentials? _pastedKeys(Map<String, String> input) {
     String v(String key) => (input[key] ?? '').trim();
     const labels = {
-      fieldApiKey: 'API Key',
-      fieldApiKeySecret: 'API Key Secret',
-      fieldAccessToken: 'Access Token',
-      fieldAccessTokenSecret: 'Access Token Secret',
+      fieldApiKey: 'کلید API',
+      fieldApiKeySecret: 'رمز کلید API',
+      fieldAccessToken: 'توکن دسترسی',
+      fieldAccessTokenSecret: 'رمز توکن دسترسی',
     };
     if (labels.keys.every((k) => v(k).isEmpty)) return null;
     for (final e in labels.entries) {
@@ -579,31 +575,31 @@ Photos and videos are attached through the share sheet on Android and iOS. On Wi
     }
     if (variant.mediaGroups.any((g) => g.length > 1 && g.any((m) => m.kind == MediaKind.gif))) {
       issues.add(const ValidationIssue.error(
-          'x.gif_alone', 'An animated GIF must be the only media in an X post', field: 'media'));
+          'x.gif_alone', 'GIF متحرک باید تنها رسانه پست ایکس باشد', field: 'media'));
     }
     for (final m in variant.media) {
       if (m.kind == MediaKind.image && m.sizeBytes > _photoMaxBytes) {
         issues.add(ValidationIssue.error(
-            'media.image_too_large', '${m.fileName ?? m.id} is over the 5 MB X allows for photos', field: 'media'));
+            'media.image_too_large', 'حجم ${m.fileName ?? m.id} بیش از محدودیت ۵ مگابایتی تصاویر ایکس است', field: 'media'));
       }
       if ((m.altText ?? '').length > XApi.altTextMax) {
         issues.add(ValidationIssue.warning('x.alt_too_long',
-            'Alt text of ${m.fileName ?? m.id} will be cut to ${XApi.altTextMax} characters', field: 'media'));
+            'متن جایگزین ${m.fileName ?? m.id} به ${XApi.altTextMax} کاراکتر محدود می‌شود', field: 'media'));
       }
       final ratio = m.aspectRatio;
       if (m.isVideo && ratio != null && (ratio < 1 / 3 || ratio > 3)) {
         issues.add(ValidationIssue.warning(
-            'x.video_aspect', 'X expects videos between 1:3 and 3:1; ${m.fileName ?? m.id} may be refused', field: 'media'));
+            'x.video_aspect', 'نسبت ویدیو در ایکس باید بین ۱:۳ و ۳:۱ باشد؛ ممکن است ${m.fileName ?? m.id} رد شود', field: 'media'));
       }
       if (m.isVideo && m.sizeBytes > 512 * 1024 * 1024 && account.tier == PlatformTier.byokApi) {
         issues.add(ValidationIssue.warning('x.video_large',
-            '${m.fileName ?? m.id} is very large; NEFORUM loads it into memory to upload, which may fail', field: 'media'));
+            'حجم ${m.fileName ?? m.id} زیاد است؛ بارگذاری در حافظه برای ارسال ممکن است ناموفق باشد', field: 'media'));
       }
     }
     if (account.tier == PlatformTier.byokApi) {
       if (!usesOAuth1(account) && account.configString(cfgClientId).isEmpty) {
         issues.add(const ValidationIssue.error(
-            'account.not_configured', 'This X account has no Client ID; reconnect it', field: 'account'));
+            'account.not_configured', 'حساب ایکس شناسه کلاینت ندارد؛ دوباره متصل شوید', field: 'account'));
       }
       final parts = variant.isThread ? variant.threadParts : [variant.text];
       final withLinks = parts.where((p) => UrlDetector.find(p).isNotEmpty).length;

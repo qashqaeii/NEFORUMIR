@@ -145,28 +145,26 @@ class TelegramAdapter extends PlatformAdapter {
           fields: [
             ConnectField(
               key: 'bot_token',
-              label: 'Bot token',
+              label: 'توکن ربات',
               kind: FieldKind.password,
               secret: true,
               placeholder: '110201543:AAHdqTcvCH1vGWJxfSeofSAs0K5PALDsaw',
-              help: 'From @BotFather (`/newbot`, or `/token` for an existing bot).',
+              help: 'از @BotFather با دستور `/newbot` یا `/token` برای ربات موجود.',
             ),
             ConnectField(
               key: 'chat',
-              label: 'Channel or group',
+              label: 'کانال یا گروه',
               placeholder: '@mychannel',
-              help: 'A public channel: `@username` or `https://t.me/username`. Private channel or group: the '
-                  'numeric id, e.g. `-1001234567890` (forward a post to @userinfobot or a similar bot to see it).',
+              help: 'کانال عمومی: `@username` یا `https://t.me/username`. کانال یا گروه خصوصی: شناسه عددی مانند `-1001234567890` (برای مشاهده شناسه، پست را به @userinfobot یا ربات مشابه ارسال کنید).',
             ),
             ConnectField(
               key: 'formatting',
-              label: 'Formatting',
+              label: 'قالب‌بندی',
               kind: FieldKind.select,
               required: false,
               options: ['markdown', 'plain'],
               defaultValue: 'markdown',
-              help: '`markdown` turns **bold**, *italic*, `code` and [links](https://…) into Telegram formatting. '
-                  '`plain` sends the text exactly as written.',
+              help: 'حالت `markdown` متن ضخیم، مورب، کد و لینک را قالب‌بندی می‌کند. حالت `plain` متن را بدون تغییر می‌فرستد.',
             ),
           ],
         ),
@@ -321,7 +319,7 @@ class TelegramAdapter extends PlatformAdapter {
     if (account.tier == PlatformTier.handoff) {
       if (variant.hasMedia) {
         issues.add(const ValidationIssue.info('media.handoff',
-            'Media goes through the share sheet; the text is also copied to the clipboard', field: 'media'));
+            'رسانه از پنجره اشتراک‌گذاری ارسال می‌شود؛ متن نیز در کلیپ‌بورد کپی خواهد شد', field: 'media'));
       }
       return issues;
     }
@@ -333,20 +331,20 @@ class TelegramAdapter extends PlatformAdapter {
       issues.removeWhere((i) => i.code == 'media.image_too_large');
       for (final m in variant.media) {
         if (m.kind == MediaKind.image && m.sizeBytes > telegramPhotoMaxBytes) {
-          issues.add(ValidationIssue.error('media.image_too_large', '${m.fileName ?? m.id} is larger than 10 MB', field: 'media'));
+          issues.add(ValidationIssue.error('media.image_too_large', 'حجم ${m.fileName ?? m.id} بیش از ۱۰ مگابایت است', field: 'media'));
         }
       }
     }
     final topic = variant.extra[kTelegramTopic];
     if (topic != null && hasNoTopics(account)) {
       issues.add(const ValidationIssue.error('telegram.no_topics',
-          'This chat has no topics: clear Topic in the Telegram options', field: 'extra'));
+          'این گفتگو موضوع ندارد؛ گزینه موضوع را در تنظیمات تلگرام پاک کنید', field: 'extra'));
     } else if (topic != null && (topic is! int || topic <= 0)) {
-      issues.add(const ValidationIssue.error('telegram.topic', 'Topic must be the topic\'s number', field: 'extra'));
+      issues.add(const ValidationIssue.error('telegram.topic', 'شناسه موضوع باید عدد باشد', field: 'extra'));
     }
     if (variant.media.length > telegramMaxAlbum) {
       issues.add(ValidationIssue.error('media.too_many',
-          '${variant.media.length} files; Telegram allows $telegramMaxAlbum per album', field: 'media'));
+          '${variant.media.length} فایل؛ حداکثر مجاز هر آلبوم تلگرام: $telegramMaxAlbum', field: 'media'));
     }
     // The albums the post is sent as: one, or one per linked paragraph.
     final albums = variant.hasParagraphMedia
@@ -360,24 +358,24 @@ class TelegramAdapter extends PlatformAdapter {
         final ratio = w > h ? w / h : h / w;
         if (w + h > 10000 || ratio > 20) {
           issues.add(ValidationIssue.error('media.dimensions',
-              '${m.fileName ?? m.id} is ${w}x$h; Telegram photos need width + height <= 10000 and a ratio <= 20',
+              'ابعاد ${m.fileName ?? m.id}: ${w}×$h؛ مجموع عرض و ارتفاع باید حداکثر ۱۰٬۰۰۰ و نسبت ابعاد حداکثر ۲۰ باشد',
               field: 'media'));
         }
       }
       if (m.kind == MediaKind.gif && inAlbum && !separate) {
         issues.add(ValidationIssue.warning('media.gif_in_album',
-            '${m.fileName ?? m.id}: GIFs in an album are shown as still photos; post it alone to keep the animation',
+            '${m.fileName ?? m.id}: تصویر GIF در آلبوم ثابت نمایش داده می‌شود؛ برای حفظ حرکت جداگانه منتشر کنید',
             field: 'media'));
       }
       if (m.kind == MediaKind.gif && m.sizeBytes > telegramFileMaxBytes) {
-        issues.add(ValidationIssue.error('media.gif_too_large', '${m.fileName ?? m.id} is larger than 50 MB',
+        issues.add(ValidationIssue.error('media.gif_too_large', 'حجم ${m.fileName ?? m.id} بیش از ۵۰ مگابایت است',
             field: 'media'));
       }
     }
     // Linked paragraphs: the resolver already says how the post goes out.
     if (!variant.hasParagraphMedia && variant.hasMedia && variant.text.length > telegramMaxCaption) {
       issues.add(const ValidationIssue.info('text.caption_split',
-          'Longer than a 1024-character caption: the media is sent first and the text follows as its own message',
+          'کپشن بیش از ۱۰۲۴ کاراکتر است؛ ابتدا رسانه و سپس متن در پیامی جداگانه ارسال می‌شود',
           field: 'text'));
     }
     return issues;
