@@ -37,26 +37,26 @@ class _MediaHostSectionState extends ConsumerState<MediaHostSection> {
     return SettingsSection(
       title: 'Media hosting',
       icon: Icons.cloud_upload_outlined,
-      subtitle: 'Only needed for Instagram and Threads in API mode.',
+      subtitle: 'فقط برای اینستاگرام و تردز در حالت API لازم است.',
       children: [
         SettingRow(
-          title: 'Why this exists',
+          title: 'دلیل نیاز به میزبان',
           description: 'Instagram and Threads cannot receive uploads: they fetch photos and videos from a public web address. '
               'NEFORUM can put your media on a host you choose for a few minutes, then remove it where the host allows.',
           trailing: active == null
-              ? const StatusPill('Not set up', dense: false)
+              ? const StatusPill('تنظیم نشده', dense: false)
               : StatusPill('${_short(active)} · ready', tone: Tone.success, icon: Icons.check_rounded, dense: false),
           stackOnCompact: true,
         ),
         const _HostEditor(slot: MediaHostSlot.main),
         if (active != null) ...[
           SettingRow(
-            title: 'Fallback host',
+            title: 'میزبان جایگزین',
             description: 'If ${_short(active)} can\'t store a file (for example because its server is down), NEFORUM tries this '
                 'host instead, so the post still goes out. Choose one from a different provider: Litterbox and Catbox are run '
                 'by the same people.',
             trailing: fallback == null
-                ? const StatusPill('None', dense: false)
+                ? const StatusPill('هیچ‌کدام', dense: false)
                 : StatusPill('${_short(fallback)} · ready', tone: Tone.success, icon: Icons.check_rounded, dense: false),
             stackOnCompact: true,
           ),
@@ -92,7 +92,7 @@ class _MediaHostSectionState extends ConsumerState<MediaHostSection> {
                 child: OutlinedButton.icon(
                   onPressed: () => setState(() => _addingFallback = true),
                   icon: const Icon(Icons.add_rounded, size: 18),
-                  label: const Text('Add a fallback host'),
+                  label: const Text('افزودن میزبان جایگزین'),
                 ),
               ),
             ),
@@ -181,7 +181,7 @@ class _HostEditorState extends ConsumerState<_HostEditor> {
     if (!mounted) return;
     setState(() {
       _busy = false;
-      _result = 'Saved';
+      _result = 'ذخیره شد';
       _resultOk = true;
     });
   }
@@ -302,7 +302,7 @@ class _HostEditorState extends ConsumerState<_HostEditor> {
         ],
         Wrap(spacing: Space.sm, runSpacing: Space.sm, crossAxisAlignment: WrapCrossAlignment.center, children: [
           if (chosen != null) ...[
-            FilledButton(onPressed: _busy ? null : _save, child: Text(_slot == MediaHostSlot.main ? 'Save' : 'Save fallback')),
+            FilledButton(onPressed: _busy ? null : _save, child: Text(_slot == MediaHostSlot.main ? 'ذخیره' : 'Save fallback')),
             OutlinedButton.icon(onPressed: _busy ? null : _test, icon: const Icon(Icons.network_check_rounded, size: 18), label: const Text('Test connection')),
             TextButton.icon(
               onPressed: () => showGuideSheet(context, 'media-hosts', asset: 'media-hosts.md'),
@@ -314,7 +314,7 @@ class _HostEditorState extends ConsumerState<_HostEditor> {
             TextButton(
               onPressed: _busy ? null : _remove,
               style: TextButton.styleFrom(foregroundColor: nf.danger),
-              child: Text(_slot == MediaHostSlot.main ? 'Remove' : 'Remove fallback'),
+              child: Text(_slot == MediaHostSlot.main ? 'حذف' : 'Remove fallback'),
             ),
           if (_busy) const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2)),
           if (_result != null)
