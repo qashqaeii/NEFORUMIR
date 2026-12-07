@@ -50,11 +50,11 @@ class SignInRiskNotes extends StatelessWidget {
           ),
         if (showButton)
           Align(
-            alignment: Alignment.centerRight,
+            alignment: AlignmentDirectional.centerEnd,
             child: TextButton(
               onPressed: () => context.go(kSignInsPath),
               style: TextButton.styleFrom(foregroundColor: nf.text),
-              child: const Text('Open sign-ins'),
+              child: const Text('مشاهده اعتبار حساب‌ها'),
             ),
           ),
       ]),
@@ -107,15 +107,15 @@ Future<bool> confirmSignInRisks(BuildContext context, List<SignInRisk> risks) as
   final go = await showDialog<bool>(
     context: context,
     builder: (c) => AlertDialog(
-      title: Text(missing.length == 1 ? '${missing.single.network} may miss this post' : '${missing.length} networks may miss this post'),
+      title: Text(missing.length == 1 ? 'ممکن است انتشار در ${missing.single.network} انجام نشود' : 'ممکن است انتشار در ${missing.length} شبکه انجام نشود'),
       content: SingleChildScrollView(
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
           for (final r in missing) Padding(padding: const EdgeInsets.only(bottom: Space.sm), child: Text(r.text)),
         ]),
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.of(c).pop(false), child: const Text('Go back')),
-        FilledButton(onPressed: () => Navigator.of(c).pop(true), child: const Text('Schedule anyway')),
+        TextButton(onPressed: () => Navigator.of(c).pop(false), child: const Text('بازگشت')),
+        FilledButton(onPressed: () => Navigator.of(c).pop(true), child: const Text('زمان‌بندی با وجود هشدار')),
       ],
     ),
   );

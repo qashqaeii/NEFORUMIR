@@ -111,10 +111,10 @@ SignInLifetime signInLifetimeOfStatus(SignInStatus s, SignInPolicy policy, DateT
 /// The sentence of a row on the sign-ins page.
 String signInRowSentence(SignInRow r, DateTime now) {
   final s = r.status;
-  if (!s.hasConnection) return 'NEFORUM stores no sign-in for this account, so there is nothing to end.';
+  if (!s.hasConnection) return 'این حساب اطلاعات ورود ذخیره‌شده ندارد و تاریخ انقضا برای آن مطرح نیست.';
   final refused = s.lastAuthFailure;
   // A refusal outranks whatever the date says: a renewal cannot fix it.
-  if (refused != null) return '${r.network} refused this sign-in on ${signInDay(refused)}. Reconnect it. Posts to it fail until you do.';
+  if (refused != null) return '${r.network} در ${signInDay(refused)} ورود را رد کرد. برای ادامه انتشار دوباره متصل شوید.';
   return signInText(signInLifetimeOfStatus(s, r.policy, now), signInDay);
 }
 
@@ -128,39 +128,39 @@ SignInUrgency signInUrgencyOf(SignInStatus s, DateTime now) {
 
 /// "5 days left", "Ended", "Refused": the row's pill. Null with no date.
 String? signInCountdown(SignInStatus s, DateTime now) {
-  if (s.lastAuthFailure != null) return 'Refused';
+  if (s.lastAuthFailure != null) return 'رد شده';
   final end = s.expiresAt;
   if (end == null) return null;
   if (s.hasEnded(now)) return s.about ? 'Probably ended' : 'Ended';
   final left = signInCalendarDays(now, end);
   final about = s.about ? 'About ' : '';
   if (left <= 0) return s.about ? 'About today' : 'Ends today';
-  return '$about$left ${left == 1 ? 'day' : 'days'} left';
+  return '$about$left روز باقی‌مانده';
 }
 
 /// The one line on a closed account card. Null where there is no connection,
 /// as hand-off accounts have none.
 String? signInCardLine(SignInStatus s, SignInPolicy policy, DateTime now) {
   if (!s.hasConnection) return null;
-  if (s.lastAuthFailure != null) return 'Sign-in refused. Reconnect it.';
+  if (s.lastAuthFailure != null) return 'ورود رد شد؛ دوباره متصل شوید.';
   final end = s.expiresAt;
   if (end != null) {
     final words = signInEndWords(s, end, signInDay);
     if (s.hasEnded(now)) return s.about ? 'Sign-in probably ended $words' : 'Sign-in ended $words';
-    if (s.isHardDeadline) return 'Keys stop working $words';
-    if (s.renewsItself) return 'Renews when NEFORUM posts. Unused, ends $words';
-    return 'Sign-in ends $words';
+    if (s.isHardDeadline) return 'اعتبار کلیدها $words پایان می‌یابد';
+    if (s.renewsItself) return 'با انتشار تمدید می‌شود؛ در صورت عدم استفاده $words پایان می‌یابد';
+    return 'اعتبار ورود $words پایان می‌یابد';
   }
   if (s.renewsItself) {
-    if (s.usesCredential) return 'Renews automatically';
+    if (s.usesCredential) return 'تمدید خودکار';
     final days = policy.disuseWindow?.inDays;
     return days == null ? 'Renews when NEFORUM posts. No end date known' : 'Renews when NEFORUM posts. Ends if unused for about $days days';
   }
   return switch (s.limit) {
-    SignInLimit.none => 'No end date',
-    SignInLimit.idleUnknown => 'Ends after idle time, on no set date',
-    SignInLimit.date => 'No end date known yet',
-    SignInLimit.undocumented => 'No published end date',
+    SignInLimit.none => 'بدون تاریخ پایان',
+    SignInLimit.idleUnknown => 'پس از مدتی عدم استفاده منقضی می‌شود',
+    SignInLimit.date => 'تاریخ پایان هنوز مشخص نیست',
+    SignInLimit.undocumented => 'تاریخ پایان اعلام نشده',
   };
 }
 
@@ -170,10 +170,10 @@ String? signInSourceWords(SignInRow r) {
   if (s.expiresAt == null) return null;
   if (s.isHardDeadline) return "From ${r.network}'s announcement.";
   return switch (s.source) {
-    SignInDateSource.serverReported => 'Date from ${r.network}.',
+    SignInDateSource.serverReported => 'تاریخ اعلام‌شده توسط ${r.network}.',
     SignInDateSource.computed => "Worked out by NEFORUM from ${r.network}'s published rule.",
-    SignInDateSource.userEntered => 'The end date you entered for your token.',
-    SignInDateSource.unknown => 'Stored before NEFORUM 1.4. Where it came from was not recorded.',
+    SignInDateSource.userEntered => 'تاریخ پایان توکن که وارد کرده‌اید.',
+    SignInDateSource.unknown => 'پیش از نسخه ۱٫۴ ذخیره شده است؛ منبع تاریخ ثبت نشده.',
   };
 }
 
@@ -186,26 +186,26 @@ String signInUnverifiedWords(String network) => "Not confirmed: $network's own d
 /// refusal is worded as something it said.
 String signInCheckWords(String network, DateTime asked, SignInStatus? after) {
   final read = after?.serverRead;
-  if (after == null || read == null || read.readAt.isBefore(asked.subtract(const Duration(minutes: 1)))) return 'Could not check $network. Nothing changed.';
-  if (!read.isValid) return '$network says this sign-in no longer works. Reconnect it.';
+  if (after == null || read == null || read.readAt.isBefore(asked.subtract(const Duration(minutes: 1)))) return 'بررسی $network ناموفق بود؛ تغییری اعمال نشد.';
+  if (!read.isValid) return 'اعتبار ورود $network پایان یافته است؛ دوباره متصل شوید.';
   final end = after.expiresAt;
-  if (end == null) return 'Checked $network: no end date known.';
-  return '$network sign-in: ends ${signInEndWords(after, end, signInDay)}.';
+  if (end == null) return '$network بررسی شد؛ تاریخ پایان مشخص نیست.';
+  return 'اعتبار ورود $network: پایان ${signInEndWords(after, end, signInDay)}.';
 }
 
 /// One line of the banner when it covers one sign-in. No bare date: it goes
 /// through [signInEndWords].
 String signInBannerLine(SignInBannerItem i, String network) {
-  if (i.refused) return '$network refused its sign-in. Reconnect it so posts keep going out.';
+  if (i.refused) return '$network ورود را رد کرد؛ برای ادامه انتشار دوباره متصل شوید.';
   final s = i.status;
   final end = s.expiresAt!;
   final words = signInEndWords(s, end, signInDay);
   if (i.ended) return s.about ? '$network: the sign-in has probably ended ($words).' : '$network: the sign-in ended $words.';
   final left = i.daysLeft ?? 0;
   final when = left <= 0 ? 'today' : (left == 1 ? 'tomorrow' : 'in $left days');
-  if (s.isHardDeadline) return '$network: these keys stop working $when, $words.';
-  if (s.renewsItself) return '$network: the sign-in ends $when, $words, unless NEFORUM posts with it.';
-  return '$network: the sign-in ends $when, $words.';
+  if (s.isHardDeadline) return '$network: اعتبار کلیدها $when، $words پایان می‌یابد.';
+  if (s.renewsItself) return '$network: اعتبار ورود $when، $words پایان می‌یابد مگر اینکه انتشار انجام شود.';
+  return '$network: اعتبار ورود $when، $words پایان می‌یابد.';
 }
 
 /// The banner's line for [items] together.
@@ -217,7 +217,7 @@ String signInBannerSummary(List<SignInBannerItem> items, String Function(SignInB
     if (over > 0) '$over ended',
     if (soon > 0) '$soon ${soon == 1 ? 'ends' : 'end'} within $kSignInBannerDays days',
   ];
-  return '${items.length} sign-ins need you: ${parts.join(', ')}.';
+  return '${items.length} حساب نیازمند بررسی: ${parts.join('، ')}.';
 }
 
 /// What this device closed of the banner: read from the warnings file.

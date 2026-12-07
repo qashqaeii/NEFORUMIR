@@ -30,19 +30,19 @@ class AudioQualityOption extends ConsumerWidget {
         Row(mainAxisSize: MainAxisSize.min, children: [
           Icon(Icons.graphic_eq_rounded, size: 18, color: nf.textMuted),
           const SizedBox(width: Space.xs),
-          Text('Audio quality', style: context.text.labelMedium?.copyWith(color: nf.textMuted)),
+          Text('کیفیت صدا', style: context.text.labelMedium?.copyWith(color: nf.textMuted)),
         ]),
         SegmentedButton<AudioQuality>(
           segments: [
             const ButtonSegment(
               value: AudioQuality.standard,
-              label: Text('Standard (MP3)'),
-              tooltip: 'One compressed file that every network plays',
+              label: Text('استاندارد (MP3)'),
+              tooltip: 'یک فایل فشرده سازگار با شبکه‌ها',
             ),
             ButtonSegment(
               value: AudioQuality.lossless,
-              label: const Text('Lossless (original file)'),
-              tooltip: canLossless ? 'Your ${audioFormatLabel(sound)} file as it is' : 'Needs a WAV, FLAC, AIFF or Apple Lossless file',
+              label: const Text('بدون افت کیفیت (فایل اصلی)'),
+              tooltip: canLossless ? 'فایل اصلی ${audioFormatLabel(sound)}' : 'به فایل WAV، FLAC، AIFF یا Apple Lossless نیاز دارد',
               enabled: canLossless,
             ),
           ],
@@ -51,13 +51,13 @@ class AudioQualityOption extends ConsumerWidget {
           style: const ButtonStyle(visualDensity: VisualDensity.compact, tapTargetSize: MaterialTapTargetSize.shrinkWrap),
           onSelectionChanged: (s) => ref.read(composerProvider.notifier).setAudioQuality(s.single),
         ),
-        TextButton(onPressed: () => showGuideSheet(context, 'audio', asset: 'audio.md'), child: const Text('How it works')),
+        TextButton(onPressed: () => showGuideSheet(context, 'audio', asset: 'audio.md'), child: const Text('راهنما')),
         // 1.3.1: cards. The picture of the video for networks that take only video.
         TextButton.icon(
           key: const Key('audio-card-design'),
           onPressed: () => showCardDesignerSheet(context, kind: CardKind.audio),
           icon: const Icon(Icons.palette_outlined, size: 16),
-          label: const Text('Design the video picture…'),
+          label: const Text('طراحی تصویر ویدیو…'),
         ),
       ]),
       const SizedBox(height: Space.xs),
@@ -75,12 +75,12 @@ String audioQualityExplanation(MediaAttachment source, AudioQuality quality, Lis
         'Odysee keep it byte for byte; Mastodon makes its own copy to play. The others get the Standard copy.';
   }
   final lossy = source.isLosslessAudio ? '' : ' Lossless needs a WAV, FLAC, AIFF or Apple Lossless file; this $label file is already compressed.';
-  if (!standardNeedsCopy(source)) return 'Your MP3 goes as it is to every network that takes sound.$lossy';
-  if (formats == null) return 'NEFORUM converts your $label file once when you save.$lossy';
+  if (!standardNeedsCopy(source)) return 'فایل MP3 بدون تغییر به شبکه‌های پذیرنده صدا ارسال می‌شود.$lossy';
+  if (formats == null) return 'نشرینو هنگام ذخیره فایل $label را یک‌بار تبدیل می‌کند.$lossy';
   return switch (standardAudioFormat(formats)) {
-    'mp3' => 'NEFORUM makes one MP3 (256 kbit/s) from your $label file when you save, for every network.$lossy',
+    'mp3' => 'هنگام ذخیره، یک فایل MP3 با کیفیت ۲۵۶ کیلوبیت بر ثانیه از $label ساخته می‌شود.$lossy',
     'm4a' => 'NEFORUM makes one M4A (AAC, 256 kbit/s) from your $label file when you save. Phones and Macs have no MP3 '
         'encoder, so they make M4A, which the networks that take sound play just the same.$lossy',
-    _ => 'This device cannot convert sound, so networks that take $label files get the original.$lossy',
+    _ => 'این دستگاه امکان تبدیل صدا ندارد؛ شبکه‌های سازگار با $label فایل اصلی را دریافت می‌کنند.$lossy',
   };
 }

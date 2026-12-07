@@ -56,14 +56,14 @@ class PlacementSwitch extends StatelessWidget {
 
 /// One line under [PlacementSwitch]: what goes out with [p].
 String placementSummary(PostPlacement p) => switch (p) {
-      PostPlacement.feed => 'A regular post with your caption.',
-      PostPlacement.story => 'A story only: 9:16, without a caption.',
-      PostPlacement.feedAndStory => 'The post with your caption, and the same photos or videos as a story.',
+      PostPlacement.feed => 'پست معمولی همراه کپشن.',
+      PostPlacement.story => 'فقط استوری با نسبت ۹:۱۶، بدون کپشن.',
+      PostPlacement.feedAndStory => 'پست همراه کپشن و همان تصاویر یا ویدیوها در استوری.',
     };
 
 /// The longer explanation of [p] on [network], shown as a segment's tooltip.
 String placementHelp(PostPlacement p, String network) => switch (p) {
-      PostPlacement.feed => 'A regular $network post with your caption.',
+      PostPlacement.feed => 'پست معمولی $network همراه کپشن.',
       PostPlacement.story =>
         'A story: each photo or video becomes a frame, words only become a 9:16 text card. A story has no caption field: with Caption on photo, your caption is written on its photo.',
       PostPlacement.feedAndStory =>

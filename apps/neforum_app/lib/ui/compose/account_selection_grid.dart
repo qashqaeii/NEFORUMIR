@@ -177,7 +177,7 @@ const double _stateIconSize = 15;
   double choices(double padding) => quick('All', padding) + quick('Automatic only', padding) + quick('None', padding);
 
   final n = entries.where((e) => e.counted).length;
-  final title = width('Post to', context.text.titleSmall);
+  final title = width('انتشار در', context.text.titleSmall);
   final count = n == 0 ? null : width('$n of $n', context.text.bodySmall);
   return (
     full: title + (count == null ? 0 : Space.sm + count) + Space.xxs + 20 + choices(Space.sm),
@@ -710,7 +710,7 @@ class AccountSelectionSummary extends StatelessWidget {
     final iconsOnly = overKeyboard && groups.fold(0, (n, g) => n + g.$2.length) > kSummaryNamesOverKeyboard;
     final labelStyle = context.text.bodySmall?.copyWith(color: nf.textMuted, fontWeight: FontWeight.w600);
     final words = [
-      count == null ? 'Post to' : 'Post to, $count',
+      count == null ? 'انتشار در' : 'Post to, $count',
       ?note,
       for (final t in PlatformTier.values)
         if (counts[t] != null) '${counts[t]} ${tierShortLabel(t)}',
@@ -732,8 +732,8 @@ class AccountSelectionSummary extends StatelessWidget {
           ConstrainedBox(
             constraints: const BoxConstraints(minHeight: kAccountCellMinHeight),
             child: Row(children: [
-              Flexible(child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: AccountCountLabel(entries: entries, folded: true))),
-              Expanded(child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerRight, child: AccountTierCounts(entries: entries))),
+              Flexible(child: FittedBox(fit: BoxFit.scaleDown, alignment: AlignmentDirectional.centerStart, child: AccountCountLabel(entries: entries, folded: true))),
+              Expanded(child: FittedBox(fit: BoxFit.scaleDown, alignment: AlignmentDirectional.centerEnd, child: AccountTierCounts(entries: entries))),
             ]),
           ),
           if (note != null)
@@ -747,14 +747,14 @@ class AccountSelectionSummary extends StatelessWidget {
               child: Wrap(spacing: iconsOnly ? Space.xs : Space.sm, runSpacing: Space.xs, crossAxisAlignment: WrapCrossAlignment.center, children: [
                 for (final (word, list) in groups) ...[
                   Padding(
-                    padding: EdgeInsets.only(right: iconsOnly ? Space.xs : 0),
+                    padding: EdgeInsetsDirectional.only(end: iconsOnly ? Space.xs : 0),
                     child: Text('$word:', style: labelStyle),
                   ),
                   for (final e in list) _SummaryItem(e, iconOnly: iconsOnly),
                 ],
                 if (leftUnnamed)
                   Row(mainAxisSize: MainAxisSize.min, children: [
-                    Flexible(child: Text('Left out $leftTotal:', style: labelStyle)),
+                    Flexible(child: Text('کنار گذاشته‌شده: $leftTotal', style: labelStyle)),
                     Flexible(child: FittedBox(fit: BoxFit.scaleDown, child: AccountTierCounts(entries: entries, leftOut: true))),
                   ]),
               ]),
@@ -824,7 +824,7 @@ class AccountCountLabel extends StatelessWidget {
     final nf = context.nf;
     final count = accountCountLabel(entries);
     return Row(mainAxisSize: MainAxisSize.min, children: [
-      if (showTitle || count == null) Text('Post to', style: context.text.titleSmall?.copyWith(color: nf.textMuted)),
+      if (showTitle || count == null) Text('انتشار در', style: context.text.titleSmall?.copyWith(color: nf.textMuted)),
       if (showTitle && count != null) const SizedBox(width: Space.sm),
       if (count != null) Text(count, style: context.text.bodySmall?.copyWith(color: nf.textMuted)),
       if (showTitle) const SizedBox(width: Space.xxs),

@@ -54,7 +54,7 @@ class ParagraphMediaRow extends ConsumerWidget {
         key: const ValueKey('paragraph-media-button'),
         onPressed: can ? () => showParagraphMediaSheet(context) : null,
         icon: const Icon(Icons.add_link_rounded, size: 18),
-        label: Text(linked == 0 ? 'Link paragraphs to media' : 'Edit paragraph links'),
+        label: Text(linked == 0 ? 'اتصال پاراگراف‌ها به رسانه' : 'ویرایش ارتباط پاراگراف‌ها'),
       ),
     ]);
   }
@@ -106,7 +106,7 @@ class _ParagraphMediaEditorState extends ConsumerState<ParagraphMediaEditor> {
               ToolButton(
                 key: ValueKey('paragraph-link-$i'),
                 icon: open ? Icons.check_rounded : Icons.add_link_rounded,
-                tooltip: open ? 'Done' : 'Link photos and videos to paragraph ${i + 1}',
+                tooltip: open ? 'تأیید' : 'اتصال تصاویر و ویدیوها به پاراگراف ${i + 1}',
                 active: own.isNotEmpty || open,
                 badge: own.isEmpty ? null : '${own.length}',
                 size: 34,
@@ -121,7 +121,7 @@ class _ParagraphMediaEditorState extends ConsumerState<ParagraphMediaEditor> {
             ],
             if (open) ...[
               const SizedBox(height: Space.sm),
-              Text('Tap the photos and videos this paragraph is about.', style: context.text.bodySmall),
+              Text('تصاویر و ویدیوهای مرتبط با این پاراگراف را انتخاب کنید.', style: context.text.bodySmall),
               const SizedBox(height: Space.sm),
               Wrap(spacing: Space.sm, runSpacing: Space.sm, children: [
                 for (final m in media)
@@ -146,8 +146,8 @@ class _ParagraphMediaEditorState extends ConsumerState<ParagraphMediaEditor> {
       Padding(
         padding: const EdgeInsets.fromLTRB(Space.xl, Space.lg, Space.sm, Space.xs),
         child: Row(children: [
-          Expanded(child: Text('Link paragraphs to media', style: context.text.titleLarge)),
-          ToolButton(icon: Icons.close_rounded, tooltip: 'Close', size: 34, onPressed: () => Navigator.of(context).maybePop()),
+          Expanded(child: Text('اتصال پاراگراف‌ها به رسانه', style: context.text.titleLarge)),
+          ToolButton(icon: Icons.close_rounded, tooltip: 'بستن', size: 34, onPressed: () => Navigator.of(context).maybePop()),
         ]),
       ),
       Padding(
@@ -163,7 +163,7 @@ class _ParagraphMediaEditorState extends ConsumerState<ParagraphMediaEditor> {
         child: paragraphs.length < 2 || media.isEmpty
             ? Padding(
                 padding: const EdgeInsets.all(Space.xl),
-                child: Text('Write two paragraphs or more (separated by an empty line) and attach a photo or video to link them.',
+                child: Text('حداقل دو پاراگراف با یک خط خالی میان آن‌ها بنویسید و تصویر یا ویدیو اضافه کنید.',
                     style: context.text.bodyMedium?.copyWith(color: nf.textMuted)),
               )
             : ListView(
@@ -180,10 +180,10 @@ class _ParagraphMediaEditorState extends ConsumerState<ParagraphMediaEditor> {
               key: const ValueKey('paragraph-media-clear'),
               onPressed: notifier.clearParagraphMedia,
               style: TextButton.styleFrom(foregroundColor: nf.textMuted),
-              child: const Text('Remove all links'),
+              child: const Text('حذف همه ارتباط‌ها'),
             ),
           const Spacer(),
-          FilledButton(onPressed: () => Navigator.of(context).maybePop(), child: const Text('Done')),
+          FilledButton(onPressed: () => Navigator.of(context).maybePop(), child: const Text('تأیید')),
         ]),
       ),
     ]);

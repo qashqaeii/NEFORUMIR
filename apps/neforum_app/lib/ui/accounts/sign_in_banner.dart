@@ -57,10 +57,10 @@ class SignInBanner extends ConsumerWidget {
             onPressed: () => context.go(kSignInsPath),
             // The accent lacks contrast on the dark theme's amber tint.
             style: TextButton.styleFrom(foregroundColor: nf.text),
-            child: const Text('Review'),
+            child: const Text('بررسی'),
           ),
           IconButton(
-            tooltip: 'Close until the next warning',
+            tooltip: 'بستن تا هشدار بعدی',
             icon: Icon(Icons.close_rounded, size: 18, color: nf.textMuted),
             onPressed: () => ref.read(servicesProvider).signInWarningStore.update((l) => l.copyWith(bannerClosed: {
                   ...l.bannerClosed,

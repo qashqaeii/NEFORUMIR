@@ -59,7 +59,7 @@ class DifferentiationPanel extends ConsumerWidget {
         const SizedBox(width: Space.md),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('DIFFERENTIATION', style: context.text.labelSmall?.copyWith(color: nf.accent, letterSpacing: 1.4)),
+            Text('نسخه اختصاصی', style: context.text.labelSmall?.copyWith(color: nf.accent, letterSpacing: 0)),
             const SizedBox(height: 2),
             Text(
               own > 0
@@ -73,7 +73,7 @@ class DifferentiationPanel extends ConsumerWidget {
       final open = FilledButton.tonalIcon(
         onPressed: () => notifier.setDifferentiate(true),
         icon: const Icon(Icons.call_split_rounded, size: 18),
-        label: const Text('Differentiate'),
+        label: const Text('شخصی‌سازی نسخه‌ها'),
       );
       return NfCard(
         padding: const EdgeInsets.all(Space.lg),
@@ -88,7 +88,7 @@ class DifferentiationPanel extends ConsumerWidget {
       if (own > 0) {
         final ok = await confirmDialog(
           context,
-          title: 'Use the main post everywhere?',
+          title: 'از پست اصلی در همه شبکه‌ها استفاده شود؟',
           message: 'The $own ${own == 1 ? 'version' : 'versions'} you wrote will be discarded.',
           confirmLabel: 'Discard versions',
           destructive: true,
@@ -103,9 +103,9 @@ class DifferentiationPanel extends ConsumerWidget {
       Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('DIFFERENTIATION', style: context.text.labelSmall?.copyWith(color: nf.accent, letterSpacing: 1.4)),
+            Text('نسخه اختصاصی', style: context.text.labelSmall?.copyWith(color: nf.accent, letterSpacing: 1.4)),
             const SizedBox(height: 2),
-            Text('A version for each network', style: context.text.titleLarge),
+            Text('نسخه اختصاصی هر شبکه', style: context.text.titleLarge),
             const SizedBox(height: 2),
             Text(
               'Versions start as the main post. Edit any of them; the others keep following the main post.',
@@ -113,16 +113,16 @@ class DifferentiationPanel extends ConsumerWidget {
             ),
           ]),
         ),
-        IconButton(tooltip: 'Close Differentiation', onPressed: close, icon: const Icon(Icons.close_rounded)),
+        IconButton(tooltip: 'بستن شخصی‌سازی', onPressed: close, icon: const Icon(Icons.close_rounded)),
       ]),
       if (own > 0) ...[
         const SizedBox(height: Space.sm),
         Align(
-          alignment: Alignment.centerLeft,
+          alignment: AlignmentDirectional.centerStart,
           child: OutlinedButton.icon(
             onPressed: () => notifier.setVersionTexts({for (final p in previews) p.account.id: null}),
             icon: const Icon(Icons.restart_alt_rounded, size: 18),
-            label: const Text('Reset all to the main post'),
+            label: const Text('بازنشانی همه به پست اصلی'),
           ),
         ),
       ],
@@ -220,7 +220,7 @@ class _VersionEditorState extends ConsumerState<_VersionEditor> {
           CharRing(used: used, max: rules.maxLength, size: 20, alwaysShowCount: true),
           if (own)
             IconButton(
-              tooltip: 'Back to the main post',
+              tooltip: 'بازگشت به پست اصلی',
               icon: const Icon(Icons.restart_alt_rounded, size: 18),
               onPressed: () {
                 ref.read(composerProvider.notifier).setVersionText(p.account.id, null);
@@ -228,7 +228,7 @@ class _VersionEditorState extends ConsumerState<_VersionEditor> {
               },
             ),
           IconButton(
-            tooltip: 'More for ${d.name}: title, media, link',
+            tooltip: 'تنظیمات ${d.name}: عنوان، رسانه، لینک',
             icon: const Icon(Icons.tune_rounded, size: 18),
             onPressed: () => showCustomizeSheet(context, p),
           ),
@@ -280,7 +280,7 @@ class _VersionEditorState extends ConsumerState<_VersionEditor> {
           Wrap(spacing: Space.xs + 2, runSpacing: Space.xs + 2, children: [
             for (final t in useful)
               ActionChip(
-                label: Text(t == VersionTransform.fit ? 'Fit to ${rules.maxLength}' : t.label),
+                label: Text(t == VersionTransform.fit ? 'تطبیق با ${rules.maxLength} کاراکتر' : t.label),
                 avatar: Icon(_icon(t), size: 15, color: nf.textMuted),
                 onPressed: () => _apply(t),
                 labelStyle: context.text.labelMedium?.copyWith(color: nf.textMuted),
