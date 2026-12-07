@@ -101,10 +101,10 @@ class PostDetailScreen extends ConsumerWidget {
               const SizedBox(height: Space.md),
             ],
             if (post.contentWarning != null) ...[
-              StatusPill('CW: ${post.contentWarning}', tone: Tone.warning, icon: Icons.warning_amber_rounded),
+              StatusPill('هشدار محتوا: ${post.contentWarning}', tone: Tone.warning, icon: Icons.warning_amber_rounded),
               const SizedBox(height: Space.md),
             ],
-            SelectableText.rich(TextSpan(style: style, children: highlightSpans(post.text.isEmpty ? '(no text)' : post.text, style, nf))),
+            SelectableText.rich(TextSpan(style: style, children: highlightSpans(post.text.isEmpty ? '(بدون متن)' : post.text, style, nf))),
             if (post.media.isNotEmpty) ...[
               const SizedBox(height: Space.lg),
               Wrap(spacing: Space.sm, runSpacing: Space.sm, children: [
@@ -197,10 +197,10 @@ String _liveCount(PostTarget t) {
   final r = t.result!;
   if (r.seriesRemoteIds.isNotEmpty || (r.remoteId != null && r.threadRemoteIds.isEmpty)) {
     final n = 1 + r.seriesRemoteIds.length;
-    return n == 1 ? 'The first post is' : 'The first $n posts are';
+    return n == 1 ? '۱ پست' : '$n پست';
   }
   final n = r.threadRemoteIds.length;
-  return n == 1 ? 'The first part of the thread is' : 'The first $n parts of the thread are';
+  return n == 1 ? '۱ بخش رشته' : '$n بخش رشته';
 }
 
 class _TargetRow extends ConsumerStatefulWidget {
@@ -288,7 +288,7 @@ class _TargetRowState extends ConsumerState<_TargetRow> {
                 Text(d?.name ?? 'حساب حذف‌شده', style: context.text.titleSmall),
                 StatusPill(label, tone: tone, icon: icon, dense: true),
               ]),
-              Text(a?.handle ?? a?.displayName ?? '', style: context.text.bodySmall?.copyWith(color: nf.textFaint)),
+              Text(a?.handle ?? (a?.platformId == 'youtube_posts' && a?.displayName == 'YouTube Posts' ? 'پست‌های یوتیوب' : a?.displayName) ?? '', style: context.text.bodySmall?.copyWith(color: nf.textFaint)),
               if (timeLabel != null && timeAt != null && running == null) Text('$timeLabel ${format.moment(timeAt)}', style: context.text.bodySmall?.copyWith(color: nf.textMuted)),
               if (running != null) ...[
                 const SizedBox(height: Space.xs),
@@ -310,14 +310,13 @@ class _TargetRowState extends ConsumerState<_TargetRow> {
                 // Retry posts only the rest when NEFORUM knows what is live;
                 // otherwise no Retry: it would post the live copies again.
                 if (t.canResume)
-                  Text('${_liveCount(t)} بخش در ${d?.name ?? 'شبکه مقصد'} منتشر شده است؛ تلاش مجدد فقط بخش‌های باقی‌مانده را ارسال می‌کند.', style: context.text.bodySmall)
+                  Text('${_liveCount(t)} در ${d?.name ?? 'شبکه مقصد'} منتشر شده است؛ تلاش مجدد فقط موارد باقی‌مانده را ارسال می‌کند.', style: context.text.bodySmall)
                 else if (t.isPartlyLive)
-                  Text('Part of this is already live on ${d?.name ?? 'the network'}, so NEFORUM does not post it again. '
-                      'Post what is missing again as a new post.', style: context.text.bodySmall),
+                  Text('بخشی از پست در ${d?.name ?? 'شبکه مقصد'} منتشر شده است؛ نشرینو آن را دوباره ارسال نمی‌کند. موارد باقی‌مانده را به‌عنوان پست جدید منتشر کنید.', style: context.text.bodySmall),
               ] else if (t.isHeldByPlatform && t.result?.scheduledFor != null) ...[
                 const SizedBox(height: Space.xs),
                 Text(
-                  '${d?.name ?? 'The platform'} holds this post and publishes it itself on ${format.exactTime(t.result!.scheduledFor!)}, even if this device is off. Editing or deleting the post here takes it back.',
+                  '${d?.name ?? 'شبکه مقصد'} این پست را در ${format.exactTime(t.result!.scheduledFor!)} حتی با دستگاه خاموش منتشر می‌کند. ویرایش یا حذف در نشرینو، نسخه زمان‌بندی‌شده را پس می‌گیرد.',
                   style: context.text.bodySmall,
                 ),
               ] else if (t.result?.seriesRemoteIds.isNotEmpty ?? false) ...[
@@ -337,11 +336,11 @@ class _TargetRowState extends ConsumerState<_TargetRow> {
         ]),
         if (buttons.isNotEmpty) ...[
           const SizedBox(height: Space.sm),
-          Padding(padding: const EdgeInsets.only(left: 50), child: Wrap(spacing: Space.sm, runSpacing: Space.xs, children: buttons)),
+          Padding(padding: const EdgeInsetsDirectional.only(start: 50), child: Wrap(spacing: Space.sm, runSpacing: Space.xs, children: buttons)),
         ],
         if (err != null) ...[
           Padding(
-            padding: const EdgeInsets.only(left: 42),
+            padding: const EdgeInsetsDirectional.only(start: 42),
             child: TextButton.icon(
               onPressed: () => setState(() => _details = !_details),
               icon: Icon(_details ? Icons.expand_less_rounded : Icons.expand_more_rounded, size: 18),
@@ -354,7 +353,7 @@ class _TargetRowState extends ConsumerState<_TargetRow> {
             child: !_details
                 ? const SizedBox(width: double.infinity)
                 : Padding(
-                    padding: const EdgeInsets.only(left: 50),
+                    padding: const EdgeInsetsDirectional.only(start: 50),
                     child: NfWell(
                       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                         Expanded(

@@ -22,17 +22,17 @@ List<PostMenuAction> postMenuActions(BuildContext context, WidgetRef ref, Post p
   final editable = p.status == PostStatus.draft || p.status == PostStatus.scheduled;
   return [
     if (editable)
-      PostMenuAction('Edit', Icons.edit_outlined, () {
+      PostMenuAction('ویرایش', Icons.edit_outlined, () {
         openPostInComposer(context, ref, p);
         context.go(AppSection.compose.path);
       }),
     if (editable)
-      PostMenuAction('Publish now', Icons.send_rounded, () async {
+      PostMenuAction('انتشار اکنون', Icons.send_rounded, () async {
         final done = await guardHeldCopies(context, () => actions.publishExisting(p.id));
         if (done != null && context.mounted) showPublishedToast(context, done);
       }),
     if (editable)
-      PostMenuAction(p.status == PostStatus.scheduled ? 'Reschedule' : 'Schedule', Icons.schedule_rounded, () async {
+      PostMenuAction(p.status == PostStatus.scheduled ? 'تغییر زمان انتشار' : 'زمان‌بندی', Icons.schedule_rounded, () async {
         final when = await showScheduleSheet(context, initial: p.scheduledAt, post: p);
         if (when == null || !context.mounted) return;
         if (when == kClearSchedule) {
@@ -58,15 +58,15 @@ List<PostMenuAction> postMenuActions(BuildContext context, WidgetRef ref, Post p
         }
       }),
     if (p.status == PostStatus.scheduled)
-      PostMenuAction('Move to drafts', Icons.inventory_2_outlined, () async {
+      PostMenuAction('انتقال به پیش‌نویس', Icons.inventory_2_outlined, () async {
         final done = await guardHeldCopies(context, () => actions.unschedule(p));
         if (done != null && context.mounted) showToast(context, 'به پیش‌نویس منتقل شد', icon: Icons.inventory_2_outlined);
       }),
-    PostMenuAction('Duplicate as new post', Icons.copy_all_rounded, () {
+    PostMenuAction('تکثیر به‌عنوان پست جدید', Icons.copy_all_rounded, () {
       duplicatePostInComposer(context, ref, p);
       context.go(AppSection.compose.path);
     }),
-    PostMenuAction('Delete', Icons.delete_outline_rounded, () => confirmDeletePost(context, ref, p), destructive: true),
+    PostMenuAction('حذف', Icons.delete_outline_rounded, () => confirmDeletePost(context, ref, p), destructive: true),
   ];
 }
 
@@ -76,9 +76,9 @@ Future<bool> confirmDeletePost(BuildContext context, WidgetRef ref, Post p) asyn
     context,
     title: 'این پست حذف شود؟',
     message: published
-        ? 'This removes it from NEFORUM only. Copies already published on your networks stay online; delete those on each network.'
-        : 'This cannot be undone.',
-    confirmLabel: 'Delete',
+        ? 'این پست فقط از نشرینو حذف می‌شود. نسخه‌های منتشرشده در شبکه‌ها باقی می‌مانند و باید در همان شبکه حذف شوند.'
+        : 'این عملیات قابل بازگشت نیست.',
+    confirmLabel: 'حذف',
     destructive: true,
   );
   if (!ok) return false;
@@ -95,8 +95,8 @@ Future<bool> confirmDeletePost(BuildContext context, WidgetRef ref, Post p) asyn
     final anyway = await confirmDialog(
       context,
       title: 'هنوز در ${e.platforms.join(', ')} زمان‌بندی شده است',
-      message: '${e.message}\n\nDelete it from NEFORUM anyway? The copy on ${e.platforms.length == 1 ? 'that site' : 'those sites'} will still be published.',
-      confirmLabel: 'Delete here anyway',
+      message: '${e.message}\n\nبا وجود این از نشرینو حذف شود؟ نسخه زمان‌بندی‌شده در مقصد همچنان منتشر خواهد شد.',
+      confirmLabel: 'حذف از نشرینو با وجود هشدار',
       destructive: true,
     );
     if (!anyway) return false;
@@ -132,6 +132,6 @@ void showPublishedToast(BuildContext context, Post p) {
   final failed = p.targets.where((t) => t.status == TargetStatus.failed).length;
   final waiting = p.targets.where((t) => t.status == TargetStatus.awaitingHandoff).length;
   final cancelled = p.targets.where((t) => t.status == TargetStatus.cancelled).length;
-  final parts = ['Posted to $ok', if (failed > 0) '$failed failed', if (cancelled > 0) '$cancelled cancelled', if (waiting > 0) '$waiting waiting for you'];
+  final parts = ['انتشار موفق در $ok مقصد', if (failed > 0) '$failed ناموفق', if (cancelled > 0) '$cancelled لغوشده', if (waiting > 0) '$waiting در انتظار اقدام شما'];
   showToast(context, parts.join(' · '), icon: failed > 0 ? Icons.error_outline_rounded : Icons.check_circle_rounded);
 }

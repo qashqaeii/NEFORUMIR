@@ -118,7 +118,10 @@ bool isPartlyPublished(Post p) =>
 /// [postStatusStyle] for [p] itself: a post that [isPartlyPublished] reads
 /// "Partly published".
 (String, Tone, IconData) postStatusStyleOf(Post p) =>
-    isPartlyPublished(p) ? ('انتشار جزئی', Tone.accent, Icons.timelapse_rounded) : postStatusStyle(p.status);
+    isPartlyPublished(p) ? ('انتشار جزئی', Tone.accent, Icons.timelapse_rounded) :
+    p.status == PostStatus.published && p.targets.isNotEmpty && p.targets.every((t) => t.status == TargetStatus.skipped)
+        ? ('صرف‌نظر شده', Tone.neutral, Icons.remove_rounded)
+        : postStatusStyle(p.status);
 
 (String, Tone, IconData) targetStatusStyle(TargetStatus s) => switch (s) {
       TargetStatus.pending => ('در صف', Tone.neutral, Icons.more_horiz_rounded),
@@ -127,7 +130,7 @@ bool isPartlyPublished(Post p) =>
       TargetStatus.failed => ('ناموفق', Tone.danger, Icons.close_rounded),
       TargetStatus.awaitingHandoff => ('برای انتشار بزنید', Tone.warning, Icons.touch_app_rounded),
       TargetStatus.handedOff => ('تحویل داده شد', Tone.success, Icons.ios_share_rounded),
-      TargetStatus.skipped => ('رد شده', Tone.neutral, Icons.remove_rounded),
+      TargetStatus.skipped => ('صرف‌نظر شده', Tone.neutral, Icons.remove_rounded),
       TargetStatus.heldByPlatform => ('زمان‌بندی در شبکه', Tone.accent, Icons.cloud_done_rounded),
       TargetStatus.cancelled => ('لغوشده', Tone.neutral, Icons.block_rounded),
     };
