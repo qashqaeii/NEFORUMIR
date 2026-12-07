@@ -135,7 +135,7 @@ class _AppShellState extends ConsumerState<AppShell> {
           content: const Text(
               'The app the file came from gave NEFORUM a copy, so changes could not go back to it. Open Settings > Sync > Set up, pick the '
               'cloud app, and use Choose the sync file to select NEFORUM.neforumsync there instead.'),
-          actions: [FilledButton(onPressed: () => Navigator.of(c).pop(), child: const Text('OK'))],
+          actions: [FilledButton(onPressed: () => Navigator.of(c).pop(), child: const Text('باشه'))],
         ),
       );
       return;
@@ -355,7 +355,7 @@ class _Sidebar extends ConsumerWidget {
         ),
         SizedBox(height: dense ? Space.xxl : Space.x3),
         Row(children: [
-          Expanded(child: PrimaryAction(label: 'New post', icon: Icons.add_rounded, onPressed: onNewPost, expand: true, onChrome: true, compact: dense)),
+          Expanded(child: PrimaryAction(label: 'پست جدید', icon: Icons.add_rounded, onPressed: onNewPost, expand: true, onChrome: true, compact: dense)),
           const SizedBox(width: Space.xs),
           const _HistoryButtons(size: 36),
         ]),
@@ -376,7 +376,7 @@ class _Sidebar extends ConsumerWidget {
         const SizedBox(height: Space.md),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: Space.sm),
-          child: Text('v$kAppVersion · Free & open source · GPL-3.0', style: context.text.bodySmall?.copyWith(color: nf.onChromeMuted, fontSize: 11)),
+          child: Text('v$kAppVersion · رایگان و متن‌باز · GPL-3.0', style: context.text.bodySmall?.copyWith(color: nf.onChromeMuted, fontSize: 11)),
         ),
       ]),
     );
@@ -525,7 +525,7 @@ class _ConnectedSummary extends StatelessWidget {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             PlatformStack(accounts.map((a) => a.platformId).toList(), size: 22, max: 7),
             const SizedBox(height: Space.sm),
-            Text('${accounts.length} connected', style: context.text.labelMedium?.copyWith(color: nf.onChrome)),
+            Text('${accounts.length} حساب متصل', style: context.text.labelMedium?.copyWith(color: nf.onChrome)),
             const SizedBox(height: 2),
             Text(
               '$auto automatic${hand > 0 ? ' · $hand hand-off' : ''}',
@@ -671,7 +671,7 @@ class _DemoBanner extends StatelessWidget {
             onPressed: () => NeforumRoot.of(context).setDemo(false),
             // The accent lacks contrast on the dark theme's amber tint.
             style: TextButton.styleFrom(foregroundColor: nf.text),
-            child: const Text('Leave demo'),
+            child: const Text('خروج از محیط آزمایشی'),
           ),
       ]),
     );
@@ -699,7 +699,7 @@ class _KeyringBanner extends StatelessWidget {
             Icon(Icons.key_off_rounded, size: 16, color: nf.danger),
             const SizedBox(width: Space.sm),
             Expanded(child: Text(reason, style: context.text.bodySmall?.copyWith(color: nf.text))),
-            TextButton(onPressed: SecureSecretStore.verifyAvailable, child: const Text('Check again')),
+            TextButton(onPressed: SecureSecretStore.verifyAvailable, child: const Text('بررسی دوباره')),
           ]),
         );
       },
@@ -736,7 +736,7 @@ class _NotificationsBanner extends ConsumerWidget {
           child: Text(words.action),
         ),
         IconButton(
-          tooltip: 'Hide this',
+          tooltip: 'پنهان کردن',
           onPressed: () => closeNotificationsBanner(ref),
           icon: const Icon(Icons.close_rounded, size: 18),
         ),
