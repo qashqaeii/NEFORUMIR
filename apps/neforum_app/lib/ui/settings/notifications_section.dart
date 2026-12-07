@@ -26,7 +26,7 @@ class NotificationSettingsSection extends ConsumerWidget {
         trailing: action == null ? null : OutlinedButton(onPressed: () => turnOnNotifications(context, ref), child: Text(action)),
       ),
       SettingSwitch(
-        title: 'Tell me how each post went',
+        title: 'اطلاع‌رسانی نتیجه انتشار هر پست',
         value: s.notifyOnPublish,
         onChanged: (v) => n.update((x) => x.copyWith(notifyOnPublish: v)),
       ),
