@@ -15,24 +15,24 @@ enum PlatformFilter { notAdded, added, personal, noKeys, automatic, art, all }
 
 extension PlatformFilterText on PlatformFilter {
   String get label => switch (this) {
-        PlatformFilter.notAdded => 'Not added yet',
-        PlatformFilter.added => 'Added',
-        PlatformFilter.personal => 'Personal accounts',
-        PlatformFilter.noKeys => 'No developer keys',
-        PlatformFilter.automatic => 'Posts automatically',
-        PlatformFilter.art => 'Art and portfolios',
-        PlatformFilter.all => 'All',
+        PlatformFilter.notAdded => 'اضافه‌نشده',
+        PlatformFilter.added => 'اضافه‌شده',
+        PlatformFilter.personal => 'حساب‌های شخصی',
+        PlatformFilter.noKeys => 'بدون کلید توسعه‌دهنده',
+        PlatformFilter.automatic => 'انتشار خودکار',
+        PlatformFilter.art => 'هنر و نمونه‌کار',
+        PlatformFilter.all => 'همه',
       };
 
   /// One line under the chips about what the filter shows.
   String get description => switch (this) {
-        PlatformFilter.notAdded => 'Platforms you have not added yet.',
-        PlatformFilter.added => 'Platforms you already post to. Pick one to add another account there.',
-        PlatformFilter.personal => 'Posts automatically with a personal account; no business or creator account needed.',
-        PlatformFilter.noKeys => 'Posts automatically without a developer app or API keys.',
-        PlatformFilter.automatic => 'Posts automatically, through an open API or with your own API keys.',
-        PlatformFilter.art => 'Portfolio and gallery sites. They only receive artwork posts.',
-        PlatformFilter.all => 'Every platform NEFORUM supports.',
+        PlatformFilter.notAdded => 'شبکه‌هایی که هنوز اضافه نکرده‌اید.',
+        PlatformFilter.added => 'شبکه‌های متصل؛ برای افزودن حساب دیگر انتخاب کنید.',
+        PlatformFilter.personal => 'انتشار خودکار با حساب شخصی، بدون نیاز به حساب تجاری یا سازنده.',
+        PlatformFilter.noKeys => 'انتشار خودکار بدون برنامه توسعه‌دهنده یا کلید API.',
+        PlatformFilter.automatic => 'انتشار خودکار با API عمومی یا کلید اختصاصی شما.',
+        PlatformFilter.art => 'شبکه‌های نمونه‌کار و گالری، مخصوص آثار هنری.',
+        PlatformFilter.all => 'تمام شبکه‌های پشتیبانی‌شده.',
       };
 
   /// Whether [d] is shown; [added] counts the accounts per platform id.
@@ -48,7 +48,7 @@ extension PlatformFilterText on PlatformFilter {
 }
 
 /// The section of art sites, found by their category (PlatformCategory.art).
-const _artGroup = 'Art and portfolios';
+const _artGroup = 'هنر و نمونه‌کار';
 
 /// Sections of the gallery, in order. [_artGroup] lists no ids: every art
 /// site goes there.

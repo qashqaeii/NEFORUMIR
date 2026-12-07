@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:intl/intl.dart';
+import '../activity/persian_date.dart';
 import 'package:neforum_core/neforum_core.dart' hide Visibility;
 
 import '../../platform/env.dart';
@@ -231,25 +231,25 @@ List<ScheduleNote> scheduleNotes(
 
   if (ended.isNotEmpty) {
     notes.add(ScheduleNote(ScheduleNoteKind.signInEnded, ScheduleNoteTone.danger,
-        '${_join(ended)} ${ended.length == 1 ? 'needs' : 'need'} reconnecting now, or this post fails there.',
+        '${_join(ended)}: اتصال مجدد ضروری است؛ در غیر این صورت انتشار ناموفق خواهد بود.',
         accounts: ended.length));
   }
   if (refused.isNotEmpty) {
     notes.add(ScheduleNote(ScheduleNoteKind.signInRefused, ScheduleNoteTone.warning,
-        '${_join(refused)} refused the sign-in the last time NEFORUM tried. Reconnect ${refused.length == 1 ? 'it' : 'them'} before this post.',
+        '${_join(refused)}: آخرین ورود ناموفق بود؛ پیش از انتشار دوباره متصل شوید.',
         accounts: refused.length));
   }
   if (turnedOff.isNotEmpty) {
     notes.add(ScheduleNote(ScheduleNoteKind.turnedOff, ScheduleNoteTone.warning,
-        '${_join(turnedOff)} ${turnedOff.length == 1 ? 'is' : 'are'} turned off, so this post skips ${turnedOff.length == 1 ? 'it' : 'them'}.',
+        '${_join(turnedOff)}: غیرفعال است و انتشار در آن انجام نمی‌شود.',
         accounts: turnedOff.length));
   }
   night.forEach((time, names) {
-    notes.add(ScheduleNote(ScheduleNoteKind.nightTimeTap, ScheduleNoteTone.warning, '${_join(names)}: this lands at $time and needs you to tap.', accounts: names.length));
+    notes.add(ScheduleNote(ScheduleNoteKind.nightTimeTap, ScheduleNoteTone.warning, '${_join(names)}: در ساعت $time به تأیید شما نیاز دارد.', accounts: names.length));
   });
   if (farAway.isNotEmpty) {
     notes.add(ScheduleNote(ScheduleNoteKind.farAwayOnDevice, ScheduleNoteTone.warning,
-        '${_join(farAway)}: this is more than ${kFarAwayOnDevice.inDays} days away and waits on this device. Keep NEFORUM installed and signed in here until then.',
+        '${_join(farAway)}: بیش از ${kFarAwayOnDevice.inDays} روز باقی مانده است؛ برنامه و اعتبار ورود را روی این دستگاه حفظ کنید.',
         accounts: farAway.length));
   }
   for (final m in limits) {
@@ -257,18 +257,18 @@ List<ScheduleNote> scheduleNotes(
   }
   if (held.isNotEmpty) {
     notes.add(ScheduleNote(ScheduleNoteKind.heldByPlatform, ScheduleNoteTone.info,
-        'NEFORUM hands this post to ${_join(held)}, which ${held.length == 1 ? 'publishes' : 'publish'} it even if this device is off. If ${held.length == 1 ? 'it refuses' : 'one refuses'}, the post stays on this device.',
+        'پست به ${_join(held)} واگذار می‌شود و حتی با خاموش بودن دستگاه منتشر خواهد شد. اگر شبکه نپذیرد، پست روی دستگاه باقی می‌ماند.',
         accounts: held.length));
   }
   if (onDevice.isNotEmpty) {
     notes.add(ScheduleNote(ScheduleNoteKind.deviceOn, ScheduleNoteTone.info, '${_join(onDevice)}: $deviceLine', accounts: onDevice.length));
   }
   if (handoff.isNotEmpty) {
-    notes.add(ScheduleNote(ScheduleNoteKind.handoff, ScheduleNoteTone.info, '${_join(handoff)}: you get a reminder to tap Post.', accounts: handoff.length));
+    notes.add(ScheduleNote(ScheduleNoteKind.handoff, ScheduleNoteTone.info, '${_join(handoff)}: برای تأیید انتشار یادآوری دریافت می‌کنید.', accounts: handoff.length));
   }
   if (automatic.isNotEmpty) {
     notes.add(ScheduleNote(ScheduleNoteKind.automaticHandoff, ScheduleNoteTone.info,
-        '${_join(automatic)}: the NEFORUM browser extension posts this at its time. If it cannot, it waits for you to tap Post.',
+        '${_join(automatic)}: افزونه مرورگر در زمان تعیین‌شده انتشار را انجام می‌دهد؛ در صورت عدم موفقیت، تأیید شما لازم است.',
         accounts: automatic.length));
   }
 
@@ -307,8 +307,8 @@ class _SignInEnd {
   final bool renews;
 
   String get _date {
-    final day = DateFormat.yMMMd().format(at.toLocal());
-    return '${about ? 'about ' : ''}$day${early ? ' at the latest' : ''}';
+    final day = persianDate(at, weekday: false);
+    return '${about ? 'حدود ' : ''}$day${early ? ' (حداکثر)' : ''}';
   }
 
   ScheduleNote note(String name) {
@@ -328,17 +328,17 @@ class _SignInEnd {
 /// line can say so. Off in Settings, closing it quits, and the post waits.
 String _deviceLine(ScheduleDevice device, {required bool closeKeepsRunning}) => switch (device) {
       ScheduleDevice.ios =>
-        'at the scheduled time you get a notification with a Publish now button (iOS does not let apps post on a timer). Posts with photos or video open NEFORUM to finish.',
-      ScheduleDevice.android => 'goes out in the background, usually within a few minutes of its time. Android can delay it while the phone is idle.',
+        'در زمان مقرر اعلان انتشار دریافت می‌کنید؛ برای تکمیل پست دارای تصویر یا ویدیو برنامه باز می‌شود.',
+      ScheduleDevice.android => 'انتشار در پس‌زمینه معمولاً با چند دقیقه اختلاف انجام می‌شود؛ اندروید ممکن است هنگام بیکاری دستگاه تأخیر ایجاد کند.',
       ScheduleDevice.desktop => closeKeepsRunning
-          ? 'keep NEFORUM running (it stays in the tray when you close the window) and it goes out on time.'
-          : 'keep NEFORUM running with its window open and it goes out on time.',
-      ScheduleDevice.web => 'scheduling works in the installed apps; the web preview only stores the time.',
+          ? 'برنامه را فعال نگه دارید؛ با بستن پنجره در پس‌زمینه باقی می‌ماند.'
+          : 'پنجره برنامه را باز و فعال نگه دارید.',
+      ScheduleDevice.web => 'زمان‌بندی در برنامه نصب‌شده اجرا می‌شود؛ پیش‌نمایش وب فقط زمان را ذخیره می‌کند.',
     };
 
 String _capitalized(String s) => s.isEmpty ? s : '${s[0].toUpperCase()}${s.substring(1)}';
 
 String _join(List<String> names) {
   if (names.length == 1) return names.first;
-  return '${names.sublist(0, names.length - 1).join(', ')} and ${names.last}';
+  return '${names.sublist(0, names.length - 1).join(', ')} و ${names.last}';
 }

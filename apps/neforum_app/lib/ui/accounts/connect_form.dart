@@ -1,3 +1,4 @@
+import '../../l10n/fa.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -153,9 +154,9 @@ class _ConnectFormState extends ConsumerState<ConnectForm> {
     } on AuthCancelled catch (e) {
       if (mounted) showToast(context, e.message, icon: Icons.info_outline_rounded);
     } on OAuthException catch (e) {
-      setState(() => _error = 'Sign-in failed: ${e.description ?? e.error ?? e.message}');
+      setState(() => _error = 'ورود ناموفق بود: ${e.description ?? e.error ?? e.message}');
     } on HttpFailure catch (e) {
-      setState(() => _error = 'The server answered HTTP ${e.statusCode}. ${e.body.length > 300 ? e.body.substring(0, 300) : e.body}');
+      setState(() => _error = 'پاسخ سرور HTTP ${e.statusCode}: ${e.body.length > 300 ? e.body.substring(0, 300) : e.body}');
     } on Object catch (e) {
       setState(() => _error = '$e');
     } finally {
@@ -194,7 +195,7 @@ class _ConnectFormState extends ConsumerState<ConnectForm> {
               TierBadge(widget.tier, dense: false),
               // 1.4.2: where to make an account first, for someone with none.
               const SizedBox(height: Space.xs),
-              PlatformSiteLink(d, lead: 'No ${d.name} account yet?'),
+              PlatformSiteLink(d, lead: 'هنوز حساب ${d.name} ندارید؟'),
             ]),
           ),
           if (d.setupGuide != null)
@@ -212,7 +213,7 @@ class _ConnectFormState extends ConsumerState<ConnectForm> {
         if (redirect != null && !_showRedirect && spec.fields.any(_isTokenField)) ...[
           const SizedBox(height: Space.sm),
           Align(
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             child: TextButton.icon(
               onPressed: () => setState(() => _showRedirect = true),
               icon: const Icon(Icons.expand_more_rounded, size: 18),
@@ -221,10 +222,10 @@ class _ConnectFormState extends ConsumerState<ConnectForm> {
           ),
         ] else if (redirect != null) ...[
           const SizedBox(height: Space.lg),
-          Text('Redirect URI', style: context.text.titleSmall),
+          Text('آدرس بازگشت (Redirect URI)', style: context.text.titleSmall),
           const SizedBox(height: Space.xs),
           Text(
-            spec.redirectNote ?? 'If you create your own developer app, register exactly this address as its redirect (callback) URL.',
+            spec.redirectNote ?? 'اگر برنامه توسعه‌دهنده اختصاصی می‌سازید، همین آدرس را به‌عنوان آدرس بازگشت ثبت کنید.',
             style: context.text.bodySmall,
           ),
           const SizedBox(height: Space.sm),
@@ -303,7 +304,7 @@ class _ConnectFormState extends ConsumerState<ConnectForm> {
         ? null
         : Padding(padding: const EdgeInsets.only(top: Space.xs + 2, left: Space.xs), child: NfMarkdown(f.help!, small: true));
     String? validate(String? v) {
-      if (f.required && (v == null || v.trim().isEmpty)) return 'وارد کردن ${f.label} الزامی است';
+      if (f.required && (v == null || v.trim().isEmpty)) return 'وارد کردن ${faLabel(f.label)} الزامی است';
       if (f.kind == FieldKind.url && v != null && v.trim().isNotEmpty) {
         final t = v.trim();
         final u = Uri.tryParse(t.contains('://') ? t : 'https://$t');
@@ -318,7 +319,7 @@ class _ConnectFormState extends ConsumerState<ConnectForm> {
         // 1.4.4: lined up with the text fields (NfSwitchField).
         input = NfSwitchField(
           key: ValueKey('connect-switch-${f.key}'),
-          label: f.label,
+          label: faLabel(f.label),
           value: _bool[f.key] ?? false,
           errorText: _fieldErrors[f.key],
           onChanged: (v) {
@@ -329,13 +330,13 @@ class _ConnectFormState extends ConsumerState<ConnectForm> {
       case FieldKind.select:
         input = DropdownButtonFormField<String>(
           initialValue: _choice[f.key],
-          decoration: InputDecoration(labelText: f.label, errorText: _fieldErrors[f.key]),
-          items: [for (final o in f.options ?? const <String>[]) DropdownMenuItem(value: o, child: Text(o))],
+          decoration: InputDecoration(labelText: faLabel(f.label), errorText: _fieldErrors[f.key]),
+          items: [for (final o in f.options ?? const <String>[]) DropdownMenuItem(value: o, child: Text(faLabel(o)))],
           onChanged: (v) {
             setState(() => _choice[f.key] = v);
             _edited(f.key);
           },
-          validator: (v) => f.required && v == null ? 'وارد کردن ${f.label} الزامی است' : null,
+          validator: (v) => f.required && v == null ? 'وارد کردن ${faLabel(f.label)} الزامی است' : null,
         );
       default:
         final obscure = (f.kind == FieldKind.password || f.secret) && !_revealed.contains(f.key);
@@ -356,7 +357,7 @@ class _ConnectFormState extends ConsumerState<ConnectForm> {
           onChanged: (_) => _edited(f.key),
           validator: validate,
           decoration: InputDecoration(
-            labelText: f.required || f.label.toLowerCase().contains('optional') ? f.label : '${f.label} (اختیاری)',
+            labelText: f.required || f.label.toLowerCase().contains('optional') ? faLabel(f.label) : '${faLabel(f.label)} (اختیاری)',
             hintText: f.placeholder,
             errorText: _fieldErrors[f.key],
             // Token errors explain which step to redo; don't cut them off.
