@@ -25,7 +25,7 @@ abstract class HandoffOnlyAdapter extends PlatformAdapter {
   String get connectIntro;
 
   /// Account name used when the user leaves the label empty.
-  String get defaultDisplayName => '${descriptor.name} (hand-off)';
+  String get defaultDisplayName => '${descriptor.name} (انتشار دستی)';
 
   /// Help text under the label field.
   String get labelHelp =>
@@ -45,7 +45,7 @@ abstract class HandoffOnlyAdapter extends PlatformAdapter {
           fields: [
             ConnectField(
               key: 'label',
-              label: 'Label',
+              label: 'نام نمایشی',
               required: false,
               help: labelHelp,
               placeholder: defaultDisplayName,
@@ -61,7 +61,7 @@ abstract class HandoffOnlyAdapter extends PlatformAdapter {
     }
     final label = (input['label'] ?? '').trim();
     if (label.length > maxLabelLength) {
-      throw const ConnectException('Please keep the label under $maxLabelLength characters', field: 'label');
+      throw const ConnectException('نام نمایشی باید کمتر از $maxLabelLength کاراکتر باشد', field: 'label');
     }
     return ConnectResult(
       account: ConnectedAccount(

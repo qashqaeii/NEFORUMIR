@@ -16,7 +16,7 @@ const int unlistedMediaLimit = 100;
 const int _mb = 1024 * 1024;
 
 /// [bytes] in megabytes, for messages ("12.5 MB").
-String megabytes(int bytes) => '${(bytes / _mb).toStringAsFixed(1)} MB';
+String megabytes(int bytes) => '${(bytes / _mb).toStringAsFixed(1)} مگابایت';
 
 /// The files of [v] that are the work itself: NEFORUM text cards are never
 /// artwork, so they are left out.
@@ -32,11 +32,11 @@ List<ValidationIssue> artworkIssues(PostVariant v, PlatformDescriptor d) {
   final works = artworkFiles(v).where((x) => x.isVideo ? m.maxVideos > 0 : m.maxImages > 0);
   return [
     if (!v.isArtwork)
-      ValidationIssue.error('art.not_artwork', '${d.name} only takes artwork. Turn on Artwork under Post to.', field: 'artwork'),
+      ValidationIssue.error('art.not_artwork', '${d.name} فقط آثار هنری می‌پذیرد؛ گزینه آثار هنری را در مقصد انتشار فعال کنید.', field: 'artwork'),
     if (works.isEmpty)
       ValidationIssue.error(
         'art.media_required',
-        m.maxVideos > 0 ? '${d.name} needs your artwork: add an image or a video' : '${d.name} needs your artwork: add an image',
+        m.maxVideos > 0 ? 'برای انتشار اثر در ${d.name} تصویر یا ویدیو اضافه کنید' : 'برای انتشار اثر در ${d.name} تصویر اضافه کنید',
         field: 'media',
       ),
   ];
@@ -45,9 +45,9 @@ List<ValidationIssue> artworkIssues(PostVariant v, PlatformDescriptor d) {
 /// The rating on sites whose scale matches NEFORUM's (General, Mature,
 /// Adult).
 String maturityLabel(ArtworkMaturity m) => switch (m) {
-      ArtworkMaturity.general => 'General',
-      ArtworkMaturity.mature => 'Mature',
-      ArtworkMaturity.adult => 'Adult',
+      ArtworkMaturity.general => 'عمومی',
+      ArtworkMaturity.mature => 'بزرگسالان',
+      ArtworkMaturity.adult => 'ویژه بزرگسالان',
     };
 
 /// One step of uploading a work on an art site.
@@ -136,10 +136,10 @@ abstract class ArtHandoffAdapter extends HandoffOnlyAdapter {
     final title = (variant.title ?? '').trim();
     final tags = tagsFor(variant);
     final steps = uploadSteps(variant);
-    final page = opensUploadForm ? "$name's upload page" : name;
+    final page = opensUploadForm ? 'صفحه بارگذاری $name' : name;
     final open = appPostsWork
-        ? 'On a phone, pick **$name** in the share sheet. On a computer, $page opens; sign in if asked.'
-        : '$page opens (sign in if asked).';
+        ? 'در گوشی **$name** را در پنجره اشتراک‌گذاری انتخاب کنید؛ در رایانه $page باز می‌شود. در صورت نیاز وارد شوید.'
+        : '$page باز می‌شود؛ در صورت نیاز وارد شوید.';
     return HandoffPlan(
       platformId: id,
       preferred: appPostsWork && files.isNotEmpty ? HandoffMethod.shareSheet : HandoffMethod.manual,
@@ -150,8 +150,8 @@ abstract class ArtHandoffAdapter extends HandoffOnlyAdapter {
       composerUrl: opensUploadForm ? Uri.parse(url) : null,
       composerInstructions: opensUploadForm
           ? _numbered([
-              "$name's upload page opens in your browser (sign in if asked).",
-              'The NEFORUM extension adds your files, title, description and tags. Copy anything it misses from here.',
+              'صفحه بارگذاری $name در مرورگر باز می‌شود؛ در صورت نیاز وارد شوید.',
+              'افزونه نشرینو فایل‌ها، عنوان، توضیحات و برچسب‌ها را اضافه می‌کند؛ موارد باقی‌مانده را از اینجا کپی کنید.',
               for (final s in steps)
                 if (!s.automatable) s.text,
             ])
@@ -172,24 +172,24 @@ abstract class ArtHandoffAdapter extends HandoffOnlyAdapter {
 
   /// Adds the files to the form: saved to Downloads, then picked or dragged
   /// in. Without files, a reminder that the site needs the work.
-  ArtUploadStep filesStep(PostVariant variant, {String into = 'the upload form'}) {
+  ArtUploadStep filesStep(PostVariant variant, {String into = 'فرم بارگذاری'}) {
     final files = artworkFiles(variant);
-    if (files.isEmpty) return ArtUploadStep('${descriptor.name} needs your artwork: add an image in NEFORUM first.');
+    if (files.isEmpty) return ArtUploadStep('برای انتشار اثر در ${descriptor.name} ابتدا تصویری در نشرینو اضافه کنید.');
     final noun = files.any((m) => m.isVideo) ? (files.length == 1 ? 'file' : 'files') : (files.length == 1 ? 'image' : 'images');
-    final where = appPostsWork ? 'On a computer, click' : 'Click';
-    return ArtUploadStep('$where **Save media to Downloads** here, then add the $noun in $into (or drag them in).', automatable: true);
+    final where = appPostsWork ? 'در رایانه انتخاب کنید' : 'انتخاب کنید';
+    return ArtUploadStep('$where **ذخیره رسانه در دانلودها** را بزنید، سپس رسانه را در $into اضافه کنید یا بکشید و رها کنید.', automatable: true);
   }
 
   /// Copies the title, when the post has one.
-  ArtUploadStep? titleStep(PostVariant variant, {String field = 'the title field'}) =>
-      (variant.title ?? '').trim().isEmpty ? null : ArtUploadStep('Copy the **Title** into $field.', automatable: true);
+  ArtUploadStep? titleStep(PostVariant variant, {String field = 'فیلد عنوان'}) =>
+      (variant.title ?? '').trim().isEmpty ? null : ArtUploadStep('**عنوان** را در $field کپی کنید.', automatable: true);
 
   /// Pastes the description, when the post has one.
-  ArtUploadStep? descriptionStep(PostVariant variant, {String field = 'the description field'}) => handoffFullText(variant).isEmpty
+  ArtUploadStep? descriptionStep(PostVariant variant, {String field = 'فیلد توضیحات'}) => handoffFullText(variant).isEmpty
       ? null
-      : ArtUploadStep('Paste the description into $field (it is on the clipboard).', automatable: true);
+      : ArtUploadStep('توضیحات موجود در کلیپ‌بورد را در $field جای‌گذاری کنید.', automatable: true);
 
   /// Copies the tags, when there are any.
-  ArtUploadStep? tagsStep(PostVariant variant, {String field = 'the tags field'}) =>
-      tagsFor(variant).isEmpty ? null : ArtUploadStep('Copy the **Tags** into $field.', automatable: true);
+  ArtUploadStep? tagsStep(PostVariant variant, {String field = 'فیلد برچسب‌ها'}) =>
+      tagsFor(variant).isEmpty ? null : ArtUploadStep('**برچسب‌ها** را در $field کپی کنید.', automatable: true);
 }

@@ -43,18 +43,18 @@ abstract final class XSubscription {
   static const int paidVideoMaxSeconds = 125 * 60;
   static const int paidVideoMaxBytes = 16 * 1024 * 1024 * 1024;
 
-  static const String _paidSummary = 'Posts up to 25,000 characters; videos up to 125 minutes and 16 GB';
+  static const String _paidSummary = 'پست تا ۲۵٬۰۰۰ کاراکتر؛ ویدیو تا ۱۲۵ دقیقه و ۱۶ گیگابایت';
 
   static const List<SubscriptionTier> tiers = [
     SubscriptionTier(
         id: SubscriptionTier.freeId,
-        label: 'X free',
-        summary: 'Posts up to 280 characters (longer text becomes a thread); videos up to 20 minutes and 8 GB'),
+        label: 'ایکس رایگان',
+        summary: 'پست تا ۲۸۰ کاراکتر (متن بلند به رشته تبدیل می‌شود)؛ ویدیو تا ۲۰ دقیقه و ۸ گیگابایت'),
     SubscriptionTier(id: basicId, label: 'X Premium Basic', summary: _paidSummary),
     SubscriptionTier(id: premiumId, label: 'X Premium', summary: _paidSummary),
     SubscriptionTier(id: premiumPlusId, label: 'X Premium+', summary: _paidSummary),
     SubscriptionTier(id: subscriptionId, label: 'The X Subscription (Plus, Premium, Super, Ultra)', summary: _paidSummary),
-    SubscriptionTier(id: organizationId, label: 'Verified Organization', summary: _paidSummary),
+    SubscriptionTier(id: organizationId, label: 'سازمان تأییدشده', summary: _paidSummary),
   ];
 
   static const String _help = 'Every X Premium plan takes posts up to 25,000 characters and videos up to 125 '
@@ -63,16 +63,16 @@ abstract final class XSubscription {
   /// API accounts: X says which plan the account has when it connects.
   static const SubscriptionPlans api = SubscriptionPlans(
     tiers: tiers,
-    fieldLabel: 'X plan',
-    help: '$_help NEFORUM reads the plan from X when you connect.',
+    fieldLabel: 'نوع اشتراک ایکس',
+    help: '$_help نوع اشتراک هنگام اتصال از ایکس دریافت می‌شود.',
     detectedBy: 'X',
   );
 
   /// Hand-off accounts: NEFORUM never signs in to X, so the person says.
   static const SubscriptionPlans handoff = SubscriptionPlans(
     tiers: tiers,
-    fieldLabel: 'X plan',
-    help: '$_help Choose the plan this X account has.',
+    fieldLabel: 'نوع اشتراک ایکس',
+    help: '$_help نوع اشتراک حساب ایکس را انتخاب کنید.',
   );
 
   /// Whether [tier] is a paid plan (all of them have the same limits).
