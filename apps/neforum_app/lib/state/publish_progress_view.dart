@@ -6,11 +6,11 @@ import '../platform/media_library.dart' show formatBytes;
 /// same output, and every number here came from [PostProgress] or the clock.
 
 /// The headline while a run has no figure yet.
-const String kGettingReady = 'Getting your post ready…';
+const String kGettingReady = 'در حال آماده‌سازی پست…';
 
 /// The words for a run another isolate of this device is executing. It cannot
 /// report from there, so there is no number.
-const String kPostingInBackground = 'Posting in the background';
+const String kPostingInBackground = 'انتشار در پس‌زمینه';
 
 /// How long after the last report a time left or a speed may still show. Bytes
 /// that stopped moving have no time left worth stating.
@@ -22,7 +22,7 @@ String percentLabel(int permille) => '${permille ~/ 10}%';
 
 /// What always sits beside the post's number, because a figure weighted by bytes
 /// can hide that a small network just finished.
-String postedLabel(PostProgress p) => 'Posted to ${p.posted} of ${p.total}';
+String postedLabel(PostProgress p) => 'انتشار در ${p.posted} از ${p.total} مقصد';
 
 /// Elapsed time on a wait: 0:07, 12:03, 1:02:03.
 String elapsedLabel(Duration d) {
@@ -36,10 +36,10 @@ String elapsedLabel(Duration d) {
 /// Time left, coarsely: a finer figure would claim more than the meter knows.
 String timeLeftLabel(Duration d) {
   final minutes = (d.inSeconds + 59) ~/ 60;
-  if (minutes <= 1) return 'about a minute left to send';
-  if (minutes < 60) return 'about $minutes min left to send';
+  if (minutes <= 1) return 'حدود یک دقیقه تا پایان ارسال';
+  if (minutes < 60) return 'حدود $minutes دقیقه تا پایان ارسال';
   final hours = (minutes + 30) ~/ 60;
-  return hours == 1 ? 'about an hour left to send' : 'about $hours hours left to send';
+  return hours == 1 ? 'حدود یک ساعت تا پایان ارسال' : 'حدود $hours ساعت تا پایان ارسال';
 }
 
 /// One network's row while the run has not finished with it.
@@ -65,20 +65,20 @@ class TargetRowView {
 }
 
 String _stageWords(TargetProgress t) => switch (t.stage) {
-      ProgressStage.renewingSignIn => 'Checking the sign-in',
-      ProgressStage.reading => 'Reading the file',
-      ProgressStage.uploading => 'Uploading',
-      ProgressStage.serverProcessing => 'Waiting for ${t.name}',
-      ProgressStage.posting => 'Posting',
-      ProgressStage.handingOff || null => 'Waiting for you',
+      ProgressStage.renewingSignIn => 'بررسی اعتبار ورود',
+      ProgressStage.reading => 'خواندن فایل',
+      ProgressStage.uploading => 'در حال بارگذاری',
+      ProgressStage.serverProcessing => 'در انتظار ${t.name}',
+      ProgressStage.posting => 'در حال انتشار',
+      ProgressStage.handingOff || null => 'در انتظار اقدام شما',
     };
 
 /// The row for [t] at [now]. [reportedAt] is when the figures were worked out,
 /// which is how long ago bytes last moved.
 TargetRowView targetRowView(TargetProgress t, DateTime now, {DateTime? reportedAt}) {
   final stage = t.stage;
-  if (stage == null) return const TargetRowView(line: 'Waiting');
-  if (stage == ProgressStage.handingOff) return const TargetRowView(line: 'Waiting for you');
+  if (stage == null) return const TargetRowView(line: 'در انتظار');
+  if (stage == ProgressStage.handingOff) return const TargetRowView(line: 'در انتظار اقدام شما');
 
   final permille = t.permille;
   final bar = permille == null ? null : permille / 1000;
@@ -109,10 +109,10 @@ TargetRowView targetRowView(TargetProgress t, DateTime now, {DateTime? reportedA
   final serverHasSome = confirmed != null && confirmed > 0;
   final figure = permille == null || !serverHasSome ? null : percentLabel(permille);
   if (t.resending) {
-    return TargetRowView(line: 'Connection dropped, sending again', percent: figure, bar: bar, activity: figure == null);
+    return TargetRowView(line: 'اتصال قطع شد؛ ارسال مجدد', percent: figure, bar: bar, activity: figure == null);
   }
   if (position == null || total == null || total <= 0) return waiting(label, t.stageStartedAt);
-  if (!serverHasSome) return waiting('$label · Sending ${formatBytes(total)} to ${t.name}', t.stageStartedAt);
+  if (!serverHasSome) return waiting('$label · ارسال ${formatBytes(total)} به ${t.name}', t.stageStartedAt);
 
   final fresh = reportedAt == null || now.difference(reportedAt) <= kRateStaleAfter;
   final speed = fresh ? t.bytesPerSecond : null;
@@ -120,7 +120,7 @@ TargetRowView targetRowView(TargetProgress t, DateTime now, {DateTime? reportedA
   return TargetRowView(
     line: [
       label,
-      '${t.name} has ${formatBytes(confirmed < total ? confirmed : total)} of ${formatBytes(total)}',
+      '${t.name}: دریافت ${formatBytes(confirmed < total ? confirmed : total)} از ${formatBytes(total)}',
       if (speed != null) '${formatBytes(speed)}/s',
       if (left != null) timeLeftLabel(left),
     ].join(' · '),

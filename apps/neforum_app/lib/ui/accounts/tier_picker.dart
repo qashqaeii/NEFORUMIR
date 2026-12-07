@@ -22,10 +22,10 @@ class _TierPickerState extends State<TierPicker> {
   static const _order = [PlatformTier.openApi, PlatformTier.byokApi, PlatformTier.handoff, PlatformTier.webSession];
 
   static String _headline(PlatformTier t) => switch (t) {
-        PlatformTier.openApi => 'Post automatically',
-        PlatformTier.byokApi => 'Use your own developer keys',
-        PlatformTier.handoff => 'Hand off to the app',
-        PlatformTier.webSession => 'Drive the website (experimental)',
+        PlatformTier.openApi => 'انتشار خودکار',
+        PlatformTier.byokApi => 'استفاده از کلیدهای توسعه‌دهنده شما',
+        PlatformTier.handoff => 'انتقال به برنامه مقصد',
+        PlatformTier.webSession => 'انتشار از طریق وب (آزمایشی)',
       };
 
   @override
@@ -59,7 +59,7 @@ class _TierPickerState extends State<TierPicker> {
                 Wrap(spacing: Space.sm, runSpacing: Space.xs, crossAxisAlignment: WrapCrossAlignment.center, children: [
                   Text(_headline(t), style: context.text.titleMedium),
                   TierBadge(t),
-                  if (t == d.defaultTier) const StatusPill('Recommended', tone: Tone.accent, icon: Icons.star_rounded, dense: true),
+                  if (t == d.defaultTier) const StatusPill('پیشنهادی', tone: Tone.accent, icon: Icons.star_rounded, dense: true),
                 ]),
                 const SizedBox(height: Space.xs + 2),
                 Text(tierDescription(t), style: context.text.bodyMedium?.copyWith(color: nf.textMuted)),
@@ -71,8 +71,8 @@ class _TierPickerState extends State<TierPicker> {
                     _Fact(icon: Icons.speed_rounded, text: '${q.limit} per ${_window(q.window)}: ${q.note}'),
                 ] else ...[
                   const SizedBox(height: Space.md),
-                  const _Fact(icon: Icons.verified_user_outlined, text: 'No keys, no business account, no review. Works with your normal account.'),
-                  const _Fact(icon: Icons.touch_app_outlined, text: 'Each post needs one tap from you in the app, so it cannot be fully automatic.'),
+                  const _Fact(icon: Icons.verified_user_outlined, text: 'بدون نیاز به کلید، حساب تجاری یا بررسی؛ با حساب عادی کار می‌کند.'),
+                  const _Fact(icon: Icons.touch_app_outlined, text: 'هر پست به تأیید شما در برنامه مقصد نیاز دارد؛ انتشار کاملاً خودکار نیست.'),
                 ],
               ]),
             ),
@@ -89,11 +89,11 @@ class _TierPickerState extends State<TierPicker> {
   }
 
   static String _window(Duration w) {
-    if (w.inDays >= 28) return 'month';
-    if (w.inDays >= 1) return w.inDays == 1 ? 'day' : '${w.inDays} days';
-    if (w.inHours >= 1) return w.inHours == 1 ? 'hour' : '${w.inHours} hours';
-    if (w.inMinutes >= 1) return '${w.inMinutes} min';
-    return '${w.inSeconds} seconds';
+    if (w.inDays >= 28) return 'ماه';
+    if (w.inDays >= 1) return w.inDays == 1 ? 'روز' : '${w.inDays} روز';
+    if (w.inHours >= 1) return w.inHours == 1 ? 'ساعت' : '${w.inHours} ساعت';
+    if (w.inMinutes >= 1) return '${w.inMinutes} دقیقه';
+    return '${w.inSeconds} ثانیه';
   }
 }
 

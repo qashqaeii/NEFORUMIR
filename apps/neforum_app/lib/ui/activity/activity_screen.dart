@@ -51,7 +51,7 @@ class _ActivityScreenState extends ConsumerState<ActivityScreen> {
     final n = clearable.length;
     final ok = await confirmDialog(
       context,
-      title: 'Clear $n failed ${n == 1 ? 'post' : 'posts'}?',
+      title: 'حذف $n پست ناموفق؟',
       message: 'Posts that reached no network are deleted. Posts that reached some networks keep them, and the networks that failed '
           'or were cancelled are marked as skipped. This cannot be undone.',
       confirmLabel: 'Clear failed',
@@ -61,7 +61,7 @@ class _ActivityScreenState extends ConsumerState<ActivityScreen> {
     final (:deleted, :kept) = await ref.read(postActionsProvider).clearFailed(clearable);
     if (!mounted) return;
     final cleared = deleted + kept;
-    showToast(context, 'Cleared $cleared failed ${cleared == 1 ? 'post' : 'posts'}', icon: Icons.delete_sweep_outlined);
+    showToast(context, '$cleared پست ناموفق پاک شد', icon: Icons.delete_sweep_outlined);
   }
 
   @override
@@ -82,7 +82,7 @@ class _ActivityScreenState extends ConsumerState<ActivityScreen> {
 
     return PageBody(maxWidth: 1080, children: [
       PageHeader(
-        eyebrow: 'Activity',
+        eyebrow: 'فعالیت‌ها',
         title: 'همه محتواهای منتشرشده',
         actions: [
           const NotificationsOffPill(),
@@ -120,8 +120,8 @@ class _ActivityScreenState extends ConsumerState<ActivityScreen> {
           child: SegmentedButton<_Filter>(
             segments: [
               const ButtonSegment(value: _Filter.all, label: Text('همه')),
-              ButtonSegment(value: _Filter.attention, label: Text(waiting > 0 ? 'Needs you ($waiting)' : 'Needs you')),
-              ButtonSegment(value: _Filter.failed, label: Text(failed > 0 ? 'Failed ($failed)' : 'Failed')),
+              ButtonSegment(value: _Filter.attention, label: Text(waiting > 0 ? 'نیازمند اقدام ($waiting)' : 'نیازمند اقدام')),
+              ButtonSegment(value: _Filter.failed, label: Text(failed > 0 ? 'ناموفق ($failed)' : 'ناموفق')),
               const ButtonSegment(value: _Filter.published, label: Text('منتشرشده')),
             ],
             selected: {_filter},
@@ -228,7 +228,7 @@ class _Footer extends ConsumerWidget {
         OutlinedButton.icon(
           onPressed: signal.isCancelled ? null : () => ref.read(postActionsProvider).cancelPublishing(post.id),
           icon: const Icon(Icons.block_rounded, size: 17),
-          label: Text(signal.isCancelled ? 'Cancelling…' : 'Cancel'),
+          label: Text(signal.isCancelled ? 'در حال لغو…' : 'انصراف'),
         ),
       ] else if (waiting.isNotEmpty || retry.isNotEmpty) ...[
         const SizedBox(height: Space.md),
@@ -242,7 +242,7 @@ class _Footer extends ConsumerWidget {
                 }
               },
               icon: const Icon(Icons.ios_share_rounded, size: 17),
-              label: Text('Finish ${waiting.length} hand-off${waiting.length == 1 ? '' : 's'}'),
+              label: Text('تکمیل ${waiting.length} انتشار دستی'),
             ),
           if (retry.isNotEmpty)
             OutlinedButton.icon(
@@ -253,11 +253,11 @@ class _Footer extends ConsumerWidget {
                 } on HeldCopiesException catch (e) {
                   if (context.mounted) await showHeldCopiesDialog(context, e);
                 } on Object catch (e) {
-                  if (context.mounted) showToast(context, 'Could not publish: $e', icon: Icons.error_outline_rounded);
+                  if (context.mounted) showToast(context, 'انتشار ناموفق بود: $e', icon: Icons.error_outline_rounded);
                 }
               },
               icon: const Icon(Icons.refresh_rounded, size: 17),
-              label: Text(onlyFailed ? 'Retry failed' : 'Retry'),
+              label: Text(onlyFailed ? 'تلاش مجدد موارد ناموفق' : 'تلاش مجدد'),
             ),
         ]),
       ],

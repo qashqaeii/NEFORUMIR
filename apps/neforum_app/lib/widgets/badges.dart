@@ -79,10 +79,10 @@ String tierShortLabel(PlatformTier t) => switch (t) {
     };
 
 String tierDescription(PlatformTier t) => switch (t) {
-      PlatformTier.openApi => 'Posts automatically through the platform\'s open API. Nothing to pay, no review.',
-      PlatformTier.byokApi => 'Posts automatically through the official API using a developer app you create. Subject to the platform\'s quota.',
-      PlatformTier.handoff => 'NEFORUM prepares the post, copies the text and opens the app or website. You tap Post. Works with any account.',
-      PlatformTier.webSession => 'Experimental: drives the website you are signed into. May break or break terms of service.',
+      PlatformTier.openApi => 'انتشار خودکار از طریق API عمومی شبکه؛ بدون هزینه یا بررسی طبق قابلیت فعلی شبکه.',
+      PlatformTier.byokApi => 'انتشار خودکار با API رسمی و برنامه توسعه‌دهنده شما؛ تابع سهمیه شبکه.',
+      PlatformTier.handoff => 'برنامه پست را آماده و متن را کپی می‌کند و مقصد را باز می‌کند؛ انتشار با تأیید شما انجام می‌شود.',
+      PlatformTier.webSession => 'آزمایشی: از نشست ورود وب استفاده می‌کند؛ ممکن است از کار بیفتد یا با شرایط استفاده شبکه ناسازگار باشد.',
     };
 
 Tone tierTone(PlatformTier t) => switch (t) {

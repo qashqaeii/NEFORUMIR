@@ -20,9 +20,9 @@ class TierExplainer extends ConsumerWidget {
   };
 
   static const _headlines = {
-    PlatformTier.openApi: 'Posts automatically',
-    PlatformTier.byokApi: 'Uses your own keys',
-    PlatformTier.handoff: 'You tap Post',
+    PlatformTier.openApi: 'انتشار خودکار',
+    PlatformTier.byokApi: 'استفاده از کلیدهای اختصاصی شما',
+    PlatformTier.handoff: 'انتشار با تأیید شما',
   };
 
   @override

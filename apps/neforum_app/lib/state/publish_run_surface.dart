@@ -248,34 +248,34 @@ class PublishSurfaceState {
 
 /// What a title says when a run starts. The post's own text never goes here: a
 /// Lock Screen is public.
-String publishSurfaceTitle(int networks) => 'Posting to $networks ${networks == 1 ? 'network' : 'networks'}';
+String publishSurfaceTitle(int networks) => 'انتشار در $networks شبکه';
 
 /// Told when Android ends a run at its limit for background work.
-const String kPublishLimitTitle = 'Posting stopped';
-const String kPublishLimitBody = "Android's limit for background uploads was reached. Open NEFORUM and retry.";
+const String kPublishLimitTitle = 'انتشار متوقف شد';
+const String kPublishLimitBody = "محدودیت ارسال پس‌زمینه اندروید فرا رسیده است. برنامه را باز کنید و دوباره تلاش کنید.";
 
 /// Android's one notification stands for every run going on: with more than one it
 /// says how many instead of one run's words.
-String publishRunsHeadline(String alone, int otherRuns) => otherRuns > 0 ? 'Posting ${otherRuns + 1} posts' : alone;
+String publishRunsHeadline(String alone, int otherRuns) => otherRuns > 0 ? 'در حال انتشار ${otherRuns + 1} پست' : alone;
 
 /// The words for a run that has ended. [unknown]: accounts whose post may be live
 /// although no answer says so. They are named, never counted as failed or posted.
 String publishRunSummary(PostProgress p, {Set<String> unknown = const {}}) {
   final targets = p.targets;
   final total = p.total;
-  if (total == 0) return 'Nothing was posted';
+  if (total == 0) return 'هیچ پستی منتشر نشد';
   final failed = targets.where((t) => t.outcome == TargetOutcome.failed && !unknown.contains(t.accountId)).length;
   final notConfirmed = targets.where((t) => unknown.contains(t.accountId)).length;
   final cancelled = targets.where((t) => t.outcome == TargetOutcome.cancelled && !unknown.contains(t.accountId)).length;
   final waitingForYou = targets.where((t) => t.outcome == TargetOutcome.awaitingUser).length;
   final extras = [
-    if (failed > 0) '$failed failed',
-    if (notConfirmed > 0) '$notConfirmed not confirmed',
-    if (cancelled > 0) '$cancelled cancelled',
-    if (waitingForYou > 0) '$waitingForYou waiting for you',
+    if (failed > 0) '$failed ناموفق',
+    if (notConfirmed > 0) '$notConfirmed تأییدنشده',
+    if (cancelled > 0) '$cancelled لغوشده',
+    if (waitingForYou > 0) '$waitingForYou در انتظار اقدام شما',
   ];
-  if (extras.isEmpty && p.posted == total) return 'Posted to $total ${total == 1 ? 'network' : 'networks'}';
-  return ['Posted to ${p.posted} of $total', ...extras].join(', ');
+  if (extras.isEmpty && p.posted == total) return 'در $total شبکه منتشر شد';
+  return ['انتشار در ${p.posted} از $total مقصد', ...extras].join(', ');
 }
 
 /// Pure: the same input gives the same output, so every row of the design tables
@@ -302,8 +302,8 @@ PublishSurfaceState reducePublishSurface(
     return PublishSurfaceState(
       postId: progress?.postId,
       phase: closed ? PublishSurfacePhase.closed : PublishSurfacePhase.preparing,
-      headline: more(closed ? 'NEFORUM was closed before this finished' : 'Getting your post ready'),
-      inAppNotice: closed ? 'NEFORUM was closed before this finished.' : 'Getting your post ready…',
+      headline: more(closed ? 'برنامه پیش از تکمیل انتشار بسته شد' : 'در حال آماده‌سازی پست'),
+      inAppNotice: closed ? 'برنامه پیش از تکمیل انتشار بسته شد.' : 'در حال آماده‌سازی پست…',
       backgrounded: !window.visible,
     );
   }
@@ -358,7 +358,7 @@ PublishSurfaceState reducePublishSurface(
         pausedLabel: pausedLabel,
         pausedShortLabel: pausedShortLabel,
         // Only beside an activity: with none showing there is no badge to word.
-        activityFailedLabel: activityLabel != null && failed > 0 ? '$failed failed' : null,
+        activityFailedLabel: activityLabel != null && failed > 0 ? '$failed ناموفق' : null,
         activityPaused: activityPaused,
         stageLabel: stageLabel,
         currentNetwork: currentNetwork,
@@ -380,19 +380,19 @@ PublishSurfaceState reducePublishSurface(
     case PublishRunLifecycle.closed:
       return build(
         phase: PublishSurfacePhase.closed,
-        headline: 'NEFORUM was closed before this finished',
+        headline: 'برنامه پیش از تکمیل انتشار بسته شد',
         inAppNotice: 'NEFORUM was closed before this finished. $postedLine.',
         actions: const [PublishSurfaceAction.continueRun],
       );
     case PublishRunLifecycle.stopped:
       return build(
         phase: PublishSurfacePhase.stopped,
-        headline: 'Stopped',
+        headline: 'متوقف‌شده',
         detail: '$postedLine.',
         inAppNotice: 'Stopped. $postedLine.',
         actions: const [PublishSurfaceAction.continueRun, PublishSurfaceAction.cancelRest],
         postPermille: progress.permille,
-        showNow: window.visible ? null : const PublishSurfaceNotice('Stopped', 'Open NEFORUM to continue.'),
+        showNow: window.visible ? null : const PublishSurfaceNotice('متوقف‌شده', 'Open NEFORUM to continue.'),
       );
     case PublishRunLifecycle.finished:
       final summary = publishRunSummary(progress, unknown: outcomeUnknown);
@@ -454,7 +454,7 @@ PublishSurfaceState reducePublishSurface(
   } else if (waiting) {
     headline = 'Waiting for ${current.name}';
   } else if (current.stage == ProgressStage.handingOff) {
-    headline = 'Waiting for you';
+    headline = 'در انتظار اقدام شما';
   } else {
     headline = 'Posting to ${current.name}';
   }
@@ -478,7 +478,7 @@ PublishSurfaceState reducePublishSurface(
       currentNetwork: name,
       postPermille: figure,
       systemUnits: units,
-      systemSubtitle: 'Waiting for $name',
+      systemSubtitle: 'در انتظار $name',
       deadMan: deadMan,
     );
   }
@@ -488,7 +488,7 @@ PublishSurfaceState reducePublishSurface(
     detail: detail,
     inAppNotice: justBack ? 'iOS paused NEFORUM. Continuing.' : leave,
     leaveWarning: justBack ? null : leave,
-    activityLabel: 'Posting $position of $total',
+    activityLabel: 'انتشار $position از $total',
     activityShortLabel: count,
     pausedLabel: pausedText,
     pausedShortLabel: count,
@@ -496,7 +496,7 @@ PublishSurfaceState reducePublishSurface(
     currentNetwork: name,
     postPermille: figure,
     systemUnits: units,
-    systemSubtitle: stage ?? 'Posting $position of $total',
+    systemSubtitle: stage ?? 'انتشار $position از $total',
     deadMan: deadMan,
   );
 }
@@ -505,12 +505,12 @@ String? _stageLabel(TargetProgress? t) {
   if (t == null) return null;
   final name = t.name;
   return switch (t.stage) {
-    ProgressStage.renewingSignIn => 'Checking the $name sign-in',
-    ProgressStage.reading => 'Reading the file for $name',
-    ProgressStage.uploading => 'Sending to $name',
-    ProgressStage.serverProcessing => 'Waiting for $name',
-    ProgressStage.posting => 'Posting to $name',
-    ProgressStage.handingOff => 'Waiting for you',
+    ProgressStage.renewingSignIn => 'بررسی اعتبار ورود $name',
+    ProgressStage.reading => 'خواندن فایل برای $name',
+    ProgressStage.uploading => 'ارسال به $name',
+    ProgressStage.serverProcessing => 'در انتظار $name',
+    ProgressStage.posting => 'انتشار در $name',
+    ProgressStage.handingOff => 'در انتظار اقدام شما',
     null => null,
   };
 }
