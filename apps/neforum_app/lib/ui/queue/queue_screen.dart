@@ -58,9 +58,9 @@ class _QueueScreenState extends ConsumerState<QueueScreen> {
 
     return PageBody(maxWidth: 980, children: [
       PageHeader(
-        eyebrow: 'Queue',
+        eyebrow: 'صف انتشار',
         title: 'برنامه انتشار پیش رو',
-        subtitle: '${scheduled.length} scheduled · ${drafts.length} ${drafts.length == 1 ? 'draft' : 'drafts'}',
+        subtitle: '${scheduled.length} زمان‌بندی‌شده · ${drafts.length} پیش‌نویس',
         actions: [PrimaryAction(label: 'پست جدید', icon: Icons.add_rounded, onPressed: newPost, compact: true)],
       ),
       const SizedBox(height: Space.md),
@@ -85,15 +85,15 @@ class _QueueScreenState extends ConsumerState<QueueScreen> {
       if (scheduled.isEmpty)
         EmptyState(
           title: 'هنوز پستی زمان‌بندی نشده است',
-          body: 'Write a post and pick a time. NEFORUM sends it to every network on schedule, even while it sits in your tray.',
+          body: 'پست بسازید و زمان انتشار را انتخاب کنید. انتشار طبق قابلیت شبکه و دستگاه انجام می‌شود.',
           action: PrimaryAction(label: 'ایجاد پست', icon: Icons.edit_rounded, onPressed: newPost),
         )
       else if (visible.isEmpty)
         EmptyState(
           compact: true,
           icon: Icons.event_busy_outlined,
-          title: 'Nothing on ${DateFormat.MMMMEEEEd().format(_selectedDay!)}',
-          body: 'Pick another day, or tap it again to see everything.',
+          title: 'موردی در ${DateFormat.MMMMEEEEd().format(_selectedDay!)} وجود ندارد',
+          body: 'روز دیگری انتخاب کنید یا دوباره روی همین روز بزنید تا همه موارد نمایش داده شوند.',
         )
       else
         for (final e in byDay.entries) ...[
@@ -102,7 +102,7 @@ class _QueueScreenState extends ConsumerState<QueueScreen> {
             child: Row(children: [
               Flexible(child: Text(TimeFormatting.of(context, ref).day(e.key), style: context.text.titleLarge)),
               const SizedBox(width: Space.sm),
-              Text('${e.value.length} ${e.value.length == 1 ? 'post' : 'posts'}', style: context.text.bodySmall?.copyWith(color: nf.textFaint)),
+              Text('${e.value.length} پست', style: context.text.bodySmall?.copyWith(color: nf.textFaint)),
             ]),
           ),
           for (var i = 0; i < e.value.length; i++) _AgendaRow(post: e.value[i], last: i == e.value.length - 1),
@@ -131,9 +131,9 @@ class _QueueScreenState extends ConsumerState<QueueScreen> {
 
   static String _howItWorks() {
     if (Env.isIOS) return "On iPhone you'll get a notification at the scheduled time; tap it to publish.";
-    if (Env.isAndroid) return 'Posts go out in the background within a few minutes of their time.';
-    if (Env.isDesktop) return 'Keep NEFORUM running (it lives in the tray) and posts go out on time.';
-    return 'Scheduled posts go out from the installed app on your phone or computer.';
+    if (Env.isAndroid) return 'پست‌ها در پس‌زمینه و با چند دقیقه اختلاف احتمالی منتشر می‌شوند.';
+    if (Env.isDesktop) return 'برنامه را در پس‌زمینه فعال نگه دارید تا پست‌ها منتشر شوند.';
+    return 'پست‌های زمان‌بندی‌شده از برنامه نصب‌شده روی دستگاه منتشر می‌شوند.';
   }
 }
 
