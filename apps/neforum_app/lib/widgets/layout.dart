@@ -255,7 +255,7 @@ Future<bool> confirmDialog(
   BuildContext context, {
   required String title,
   required String message,
-  String confirmLabel = 'Confirm',
+  String confirmLabel = 'تأیید',
   bool destructive = false,
 }) async {
   final nf = context.nf;
@@ -266,7 +266,7 @@ Future<bool> confirmDialog(
       content: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 420), child: Text(message)),
       actionsPadding: const EdgeInsets.fromLTRB(Space.xxl, 0, Space.xxl, Space.xl),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(context, false), style: TextButton.styleFrom(foregroundColor: nf.textMuted), child: const Text('Cancel')),
+        TextButton(onPressed: () => Navigator.pop(context, false), style: TextButton.styleFrom(foregroundColor: nf.textMuted), child: const Text('انصراف')),
         FilledButton(
           onPressed: () => Navigator.pop(context, true),
           style: destructive ? FilledButton.styleFrom(backgroundColor: nf.danger) : null,
