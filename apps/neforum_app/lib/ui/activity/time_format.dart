@@ -46,7 +46,7 @@ String dayLabel(DateTime t, {DateTime? now, bool withTime = false, bool use24Hou
   final today = DateTime.utc(n.year, n.month, n.day);
   final day = DateTime.utc(t.year, t.month, t.day);
   final diff = day.difference(today).inDays;
-  final time = withTime ? '، ${persianDigits(clockFormat(use24Hour: use24Hour).format(t))}' : '';
+  final time = withTime ? '، ${_faClock(t, use24Hour)}' : '';
   if (diff == 0) return 'امروز$time';
   if (diff == 1) return 'فردا$time';
   if (diff == -1) return 'دیروز$time';

@@ -158,10 +158,10 @@ class _HandoffSheetState extends ConsumerState<HandoffSheet> {
       final r = _fill;
       if (r != null && r.automatic == BrowserAutomaticState.countdown) {
         // The countdown ran, and nothing came after it: Post may have been pressed.
-        _endAutomatic('The NEFORUM extension started posting on ${_hostOf(r)} but did not report back. Check the page; if the post went up, click I posted it.',
+        _endAutomatic('افزونه نشرینو انتشار در ${_hostOf(r)} را آغاز کرد اما نتیجه را گزارش نکرد. صفحه را بررسی کنید؛ اگر منتشر شده است، «منتشر کردم» را بزنید.',
             note: automaticHandoffNote(r, _hostOf(r)));
       } else {
-        _endAutomatic('The NEFORUM extension did not report back, so nothing was posted automatically. Check the page, or click Fill in again.');
+        _endAutomatic('افزونه نشرینو نتیجه‌ای گزارش نکرد؛ انتشار خودکار تأیید نشده است. صفحه را بررسی کنید یا «تکمیل مجدد» را بزنید.');
       }
     });
   }
@@ -180,7 +180,7 @@ class _HandoffSheetState extends ConsumerState<HandoffSheet> {
   }
 
   /// "youtube.com", or "the page" when the report does not say.
-  static String _hostOf(BrowserFillResult r) => bareHost(r.host).isEmpty ? 'the page' : bareHost(r.host);
+  static String _hostOf(BrowserFillResult r) => bareHost(r.host).isEmpty ? 'صفحه' : bareHost(r.host);
 
   /// What the extension reported on an automatic job.
   void _onAutomaticResult(BrowserFillResult r) {
@@ -193,21 +193,21 @@ class _HandoffSheetState extends ConsumerState<HandoffSheet> {
       // must not post it a second time.
       _bridge.endAutomaticPosting(r.jobId);
     } else if (r.posted == BrowserPostState.pressed) {
-      _endAutomatic('Pressed Post on $host, but the page did not close the composer. Check it there; if the post went up, click I posted it.', note: note);
+      _endAutomatic('دکمه انتشار در $host زده شد، اما ویرایشگر بسته نشد. صفحه را بررسی کنید؛ اگر منتشر شده، «منتشر کردم» را بزنید.', note: note);
     } else {
       switch (r.automatic) {
         case BrowserAutomaticState.countdown:
           _waitForExtension(_automaticPostingWait);
         case BrowserAutomaticState.stopped:
-          _endAutomatic('You stopped automatic posting on $host, so nothing was posted. Finish the post there, then click I posted it.', note: note);
+          _endAutomatic('انتشار خودکار در $host متوقف شد و پست منتشر نشد. انتشار را در مقصد تکمیل و سپس «منتشر کردم» را بزنید.', note: note);
         case BrowserAutomaticState.manual:
-          _endAutomatic('Not posted automatically.$message Finish the post on $host, then click I posted it.', note: note);
+          _endAutomatic('خودکار منتشر نشد.$message انتشار را در $host تکمیل کنید و سپس «منتشر کردم» را بزنید.', note: note);
         case BrowserAutomaticState.none:
           // An extension before 1.1.0 fills the page in but never posts by itself.
           _endAutomatic(
               r.status == BrowserFillStatus.filled
-                  ? 'Filled in on $host, but your NEFORUM extension is older than 1.1.0 and does not post by itself. Post it there, or update the extension.'
-                  : 'Not posted automatically: not everything was filled in.$message Finish the post on $host, then click I posted it.',
+                  ? 'فرم $host تکمیل شد، اما نسخه افزونه نشرینو قدیمی‌تر از ۱٫۱٫۰ است و خودکار منتشر نمی‌کند؛ دستی منتشر کنید یا افزونه را به‌روز کنید.'
+                  : 'انتشار خودکار انجام نشد؛ فرم کامل نیست.$message انتشار را در $host تکمیل و «منتشر کردم» را بزنید.',
               note: note);
         case BrowserAutomaticState.otherPage:
           // Another page's fill: the page that posts the job reports for itself.
@@ -305,27 +305,27 @@ class _HandoffSheetState extends ConsumerState<HandoffSheet> {
   Widget? _extensionStatus(NfColors nf) {
     if (_job == null) return null;
     final r = _fill;
-    final host = r == null || bareHost(r.host).isEmpty ? 'the page' : bareHost(r.host);
+    final host = r == null || bareHost(r.host).isEmpty ? 'صفحه' : bareHost(r.host);
     final what = r == null ? '' : _filledWhat(r);
     final message = r?.message == null ? '' : ' ${_sentence(r!.message!)}';
-    final where = _openedIn == null ? '' : ' in ${_openedIn!.name}';
-    final post = _job!.quickPost ? 'Check it, then press $_postKeys on the page (or Post).' : 'Check it and press Post.';
+    final where = _openedIn == null ? '' : ' در ${_openedIn!.name}';
+    final post = _job!.quickPost ? 'بررسی کنید و سپس $_postKeys یا دکمه انتشار را بزنید.' : 'بررسی کنید و دکمه انتشار را بزنید.';
     final automatic = _job!.autoPost;
     final problem = (r?.posted.wentUp ?? false) ? null : _automaticProblem;
     final (IconData icon, Color color, String text) = problem != null
         ? (Icons.warning_amber_rounded, nf.warning, problem)
         : switch ((r?.status, r?.posted, r?.automatic)) {
-            (_, BrowserPostState.confirmed, _) => (Icons.check_circle_rounded, nf.success, 'Posted on $host. Marking this hand-off as done…'),
-            (_, BrowserPostState.user, _) => (Icons.check_circle_rounded, nf.success, 'You marked it as posted on $host. Marking this hand-off as done…'),
-            (_, BrowserPostState.pressed, _) => (Icons.info_outline_rounded, nf.info, 'Pressed Post on $host, but the page did not close the composer. Check it there; if the post went up, click I posted it.'),
+            (_, BrowserPostState.confirmed, _) => (Icons.check_circle_rounded, nf.success, 'در $host منتشر شد؛ در حال ثبت نتیجه…'),
+            (_, BrowserPostState.user, _) => (Icons.check_circle_rounded, nf.success, 'انتشار در $host را تأیید کردید؛ در حال ثبت نتیجه…'),
+            (_, BrowserPostState.pressed, _) => (Icons.info_outline_rounded, nf.info, 'دکمه انتشار در $host زده شد، اما ویرایشگر بسته نشد. صفحه را بررسی کنید؛ اگر منتشر شده، «منتشر کردم» را بزنید.'),
             (null, _, _) => automatic
-                ? (Icons.extension_outlined, nf.info, 'Posting automatically: the NEFORUM extension$where is filling this in…')
-                : (Icons.extension_outlined, nf.info, 'The NEFORUM extension$where is filling this in…'),
+                ? (Icons.extension_outlined, nf.info, 'انتشار خودکار: افزونه نشرینو$where در حال تکمیل فرم است…')
+                : (Icons.extension_outlined, nf.info, 'افزونه نشرینو$where در حال تکمیل فرم است…'),
             (_, _, BrowserAutomaticState.countdown) =>
-              (Icons.timer_outlined, nf.info, 'Filled in on $host${what.isEmpty ? '' : ': $what'}. The extension posts it in 3 seconds; Stop on the page keeps it unposted.'),
-            (BrowserFillStatus.filled, _, _) => (Icons.check_circle_rounded, nf.success, 'Filled in on $host${what.isEmpty ? '' : ': $what'}. $post'),
-            (BrowserFillStatus.partial, _, _) => (Icons.warning_amber_rounded, nf.warning, 'Partly filled in on $host${what.isEmpty ? '' : ': $what'}.$message Do the rest with the steps below.'),
-            (BrowserFillStatus.failed, _, _) => (Icons.error_outline_rounded, nf.danger, 'The extension could not fill in $host.$message Use the steps below.'),
+              (Icons.timer_outlined, nf.info, 'فرم $host تکمیل شد${what.isEmpty ? '' : ': $what'}. افزونه پس از ۳ ثانیه منتشر می‌کند؛ برای جلوگیری از انتشار، توقف را در صفحه بزنید.'),
+            (BrowserFillStatus.filled, _, _) => (Icons.check_circle_rounded, nf.success, 'فرم $host تکمیل شد${what.isEmpty ? '' : ': $what'}. $post'),
+            (BrowserFillStatus.partial, _, _) => (Icons.warning_amber_rounded, nf.warning, 'فرم $host تا حدی تکمیل شد${what.isEmpty ? '' : ': $what'}.$message موارد باقی‌مانده را طبق مراحل زیر انجام دهید.'),
+            (BrowserFillStatus.failed, _, _) => (Icons.error_outline_rounded, nf.danger, 'افزونه نتوانست فرم $host را تکمیل کند.$message از مراحل زیر استفاده کنید.'),
           };
     return _Callout(
       icon: icon,
@@ -372,7 +372,7 @@ class _HandoffSheetState extends ConsumerState<HandoffSheet> {
   static String get _pasteKeys => Env.isMacOS ? '⌘V' : 'Ctrl+V';
 
   /// How to paste here: the keys on a computer, Paste in the app on a phone.
-  static String get _pasteHow => Env.isMobile ? 'Paste it in the app' : 'Press $_pasteKeys';
+  static String get _pasteHow => Env.isMobile ? 'در برنامه جای‌گذاری کنید' : '$_pasteKeys را بزنید';
 
   /// Photos that can go on the clipboard (videos are dragged in instead).
   List<MediaAttachment> get _photos => [for (final m in plan.shareFiles) if (m.isImage) m];
@@ -393,11 +393,11 @@ class _HandoffSheetState extends ConsumerState<HandoffSheet> {
         context,
         ok
             ? Env.isMobile
-                ? 'Photo copied. Paste it in the app.'
-                : 'Photo copied. Press $_pasteKeys in the composer.'
+                ? 'تصویر کپی شد؛ در برنامه جای‌گذاری کنید.'
+                : 'تصویر کپی شد؛ در ویرایشگر $_pasteKeys را بزنید.'
             : Env.isMobile
-                ? 'Could not copy the photo. Share it instead.'
-                : 'Could not copy the photo. Use Save media to Downloads and drag it in.',
+                ? 'کپی تصویر ناموفق بود؛ از اشتراک‌گذاری استفاده کنید.'
+                : 'کپی تصویر ناموفق بود؛ رسانه را در دانلودها ذخیره و به فرم منتقل کنید.',
         icon: ok ? Icons.check_circle_rounded : Icons.error_outline_rounded,
       );
     }
@@ -499,7 +499,7 @@ class _HandoffSheetState extends ConsumerState<HandoffSheet> {
       setState(() => _next = index + 1);
       _lastCopied = index;
       if (ok) {
-        setState(() => _clipboardNote = [for (final s in skipped) '$s could not be copied here, so it was skipped.', '${item.label} copied. $_pasteHow.'].join(' '));
+        setState(() => _clipboardNote = [for (final s in skipped) 'کپی $s ممکن نبود و نادیده گرفته شد.', '${item.label} کپی شد. $_pasteHow.'].join(' '));
         return;
       }
       skipped.add(item.label);
@@ -508,9 +508,9 @@ class _HandoffSheetState extends ConsumerState<HandoffSheet> {
     setState(() {
       _copiedToPaste = false;
       _clipboardNote = [
-        for (final s in skipped) '$s could not be copied here, so it was skipped.',
-        'That was the last part: everything has been copied.',
-        if (leftOut) 'Photos cannot be copied on this computer: use Save media to Downloads.',
+        for (final s in skipped) 'کپی $s ممکن نبود و نادیده گرفته شد.',
+        'آخرین بخش بود؛ همه موارد کپی شدند.',
+        if (leftOut) 'کپی تصاویر روی این رایانه ممکن نیست؛ رسانه را در دانلودها ذخیره کنید.',
       ].join(' ');
     });
   }
@@ -550,7 +550,7 @@ class _HandoffSheetState extends ConsumerState<HandoffSheet> {
     setState(() => _launched = ok || _launched);
     if (!ok) {
       showToast(context, 'باز کردن $url ناموفق بود', icon: Icons.error_outline_rounded);
-      if (automatic) _endAutomatic('NEFORUM could not open the page, so nothing was posted automatically. Use the steps below.');
+      if (automatic) _endAutomatic('نشرینو نتوانست صفحه را باز کند؛ انتشار خودکار انجام نشد. مراحل زیر را دنبال کنید.');
     }
   }
 
@@ -558,7 +558,7 @@ class _HandoffSheetState extends ConsumerState<HandoffSheet> {
   /// when the user comes back.
   void _noteFirstCopy() {
     if (!mounted || !_advancesOnReturn || _text.isEmpty || _clipboardNote != null) return;
-    setState(() => _clipboardNote = 'Text copied. $_pasteHow, then come back here: the next part is copied for you.');
+    setState(() => _clipboardNote = 'متن کپی شد. $_pasteHow؛ سپس به اینجا برگردید تا بخش بعدی کپی شود.');
   }
 
   Future<void> _share(BuildContext buttonContext) async {
@@ -840,10 +840,8 @@ class _HandoffSheetState extends ConsumerState<HandoffSheet> {
                     const SizedBox(height: Space.xs + 2),
                     Text(
                       Env.isMobile
-                          ? 'Copy a photo with its button, then paste it in the app (touch and hold the text box, then Paste). '
-                              'If the app does not take pasted photos, share them instead.'
-                          : 'Copy a photo with its button, then press $_pasteKeys in the composer. If the site does not take '
-                              'pasted photos, use Save media to Downloads and drag them in.',
+                          ? 'تصویر را با دکمه آن کپی کنید؛ در برنامه روی کادر متن نگه دارید و جای‌گذاری را بزنید. اگر برنامه تصویر کپی‌شده را نمی‌پذیرد، آن را به اشتراک بگذارید.'
+                          : 'تصویر را کپی کنید و در ویرایشگر $_pasteKeys را بزنید. اگر سایت تصویر کپی‌شده را نمی‌پذیرد، رسانه را در دانلودها ذخیره و به فرم منتقل کنید.',
                       style: context.text.bodySmall?.copyWith(color: nf.textMuted),
                     ),
                   ],
@@ -879,7 +877,7 @@ class _HandoffSheetState extends ConsumerState<HandoffSheet> {
                         ? TextButton.icon(
                             onPressed: () => unawaited(_advance()),
                             icon: const Icon(Icons.skip_next_rounded, size: 16),
-                            label: Text('Copy next: ${pasteItems[_lastCopied + 1].label}'),
+                            label: Text('کپی مورد بعدی: ${pasteItems[_lastCopied + 1].label}'),
                           )
                         : null,
                   ),
@@ -907,7 +905,7 @@ class _HandoffSheetState extends ConsumerState<HandoffSheet> {
                     const SizedBox(width: Space.sm),
                     Expanded(
                       child: Text(
-                        'Get the NEFORUM browser extension to fill this in for you: Settings > Browser extension.',
+                        'برای تکمیل خودکار فرم، افزونه نشرینو را از تنظیمات بخش افزونه مرورگر دریافت کنید.',
                         style: context.text.bodySmall?.copyWith(color: nf.textFaint),
                       ),
                     ),
