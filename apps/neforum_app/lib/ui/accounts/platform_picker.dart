@@ -128,16 +128,16 @@ class _PlatformPickerState extends ConsumerState<PlatformPicker> {
       PlatformFilter.notAdded when !searching => const EmptyState(
           compact: true,
           icon: Icons.done_all_rounded,
-          title: 'Every platform is added',
+          title: 'همه شبکه‌ها اضافه شده‌اند',
           body: 'Pick Added to add another account on one of them.',
         ),
       PlatformFilter.added when added.isEmpty => const EmptyState(
           compact: true,
           icon: Icons.add_link_rounded,
-          title: 'No platforms added yet',
+          title: 'هنوز شبکه‌ای اضافه نشده است',
           body: 'Pick one under Not added yet or All.',
         ),
-      _ => const EmptyState(compact: true, icon: Icons.search_off_rounded, title: 'No platform matches', body: 'Try another name or clear the filters.'),
+      _ => const EmptyState(compact: true, icon: Icons.search_off_rounded, title: 'شبکه‌ای یافت نشد', body: 'نام دیگری جست‌وجو کنید یا فیلترها را پاک کنید.'),
     };
 
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -147,11 +147,11 @@ class _PlatformPickerState extends ConsumerState<PlatformPicker> {
         onChanged: (_) => setState(() {}),
         style: context.text.bodyLarge,
         decoration: InputDecoration(
-          hintText: 'Search ${all.length} platforms',
+          hintText: 'جست‌وجو در ${all.length} شبکه',
           prefixIcon: const Icon(Icons.search_rounded),
           suffixIcon: _search.text.isEmpty
               ? null
-              : IconButton(icon: const Icon(Icons.close_rounded), tooltip: 'Clear', onPressed: () => setState(_search.clear)),
+              : IconButton(icon: const Icon(Icons.close_rounded), tooltip: 'پاک کردن', onPressed: () => setState(_search.clear)),
         ),
       ),
       const SizedBox(height: Space.md),
@@ -199,7 +199,7 @@ class _PlatformTileCard extends StatelessWidget {
                   child: Row(mainAxisSize: MainAxisSize.min, children: [
                     Icon(Icons.check_circle_rounded, size: 15, color: nf.success),
                     const SizedBox(width: Space.xxs),
-                    Text(accounts == 1 ? '1 account' : '$accounts accounts', style: context.text.labelSmall?.copyWith(color: nf.textFaint)),
+                    Text(accounts == 1 ? '۱ حساب' : '$accounts حساب', style: context.text.labelSmall?.copyWith(color: nf.textFaint)),
                   ]),
                 ),
               ],
