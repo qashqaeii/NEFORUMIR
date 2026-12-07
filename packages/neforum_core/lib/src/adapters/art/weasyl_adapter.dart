@@ -81,6 +81,6 @@ it. You set the rating and submit. Weasyl only receives artwork: turn on **Artwo
   @override
   List<ValidationIssue> siteIssues(PostVariant variant) => [
         if (variant.tags.length < minTags)
-          ValidationIssue.warning('weasyl.tags', 'Weasyl needs at least 2 tags (${variant.tags.length} given)', field: 'tags'),
+          ValidationIssue.warning('weasyl.tags', 'ویزل حداقل ۲ برچسب نیاز دارد؛ ${variant.tags.length} برچسب وارد شده است', field: 'tags'),
       ];
 }

@@ -99,13 +99,13 @@ class InkbunnyAdapter extends PlatformAdapter {
 
 NEFORUM signs in once, keeps only the session it gets back (in this device's secure storage) and forgets the password.''',
           fields: [
-            ConnectField(key: 'username', label: 'Username', placeholder: 'your Inkbunny username'),
+            ConnectField(key: 'username', label: 'نام کاربری', placeholder: 'نام کاربری اینک‌بانی شما'),
             ConnectField(
               key: 'password',
-              label: 'Password',
+              label: 'رمز عبور',
               kind: FieldKind.password,
               secret: true,
-              help: 'Used once to sign in and never stored.',
+              help: 'فقط یک‌بار برای ورود استفاده می‌شود و ذخیره نمی‌شود.',
             ),
           ],
         ),
@@ -114,7 +114,7 @@ NEFORUM signs in once, keeps only the session it gets back (in this device's sec
           intro: 'No setup needed. NEFORUM opens inkbunny.net, puts your description on the clipboard and lists the '
               'title and keywords to copy. You upload the files, set the ratings and submit yourself.',
           fields: [
-            ConnectField(key: 'displayName', label: 'Name to show in NEFORUM', required: false, placeholder: 'My Inkbunny'),
+            ConnectField(key: 'displayName', label: 'نام نمایشی در نشرینو', required: false, placeholder: 'حساب اینک‌بانی من'),
           ],
         ),
       ];
@@ -208,7 +208,7 @@ NEFORUM signs in once, keeps only the session it gets back (in this device's sec
     }
     if (variant.artwork?.aiGenerated ?? false) {
       issues.add(const ValidationIssue.info('inkbunny.ai',
-          'Inkbunny has no field for work made with AI; say so in the description or the keywords', field: 'account'));
+          'اینک‌بانی فیلد اختصاصی آثار هوش مصنوعی ندارد؛ در توضیحات یا کلمات کلیدی اعلام کنید', field: 'account'));
     }
     return issues;
   }

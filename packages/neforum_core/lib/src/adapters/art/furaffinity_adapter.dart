@@ -88,11 +88,11 @@ rating and finalize. Fur Affinity only receives artwork: turn on **Artwork** und
     final length = variant.tags.join(' ').length;
     return [
       if (usable < minKeywords)
-        const ValidationIssue.warning('furaffinity.keywords', 'Fur Affinity needs at least 3 keywords of 3 or more characters', field: 'tags'),
+        const ValidationIssue.warning('furaffinity.keywords', 'فر افینیتی حداقل ۳ کلمه کلیدی با طول ۳ کاراکتر یا بیشتر نیاز دارد', field: 'tags'),
       if (length > keywordsMaxLength)
-        ValidationIssue.warning('furaffinity.keywords_length', 'The keywords are $length characters; Fur Affinity takes 500', field: 'tags'),
+        ValidationIssue.warning('furaffinity.keywords_length', 'طول کلمات کلیدی $length کاراکتر است؛ حداکثر مجاز فر افینیتی ۵۰۰ کاراکتر است', field: 'tags'),
       if (variant.artwork?.aiGenerated ?? false)
-        const ValidationIssue.error('furaffinity.ai', 'Fur Affinity does not accept AI-generated work', field: 'artwork'),
+        const ValidationIssue.error('furaffinity.ai', 'فر افینیتی آثار تولیدشده با هوش مصنوعی را نمی‌پذیرد', field: 'artwork'),
     ];
   }
 }

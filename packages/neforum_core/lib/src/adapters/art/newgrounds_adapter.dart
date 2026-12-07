@@ -90,6 +90,6 @@ answer the rating questions and publish. Newgrounds only receives artwork: turn 
   List<ValidationIssue> siteIssues(PostVariant variant) => [
         if (variant.artwork?.aiGenerated ?? false)
           const ValidationIssue.warning(
-              'newgrounds.ai', 'The Newgrounds Art Portal does not accept AI-generated art (minor AI help that you disclose aside)', field: 'artwork'),
+              'newgrounds.ai', 'بخش هنری نیوگراندز آثار تولیدشده با هوش مصنوعی را نمی‌پذیرد؛ کمک جزئی هوش مصنوعی در صورت اعلام مستثنا است', field: 'artwork'),
       ];
 }

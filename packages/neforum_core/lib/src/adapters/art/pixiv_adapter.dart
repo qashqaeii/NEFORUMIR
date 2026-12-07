@@ -102,9 +102,9 @@ the age restriction and the AI-generated choice and post. pixiv only receives ar
     final long = variant.tags.where((t) => t.length > tagMaxLength).toList();
     return [
       if (total > postMaxBytes)
-        ValidationIssue.error('pixiv.post_too_large', 'The images are ${megabytes(total)} together; pixiv takes up to 200 MB per post', field: 'media'),
+        ValidationIssue.error('pixiv.post_too_large', 'حجم مجموع تصاویر ${megabytes(total)} است؛ حداکثر مجاز هر پست پیکسیو ۲۰۰ مگابایت است', field: 'media'),
       if (long.isNotEmpty)
-        ValidationIssue.warning('pixiv.tag_too_long', 'pixiv tags are up to 30 characters: ${long.map((t) => '#$t').join(', ')}', field: 'tags'),
+        ValidationIssue.warning('pixiv.tag_too_long', 'برچسب‌های پیکسیو حداکثر ۳۰ کاراکتر هستند: ${long.map((t) => '#$t').join('، ')}', field: 'tags'),
     ];
   }
 }

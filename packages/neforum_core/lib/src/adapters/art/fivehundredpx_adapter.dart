@@ -83,6 +83,6 @@ artwork: turn on **Artwork** under **Post to**.''';
   @override
   List<ValidationIssue> siteIssues(PostVariant variant) => [
         if (variant.artwork != null && variant.artwork!.maturity != ArtworkMaturity.general)
-          const ValidationIssue.info('fivehundredpx.nsfw', 'Turn on NSFW for this photo on 500px', field: 'artwork'),
+          const ValidationIssue.info('fivehundredpx.nsfw', 'برچسب محتوای نامناسب برای محیط کار را برای این تصویر در 500px فعال کنید', field: 'artwork'),
       ];
 }

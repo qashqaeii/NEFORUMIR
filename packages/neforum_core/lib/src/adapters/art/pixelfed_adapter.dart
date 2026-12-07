@@ -89,11 +89,10 @@ final PlatformDescriptor pixelfedDescriptor = pixelfedDescriptorFor(
 
 const _instanceField = ConnectField(
   key: 'instance',
-  label: 'Server address',
+  label: 'آدرس سرور',
   kind: FieldKind.url,
   placeholder: 'pixelfed.social',
-  help: 'The Pixelfed server your account lives on, e.g. `pixelfed.social`. You can also paste your full handle '
-      '(`@you@pixelfed.social`).',
+  help: 'سرور حساب پیکسل‌فد، مانند `pixelfed.social`؛ شناسه کامل مانند `@you@pixelfed.social` نیز قابل استفاده است.',
 );
 
 /// The connect form's personal access token field. A token here replaces the
@@ -123,35 +122,32 @@ const pixelfedConnectSpecs = [
       _instanceField,
       ConnectField(
         key: pixelfedTokenField,
-        label: 'Personal access token (optional)',
+        label: 'توکن دسترسی شخصی (اختیاری)',
         kind: FieldKind.password,
         required: false,
         secret: true,
-        help: 'Leave empty to sign in through the browser. Or create one on your server under Settings > '
-            'Applications > Personal Access Tokens with the scopes `read` and `write`, and paste it here.',
+        help: 'برای ورود مرورگر خالی بگذارید؛ یا از Settings > Applications > Personal Access Tokens روی سرور خود توکنی با مجوزهای `read` و `write` بسازید و اینجا وارد کنید.',
       ),
       ConnectField(
         key: pixelfedTokenEndField,
-        label: 'Token end date (optional)',
+        label: 'تاریخ پایان اعتبار توکن (اختیاری)',
         required: false,
         placeholder: 'YYYY-MM-DD',
-        help: 'Only with a personal access token. Leave empty and NEFORUM reads the date from the token, or counts '
-            'one year from today (how long Pixelfed tokens last). NEFORUM warns you two weeks before it ends.',
+        help: 'فقط برای توکن شخصی؛ در صورت خالی بودن، نشرینو تاریخ را از توکن می‌خواند یا اعتبار یک‌ساله در نظر می‌گیرد. دو هفته پیش از انقضا هشدار می‌دهد.',
       ),
       ConnectField(
         key: 'client_id',
-        label: 'Client ID (advanced, optional)',
+        label: 'شناسه کلاینت (پیشرفته، اختیاری)',
         required: false,
-        help: 'Only needed if your server does not let apps register themselves. Create an app on your server with '
-            'the scopes `read write` and the redirect URI shown above, then paste its client ID here.',
+        help: 'فقط زمانی لازم است که سرور ثبت خودکار برنامه را اجازه ندهد. برنامه‌ای با مجوزهای `read write` و آدرس بازگشت نمایش‌داده‌شده بسازید و شناسه آن را وارد کنید.',
       ),
       ConnectField(
         key: 'client_secret',
-        label: 'Client secret (advanced, optional)',
+        label: 'رمز کلاینت (پیشرفته، اختیاری)',
         kind: FieldKind.password,
         required: false,
         secret: true,
-        help: 'The client secret of the app you created yourself. Leave empty to let NEFORUM register itself.',
+        help: 'رمز کلاینت برنامه اختصاصی شما؛ برای ثبت خودکار توسط نشرینو خالی بگذارید.',
       ),
     ],
   ),
@@ -163,10 +159,10 @@ const pixelfedConnectSpecs = [
       _instanceField,
       ConnectField(
         key: 'handle',
-        label: 'Your handle (optional)',
+        label: 'شناسه حساب (اختیاری)',
         required: false,
         placeholder: '@you@pixelfed.social',
-        help: 'Only used as a label in NEFORUM.',
+        help: 'فقط برای نام نمایشی حساب در نشرینو.',
       ),
     ],
   ),

@@ -80,8 +80,8 @@ your page, add them and publish. Ko-fi only receives artwork: turn on **Artwork*
   @override
   List<ValidationIssue> siteIssues(PostVariant variant) => [
         if (artworkFiles(variant).any((m) => m.isImage && m.sizeBytes > freeImageMaxBytes))
-          const ValidationIssue.warning('kofi.image_size', 'Ko-fi takes images over 25 MB only with Ko-fi Gold', field: 'media'),
+          const ValidationIssue.warning('kofi.image_size', 'تصاویر بیش از ۲۵ مگابایت در کوفی به اشتراک Ko-fi Gold نیاز دارند', field: 'media'),
         if (variant.artwork?.maturity == ArtworkMaturity.adult)
-          const ValidationIssue.warning('kofi.adult', 'Ko-fi is for a general audience: check its rules before posting explicit work', field: 'artwork'),
+          const ValidationIssue.warning('kofi.adult', 'کوفی برای مخاطب عمومی است؛ پیش از انتشار محتوای بزرگسالان قوانین آن را بررسی کنید', field: 'artwork'),
       ];
 }

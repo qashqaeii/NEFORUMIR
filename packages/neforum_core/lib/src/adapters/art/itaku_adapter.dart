@@ -116,17 +116,17 @@ them. You set the maturity rating and submit. Itaku only receives artwork: turn 
     final cw = (variant.contentWarning ?? '').trim();
     return [
       if (variant.tags.length < minTags)
-        ValidationIssue.warning('itaku.tags', 'Itaku needs at least 5 tags (${variant.tags.length} given)', field: 'tags'),
+        ValidationIssue.warning('itaku.tags', 'ایتاکو حداقل ۵ برچسب نیاز دارد؛ ${variant.tags.length} برچسب وارد شده است', field: 'tags'),
       if (cw.length > contentWarningMax)
-        ValidationIssue.warning('itaku.content_warning', 'Itaku content warnings are up to 30 characters (${cw.length} given)', field: 'contentWarning'),
+        ValidationIssue.warning('itaku.content_warning', 'هشدار محتوای ایتاکو حداکثر ۳۰ کاراکتر است؛ ${cw.length} کاراکتر وارد شده است', field: 'contentWarning'),
       if (images.any((m) => m.sizeBytes > freeImageMaxBytes))
-        const ValidationIssue.warning('itaku.image_size', 'Free Itaku accounts take images up to 10 MB', field: 'media'),
+        const ValidationIssue.warning('itaku.image_size', 'حساب رایگان ایتاکو تصاویر تا ۱۰ مگابایت می‌پذیرد', field: 'media'),
       if (images.length > 1 && batch > freeBatchMaxBytes)
-        ValidationIssue.warning('itaku.batch_size', 'The images are ${megabytes(batch)} together; free Itaku accounts take 250 MB per upload', field: 'media'),
+        ValidationIssue.warning('itaku.batch_size', 'حجم مجموع تصاویر ${megabytes(batch)} است؛ محدودیت هر بارگذاری حساب رایگان ایتاکو ۲۵۰ مگابایت است', field: 'media'),
       if (files.any((m) => m.isVideo && m.sizeBytes > freeVideoMaxBytes))
-        const ValidationIssue.warning('itaku.video_size', 'Free Itaku accounts take videos up to 250 MB', field: 'media'),
+        const ValidationIssue.warning('itaku.video_size', 'حساب رایگان ایتاکو ویدیوهای تا ۲۵۰ مگابایت می‌پذیرد', field: 'media'),
       if (variant.artwork?.aiGenerated ?? false)
-        const ValidationIssue.error('itaku.ai', 'Itaku does not allow AI-generated images in its feed or public gallery', field: 'artwork'),
+        const ValidationIssue.error('itaku.ai', 'ایتاکو تصاویر تولیدشده با هوش مصنوعی را در فید یا گالری عمومی نمی‌پذیرد', field: 'artwork'),
     ];
   }
 }
