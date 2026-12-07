@@ -80,7 +80,7 @@ class _SeriesPreview extends StatelessWidget {
       ]),
       for (var i = 0; i < more; i++) ...[
         const SizedBox(height: Space.sm + 2),
-        Text('Post ${i + 2} of $total · ${mediaCountLabel(variant.seriesPosts[i].media)}',
+        Text('پست ${i + 2} از $total · ${mediaCountLabel(variant.seriesPosts[i].media)}',
             style: context.text.bodySmall?.copyWith(color: nf.textFaint)),
         const SizedBox(height: Space.xs),
         MediaGrid(media: variant.seriesPosts[i].media),
@@ -1485,7 +1485,7 @@ class _CardStylePickerState extends ConsumerState<_CardStylePicker> {
             TextCardFont.platform => master ? "Each network's own" : 'فونت اختصاصی ${widget.platform.name}',
             _ => f.label,
           },
-          tooltip: f == TextCardFont.original ? 'فونت اصلی (Inter)' : 'تنظیم متن با فونت ${f.label}',
+          tooltip: f == TextCardFont.original ? 'فونت اصلی (وزیرمتن)' : 'تنظیم متن با فونت ${f.label}',
           leading: Text('Aa',
               style: TextStyle(
                   fontFamily: f.resolve(master ? null : widget.platform.id).family,
@@ -1746,7 +1746,7 @@ class PollPreview extends StatelessWidget {
       if (poll.isQuiz && (poll.explanation ?? '').trim().isNotEmpty)
         Padding(
           padding: const EdgeInsets.only(top: 2),
-          child: Text('Explanation: ${poll.explanation!.trim()}', style: context.text.bodySmall),
+          child: Text('توضیح: ${poll.explanation!.trim()}', style: context.text.bodySmall),
         ),
     ]);
   }
@@ -1835,7 +1835,7 @@ class _Chat extends StatelessWidget {
             const SizedBox(height: Space.xs),
             _PostText(v.isThread ? v.threadParts.join('\n\n') : v.text, empty: v.media.isEmpty),
             const SizedBox(height: Space.xs),
-            Align(alignment: Alignment.centerRight, child: Text('now', style: context.text.bodySmall?.copyWith(color: nf.textFaint, fontSize: 10.5))),
+            Align(alignment: Alignment.centerRight, child: Text('همین حالا', style: context.text.bodySmall?.copyWith(color: nf.textFaint, fontSize: 10.5))),
           ]),
         ),
       ),
@@ -1923,7 +1923,7 @@ class _CwBar extends StatelessWidget {
         Icon(Icons.warning_amber_rounded, size: 14, color: nf.warning),
         const SizedBox(width: Space.xs),
         Expanded(child: Text(text, style: context.text.labelMedium)),
-        Text('Show', style: context.text.labelSmall?.copyWith(color: nf.textMuted)),
+        Text('نمایش', style: context.text.labelSmall?.copyWith(color: nf.textMuted)),
       ]),
     );
   }
@@ -2060,7 +2060,7 @@ class _Issues extends StatelessWidget {
             ]),
           ),
         if (sorted.length > 5)
-          Text('+${sorted.length - 5} more', style: context.text.bodySmall?.copyWith(color: nf.textFaint)),
+          Text('${sorted.length - 5} مورد دیگر', style: context.text.bodySmall?.copyWith(color: nf.textFaint)),
       ]),
     );
   }
