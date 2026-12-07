@@ -74,32 +74,32 @@ class PublishProgressSheet extends ConsumerWidget {
     final String headline;
     final String sub;
     if (error != null) {
-      headline = 'Could not post';
+      headline = 'انتشار ناموفق بود';
       sub = error;
     } else if (run.preparing) {
       headline = run.cancelling ? 'در حال لغو…' : kGettingReady;
-      sub = 'Saving it and preparing the photos each network needs.';
+      sub = 'در حال ذخیره و آماده‌سازی تصاویر متناسب با شبکه‌ها.';
     } else if (!done) {
-      headline = run.cancelling ? 'در حال لغو…' : 'Posting to $total ${total == 1 ? 'network' : 'networks'}…';
+      headline = run.cancelling ? 'در حال لغو…' : 'در حال انتشار در $total شبکه…';
       sub = run.cancelling
-          ? 'Stopping after the network being posted to now. Anything already posted stays online.'
-          : 'You can keep this open. Hand-off networks will ask you to finish in their app.';
+          ? 'پس از پایان ارسال فعلی متوقف می‌شود؛ محتوای منتشرشده آنلاین باقی می‌ماند.'
+          : 'می‌توانید این پنجره را باز نگه دارید؛ شبکه‌های انتشار دستی به تأیید شما نیاز دارند.';
     } else if (cancelled > 0 && ok == 0 && failed == 0 && waiting == 0) {
-      headline = 'Posting cancelled';
-      sub = 'Nothing was posted. You can post it later from Activity.';
+      headline = 'انتشار لغو شد';
+      sub = 'محتوایی منتشر نشد؛ بعداً از بخش فعالیت‌ها منتشر کنید.';
     } else if (ok == 0 && failed == 0 && waiting == 0 && cancelled == 0) {
       // Every network was skipped (or its account is switched off).
-      headline = 'Nothing was posted';
-      sub = 'Every network was skipped. The post stays in Activity.';
+      headline = 'محتوایی منتشر نشد';
+      sub = 'همه مقصدها رد شدند؛ پست در فعالیت‌ها باقی می‌ماند.';
     } else if (failed == 0 && waiting == 0 && cancelled == 0) {
-      headline = ok == total ? 'Posted everywhere' : 'Posted to $ok of $total';
-      sub = 'Your post is live on $ok ${ok == 1 ? 'network' : 'networks'}.';
+      headline = ok == total ? 'در همه مقصدها منتشر شد' : 'در $ok از $total مقصد منتشر شد';
+      sub = 'پست شما در $ok شبکه منتشر شده است.';
     } else {
-      headline = 'Posted to $ok of $total';
+      headline = 'در $ok از $total مقصد منتشر شد';
       sub = [
-        if (failed > 0) '$failed failed',
-        if (cancelled > 0) '$cancelled cancelled',
-        if (waiting > 0) '$waiting waiting for you',
+        if (failed > 0) '$failed ناموفق',
+        if (cancelled > 0) '$cancelled لغوشده',
+        if (waiting > 0) '$waiting در انتظار اقدام شما',
       ].join(' · ');
     }
 
@@ -166,7 +166,7 @@ class PublishProgressSheet extends ConsumerWidget {
               final account = ref.watch(accountByIdProvider(id));
               return _Row(
                 account: account,
-                platformName: account == null ? 'Removed account' : (registry.descriptor(account.platformId)?.name ?? account.platformId),
+                platformName: account == null ? 'حساب حذف‌شده' : (registry.descriptor(account.platformId)?.name ?? account.platformId),
                 row: run.progress[id],
                 live: liveRows[id],
                 reportedAt: live?.at,
@@ -202,7 +202,7 @@ class PublishProgressSheet extends ConsumerWidget {
                 if (fresh != null) ref.read(publishRunProvider.notifier).finish(fresh);
               },
               icon: const Icon(Icons.ios_share_rounded, size: 18),
-              label: Text('Finish $waiting hand-off${waiting == 1 ? '' : 's'}'),
+              label: Text('تکمیل $waiting انتشار دستی'),
             ),
           if (done)
             FilledButton(
@@ -311,7 +311,7 @@ class _Row extends StatelessWidget {
     final ended = outcome == TargetOutcome.failed || outcome == TargetOutcome.cancelled || outcome == TargetOutcome.skipped;
     // A saved error is from this run only once this run has ended the target.
     final message = live == null ? row?.message : (ended ? saved?.result?.error?.message : null);
-    final words = message ?? (status == TargetStatus.awaitingHandoff ? 'Waiting for you' : label);
+    final words = message ?? (status == TargetStatus.awaitingHandoff ? 'در انتظار اقدام شما' : label);
     final url = saved?.result?.remoteUrl;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: Space.md, horizontal: Space.sm),

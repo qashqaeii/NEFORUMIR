@@ -35,8 +35,8 @@ class PreviewPane extends ConsumerWidget {
           icon: Icons.visibility_outlined,
           title: accounts.isEmpty ? 'پیش‌نمایش‌ها در اینجا نمایش داده می‌شوند' : 'مقصد انتشار را انتخاب کنید',
           body: accounts.isEmpty
-              ? 'Connect an account and you will see how your post looks on each network before it goes out.'
-              : 'Select one or more accounts under "Post to" to see how your post will look on each network.',
+              ? 'حسابی متصل کنید تا پیش‌نمایش پست را در هر شبکه پیش از انتشار ببینید.'
+              : 'یک یا چند حساب مقصد انتخاب کنید تا پیش‌نمایش پست را در هر شبکه ببینید.',
         ),
       );
     }

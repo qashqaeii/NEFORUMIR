@@ -1,3 +1,4 @@
+import '../activity/time_format.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
@@ -40,7 +41,7 @@ class ComposerActionBar extends ConsumerWidget {
 
     String labelFor({required bool short}) {
       if (when != null && c.schedulesEachTarget) return 'زمان‌بندی';
-      if (when != null) return short ? 'زمان‌بندی' : 'زمان‌بندی برای ${DateFormat.E().add_jm().format(when)}';
+      if (when != null) return short ? 'زمان‌بندی' : 'زمان‌بندی برای ${const TimeFormatting().scheduled(when)}';
       if (targets == 0) return 'انتشار';
       return 'انتشار در $targets حساب';
     }
@@ -51,7 +52,7 @@ class ComposerActionBar extends ConsumerWidget {
     } else if (targets == 0) {
       why = 'حداقل یک حساب مقصد انتخاب کنید';
     } else if (r.blocked > 0) {
-      why = '${r.blocked} ${r.blocked == 1 ? 'network needs' : 'networks need'} attention; see the previews';
+      why = '${r.blocked} شبکه نیازمند بررسی است؛ پیش‌نمایش‌ها را ببینید';
     }
 
     final summary = Wrap(spacing: Space.md, runSpacing: Space.xs, crossAxisAlignment: WrapCrossAlignment.center, children: [

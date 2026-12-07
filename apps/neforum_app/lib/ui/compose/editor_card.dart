@@ -226,8 +226,8 @@ class _EditorCardState extends ConsumerState<EditorCard> {
               if (c.poll != null)
                 _MetaChip(
                   icon: c.poll!.isQuiz ? Icons.quiz_outlined : Icons.poll_outlined,
-                  label: '${c.poll!.isQuiz ? 'Quiz' : (c.poll!.imageOptions ? 'Image poll' : 'Poll')} · ${c.poll!.cleanOptions.length} answers'
-                      '${pollNetworks.isEmpty ? ' · no network takes polls' : ''}',
+                  label: '${c.poll!.isQuiz ? 'آزمون' : (c.poll!.imageOptions ? 'نظرسنجی تصویری' : 'نظرسنجی')} · ${c.poll!.cleanOptions.length} پاسخ'
+                      '${pollNetworks.isEmpty ? ' · هیچ شبکه‌ای از نظرسنجی پشتیبانی نمی‌کند' : ''}',
                   tone: pollNetworks.isEmpty ? nf.warning : nf.accent,
                   onTap: () => _editPoll(context, pollNetworks),
                   onRemove: () => notifier.setPoll(null),
@@ -276,7 +276,7 @@ class _EditorCardState extends ConsumerState<EditorCard> {
           titleActive: showTitle,
           onPoll: pollNetworks.isNotEmpty || c.poll != null ? () => _editPoll(context, pollNetworks) : null,
           pollActive: c.poll != null,
-          pollTooltip: pollNetworks.isEmpty ? 'Poll or quiz' : 'Poll or quiz for ${pollNetworks.map((d) => d.name).toSet().join(', ')}',
+          pollTooltip: pollNetworks.isEmpty ? 'نظرسنجی یا آزمون' : 'نظرسنجی یا آزمون برای ${pollNetworks.map((d) => d.name).toSet().join('، ')}',
         ),
       ]),
     );
@@ -317,7 +317,7 @@ class _EditorCardState extends ConsumerState<EditorCard> {
                   const SizedBox(height: Space.sm),
                   Text('برای پیوست رها کنید', style: context.text.titleLarge?.copyWith(color: nf.accent)),
                   const SizedBox(height: Space.xs),
-                  Text('Photos and videos are attached; a document becomes a thread', style: context.text.bodySmall?.copyWith(color: nf.accent)),
+                  Text('تصاویر و ویدیوها پیوست می‌شوند؛ سند به رشته پست تبدیل می‌شود', style: context.text.bodySmall?.copyWith(color: nf.accent)),
                 ]),
               ),
             ),
@@ -333,7 +333,7 @@ class _EditorCardState extends ConsumerState<EditorCard> {
     final before = ref.read(composerProvider);
     notifier.clearPost();
     final cleared = ref.read(composerProvider);
-    _undo = _UndoOffer.show(context, 'Post cleared', Icons.delete_sweep_outlined,
+    _undo = _UndoOffer.show(context, 'پست پاک شد', Icons.delete_sweep_outlined,
         applies: (c) => identical(c, cleared), undo: () => notifier.undoClearPost(before, cleared));
   }
 
@@ -368,7 +368,7 @@ class _EditorCardState extends ConsumerState<EditorCard> {
       context,
       initial: c.poll,
       rules: rules,
-      networks: names.isEmpty ? 'networks that take polls' : names.join(', '),
+      networks: names.isEmpty ? 'شبکه‌های پشتیبان نظرسنجی' : names.join(', '),
       imageCount: c.media.where((m) => m.isImage).length,
     );
     if (result == null) return;
@@ -400,7 +400,7 @@ class _UndoOffer {
     final messenger = ScaffoldMessenger.maybeOf(context);
     if (messenger == null) return null;
     final offer = _UndoOffer._(messenger, applies);
-    final toast = showToast(context, message, icon: icon, actionLabel: 'Undo', persist: false, onAction: () {
+    final toast = showToast(context, message, icon: icon, actionLabel: 'بازگردانی', persist: false, onAction: () {
       offer._open = false;
       undo();
     });
@@ -628,7 +628,7 @@ class _PartEditor extends ConsumerWidget {
             ToolButton(
               key: ValueKey('part-add-media-$index'),
               icon: Icons.add_photo_alternate_outlined,
-              tooltip: 'Add photos, videos or sound to part $number',
+              tooltip: 'افزودن تصویر، ویدیو یا صدا به بخش $number',
               size: 32,
               badge: own.isEmpty ? null : '${own.length}',
               onPressed: () => pickAndAttachMedia(context, ref, part: index),
@@ -636,18 +636,18 @@ class _PartEditor extends ConsumerWidget {
           ToolButton(
             key: ValueKey('part-move-up-$index'),
             icon: Icons.arrow_upward_rounded,
-            tooltip: 'Move part $number up',
+            tooltip: 'انتقال بخش $number به بالا',
             size: 32,
             onPressed: onMoveUp,
           ),
           ToolButton(
             key: ValueKey('part-move-down-$index'),
             icon: Icons.arrow_downward_rounded,
-            tooltip: 'Move part $number down',
+            tooltip: 'انتقال بخش $number به پایین',
             size: 32,
             onPressed: onMoveDown,
           ),
-          ToolButton(icon: Icons.close_rounded, tooltip: 'Remove part $number', size: 32, onPressed: onRemove),
+          ToolButton(icon: Icons.close_rounded, tooltip: 'حذف بخش $number', size: 32, onPressed: onRemove),
         ]),
         EmojiTargetField(
           controller: field.controller,
@@ -731,7 +731,7 @@ class _Toolbar extends ConsumerWidget {
     required this.titleActive,
     this.onPoll,
     this.pollActive = false,
-    this.pollTooltip = 'Poll or quiz',
+    this.pollTooltip = 'نظرسنجی یا آزمون',
   });
 
   /// The attachments the media button adds to: the first part's, or the
@@ -772,7 +772,7 @@ class _Toolbar extends ConsumerWidget {
                 badge: mediaCount == 0 ? null : '$mediaCount',
               ),
               EmojiButton(size: s, showBudget: true),
-              ToolButton(icon: Icons.description_outlined, tooltip: 'Make a thread from a document (PDF, Word, EPUB, Markdown, text, web page)', onPressed: onDocument, size: s),
+              ToolButton(icon: Icons.description_outlined, tooltip: 'ساخت رشته پست از سند (PDF، ورد، EPUB، مارک‌داون، متن یا صفحه وب)', onPressed: onDocument, size: s),
               ToolButton(icon: Icons.link_rounded, tooltip: 'افزودن لینک', onPressed: onLink, active: c.link != null, size: s),
               ToolButton(icon: Icons.tag_rounded, tooltip: 'هشتگ‌ها', onPressed: onTags, active: c.tags.isNotEmpty, size: s),
               if (onCw != null) ToolButton(icon: Icons.warning_amber_rounded, tooltip: 'هشدار محتوا', onPressed: onCw, active: cwActive, size: s),
@@ -783,8 +783,8 @@ class _Toolbar extends ConsumerWidget {
                   key: const Key('text-card-every-network'),
                   icon: Icons.style_outlined,
                   tooltip: everyNetwork
-                      ? 'The text card goes to every network that takes images: tap to use it only where an image is needed'
-                      : 'Use the text card on every network',
+                      ? 'کارت متنی به همه شبکه‌های پذیرنده تصویر ارسال می‌شود؛ برای محدود کردن آن به شبکه‌های نیازمند تصویر، انتخاب کنید.'
+                      : 'استفاده از کارت متنی در همه شبکه‌ها',
                   onPressed: () => notifier.setTextCardEveryNetwork(!everyNetwork),
                   active: everyNetwork,
                   size: s,
@@ -805,10 +805,10 @@ class _VisibilityButton extends StatelessWidget {
   final ValueChanged<PostVisibility> onChanged;
 
   static (String, IconData, String) _style(PostVisibility v) => switch (v) {
-        PostVisibility.public => ('Public', Icons.public_rounded, 'Anyone can see it'),
-        PostVisibility.unlisted => ('Unlisted', Icons.lock_open_rounded, 'Public, but kept out of feeds and search where supported'),
-        PostVisibility.followers => ('Followers only', Icons.people_alt_outlined, 'Only your followers, where supported'),
-        PostVisibility.private => ('Private', Icons.lock_outline_rounded, 'Only you / mentioned people, where supported'),
+        PostVisibility.public => ('عمومی', Icons.public_rounded, 'همه می‌توانند آن را ببینند'),
+        PostVisibility.unlisted => ('فهرست‌نشده', Icons.lock_open_rounded, 'عمومی، اما در شبکه‌های سازگار از جست‌وجو و فید پنهان می‌شود'),
+        PostVisibility.followers => ('فقط دنبال‌کنندگان', Icons.people_alt_outlined, 'فقط دنبال‌کنندگان در شبکه‌های سازگار'),
+        PostVisibility.private => ('خصوصی', Icons.lock_outline_rounded, 'فقط شما یا افراد منشن‌شده در شبکه‌های سازگار'),
       };
 
   @override
@@ -875,7 +875,7 @@ class BudgetIndicator extends ConsumerWidget {
     final tight = rows.first;
     final threads = rows.where((r) => r.parts > 1).toList();
     final text = threads.isNotEmpty
-        ? '${threads.first.name} → ${threads.first.parts}-part thread'
+        ? '${threads.first.name} ← رشته ${threads.first.parts} بخشی'
         : '${tight.name} · ${tight.max - tight.used} left';
     return Tooltip(
       message: [for (final r in rows.take(6)) '${r.name}: ${r.parts > 1 ? '${r.parts} parts' : '${r.max - r.used} of ${r.max} left'}'].join('\n'),
@@ -970,7 +970,7 @@ class _LinkDialogState extends State<_LinkDialog> {
         constraints: const BoxConstraints(maxWidth: 460),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(
-            'Reddit, Pinterest, Lemmy and blogs use it as the post\'s link. Everywhere else it is added to the text if it is not there yet.',
+            'ردیت، پینترست، لمی و وبلاگ‌ها از این آدرس به‌عنوان لینک پست استفاده می‌کنند؛ در سایر شبکه‌ها در صورت نبودن در متن، به آن اضافه می‌شود.',
             style: context.text.bodySmall,
           ),
           const SizedBox(height: Space.lg),
@@ -985,7 +985,7 @@ class _LinkDialogState extends State<_LinkDialog> {
             decoration: InputDecoration(
               hintText: 'https://example.org/article',
               prefixIcon: const Icon(Icons.link_rounded),
-              errorText: n == null ? 'That does not look like a web address' : null,
+              errorText: n == null ? 'آدرس وب معتبر نیست' : null,
             ),
           ),
           if (host != null) ...[
@@ -1045,7 +1045,7 @@ class _TagsDialogState extends State<_TagsDialog> {
         constraints: const BoxConstraints(maxWidth: 460),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Text(
-            'Added to the end of the post, or sent as tags where the platform has a tags field (YouTube, Tumblr, blogs).',
+            'به انتهای پست اضافه می‌شوند یا در شبکه‌های دارای فیلد برچسب به‌صورت جداگانه ارسال می‌شوند.',
             style: context.text.bodySmall,
           ),
           const SizedBox(height: Space.lg),

@@ -92,7 +92,7 @@ class _ComposeScreenState extends ConsumerState<ComposeScreen> with WidgetsBindi
       if (!mounted) return;
       _takingCommand = null;
       if (post == null) {
-        showToast(context, 'This post is no longer in NEFORUM', icon: Icons.search_off_rounded);
+        showToast(context, 'این پست دیگر در نشرینو وجود ندارد', icon: Icons.search_off_rounded);
       } else {
         openPostInComposer(context, ref, post);
       }
@@ -102,7 +102,7 @@ class _ComposeScreenState extends ConsumerState<ComposeScreen> with WidgetsBindi
 
   Future<void> _saveDraft() async {
     if (ref.read(composerProvider).isEmpty) {
-      showToast(context, 'Nothing to save yet', icon: Icons.info_outline_rounded);
+      showToast(context, 'هنوز محتوایی برای ذخیره وجود ندارد', icon: Icons.info_outline_rounded);
       return;
     }
     try {
@@ -113,7 +113,7 @@ class _ComposeScreenState extends ConsumerState<ComposeScreen> with WidgetsBindi
     }
     if (!mounted) return;
     ref.read(composerProvider.notifier).reset();
-    showToast(context, 'Saved to drafts', icon: Icons.check_circle_rounded, actionLabel: 'View', onAction: () => context.go(AppSection.queue.path));
+    showToast(context, 'در پیش‌نویس‌ها ذخیره شد', icon: Icons.check_circle_rounded, actionLabel: 'مشاهده', onAction: () => context.go(AppSection.queue.path));
   }
 
   Future<void> _schedule() async {
@@ -130,7 +130,7 @@ class _ComposeScreenState extends ConsumerState<ComposeScreen> with WidgetsBindi
     if (!r.canPublish || c.isEmpty || _busy) return;
     final targets = r.ready + r.handoff;
     if (settings.confirmBeforePosting && c.scheduledAt == null) {
-      final ok = await confirmDialog(context, title: 'Post to $targets ${targets == 1 ? 'network' : 'networks'}?', message: 'پست شما بلافاصله منتشر می‌شود.', confirmLabel: 'انتشار فوری');
+      final ok = await confirmDialog(context, title: 'در $targets شبکه منتشر شود؟', message: 'پست شما بلافاصله منتشر می‌شود.', confirmLabel: 'انتشار فوری');
       if (!ok || !mounted) return;
     }
     // Nothing is scheduled to miss a network without the person being told.
@@ -144,8 +144,8 @@ class _ComposeScreenState extends ConsumerState<ComposeScreen> with WidgetsBindi
         await actions.schedule();
         if (!mounted) return;
         ref.read(composerProvider.notifier).reset();
-        showToast(context, 'Scheduled for ${TimeFormatting.from(settings, context).scheduled(when)}',
-            icon: Icons.event_available_rounded, actionLabel: 'View queue', onAction: () => context.go(AppSection.queue.path));
+        showToast(context, 'زمان‌بندی شد برای ${TimeFormatting.from(settings, context).scheduled(when)}',
+            icon: Icons.event_available_rounded, actionLabel: 'مشاهده صف', onAction: () => context.go(AppSection.queue.path));
       } else {
         // publishNow empties the composer once the post is saved; the sheet
         // follows the run, and shows why it stopped if it fails.
@@ -166,10 +166,10 @@ class _ComposeScreenState extends ConsumerState<ComposeScreen> with WidgetsBindi
       if (mounted) await showHeldCopiesDialog(context, e);
     } on SchedulePassedException {
       if (mounted) {
-        showToast(context, 'That time has passed. Pick a new one.', icon: Icons.schedule_rounded, actionLabel: 'Pick a time', onAction: _schedule);
+        showToast(context, 'زمان انتخابی گذشته است؛ زمان جدیدی انتخاب کنید.', icon: Icons.schedule_rounded, actionLabel: 'انتخاب زمان', onAction: _schedule);
       }
     } on Object catch (e) {
-      if (mounted) showToast(context, 'Could not publish: $e', icon: Icons.error_outline_rounded);
+      if (mounted) showToast(context, 'انتشار ناموفق بود: $e', icon: Icons.error_outline_rounded);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -310,10 +310,10 @@ class _WriteColumn extends ConsumerWidget {
     // One that is going out is no longer edited: publishing makes a new post.
     final editingPost = isEditablePost(saved) ? saved : null;
     final title = editingPost == null
-        ? 'New post'
+        ? 'پست جدید'
         : editingPost.status == PostStatus.scheduled
-            ? 'Edit scheduled post'
-            : 'Edit draft';
+            ? 'ویرایش پست زمان‌بندی‌شده'
+            : 'ویرایش پیش‌نویس';
     final compact = context.isCompact;
 
     // The title above the picker when editing: its two lines and the space
