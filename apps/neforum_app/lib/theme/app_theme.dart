@@ -343,7 +343,7 @@ ThemeData buildTheme(
       indicatorColor: c.chromeAccent,
       indicatorShape: Radii.stadium,
       elevation: 0,
-      height: dense ? 60 : 68,
+      height: dense ? 68 : 76,
       labelTextStyle: WidgetStateProperty.resolveWith((s) => text.labelSmall?.copyWith(
             color: s.contains(WidgetState.selected) ? c.onChrome : c.onChromeMuted,
             fontWeight: s.contains(WidgetState.selected) ? FontWeight.w700 : FontWeight.w500,
@@ -427,21 +427,21 @@ TextTheme _textTheme(NfColors c) {
         fontFamily: Fonts.display,
         fontSize: size,
         fontWeight: w,
-        letterSpacing: ls,
-        height: h,
+        letterSpacing: 0,
+        height: h < 1.35 ? 1.35 : h,
         color: c.text,
       );
   TextStyle body(double size, FontWeight w, {double ls = 0, double h = 1.45, Color? color}) => TextStyle(
         fontFamily: Fonts.body,
         fontSize: size,
         fontWeight: w,
-        letterSpacing: ls,
-        height: h,
+        letterSpacing: 0,
+        height: h < 1.4 ? 1.4 : h,
         color: color ?? c.text,
       );
   return TextTheme(
-    displayLarge: display(56, FontWeight.w800, ls: -1.6, h: 1.0),
-    displayMedium: display(44, FontWeight.w800, ls: -1.2, h: 1.02),
+    displayLarge: display(56, FontWeight.w700, ls: -1.6, h: 1.0),
+    displayMedium: display(44, FontWeight.w700, ls: -1.2, h: 1.02),
     displaySmall: display(34, FontWeight.w700, ls: -0.8),
     headlineLarge: display(30, FontWeight.w700, ls: -0.6),
     headlineMedium: display(25, FontWeight.w700, ls: -0.4),

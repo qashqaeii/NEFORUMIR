@@ -48,7 +48,7 @@ class SelectionBadged extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Stack(children: [
         child,
-        if (selected) Positioned(top: inset, right: inset, child: SelectionCheckBadge(size: size)),
+        if (selected) PositionedDirectional(top: inset, end: inset, child: SelectionCheckBadge(size: size)),
       ]);
 }
 

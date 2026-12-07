@@ -198,6 +198,7 @@ class _AnchoredMenuButtonState<T> extends State<AnchoredMenuButton<T>> {
           width: widget.width,
           maxHeight: widget.maxHeight,
           naturalHeight: _naturalHeight(overlayContext),
+          direction: Directionality.of(context),
         );
         return Stack(children: [
           Positioned(
@@ -243,9 +244,10 @@ class _AnchoredMenuButtonState<T> extends State<AnchoredMenuButton<T>> {
   required double naturalHeight,
   double margin = Space.sm,
   double gap = Space.xs,
+  TextDirection direction = TextDirection.ltr,
 }) {
   final w = math.max(0.0, math.min(width, area.width - margin * 2));
-  final left = (anchor.right - w).clamp(margin, math.max(margin, area.width - w - margin)).toDouble();
+  final left = (direction == TextDirection.rtl ? anchor.left : anchor.right - w).clamp(margin, math.max(margin, area.width - w - margin)).toDouble();
   final roomBelow = math.max(0.0, area.height - anchor.bottom - gap - margin);
   final roomAbove = math.max(0.0, anchor.top - gap - margin);
   final wanted = math.min(naturalHeight, maxHeight);

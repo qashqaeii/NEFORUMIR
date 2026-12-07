@@ -62,7 +62,7 @@ class PostCard extends ConsumerWidget {
 
     return NfCard(
       onTap: onTap,
-      padding: const EdgeInsets.fromLTRB(Space.lg, Space.md, Space.xs, Space.md),
+      padding: const EdgeInsetsDirectional.fromSTEB(Space.lg, Space.md, Space.xs, Space.md),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -115,14 +115,14 @@ class PostCard extends ConsumerWidget {
           if (timeBelow) ...[
             const SizedBox(height: Space.xs),
             Padding(
-              padding: const EdgeInsets.only(right: Space.md),
+              padding: const EdgeInsetsDirectional.only(end: Space.md),
               child: Text(time, style: context.text.bodySmall?.copyWith(color: nf.textFaint)),
             ),
           ],
           if (summary != null) ...[
             const SizedBox(height: Space.xs),
             Padding(
-              padding: const EdgeInsets.only(right: Space.md),
+              padding: const EdgeInsetsDirectional.only(end: Space.md),
               child: Row(children: [
                 Icon(Icons.schedule_rounded, size: 14, color: nf.accent),
                 const SizedBox(width: Space.xs),
@@ -132,7 +132,7 @@ class PostCard extends ConsumerWidget {
           ],
           const SizedBox(height: Space.sm),
           Padding(
-            padding: const EdgeInsets.only(right: Space.md),
+            padding: const EdgeInsetsDirectional.only(end: Space.md),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -162,7 +162,7 @@ class PostCard extends ConsumerWidget {
           if (footer != null) ...[
             const SizedBox(height: Space.md),
             Padding(
-              padding: const EdgeInsets.only(right: Space.md),
+              padding: const EdgeInsetsDirectional.only(end: Space.md),
               child: footer!,
             ),
           ],
@@ -185,7 +185,7 @@ class _Thumbs extends StatelessWidget {
       children: [
         for (var i = 0; i < shown.length; i++)
           Padding(
-            padding: EdgeInsets.only(left: i == 0 ? 0 : Space.xs),
+            padding: EdgeInsetsDirectional.only(start: i == 0 ? 0 : Space.xs),
             child: Stack(
               children: [
                 MediaThumb(shown[i], size: 56, showAltTag: false),

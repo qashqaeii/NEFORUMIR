@@ -41,7 +41,9 @@ class NfSwitchField extends StatelessWidget {
     final line = (theme.textTheme.bodyMedium?.fontSize ?? 14) * (theme.textTheme.bodyMedium?.height ?? 1.43);
     final trim = ((_switchHeight - line) / 2).clamp(0.0, themed.top);
     const margin = (_switchWidth - trackWidth) / 2;
-    final padding = EdgeInsets.fromLTRB(themed.left, themed.top - trim, (themed.right - margin).clamp(0.0, themed.right), themed.bottom - trim);
+    final start = dir == TextDirection.rtl ? themed.right : themed.left;
+    final end = dir == TextDirection.rtl ? themed.left : themed.right;
+    final padding = EdgeInsetsDirectional.fromSTEB(start, themed.top - trim, (end - margin).clamp(0.0, end), themed.bottom - trim);
     final enabled = onChanged != null;
     final radius = _radiusOf(theme.inputDecorationTheme.enabledBorder) ?? Radii.rMd;
 

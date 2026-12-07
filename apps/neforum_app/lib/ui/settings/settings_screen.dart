@@ -203,13 +203,13 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           // the scrolling content, so it stays where it is.
           final gutters = PageBody.gutters(context);
           final available = constraints.maxWidth - gutters.horizontal;
-          final left = gutters.left + math.max(0.0, (available - _maxWidth) / 2);
+          final start = gutters.resolve(Directionality.of(context)).left + math.max(0.0, (available - _maxWidth) / 2);
           return Stack(children: [
             PageBody(controller: _scroll, maxWidth: _maxWidth, children: [
-              Padding(padding: const EdgeInsets.only(left: _tocWidth + Space.x3), child: content),
+              Padding(padding: const EdgeInsetsDirectional.only(start: _tocWidth + Space.x3), child: content),
             ]),
-            Positioned(
-              left: left,
+            PositionedDirectional(
+              start: start,
               top: 0,
               bottom: 0,
               width: _tocWidth,
@@ -294,8 +294,8 @@ class _TableOfContents extends StatelessWidget {
       padding: EdgeInsets.only(top: PageBody.topPadding(context), bottom: Space.lg),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Padding(
-          padding: const EdgeInsets.only(left: Space.md),
-          child: Text('در این صفحه', style: context.text.labelSmall?.copyWith(color: nf.textFaint, letterSpacing: 1.4)),
+          padding: const EdgeInsetsDirectional.only(start: Space.md),
+          child: Text('در این صفحه', style: context.text.labelSmall?.copyWith(color: nf.textFaint, letterSpacing: 0)),
         ),
         const SizedBox(height: Space.xs),
         Wrap(children: [
@@ -333,7 +333,7 @@ class _TableOfContentsEntry extends StatelessWidget {
           foregroundColor: current ? nf.accent : nf.textMuted,
           backgroundColor: current ? nf.accentSoft : null,
           textStyle: context.text.labelLarge?.copyWith(fontWeight: current ? FontWeight.w700 : FontWeight.w500),
-          alignment: Alignment.centerLeft,
+          alignment: AlignmentDirectional.centerStart,
         ),
       ),
     );
@@ -370,11 +370,11 @@ class _SectionBar extends StatelessWidget {
           child: SingleChildScrollView(
             controller: controller,
             scrollDirection: Axis.horizontal,
-            padding: EdgeInsets.fromLTRB(gutter, Space.sm, Space.sm, Space.sm),
+            padding: EdgeInsetsDirectional.fromSTEB(gutter, Space.sm, Space.sm, Space.sm),
             child: Row(children: [
               for (final s in sections)
                 Padding(
-                  padding: const EdgeInsets.only(right: Space.sm),
+                  padding: const EdgeInsetsDirectional.only(end: Space.sm),
                   child: ChoiceChip(
                     key: chipKey(s.title),
                     label: Text(persianSectionTitle(s.title)),
@@ -394,7 +394,7 @@ class _SectionBar extends StatelessWidget {
         ),
         Container(width: 1, height: 24, color: nf.border),
         Padding(
-          padding: EdgeInsets.only(left: Space.xs, right: gutter - Space.sm),
+          padding: EdgeInsetsDirectional.only(start: Space.xs, end: gutter - Space.sm),
           child: TextButton.icon(onPressed: onOpenList, icon: const Icon(Icons.toc_rounded, size: 18), label: const Text('رفتن به بخش')),
         ),
       ]),
@@ -423,7 +423,7 @@ class _JumpSheet extends ConsumerWidget {
         constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.85),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(Space.xl, 0, Space.lg, Space.xs),
+            padding: const EdgeInsetsDirectional.fromSTEB(Space.xl, 0, Space.lg, Space.xs),
             child: Wrap(
               alignment: WrapAlignment.spaceBetween,
               crossAxisAlignment: WrapCrossAlignment.center,

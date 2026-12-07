@@ -131,7 +131,7 @@ class _AppShellState extends ConsumerState<AppShell> {
       await showDialog<void>(
         context: context,
         builder: (c) => AlertDialog(
-          title: const Text('That was a copy of the sync file'),
+          title: const Text('این فایل یک نسخه کپی از فایل همگام‌سازی بود'),
           content: const Text(
               'The app the file came from gave NEFORUM a copy, so changes could not go back to it. Open Settings > Sync > Set up, pick the '
               'cloud app, and use Choose the sync file to select NEFORUM.neforumsync there instead.'),
@@ -321,10 +321,10 @@ class _ChromeBadge extends StatelessWidget {
 /// It goes on a Container's decoration, which insets the child by the line's
 /// width. The chrome's own opaque background (the NavigationBar's Material)
 /// would otherwise paint over it.
-Border? _chromeEdge(NfColors nf, {bool top = false}) {
+BoxBorder? _chromeEdge(NfColors nf, {bool top = false}) {
   if (nf.chromeBorder.a == 0) return null;
   final side = BorderSide(color: nf.chromeBorder);
-  return top ? Border(top: side) : Border(right: side);
+  return top ? Border(top: side) : BorderDirectional(end: side);
 }
 
 // ---------------------------------------------------------------------------
@@ -464,7 +464,7 @@ class _NavItemState extends State<_NavItem> {
                 duration: context.motion(Motion.fast),
                 width: 3,
                 height: sel ? 18 : 0,
-                margin: const EdgeInsets.only(right: Space.sm),
+                margin: const EdgeInsetsDirectional.only(end: Space.sm),
                 decoration: BoxDecoration(color: nf.chromeSelected, borderRadius: Radii.rPill),
               ),
               Icon(sel ? widget.section.selectedIcon : widget.section.icon, size: 20, color: sel ? nf.chromeSelected : nf.onChromeMuted),
@@ -724,7 +724,7 @@ class _NotificationsBanner extends ConsumerWidget {
     final nf = context.nf;
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.only(left: Space.lg, right: Space.xs, top: Space.xs, bottom: Space.xs),
+      padding: const EdgeInsetsDirectional.only(start: Space.lg, end: Space.xs, top: Space.xs, bottom: Space.xs),
       decoration: BoxDecoration(color: words.urgent ? nf.dangerSoft : nf.warningSoft, border: Border(bottom: BorderSide(color: nf.border))),
       child: Row(children: [
         Icon(Icons.notifications_off_outlined, size: 16, color: words.urgent ? nf.danger : nf.warning),

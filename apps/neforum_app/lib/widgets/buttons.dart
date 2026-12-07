@@ -65,7 +65,7 @@ class _PrimaryActionState extends State<PrimaryAction> {
               color: enabled ? fg : nf.textFaint,
               fontSize: widget.compact ? 13.5 : 15,
               fontWeight: FontWeight.w700,
-              letterSpacing: 0.1,
+              letterSpacing: 0,
             ),
           ),
         ),
@@ -206,8 +206,8 @@ class _ToolButtonState extends State<ToolButton> {
                 children: [
                   Icon(widget.icon, size: widget.size * 0.5, color: fg),
                   if (widget.badge != null)
-                    Positioned(
-                      right: 3,
+                    PositionedDirectional(
+                      end: 3,
                       top: 3,
                       child: Container(
                         padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),

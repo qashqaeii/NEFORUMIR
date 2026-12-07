@@ -230,9 +230,9 @@ class _ConnectFormState extends ConsumerState<ConnectForm> {
           ),
           const SizedBox(height: Space.sm),
           NfWell(
-            padding: const EdgeInsets.fromLTRB(Space.md, Space.xs, Space.xs, Space.xs),
+            padding: const EdgeInsetsDirectional.fromSTEB(Space.md, Space.xs, Space.xs, Space.xs),
             child: Row(children: [
-              Expanded(child: SelectableText('$redirect', style: monoStyle(context, size: 13, color: nf.text))),
+              Expanded(child: SelectableText('$redirect', textDirection: TextDirection.ltr, style: monoStyle(context, size: 13, color: nf.text))),
               ToolButton(
                 icon: Icons.copy_rounded,
                 tooltip: 'کپی',
@@ -302,7 +302,7 @@ class _ConnectFormState extends ConsumerState<ConnectForm> {
     final nf = context.nf;
     final help = f.help == null
         ? null
-        : Padding(padding: const EdgeInsets.only(top: Space.xs + 2, left: Space.xs), child: NfMarkdown(f.help!, small: true));
+        : Padding(padding: const EdgeInsetsDirectional.only(top: Space.xs + 2, start: Space.xs), child: NfMarkdown(f.help!, small: true));
     String? validate(String? v) {
       if (f.required && (v == null || v.trim().isEmpty)) return 'وارد کردن ${faLabel(f.label)} الزامی است';
       if (f.kind == FieldKind.url && v != null && v.trim().isNotEmpty) {
@@ -342,6 +342,7 @@ class _ConnectFormState extends ConsumerState<ConnectForm> {
         final obscure = (f.kind == FieldKind.password || f.secret) && !_revealed.contains(f.key);
         input = TextFormField(
           controller: _text[f.key],
+          textDirection: f.secret || f.kind == FieldKind.password || f.kind == FieldKind.url || f.kind == FieldKind.number ? TextDirection.ltr : null,
           obscureText: obscure && f.kind != FieldKind.multiline,
           minLines: f.kind == FieldKind.multiline ? 3 : 1,
           maxLines: f.kind == FieldKind.multiline ? 6 : 1,

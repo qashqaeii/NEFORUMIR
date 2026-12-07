@@ -52,8 +52,10 @@ class _SeeThroughChromeState extends State<SeeThroughChrome> {
   double _legible = 0;
 
   /// The part of the window under the chrome.
-  Rect _region(Size window, EdgeInsets padding) => switch (widget.placement) {
-        ChromePlacement.side => Rect.fromLTWH(0, 0, widget.extent + padding.left, window.height),
+  Rect _region(Size window, EdgeInsets padding, TextDirection direction) => switch (widget.placement) {
+        ChromePlacement.side => direction == TextDirection.rtl
+            ? Rect.fromLTRB(window.width - widget.extent - padding.right, 0, window.width, window.height)
+            : Rect.fromLTWH(0, 0, widget.extent + padding.left, window.height),
         ChromePlacement.bottom => Rect.fromLTRB(0, window.height - widget.extent - padding.bottom, window.width, window.height),
       };
 
@@ -82,7 +84,7 @@ class _SeeThroughChromeState extends State<SeeThroughChrome> {
     if (sampling != null) {
       final window = MediaQuery.sizeOf(context);
       final ratio = MediaQuery.highContrastOf(context) ? 7.0 : 4.5;
-      opacity = math.max(opacity, _legibleOpacity(sampling, _region(window, MediaQuery.paddingOf(context)), window, nf, ratio));
+      opacity = math.max(opacity, _legibleOpacity(sampling, _region(window, MediaQuery.paddingOf(context), Directionality.of(context)), window, nf, ratio));
     }
     Widget cover = ColoredBox(color: nf.chrome.withValues(alpha: opacity));
     // Frosted glass only over a picture: over the plain page it shows nothing.

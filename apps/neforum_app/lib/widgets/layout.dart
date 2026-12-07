@@ -26,7 +26,7 @@ class PageHeader extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         if (eyebrow != null) ...[
-          Text(eyebrow!.toUpperCase(), style: context.text.labelSmall?.copyWith(color: eyebrowColor, letterSpacing: 1.6)),
+          Text(eyebrow!.toUpperCase(), style: context.text.labelSmall?.copyWith(color: eyebrowColor, letterSpacing: 0)),
           const SizedBox(height: Space.xs + 2),
         ],
         Text(title, style: compact ? context.text.headlineLarge : context.text.displaySmall),
@@ -196,7 +196,7 @@ class ScaledDown extends StatelessWidget {
       if (!c.hasBoundedWidth) return child;
       return FittedBox(
         fit: BoxFit.fitWidth,
-        alignment: Alignment.topLeft,
+        alignment: AlignmentDirectional.topStart,
         child: SizedBox(width: c.maxWidth / scale, child: child),
       );
     });
