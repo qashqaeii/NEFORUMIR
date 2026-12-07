@@ -27,14 +27,14 @@ Future<void> askAboutUpdateChecks(BuildContext context, WidgetRef ref) async {
     context: context,
     builder: (c) => AlertDialog(
       icon: const Icon(Icons.system_update_alt_rounded),
-      title: const Text('Check for updates?'),
+      title: const Text('به‌روزرسانی‌ها بررسی شوند؟'),
       content: const SingleChildScrollView(
         child: Text('NEFORUM can look for a newer version once a day, at a random time while it runs.\n\n'
             '$kUpdateCheckDisclosure\n\nYou can change this any time in Settings > Updates.'),
       ),
       actions: [
         TextButton(onPressed: () => Navigator.of(c).pop(false), child: const Text("Don't check")),
-        FilledButton(onPressed: () => Navigator.of(c).pop(true), child: const Text('Check once a day')),
+        FilledButton(onPressed: () => Navigator.of(c).pop(true), child: const Text('بررسی روزانه')),
       ],
     ),
   );
@@ -102,7 +102,7 @@ class UpdateSettingsSection extends ConsumerWidget {
     final checked = s.updateCheckedAt;
     return SettingsSection(title: 'Updates', icon: Icons.system_update_alt_rounded, subtitle: 'NEFORUM never installs anything by itself.', children: [
       SettingSwitch(
-        title: 'Check for updates automatically',
+        title: 'بررسی خودکار به‌روزرسانی‌ها',
         description: 'At most once a day, at a random time while NEFORUM runs. $kUpdateCheckDisclosure',
         value: s.updateCheck == UpdateCheckMode.automatic,
         onChanged: (v) => ref.read(updateCheckProvider.notifier).setMode(v ? UpdateCheckMode.automatic : UpdateCheckMode.off),
@@ -123,7 +123,7 @@ class UpdateSettingsSection extends ConsumerWidget {
             ),
           OutlinedButton(
             onPressed: status.checking ? null : () => _checkNow(context, ref),
-            child: Text(status.checking ? 'Checking…' : 'Check now'),
+            child: Text(status.checking ? 'در حال بررسی…' : 'بررسی اکنون'),
           ),
         ]),
       ),
@@ -179,7 +179,7 @@ class UpdateBanner extends ConsumerWidget {
                   title: Text('NEFORUM ${release.version}'),
                   content: SingleChildScrollView(child: SelectableText(notes)),
                   actions: [
-                    TextButton(onPressed: () => Navigator.of(c).pop(), child: const Text('Close')),
+                    TextButton(onPressed: () => Navigator.of(c).pop(), child: const Text('بستن')),
                     FilledButton(
                       onPressed: () {
                         Navigator.of(c).pop();
@@ -190,11 +190,11 @@ class UpdateBanner extends ConsumerWidget {
                   ],
                 ),
               ),
-              child: const Text('Notes'),
+              child: const Text('توضیحات نسخه'),
             ),
           FilledButton(onPressed: () => getUpdate(context, ref, release), child: Text(updateButtonLabel(ref, release))),
           IconButton(
-            tooltip: critical ? 'Hide until the next start' : 'Hide for this version',
+            tooltip: critical ? 'پنهان تا اجرای بعدی' : 'پنهان برای این نسخه',
             onPressed: () => ref.read(updateCheckProvider.notifier).dismiss(),
             icon: const Icon(Icons.close_rounded, size: 18),
           ),
