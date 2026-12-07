@@ -17,6 +17,7 @@ import '../../widgets/buttons.dart';
 import '../../widgets/surfaces.dart';
 import '../activity/time_format.dart';
 import '../activity/persian_date.dart';
+import '../activity/persian_calendar.dart';
 import '../shell/notification_prompt.dart';
 import 'schedule_notes.dart';
 
@@ -195,7 +196,7 @@ class _ScheduleSheetState extends ConsumerState<ScheduleSheet> {
 
   Future<void> _pickTargetTime(String accountId) async {
     final current = _times[accountId] ?? _picked;
-    final day = await showDatePicker(context: context, initialDate: current, firstDate: _firstDay(current), lastDate: _lastDay(current));
+    final day = await showPersianDatePicker(context: context, initialDate: current, firstDate: _firstDay(current), lastDate: _lastDay(current));
     if (day == null || !mounted) return;
     final time = await showTimePicker(context: context, initialTime: TimeOfDay.fromDateTime(current));
     if (time == null || !mounted) return;
@@ -253,14 +254,11 @@ class _ScheduleSheetState extends ConsumerState<ScheduleSheet> {
       final first = DateTime(now.year, now.month, now.day);
       final last = now.add(kScheduleHorizon);
       final from = _customFirst, to = _customLast;
-      final picked = await showDateRangePicker(
+      final picked = await showPersianDateRangePicker(
         context: context,
         firstDate: first,
         lastDate: last,
-        currentDate: now,
         initialDateRange: from == null || to == null || from.isBefore(first) || to.isAfter(last) ? null : DateTimeRange(start: from, end: to),
-        helpText: 'Pick a range',
-        saveText: 'Use this range',
       );
       if (picked == null || !mounted) return;
       _customFirst = picked.start;
@@ -604,7 +602,7 @@ class _ScheduleSheetState extends ConsumerState<ScheduleSheet> {
                         }),
                         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                           // Clear of the check on the chosen card.
-                          Padding(padding: const EdgeInsets.only(right: Space.lg), child: Text(p.$1, style: context.text.labelLarge)),
+                          Padding(padding: const EdgeInsets.only(right: Space.lg), child: Text(_quickPickLabel(p.$1), style: context.text.labelLarge)),
                           const SizedBox(height: 2),
                           Text(_quickPickWhen(p), style: context.text.bodySmall),
                         ]),
@@ -616,7 +614,7 @@ class _ScheduleSheetState extends ConsumerState<ScheduleSheet> {
               const SizedBox(height: Space.lg),
               NfWell(
                 padding: const EdgeInsets.all(Space.sm),
-                child: CalendarDatePicker(
+                child: PersianCalendar(
                   initialDate: _day,
                   firstDate: _firstDay(_day),
                   lastDate: _lastDay(_day),
@@ -679,10 +677,10 @@ class _ScheduleSheetState extends ConsumerState<ScheduleSheet> {
             onPressed: tooClose || (_randomOpen && _draw == null) ? null : () => _confirm(accounts, done, each),
             child: Text(
               _randomOpen && tooClose
-                  ? 'Try another first'
+                  ? 'ابتدا زمان دیگری انتخاب کنید'
                   : tooClose
-                      ? (each ? 'Pick future times' : 'Pick a future time')
-                      : (context.isCompact || each ? 'زمان‌بندی' : 'زمان‌بندی برای ${'${persianDate(_when, year: false)}، ${format.clock(_when)}'}'),
+                      ? (each ? 'زمان‌های آینده را انتخاب کنید' : 'زمان آینده را انتخاب کنید')
+                      : (context.isCompact || each ? 'زمان‌بندی' : 'زمان‌بندی برای ${persianDate(_when, year: false)}، ${format.clock(_when)}'),
               overflow: TextOverflow.ellipsis,
             ),
           ),
@@ -691,12 +689,20 @@ class _ScheduleSheetState extends ConsumerState<ScheduleSheet> {
     ]);
   }
 
+  static String _quickPickLabel(String key) => switch (key) {
+    'In 1 hour' => 'یک ساعت دیگر',
+    'This evening' => 'امشب',
+    'Tomorrow morning' => 'فردا صبح',
+    'Next Monday' => 'دوشنبه آینده',
+    _ => key,
+  };
+
   static String _quickPickWhen((String, DateTime) pick) {
     final at = pick.$2;
-    final clock = DateFormat.jm().format(at);
+    final clock = persianDigits(DateFormat.jm('fa').format(at));
     return switch (pick.$1) {
       'In 1 hour' => clock,
-      'This evening' => 'Today, $clock',
+      'This evening' => 'امروز، $clock',
       'Tomorrow morning' => '${persianWeekday(at)}, $clock',
       _ => '${persianDate(at, weekday: false, year: false)}, $clock',
     };
