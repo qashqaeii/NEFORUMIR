@@ -156,7 +156,7 @@ class TargetPicker extends ConsumerWidget {
     // Wraps onto two lines when large text or a narrow phone leaves no room.
     final header = Wrap(crossAxisAlignment: WrapCrossAlignment.center, alignment: WrapAlignment.spaceBetween, runSpacing: Space.xs, children: [
       Row(mainAxisSize: MainAxisSize.min, children: [
-        Text('Post to', style: context.text.titleSmall?.copyWith(color: nf.textMuted)),
+        Text('مقصد انتشار', style: context.text.titleSmall?.copyWith(color: nf.textMuted)),
         const SizedBox(width: Space.sm),
         Text('${shown.where((a) => selected.contains(a.id)).length} of ${shown.length}', style: context.text.bodySmall?.copyWith(color: nf.textFaint)),
       ]),
@@ -327,7 +327,7 @@ class _AccountGridSectionState extends ConsumerState<_AccountGridSection> {
             button: true,
             expanded: true,
             excludeSemantics: true,
-            label: '${count == null ? 'Post to' : 'Post to, $count'}. Fold the accounts',
+            label: '${count == null ? 'مقصد انتشار' : 'Post to, $count'}. Fold the accounts',
             child: ConstrainedBox(
               constraints: const BoxConstraints(minWidth: kAccountCellMinHeight, minHeight: kAccountCellMinHeight),
               child: AccountCountLabel(entries: entries, folded: false, showTitle: !tight),
@@ -350,7 +350,7 @@ class _AccountGridSectionState extends ConsumerState<_AccountGridSection> {
             child: _TargetFilter(controller: _filter, focusNode: _filterFocus, matching: filtering ? shown.length : null, onChanged: _rebuild),
           ),
         if (filtering && shown.isEmpty)
-          Text('No account matches.', style: context.text.bodySmall?.copyWith(color: context.nf.textMuted))
+          Text('حسابی یافت نشد.', style: context.text.bodySmall?.copyWith(color: context.nf.textMuted))
         else
           AccountSelectionGrid(entries: shown, form: form),
       ]);
@@ -404,13 +404,13 @@ class _TargetFilter extends StatelessWidget {
         textInputAction: TextInputAction.search,
         inputFormatters: [FilteringTextInputFormatter.deny('\n')],
         decoration: InputDecoration(
-          hintText: 'Find an account',
+          hintText: 'جست‌وجوی حساب',
           prefixIcon: const Icon(Icons.search_rounded, size: 18),
           helperText: matching == null ? null : 'All, Automatic only and None act on the $matching shown',
           suffixIcon: matching == null
               ? null
               : IconButton(
-                  tooltip: 'Clear',
+                  tooltip: 'پاک کردن',
                   icon: const Icon(Icons.close_rounded, size: 18),
                   onPressed: () {
                     controller.clear();
@@ -438,7 +438,7 @@ class _ArtworkSwitch extends StatelessWidget {
       child: Row(children: [
         Icon(Icons.brush_outlined, size: 16, color: on ? nf.accent : nf.textMuted),
         const SizedBox(width: Space.xs + 2),
-        Text('Artwork', style: context.text.labelMedium?.copyWith(color: on ? nf.text : nf.textMuted)),
+        Text('اثر هنری', style: context.text.labelMedium?.copyWith(color: on ? nf.text : nf.textMuted)),
         if (full) ...[
           const SizedBox(width: Space.xs),
           control,
@@ -483,12 +483,12 @@ class _ArtworkOptions extends StatelessWidget {
       // A word in a squeezed segment would break in two, so with no room beside
       // the label the segments go under it, at their own width.
       Wrap(spacing: Space.sm, runSpacing: Space.xs, crossAxisAlignment: WrapCrossAlignment.center, children: [
-        Text('Rating', style: context.text.labelMedium?.copyWith(color: nf.textMuted)),
+        Text('رده‌بندی', style: context.text.labelMedium?.copyWith(color: nf.textMuted)),
         SegmentedButton<ArtworkMaturity>(
           segments: const [
-            ButtonSegment(value: ArtworkMaturity.general, label: Text('General'), tooltip: 'Suitable for everyone'),
-            ButtonSegment(value: ArtworkMaturity.mature, label: Text('Mature'), tooltip: 'Suggestive themes, mild nudity or violence'),
-            ButtonSegment(value: ArtworkMaturity.adult, label: Text('Adult'), tooltip: adultRatingDescription),
+            ButtonSegment(value: ArtworkMaturity.general, label: Text('عمومی'), tooltip: 'مناسب همه مخاطبان'),
+            ButtonSegment(value: ArtworkMaturity.mature, label: Text('مخاطب بالغ'), tooltip: 'Suggestive themes, mild nudity or violence'),
+            ButtonSegment(value: ArtworkMaturity.adult, label: Text('بزرگسال'), tooltip: adultRatingDescription),
           ],
           selected: {details.maturity},
           showSelectedIcon: false,
@@ -497,7 +497,7 @@ class _ArtworkOptions extends StatelessWidget {
         ),
       ]),
       FilterChip(
-        label: const Text('Made with AI'),
+        label: const Text('ساخته‌شده با هوش مصنوعی'),
         tooltip: 'The work was made with generative AI. Some art sites refuse such work.',
         selected: details.aiGenerated,
         visualDensity: density,
@@ -505,7 +505,7 @@ class _ArtworkOptions extends StatelessWidget {
         onSelected: (v) => onChanged(details.copyWith(aiGenerated: v)),
       ),
       FilterChip(
-        label: const Text('Ask not to train AI'),
+        label: const Text('درخواست عدم استفاده برای آموزش هوش مصنوعی'),
         tooltip: 'Sets the NoAI option where a site has one.',
         selected: details.disallowAiTraining,
         visualDensity: density,
@@ -549,7 +549,7 @@ class _PublishingOrderButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) => IconButton(
         key: TargetPicker.publishingOrderKey,
-        tooltip: 'Publishing order',
+        tooltip: 'ترتیب انتشار',
         onPressed: () => showPublishingOrder(context, inPost: selected),
         icon: Icon(Icons.swap_vert_rounded, size: 20, color: context.nf.textMuted),
         style: IconButton.styleFrom(minimumSize: const Size.square(30), padding: const EdgeInsets.all(Space.xs + 1), tapTargetSize: MaterialTapTargetSize.shrinkWrap, visualDensity: VisualDensity.compact),
@@ -685,7 +685,7 @@ class _NoAccounts extends ConsumerWidget {
         const SizedBox(width: Space.lg),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('Connect your first network', style: context.text.titleLarge),
+            Text('اولین شبکه خود را متصل کنید', style: context.text.titleLarge),
             const SizedBox(height: 2),
             Text(
               'Mastodon and Bluesky take a minute. Instagram and TikTok work with any account through hand-off.',
@@ -694,7 +694,7 @@ class _NoAccounts extends ConsumerWidget {
             const SizedBox(height: Space.md),
             Wrap(spacing: Space.sm, runSpacing: Space.sm, children: [
               PrimaryAction(
-                label: 'Add an account',
+                label: 'افزودن حساب',
                 icon: Icons.add_rounded,
                 compact: true,
                 onPressed: () => context.go('${AppSection.accounts.path}/add'),
@@ -702,7 +702,7 @@ class _NoAccounts extends ConsumerWidget {
               if (!demo)
                 OutlinedButton(
                   onPressed: () => NeforumRoot.of(context).setDemo(true),
-                  child: const Text('Try the demo workspace'),
+                  child: const Text('امتحان محیط آزمایشی'),
                 ),
             ]),
           ]),
