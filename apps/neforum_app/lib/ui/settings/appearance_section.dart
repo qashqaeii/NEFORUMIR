@@ -43,7 +43,7 @@ class AppearanceSettingsSection extends ConsumerWidget {
       ),
       SettingRow(
         title: 'رنگ اصلی',
-        description: 'Used for highlights and the main button.',
+        description: 'رنگ دکمه اصلی و عناصر برجسته رابط کاربری.',
         stackOnCompact: true,
         trailing: Wrap(spacing: Space.sm, runSpacing: Space.sm, crossAxisAlignment: WrapCrossAlignment.center, children: [
           for (final a in AccentChoice.presets)
@@ -56,7 +56,7 @@ class AppearanceSettingsSection extends ConsumerWidget {
           // 1.4.3: colours. The color picked before, one tap away.
           if (s.customAccentColor case final own?)
             _Swatch(
-              tooltip: 'Your color (${hexColor(own)})',
+              tooltip: 'رنگ شما (${hexColor(own)})',
               color: Color(own),
               selected: s.accent == AccentChoice.custom,
               onTap: () => n.update((x) => x.copyWith(accent: AccentChoice.custom)),
@@ -73,14 +73,14 @@ class AppearanceSettingsSection extends ConsumerWidget {
       ),
       SettingChoice<NavigationChromeStyle>(
         title: 'نوار پیمایش',
-        description: 'The sidebar, the rail beside the page and the tab bar on phones.',
+        description: 'ظاهر سایدبار و نوار پیمایش پایین صفحه در موبایل.',
         value: s.navigationChrome,
         options: const [
-          (NavigationChromeStyle.brand, 'NEFORUM purple', 'Deep purple in both themes.'),
-          (NavigationChromeStyle.theme, 'Match the theme', 'Light in the light theme, dark in the dark theme.'),
-          (NavigationChromeStyle.accent, 'رنگ اصلی شما', 'The accent color chosen above.'),
-          (NavigationChromeStyle.custom, 'Your own color', 'Any color, picked on the color wheel. Labels stay readable.'),
-          (NavigationChromeStyle.transparent, 'See-through', 'Your background picture, or the page, shows through. Labels stay readable.'),
+          (NavigationChromeStyle.brand, 'بنفش نشرینو', 'بنفش تیره در هر دو پوسته.'),
+          (NavigationChromeStyle.theme, 'هماهنگ با پوسته', 'متناسب با حالت روشن یا تیره برنامه.'),
+          (NavigationChromeStyle.accent, 'رنگ اصلی شما', 'استفاده از رنگ اصلی انتخاب‌شده.'),
+          (NavigationChromeStyle.custom, 'رنگ سفارشی', 'انتخاب رنگ دلخواه با حفظ خوانایی نوشته‌ها.'),
+          (NavigationChromeStyle.transparent, 'شفاف', 'نمایش پس‌زمینه از پشت نوار، با حفظ خوانایی.'),
         ],
         onChanged: (v) async {
           // 1.4.3: colours. Your own color asks for the color first.
@@ -96,7 +96,7 @@ class AppearanceSettingsSection extends ConsumerWidget {
       if (s.navigationChrome == NavigationChromeStyle.transparent) const _SeeThroughNavigation(),
       SettingRow(
         title: 'گوشه‌ها',
-        description: 'Square makes every corner sharp: cards, buttons, menus and pictures.',
+        description: 'در حالت مربع، گوشه کارت‌ها، دکمه‌ها، منوها و تصاویر تیز می‌شوند.',
         stackOnCompact: true,
         trailing: SegmentedButton<CornerStyle>(
           segments: [
@@ -110,7 +110,7 @@ class AppearanceSettingsSection extends ConsumerWidget {
       ),
       SettingRow(
         title: 'تراکم',
-        description: 'Compact puts less space around things, so more fits on the screen.',
+        description: 'حالت فشرده، فاصله عناصر را کاهش می‌دهد تا محتوای بیشتری نمایش داده شود.',
         stackOnCompact: true,
         trailing: SegmentedButton<InterfaceDensity>(
           segments: const [
@@ -125,7 +125,7 @@ class AppearanceSettingsSection extends ConsumerWidget {
       SettingSwitch(
         key: const Key('seamless-surfaces'),
         title: 'یکپارچه',
-        description: 'No lines around cards, panels, menus and dialogs. Text fields, buttons and selected items keep theirs.',
+        description: 'حذف خطوط دور کارت‌ها، پنل‌ها، منوها و پنجره‌ها؛ کادر فیلدها، دکمه‌ها و موارد انتخاب‌شده حفظ می‌شود.',
         value: s.seamlessSurfaces,
         onChanged: (v) => n.update((x) => x.copyWith(seamlessSurfaces: v)),
       ),
@@ -133,7 +133,7 @@ class AppearanceSettingsSection extends ConsumerWidget {
       if (Env.isMobile) const _TextSize(),
       SettingSwitch(
         title: 'پیش‌نمایش فشرده',
-        description: 'Smaller preview cards in the composer, so more of them fit on the screen.',
+        description: 'نمایش کارت‌های پیش‌نمایش کوچک‌تر برای مشاهده هم‌زمان محتوای بیشتر.',
         value: s.compactPreviews,
         onChanged: (v) => n.update((x) => x.copyWith(compactPreviews: v)),
       ),
@@ -246,7 +246,7 @@ class CustomAccentDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) => ColorChoiceDialog(
         title: 'رنگ اصلی شما',
-        description: 'Pick a color on the wheel or below it, or type its hex code. NEFORUM adjusts it where needed so text stays readable.',
+        description: 'رنگ را از چرخه انتخاب کنید یا کد هگز آن را وارد کنید. خوانایی متن به‌صورت خودکار حفظ می‌شود.',
         initial: initial,
         preview: (context, color) {
           final nf = context.nf;
@@ -258,13 +258,13 @@ class CustomAccentDialog extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: Space.md, vertical: Space.sm),
                 decoration: BoxDecoration(color: shades.light, borderRadius: Radii.rSm),
-                child: Text('Button', style: context.text.labelLarge?.copyWith(color: Colors.white)),
+                child: Text('دکمه', style: context.text.labelLarge?.copyWith(color: Colors.white)),
               ),
-              Text('Link text', style: context.text.labelLarge?.copyWith(color: nf.isDark ? shades.dark : shades.light)),
+              Text('متن لینک', style: context.text.labelLarge?.copyWith(color: nf.isDark ? shades.dark : shades.light)),
             ]),
             if (adjusted) ...[
               const SizedBox(height: Space.sm),
-              Text('Adjusted a little so text on it and beside it stays readable.', style: context.text.bodySmall),
+              Text('تنظیم رنگ برای حفظ خوانایی متن.', style: context.text.bodySmall),
             ],
           ]);
         },
@@ -277,8 +277,8 @@ class CustomAccentDialog extends StatelessWidget {
 Future<int?> pickNavigationChromeColor(BuildContext context, int? current) => showDialog<int>(
       context: context,
       builder: (_) => ColorChoiceDialog(
-        title: 'Navigation bar color',
-        description: 'Pick a color on the wheel or below it, or type its hex code. NEFORUM darkens it where needed so the labels stay readable.',
+        title: 'رنگ نوار پیمایش',
+        description: 'رنگ دلخواه یا کد هگز را وارد کنید؛ در صورت نیاز رنگ برای خوانایی تیره‌تر می‌شود.',
         initial: current,
         presets: const [0xFF16062F, ...CustomAccentDialog.presets, 0xFF000000, 0xFFFFFFFF],
         preview: (context, color) {
@@ -302,10 +302,9 @@ Future<int?> pickNavigationChromeTint(BuildContext context, int? current) => sho
       context: context,
       builder: (_) => ColorChoiceDialog(
         title: 'See-through tint',
-        description: 'The color over what shows through the navigation bar, in place of the page color. NEFORUM softens it where '
-            'needed so the labels stay readable.',
+        description: 'رنگ پوششی نوار پیمایش با حفظ خوانایی نوشته‌ها.',
         initial: current,
-        resetLabel: current == null ? null : 'Use the page color',
+        resetLabel: current == null ? null : 'استفاده از رنگ صفحه',
         preview: (context, color) {
           final nf = context.nf;
           final tint = nf.seeThroughTint(Color(color));
@@ -346,15 +345,15 @@ class _ChromePreview extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: Space.sm, vertical: Space.xs),
             decoration: BoxDecoration(color: selectedFill, borderRadius: Radii.rPill),
-            child: Text('Compose', style: label?.copyWith(color: onSelected)),
+            child: Text('ایجاد محتوا', style: label?.copyWith(color: onSelected)),
           ),
-          Text('Queue', style: label?.copyWith(color: text)),
-          Text('Activity', style: label?.copyWith(color: muted)),
+          Text('صف انتشار', style: label?.copyWith(color: text)),
+          Text('فعالیت‌ها', style: label?.copyWith(color: muted)),
         ]),
       ),
       if (adjusted) ...[
         const SizedBox(height: Space.sm),
-        Text('Adjusted a little so the labels stay readable.', style: context.text.bodySmall),
+        Text('رنگ برای حفظ خوانایی تنظیم شده است.', style: context.text.bodySmall),
       ],
     ]);
   }
@@ -412,7 +411,7 @@ class _ColorChoiceDialogState extends State<ColorChoiceDialog> {
 
   void _typed(String text) => setState(() {
         final parsed = parseHexColor(text);
-        _error = parsed == null && text.trim().isNotEmpty ? 'Use six hex digits, like #7D00FF.' : null;
+        _error = parsed == null && text.trim().isNotEmpty ? 'کد هگز شش‌رقمی مانند #7D00FF وارد کنید.' : null;
         if (parsed != null) _color = parsed;
       });
 
@@ -429,7 +428,7 @@ class _ColorChoiceDialogState extends State<ColorChoiceDialog> {
     final details = Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
       TextField(
         controller: _hex,
-        decoration: InputDecoration(labelText: 'Hex color', hintText: '#7D00FF', errorText: _error),
+        decoration: InputDecoration(labelText: 'کد هگز رنگ', hintText: '#7D00FF', errorText: _error),
         inputFormatters: [FilteringTextInputFormatter.allow(RegExp('[#0-9a-fA-F]')), LengthLimitingTextInputFormatter(7)],
         onChanged: _typed,
       ),
@@ -507,11 +506,11 @@ class _CustomNavigationColor extends ConsumerWidget {
     final color = ref.watch(settingsProvider.select((s) => s.navigationChromeColor));
     final n = ref.read(settingsProvider.notifier);
     return SettingRow(
-      title: 'Navigation bar color',
-      description: 'NEFORUM darkens it a little where the labels need it.',
+      title: 'رنگ نوار پیمایش',
+      description: 'برای خوانایی بهتر، رنگ در صورت نیاز تیره‌تر می‌شود.',
       stackOnCompact: true,
       trailing: Wrap(spacing: Space.md, runSpacing: Space.sm, crossAxisAlignment: WrapCrossAlignment.center, children: [
-        _ColorInUse(color: color == null ? Brand.night : Color(color), name: color == null ? 'NEFORUM purple' : hexColor(color)),
+        _ColorInUse(color: color == null ? Brand.night : Color(color), name: color == null ? 'بنفش نشرینو' : hexColor(color)),
         _CustomColorButton(
           key: const Key('navigation-custom-color'),
           onPressed: () async {
@@ -551,13 +550,13 @@ class _SeeThroughNavigation extends ConsumerWidget {
         );
 
     return SettingRow(
-      title: 'See-through navigation',
+      title: 'نوار پیمایش شفاف',
       description: s.picture
-          ? 'Opacity 0% shows all of your background picture. NEFORUM covers it more where the labels need it.'
-          : 'Opacity 0% shows the page color. Blur frosts a background picture, when you set one below.',
+          ? 'شفافیت کامل تصویر پس‌زمینه را نشان می‌دهد؛ پوشش لازم برای خوانایی خودکار تنظیم می‌شود.'
+          : 'در پوشش صفر درصد، رنگ صفحه دیده می‌شود؛ محو کردن روی تصویر پس‌زمینه اعمال می‌شود.',
       below: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         slider(
-          'Opacity',
+          'پوشش',
           '${(s.opacity * 100).round()}%',
           Slider(
             value: s.opacity,
@@ -568,13 +567,13 @@ class _SeeThroughNavigation extends ConsumerWidget {
         ),
         if (s.picture)
           slider(
-            'Blur',
-            s.blur == 0 ? 'Off' : '${s.blur.round()}',
+            'محو کردن',
+            s.blur == 0 ? 'خاموش' : '${s.blur.round()}',
             Slider(
               value: s.blur,
               max: kMaxNavigationChromeBlur,
               divisions: kMaxNavigationChromeBlur.round(),
-              semanticFormatterCallback: (v) => v == 0 ? 'Off' : '${v.round()}',
+              semanticFormatterCallback: (v) => v == 0 ? 'خاموش' : '${v.round()}',
               onChanged: (v) => n.update((x) => x.copyWith(navigationChromeBlur: validNavigationChromeBlur(v.roundToDouble()))),
             ),
           ),
@@ -582,10 +581,10 @@ class _SeeThroughNavigation extends ConsumerWidget {
         Padding(
           padding: const EdgeInsets.only(top: Space.sm),
           child: Wrap(spacing: Space.md, runSpacing: Space.sm, crossAxisAlignment: WrapCrossAlignment.center, children: [
-            SizedBox(width: 52, child: Text('Tint', style: context.text.labelLarge?.copyWith(color: nf.textMuted))),
+            SizedBox(width: 52, child: Text('رنگ پوششی', style: context.text.labelLarge?.copyWith(color: nf.textMuted))),
             _ColorInUse(
               color: s.tint == null ? nf.surface : nf.seeThroughTint(Color(s.tint!)),
-              name: s.tint == null ? 'Page color' : hexColor(s.tint!),
+              name: s.tint == null ? 'رنگ صفحه' : hexColor(s.tint!),
             ),
             _CustomColorButton(
               key: const Key('see-through-custom-color'),
@@ -638,7 +637,7 @@ class _BackgroundState extends ConsumerState<_Background> {
         }
       } else {
         final files = await FilePicker.pickFiles(
-          dialogTitle: 'Choose a background picture',
+          dialogTitle: 'انتخاب تصویر پس‌زمینه',
           type: FileType.custom,
           allowedExtensions: _kPictureExtensions,
         );
@@ -650,7 +649,7 @@ class _BackgroundState extends ConsumerState<_Background> {
       }
       if (bytes == null) return;
       if (!await isDecodablePicture(bytes)) {
-        if (mounted) showToast(context, 'Choose a picture (JPEG, PNG, WebP, GIF or BMP)', icon: Icons.info_outline_rounded);
+        if (mounted) showToast(context, 'تصویر JPEG، PNG، WebP، GIF یا BMP انتخاب کنید.', icon: Icons.info_outline_rounded);
         return;
       }
       // The copy keeps the file's own extension (a HEIC from a phone too).
@@ -662,7 +661,7 @@ class _BackgroundState extends ConsumerState<_Background> {
       await ref.read(settingsProvider.notifier).update((x) => x.copyWith(backgroundImagePath: path));
       if (previous != null) await deleteBackgroundImage(dataDir, previous);
     } on Object catch (e) {
-      if (mounted) showToast(context, 'Could not use that picture: $e', icon: Icons.error_outline_rounded);
+      if (mounted) showToast(context, 'استفاده از تصویر ناموفق بود: $e', icon: Icons.error_outline_rounded);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -696,8 +695,8 @@ class _BackgroundState extends ConsumerState<_Background> {
     return SettingRow(
       title: 'پس‌زمینه',
       description: supported
-          ? 'A picture of your own behind the pages, on this device only. NEFORUM dims it as much as text needs to stay readable.'
-          : 'A picture behind the pages needs the installed app.',
+          ? 'تصویر دلخواه را برای پس‌زمینه همین دستگاه انتخاب کنید؛ روشنایی آن برای خوانایی متن تنظیم می‌شود.'
+          : 'تصویر پس‌زمینه فقط در نسخه نصب‌شده در دسترس است.',
       stackOnCompact: true,
       enabled: supported,
       trailing: SegmentedButton<bool>(
@@ -717,7 +716,7 @@ class _BackgroundState extends ConsumerState<_Background> {
                   borderRadius: Radii.rSm,
                   child: Semantics(
                     image: true,
-                    label: 'The background picture',
+                    label: 'تصویر پس‌زمینه',
                     child: SizedBox(width: 72, height: 48, child: storage.image(path, width: 72, height: 48, cacheWidth: 144)),
                   ),
                 ),
@@ -731,13 +730,13 @@ class _BackgroundState extends ConsumerState<_Background> {
               ]),
               const SizedBox(height: Space.md),
               slider(
-                'Blur',
-                blur == 0 ? 'Off' : '${blur.round()}',
+                'محو کردن',
+                blur == 0 ? 'خاموش' : '${blur.round()}',
                 Slider(
                   value: blur,
                   max: kMaxBackgroundBlur,
                   divisions: kMaxBackgroundBlur.round(),
-                  semanticFormatterCallback: (v) => v == 0 ? 'Off' : '${v.round()}',
+                  semanticFormatterCallback: (v) => v == 0 ? 'خاموش' : '${v.round()}',
                   onChanged: (v) => setState(() => _blur = v),
                   onChangeEnd: (v) async {
                     await n.update((x) => x.copyWith(backgroundBlur: validBackgroundBlur(v.roundToDouble())));
@@ -746,7 +745,7 @@ class _BackgroundState extends ConsumerState<_Background> {
                 ),
               ),
               slider(
-                'Dim',
+                'تیرگی',
                 '${(s.dim * 100).round()}%',
                 Slider(
                   value: s.dim,
@@ -770,7 +769,7 @@ class _TextSize extends ConsumerWidget {
     final n = ref.read(settingsProvider.notifier);
     return SettingRow(
       title: 'اندازه متن',
-      description: 'Makes text bigger or smaller in NEFORUM, on top of the text size set on this device.',
+      description: 'اندازه نوشته‌های نشرینو را مستقل از اندازه متن دستگاه تنظیم کنید.',
       below: Row(children: [
         Expanded(
           child: Slider(
@@ -802,8 +801,7 @@ class _Zoom extends ConsumerWidget {
     final key = Env.isMacOS ? '⌘' : 'Ctrl';
     return SettingRow(
       title: 'بزرگ‌نمایی',
-      description: 'Makes everything bigger or smaller on this computer. Shortcuts: $key + to zoom in, $key − to zoom out, '
-          '$key 0 for 100%, or hold $key and turn the mouse wheel.',
+      description: 'اندازه کل رابط رایانه را تنظیم کنید. میانبرها: $key + برای بزرگ‌نمایی، $key − برای کوچک‌نمایی و $key 0 برای بازنشانی.',
       stackOnCompact: true,
       trailing: Row(mainAxisSize: MainAxisSize.min, children: [
         IconButton(

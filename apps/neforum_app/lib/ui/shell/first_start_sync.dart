@@ -124,10 +124,10 @@ class SyncOffer extends StatelessWidget {
   Widget build(BuildContext context) {
     final nf = context.nf;
     final folder = Env.isIOS
-        ? ('iCloud Drive or the Files app', 'The sync file in iCloud Drive or a cloud app.')
+        ? ('آی‌کلاد یا برنامه فایل‌ها', 'فایل همگام‌سازی در آی‌کلاد یا فضای ابری.')
         : Env.isAndroid
-            ? ('A cloud app or a synced folder', 'The sync file in a cloud app, or a folder a sync app keeps in step.')
-            : ('A folder your cloud app syncs', 'OneDrive, Dropbox, iCloud Drive, Syncthing and more.');
+            ? ('فضای ابری یا پوشه همگام‌شده', 'انتخاب فایل همگام‌سازی از فضای ابری یا پوشه مشترک.')
+            : ('پوشه همگام‌شده ابری', 'وان‌درایو، دراپ‌باکس، آی‌کلاد و سایر سرویس‌ها.');
     // The ways in scroll; "No, I'm new" stays in view under them, so the
     // answer most people give is never below the fold of a phone.
     return Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -135,22 +135,22 @@ class SyncOffer extends StatelessWidget {
         child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(Space.xxl, Space.xxl, Space.xxl, Space.sm),
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Align(alignment: Alignment.centerLeft, child: Icon(Icons.devices_rounded, size: 32, color: nf.accent)),
+            Align(alignment: AlignmentDirectional.centerStart, child: Icon(Icons.devices_rounded, size: 32, color: nf.accent)),
             const SizedBox(height: Space.md),
             Text('آیا قبلاً از برنامه روی دستگاه دیگری استفاده کرده‌اید؟', style: context.text.headlineSmall),
             const SizedBox(height: Space.sm),
             Text(
-              'Join your sync and this device gets the same accounts, keys, posts and settings. Pick where your other devices keep the sync file.',
+              'با همگام‌سازی، حساب‌ها، کلیدها، پست‌ها و تنظیمات دستگاه قبلی به این دستگاه منتقل می‌شوند. محل فایل همگام‌سازی را انتخاب کنید.',
               style: context.text.bodyMedium,
             ),
             const SizedBox(height: Space.lg),
-            const _Choice(SyncOfferChoice.googleDrive, Icons.add_to_drive_rounded, 'Google Drive, directly',
-                'NEFORUM signs in to Google Drive with your own Google Cloud key.'),
+            const _Choice(SyncOfferChoice.googleDrive, Icons.add_to_drive_rounded, 'اتصال مستقیم به گوگل درایو',
+                'اتصال با کلید اختصاصی گوگل کلاد شما.'),
             _Choice(SyncOfferChoice.folder, Icons.folder_open_rounded, folder.$1, folder.$2),
-            const _Choice(SyncOfferChoice.webdav, Icons.dns_outlined, 'WebDAV', 'Nextcloud, Koofr, pCloud, a NAS and more.'),
-            const _Choice(SyncOfferChoice.s3, Icons.storage_rounded, 'S3-compatible storage', 'A bucket at Cloudflare R2, Backblaze B2, Wasabi and more.'),
-            const _Choice(SyncOfferChoice.transferFile, Icons.download_rounded, 'A transfer file',
-                'The encrypted file you exported with Move to another device, without sync.'),
+            const _Choice(SyncOfferChoice.webdav, Icons.dns_outlined, 'WebDAV', 'سازگار با Nextcloud، Koofr، pCloud و حافظه شبکه.'),
+            const _Choice(SyncOfferChoice.s3, Icons.storage_rounded, 'فضای ذخیره‌سازی سازگار با S3', 'مخزن ذخیره‌سازی در Cloudflare R2، Backblaze B2 و سرویس‌های مشابه.'),
+            const _Choice(SyncOfferChoice.transferFile, Icons.download_rounded, 'فایل انتقال اطلاعات',
+                'بازیابی فایل رمزگذاری‌شده دستگاه قبلی، بدون همگام‌سازی.'),
             const SizedBox(height: Space.xs),
             Text('بعداً نیز می‌توانید از تنظیمات همگام‌سازی متصل شوید.', style: context.text.bodySmall?.copyWith(color: nf.textMuted)),
           ]),
@@ -159,7 +159,7 @@ class SyncOffer extends StatelessWidget {
       Padding(
         padding: const EdgeInsets.fromLTRB(Space.xxl, Space.xs, Space.lg, Space.lg),
         child: Align(
-          alignment: Alignment.centerRight,
+          alignment: AlignmentDirectional.centerEnd,
           child: TextButton(onPressed: () => Navigator.of(context).pop(SyncOfferChoice.newUser), child: const Text("خیر، اولین بار است از برنامه استفاده می‌کنم")),
         ),
       ),

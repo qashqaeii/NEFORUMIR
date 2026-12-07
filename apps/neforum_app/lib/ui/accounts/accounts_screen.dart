@@ -33,9 +33,9 @@ class AccountsScreen extends ConsumerWidget {
 
     return PageBody(children: [
       PageHeader(
-        eyebrow: 'Accounts',
+        eyebrow: 'حساب‌ها',
         title: 'شبکه‌های اجتماعی شما',
-        subtitle: accounts.isEmpty ? 'شبکه‌های مقصد انتشار را متصل کنید.' : '${accounts.length} connected · $auto post automatically',
+        subtitle: accounts.isEmpty ? 'شبکه‌های مقصد انتشار را متصل کنید.' : '${accounts.length} حساب متصل · $auto انتشار خودکار',
         actions: [
           if (accounts.isNotEmpty)
             OutlinedButton.icon(
@@ -57,16 +57,16 @@ class AccountsScreen extends ConsumerWidget {
           if (accounts.any((a) => a.tier == tier)) ...[
             SectionHeader(
               switch (tier) {
-                PlatformTier.openApi => 'Posts automatically',
-                PlatformTier.byokApi => 'Uses your own API keys',
-                PlatformTier.handoff => 'Hand-off (you tap Post)',
-                PlatformTier.webSession => 'Web session (experimental)',
+                PlatformTier.openApi => 'انتشار خودکار',
+                PlatformTier.byokApi => 'کلید API اختصاصی',
+                PlatformTier.handoff => 'انتشار با تأیید شما',
+                PlatformTier.webSession => 'نشست وب (آزمایشی)',
               },
               subtitle: switch (tier) {
-                PlatformTier.openApi => 'Open networks: no keys, no fees, no review.',
-                PlatformTier.byokApi => 'Official APIs through a developer app you created. Quotas shown below each account.',
-                PlatformTier.handoff => 'NEFORUM prepares the post and opens the app; works with any personal account.',
-                PlatformTier.webSession => 'Drives the website you are signed into.',
+                PlatformTier.openApi => 'شبکه‌های باز؛ بدون کلید یا هزینه API طبق امکانات فعلی.',
+                PlatformTier.byokApi => 'API رسمی با برنامه توسعه‌دهنده شما؛ سهمیه در کارت حساب نمایش داده می‌شود.',
+                PlatformTier.handoff => 'نشرینو محتوا را آماده می‌کند و برنامه مقصد را برای تأیید انتشار باز می‌کند.',
+                PlatformTier.webSession => 'انتشار از طریق وب‌سایتی که در آن وارد حساب شده‌اید.',
               },
             ),
             const SizedBox(height: Space.md),
@@ -134,7 +134,7 @@ class _CopyAllSetupsButtonState extends ConsumerState<_CopyAllSetupsButton> {
         showToast(context, copied, icon: Icons.check_rounded);
       }
     } on Object {
-      if (mounted) showToast(context, 'Could not copy the setups. Nothing was copied.', icon: Icons.error_outline_rounded);
+      if (mounted) showToast(context, 'کپی تنظیمات ناموفق بود؛ اطلاعاتی کپی نشد.', icon: Icons.error_outline_rounded);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -168,7 +168,7 @@ class _Welcome extends ConsumerWidget {
           ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 560),
             child: Text(
-              'NEFORUM posts three ways, so every platform works, even the ones that only allow business accounts or charge for their API. No NEFORUM account, no server, nothing leaves your device except your posts.',
+              'حساب‌های اجتماعی‌تان را متصل کنید و محتوا را از یک محیط مدیریت کنید. نشرینو بسته به قابلیت هر شبکه، از انتشار خودکار یا انتشار با تأیید شما پشتیبانی می‌کند. اطلاعات اصلی روی دستگاه شما نگهداری می‌شوند.',
               textAlign: TextAlign.center,
               style: context.text.bodyLarge?.copyWith(color: nf.textMuted),
             ),
@@ -197,7 +197,7 @@ class _HowItWorks extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: const [
-      SectionHeader('How NEFORUM reaches each network', subtitle: 'Every account uses one of these. You can connect the same platform more than one way.'),
+      SectionHeader('روش‌های اتصال نشرینو', subtitle: 'برای هر حساب یک روش اتصال انتخاب می‌شود؛ می‌توانید یک شبکه را به چند روش متصل کنید.'),
       SizedBox(height: Space.md),
       TierExplainer(),
     ]);

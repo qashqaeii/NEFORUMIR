@@ -14,11 +14,7 @@ import 'setting_row.dart';
 
 /// Exactly what an update check sends and receives, in the one-time question
 /// and in Settings > Updates.
-const String kUpdateCheckDisclosure =
-    'NEFORUM downloads one small file from neforus.com (latest.json) with the newest version number and its notes, '
-    'and compares it with this version on your device. The request carries no version, device, operating system, '
-    'account or identifier, and no cookies; like any web request, it shows neforus.com your IP address. '
-    'Nothing is downloaded or installed by itself.';
+const String kUpdateCheckDisclosure = 'برنامه فایل کوچک latest.json را از neforus.com دریافت می‌کند و شماره نسخه را مقایسه می‌کند. درخواست شامل شماره نسخه، مشخصات دستگاه، حساب، شناسه یا کوکی نیست؛ مانند هر درخواست اینترنتی، نشانی IP شما برای سرور قابل مشاهده است. هیچ بسته‌ای خودکار دریافت یا نصب نمی‌شود.';
 
 /// Asks once whether NEFORUM may check for updates (first start, and the
 /// first start after an update from 1.2). Closing the dialog counts as No.
@@ -29,11 +25,11 @@ Future<void> askAboutUpdateChecks(BuildContext context, WidgetRef ref) async {
       icon: const Icon(Icons.system_update_alt_rounded),
       title: const Text('به‌روزرسانی‌ها بررسی شوند؟'),
       content: const SingleChildScrollView(
-        child: Text('NEFORUM can look for a newer version once a day, at a random time while it runs.\n\n'
-            '$kUpdateCheckDisclosure\n\nYou can change this any time in Settings > Updates.'),
+        child: Text('نشرینو می‌تواند هنگام اجرا، روزانه یک‌بار نسخه جدید را بررسی کند.\n\n'
+            '$kUpdateCheckDisclosure\n\nاین گزینه همیشه از بخش تنظیمات ← به‌روزرسانی‌ها قابل تغییر است.'),
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.of(c).pop(false), child: const Text("Don't check")),
+        TextButton(onPressed: () => Navigator.of(c).pop(false), child: const Text("بررسی نشود")),
         FilledButton(onPressed: () => Navigator.of(c).pop(true), child: const Text('بررسی روزانه')),
       ],
     ),
@@ -60,7 +56,7 @@ bool installsItself(WidgetRef ref, LatestRelease release) => ref.watch(appImageS
 
 /// The update button's label: Update now where NEFORUM installs the release
 /// itself, Download (the download page) everywhere else.
-String updateButtonLabel(WidgetRef ref, LatestRelease release) => installsItself(ref, release) ? 'Update now' : 'Download';
+String updateButtonLabel(WidgetRef ref, LatestRelease release) => installsItself(ref, release) ? 'به‌روزرسانی اکنون' : 'دریافت نسخه';
 
 /// The update button: an AppImage updates itself (after asking), anything
 /// else opens the download page.
@@ -86,11 +82,11 @@ class UpdateSettingsSection extends ConsumerWidget {
       if (!context.mounted || latest == null) return;
       showToast(
         context,
-        latest.isNewerThan(kAppVersion) ? 'NEFORUM ${latest.version} is available' : 'NEFORUM is up to date',
+        latest.isNewerThan(kAppVersion) ? 'نسخه ${latest.version} موجود است' : 'نسخه فعلی به‌روز است',
         icon: latest.isNewerThan(kAppVersion) ? Icons.system_update_alt_rounded : Icons.check_rounded,
       );
     } on Object catch (e) {
-      if (context.mounted) showToast(context, 'Could not check for updates: $e', icon: Icons.error_outline_rounded);
+      if (context.mounted) showToast(context, 'بررسی به‌روزرسانی ناموفق بود: $e', icon: Icons.error_outline_rounded);
     }
   }
 
@@ -100,17 +96,17 @@ class UpdateSettingsSection extends ConsumerWidget {
     final status = ref.watch(updateCheckProvider);
     final available = status.available;
     final checked = s.updateCheckedAt;
-    return SettingsSection(title: 'Updates', icon: Icons.system_update_alt_rounded, subtitle: 'NEFORUM never installs anything by itself.', children: [
+    return SettingsSection(title: 'Updates', icon: Icons.system_update_alt_rounded, subtitle: 'هیچ نسخه‌ای بدون تأیید شما نصب نمی‌شود.', children: [
       SettingSwitch(
         title: 'بررسی خودکار به‌روزرسانی‌ها',
-        description: 'At most once a day, at a random time while NEFORUM runs. $kUpdateCheckDisclosure',
+        description: 'حداکثر روزی یک‌بار هنگام اجرای برنامه. $kUpdateCheckDisclosure',
         value: s.updateCheck == UpdateCheckMode.automatic,
         onChanged: (v) => ref.read(updateCheckProvider.notifier).setMode(v ? UpdateCheckMode.automatic : UpdateCheckMode.off),
       ),
       SettingRow(
-        title: available == null ? 'Version $kAppVersion' : 'NEFORUM ${available.version} is available',
+        title: available == null ? 'نسخه $kAppVersion' : 'نسخه ${available.version} موجود است',
         description: [
-          checked == null ? 'Never checked.' : 'Last checked ${TimeFormatting.from(s, context).moment(checked)}.',
+          checked == null ? 'هنوز بررسی نشده است.' : 'آخرین بررسی: ${TimeFormatting.from(s, context).moment(checked)}',
           if (available != null && Env.isIOS) kIosSideloadWifiNote,
         ].join('\n\n'),
         stackOnCompact: true,
@@ -162,7 +158,7 @@ class UpdateBanner extends ConsumerWidget {
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(
-              critical ? 'Important update: NEFORUM ${release.version} fixes a serious problem' : 'NEFORUM ${release.version} is available',
+              critical ? 'به‌روزرسانی مهم: نسخه ${release.version} یک مشکل جدی را رفع می‌کند' : 'نسخه ${release.version} موجود است',
               style: context.text.labelLarge?.copyWith(color: nf.text, fontWeight: FontWeight.w700),
             ),
             if (notes.isNotEmpty)
@@ -176,7 +172,7 @@ class UpdateBanner extends ConsumerWidget {
               onPressed: () => showDialog<void>(
                 context: context,
                 builder: (c) => AlertDialog(
-                  title: Text('NEFORUM ${release.version}'),
+                  title: Text('نسخه ${release.version}'),
                   content: SingleChildScrollView(child: SelectableText(notes)),
                   actions: [
                     TextButton(onPressed: () => Navigator.of(c).pop(), child: const Text('بستن')),
