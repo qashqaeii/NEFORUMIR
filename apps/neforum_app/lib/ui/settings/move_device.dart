@@ -1,8 +1,8 @@
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import '../activity/persian_date.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
 import 'package:neforum_core/neforum_core.dart' hide Visibility;
 import 'package:share_plus/share_plus.dart';
 
@@ -65,7 +65,7 @@ class _MovedCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final nf = context.nf;
     final n = settings.movedAccountIds.length;
-    final when = settings.movedAt == null ? '' : ' on ${DateFormat.yMMMd().format(settings.movedAt!.toLocal())}';
+    final when = settings.movedAt == null ? '' : ' در ${persianDate(settings.movedAt!)}';
     Future<void> finish({required bool remove}) async {
       final s = ref.read(servicesProvider);
       for (final id in settings.movedAccountIds) {
@@ -80,7 +80,7 @@ class _MovedCard extends ConsumerWidget {
       }
       await ref.read(settingsProvider.notifier).update((x) => x.copyWith(clearMoved: true));
       if (context.mounted) {
-        showToast(context, remove ? 'Removed $n moved ${n == 1 ? 'account' : 'accounts'} from this device' : 'حساب‌ها در این دستگاه دوباره فعال شدند',
+        showToast(context, remove ? '$n حساب منتقل‌شده از این دستگاه حذف شد' : 'حساب‌ها در این دستگاه دوباره فعال شدند',
             icon: Icons.check_rounded);
       }
     }
@@ -192,7 +192,7 @@ class _ExportBackupDialogState extends ConsumerState<ExportBackupDialog> {
       Navigator.of(context).pop();
       showToast(
         context,
-        moved > 0 ? 'Backup saved. $moved ${moved == 1 ? 'account is' : 'accounts are'} switched off here until you finish the move.' : 'نسخه پشتیبان رمزگذاری‌شده ذخیره شد',
+        moved > 0 ? 'نسخه پشتیبان ذخیره شد؛ $moved حساب تا تکمیل انتقال در این دستگاه غیرفعال شدند.' : 'نسخه پشتیبان رمزگذاری‌شده ذخیره شد',
         icon: Icons.lock_rounded,
       );
     } on Object catch (e) {
@@ -487,7 +487,7 @@ class _ImportPreviewState extends ConsumerState<_ImportPreview> {
       if (!mounted) return;
       final parts = [
         if (report.accounts > 0) '${report.accounts} ${report.accounts == 1 ? 'account' : 'accounts'}',
-        if (hosts > 0) '$hosts media ${hosts == 1 ? 'host' : 'hosts'}',
+        if (hosts > 0) '$hosts میزبان رسانه',
         if (_settings && p.settings != null) 'settings',
         if (report.posts > 0) '${report.posts} ${report.posts == 1 ? 'post' : 'posts'}',
       ];
@@ -526,7 +526,7 @@ class _ImportPreviewState extends ConsumerState<_ImportPreview> {
     final c = _candidates;
     final hostCount = mediaHostsIn(p.mediaHosts).length;
     final registry = ref.read(registryProvider);
-    final from = [p.device?.label, if (p.exportedAt != null) DateFormat.yMMMd().format(p.exportedAt!.toLocal())].whereType<String>().join(', ');
+    final from = [p.device?.label, if (p.exportedAt != null) persianDate(p.exportedAt!)].whereType<String>().join(', ');
     return AlertDialog(
       title: Text(p.mode == BackupMode.move ? 'درون‌ریزی حساب‌های منتقل‌شده' : 'درون‌ریزی'),
       content: SizedBox(
@@ -552,7 +552,7 @@ class _ImportPreviewState extends ConsumerState<_ImportPreview> {
                           Text(x.item.account.displayName, overflow: TextOverflow.ellipsis),
                           Text(
                             '${registry.descriptor(x.item.account.platformId)?.name ?? x.item.account.platformId} · ${x.item.account.tier.label}'
-                            '${x.rotatesTokens ? ' · stays connected on one device only' : ''}',
+                            '${x.rotatesTokens ? ' · اتصال فقط روی یک دستگاه' : ''}',
                             style: context.text.bodySmall?.copyWith(color: nf.textMuted),
                           ),
                         ]),
@@ -575,7 +575,7 @@ class _ImportPreviewState extends ConsumerState<_ImportPreview> {
                       controlAffinity: ListTileControlAffinity.leading,
                       value: _hosts,
                       onChanged: _busy ? null : (v) => setState(() => _hosts = v ?? false),
-                      title: Text('$hostCount media ${hostCount == 1 ? 'host' : 'hosts'} (replaces this device\'s)'),
+                      title: Text('$hostCount میزبان رسانه (جایگزین موارد این دستگاه)'),
                     ),
                   if (p.settings != null)
                     CheckboxListTile(
@@ -593,9 +593,9 @@ class _ImportPreviewState extends ConsumerState<_ImportPreview> {
                       controlAffinity: ListTileControlAffinity.leading,
                       value: _posts,
                       onChanged: _busy ? null : (v) => setState(() => _posts = v ?? false),
-                      title: Text('${p.posts.length} ${p.posts.length == 1 ? 'post' : 'posts'} (scheduled ones arrive as drafts)'),
+                      title: Text('${p.posts.length} پست (موارد زمان‌بندی‌شده به‌صورت پیش‌نویس منتقل می‌شوند)'),
                     ),
-                  if (p.skipped > 0) Text('${p.skipped} damaged ${p.skipped == 1 ? 'entry was' : 'entries were'} skipped.', style: context.text.bodySmall),
+                  if (p.skipped > 0) Text('${p.skipped} مورد آسیب‌دیده نادیده گرفته شد.', style: context.text.bodySmall),
                 ]),
               ),
       ),

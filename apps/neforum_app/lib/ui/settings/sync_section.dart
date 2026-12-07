@@ -1,5 +1,6 @@
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import '../activity/persian_date.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
@@ -135,7 +136,7 @@ class _OnRows extends ConsumerWidget {
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 2),
                 child: Text(
-                  '${d.value.label.isEmpty ? d.value.platform : d.value.label} · NEFORUM ${d.value.appVersion} · last seen ${DateFormat.yMMMd().add_jm().format(d.value.seenAt.toLocal())}',
+                  '${d.value.label.isEmpty ? d.value.platform : d.value.label} · نسخه ${d.value.appVersion} · آخرین مشاهده ${persianDate(d.value.seenAt)}، ${TimeOfDay.fromDateTime(d.value.seenAt.toLocal()).format(context)}',
                   style: context.text.bodySmall?.copyWith(color: nf.textMuted),
                 ),
               ),
@@ -312,7 +313,7 @@ class _SyncSetupDialogState extends ConsumerState<SyncSetupDialog> {
         // A copy the cloud app made when two devices collided: the other
         // devices keep using the real sync file.
         if (picked.isFile && isSyncConflictCopyName(picked.name)) {
-          setState(() => _error = 'That is a copy a cloud app made (${picked.name}). Pick NEFORUM.neforumsync instead.');
+          setState(() => _error = 'این فایل (${picked.name}) یک نسخه کپی است؛ فایل اصلی NEFORUM.neforumsync را انتخاب کنید.');
           return;
         }
         setState(() {
@@ -328,7 +329,7 @@ class _SyncSetupDialogState extends ConsumerState<SyncSetupDialog> {
       }
       return;
     }
-    final path = await FilePicker.getDirectoryPath(dialogTitle: 'Choose the folder ${_provider?.name ?? 'your cloud app'} syncs');
+    final path = await FilePicker.getDirectoryPath(dialogTitle: 'انتخاب پوشه همگام‌شده توسط ${_provider?.name ?? 'برنامه ابری شما'}');
     if (path != null && mounted) setState(() => _folder = path);
   }
 
@@ -519,8 +520,7 @@ class _SyncSetupDialogState extends ConsumerState<SyncSetupDialog> {
       builder: (c) => AlertDialog(
         title: const Text('فایل همگام‌سازی جدید ساخته شود؟'),
         content: const Text(
-            'Only do this on your first device. If NEFORUM.neforumsync is already in that place, cancel and use Choose the sync file instead. '
-            'If the picker asks whether to replace a file, do not replace it.'),
+            'این کار را فقط در اولین دستگاه انجام دهید. اگر فایل NEFORUM.neforumsync وجود دارد، انصراف دهید و فایل موجود را انتخاب کنید. فایل موجود را جایگزین نکنید.'),
         actions: [
           TextButton(onPressed: () => Navigator.of(c).pop(false), child: const Text('انصراف')),
           FilledButton(onPressed: () => Navigator.of(c).pop(true), child: const Text('ایجاد فایل')),
@@ -679,8 +679,7 @@ class _SyncSetupDialogState extends ConsumerState<SyncSetupDialog> {
         ]),
         const SizedBox(height: Space.xs),
         Text(
-          'Grayed out when choosing a folder? That app does not let other apps pick its folders. Choose the sync file there '
-          '(NEFORUM.neforumsync, which your computer makes), or create it there if this is your first device.',
+          'اگر انتخاب پوشه غیرفعال است، سرویس اجازه انتخاب پوشه را نمی‌دهد. فایل NEFORUM.neforumsync را انتخاب کنید یا فقط در اولین دستگاه آن را بسازید.',
           style: context.text.bodySmall?.copyWith(color: nf.textMuted),
         ),
       ],

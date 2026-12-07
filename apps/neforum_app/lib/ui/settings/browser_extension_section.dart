@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import '../activity/persian_date.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
 import 'package:neforum_core/neforum_core.dart' show PlatformTier;
 import 'package:path/path.dart' as p;
 
@@ -61,13 +61,13 @@ class _BrowserExtensionSectionState extends ConsumerState<BrowserExtensionSectio
 
   Future<void> _setProgram(PairedBrowser b, InstalledBrowser program) async {
     await _bridge.setProgram(b.token, program);
-    if (mounted) showToast(context, 'Hand-offs for this browser open in ${program.name}', icon: Icons.check_circle_rounded);
+    if (mounted) showToast(context, 'انتشار دستی این مرورگر در ${program.name} باز می‌شود', icon: Icons.check_circle_rounded);
   }
 
   /// "Other program…": a browser Windows doesn't list (a portable one).
   Future<void> _pickProgram(PairedBrowser b) async {
     final picked = await FilePicker.pickFiles(
-      dialogTitle: 'Choose the browser program',
+      dialogTitle: 'انتخاب برنامه مرورگر',
       type: Env.isWindows ? FileType.custom : FileType.any,
       allowedExtensions: Env.isWindows ? const ['exe'] : null,
     );
@@ -119,11 +119,11 @@ class _BrowserExtensionSectionState extends ConsumerState<BrowserExtensionSectio
     _stopTicking();
     final list = _bridge.browsers.value;
     if (list.length > _pairedBefore) {
-      showToast(context, 'Paired with ${list.last.label}', icon: Icons.check_circle_rounded);
+      showToast(context, 'به ${list.last.label} متصل شد', icon: Icons.check_circle_rounded);
     } else if (!_bridge.now().isBefore(shown.expiresAt)) {
-      showToast(context, 'The code expired. Make a new one.', icon: Icons.timer_off_outlined);
+      showToast(context, 'اعتبار کد پایان یافت؛ کد جدید بسازید.', icon: Icons.timer_off_outlined);
     } else {
-      showToast(context, 'Too many wrong tries, so the code was cancelled. Make a new one.', icon: Icons.error_outline_rounded);
+      showToast(context, 'به دلیل تلاش‌های ناموفق متعدد، کد باطل شد؛ کد جدید بسازید.', icon: Icons.error_outline_rounded);
     }
     setState(() {});
   }
@@ -131,7 +131,7 @@ class _BrowserExtensionSectionState extends ConsumerState<BrowserExtensionSectio
   Future<void> _showFiles() async {
     final dir = await BrowserBridge.revealExtensionFiles();
     if (!mounted || dir != null) return;
-    showToast(context, 'This copy of NEFORUM has no extension files. The guide says where to get them.', icon: Icons.info_outline_rounded);
+    showToast(context, 'فایل‌های افزونه در این نسخه موجود نیستند؛ راهنمای دریافت را ببینید.', icon: Icons.info_outline_rounded);
   }
 
   static String _postKeys() => Env.isMacOS ? '⌘+Enter' : 'Ctrl+Enter';
@@ -143,12 +143,12 @@ class _BrowserExtensionSectionState extends ConsumerState<BrowserExtensionSectio
   Future<void> _swap() async {
     await _bridge.swapFirstTwo();
     final first = _bridge.browsers.value.firstOrNull;
-    if (mounted && first != null) showToast(context, '${_nameOf(first)} is now your first choice', icon: Icons.swap_vert_rounded);
+    if (mounted && first != null) showToast(context, '${_nameOf(first)} اکنون مرورگر منتخب شماست', icon: Icons.swap_vert_rounded);
   }
 
   Future<void> _remove(PairedBrowser b) async {
     await _bridge.remove(b.token);
-    if (mounted) showToast(context, '${_nameOf(b)} can no longer fill in posts. Pair it again to use it.', icon: Icons.link_off_rounded);
+    if (mounted) showToast(context, '${_nameOf(b)} دیگر نمی‌تواند پست‌ها را تکمیل کند؛ دوباره متصل شوید.', icon: Icons.link_off_rounded);
   }
 
   @override
@@ -198,9 +198,9 @@ class _BrowserExtensionSectionState extends ConsumerState<BrowserExtensionSectio
             SettingRow(
               title: 'مرورگرهای متصل',
               description: browsers.isEmpty
-                  ? 'None yet.'
-                  : '${_programs(browsers) > 1 ? 'In order of choice. Hand-offs open in the first one, and only that one fills them in on its own. ' : ''}'
-                      '"Opens in" is the program each browser is. Chromium browsers (Chrome, Helium, Vivaldi, Brave...) can look alike, so change it if it is wrong.',
+                  ? 'هنوز موردی وجود ندارد.'
+                  : '${_programs(browsers) > 1 ? 'به ترتیب اولویت؛ انتشار دستی در اولین مرورگر باز می‌شود و فقط همان مرورگر فرم را خودکار تکمیل می‌کند. ' : ''}'
+                      'نام برنامه مرورگر را بررسی کنید؛ مرورگرهای مبتنی بر Chromium ممکن است مشابه تشخیص داده شوند.',
               trailing: _programs(browsers) > 1
                   ? OutlinedButton.icon(onPressed: _swap, icon: const Icon(Icons.swap_vert_rounded, size: 18), label: const Text('جابه‌جایی'))
                   : null,
@@ -224,33 +224,27 @@ class _BrowserExtensionSectionState extends ConsumerState<BrowserExtensionSectio
             SettingSwitch(
               title: 'باز کردن انتشار دستی در مرورگر منتخب',
               description: browsers.isEmpty
-                  ? 'Once a browser is paired, hand-offs open in it instead of your default browser.'
-                  : 'Hand-offs open in ${_nameOf(browsers.first)}${browsers.length > 1 ? ' (the first one above that is installed)' : ''}, not your default browser.',
+                  ? 'پس از اتصال مرورگر، انتشار دستی به‌جای مرورگر پیش‌فرض در آن باز می‌شود.'
+                  : 'انتشار دستی در ${_nameOf(browsers.first)}${browsers.length > 1 ? ' (اولین مرورگر نصب‌شده در فهرست)' : ''} باز می‌شود، نه مرورگر پیش‌فرض.',
               value: s.browserOpenInFirst,
               onChanged: (v) => n.update((x) => x.copyWith(browserOpenInFirst: v)),
             ),
             SettingSwitch(
               title: 'انتشار با ${_postKeys()}',
-              description: 'After filling in a page, the extension presses the site\'s Post button when you press ${_postKeys()} '
-                  'or its Post now button. Sites may count scripted clicks as automation, so check the post first.',
+              description: 'پس از تکمیل صفحه، با میانبر ${_postKeys()} یا دکمه انتشار اکنون، افزونه دکمه انتشار سایت را می‌زند. ممکن است سایت این کار را خودکارسازی تلقی کند؛ ابتدا محتوا را بررسی کنید.',
               value: s.browserQuickPost,
               onChanged: (v) => n.update((x) => x.copyWith(browserQuickPost: v)),
             ),
             SettingSwitch(
               title: 'انتشار خودکار',
-              description: 'NEFORUM opens each hand-off in your browser by itself. The extension fills it in, counts down 3 seconds '
-                  '(Stop on the page keeps it unposted), then presses the site\'s Post button. Scheduled posts go out the same way '
-                  'while NEFORUM is open on this computer. If anything is missing, nothing is posted and the hand-off waits for you. '
-                  'A network where you have more than one account always waits for you, since the browser posts as whichever one is signed in. '
-                  'Sites may treat this as automation, so read their rules.',
+              description: 'نشرینو مقصد را در مرورگر باز می‌کند؛ افزونه فرم را تکمیل می‌کند و پس از شمارش معکوس سه‌ثانیه‌ای منتشر می‌کند. با دکمه توقف می‌توانید انتشار را لغو کنید. زمان‌بندی به فعال بودن برنامه وابسته است. اگر اطلاعات ناقص باشد یا چند حساب از یک شبکه داشته باشید، تأیید شما لازم است. قوانین شبکه را بررسی کنید.',
               value: s.automaticHandoffPosting,
               onChanged: (v) => n.update((x) => x.copyWith(automaticHandoffPosting: v)),
             ),
             if (s.automaticHandoffPosting) _automaticNetworks(context, s, n),
             SettingSwitch(
               title: 'کپی بخش بعدی پس از بازگشت',
-              description: 'Without a paired browser, a hand-off copies its text first. When you come back to NEFORUM after pasting '
-                  'it, the next part (a poll answer, the tags, a photo) is already copied, and the hand-off says what it is.',
+              description: 'بدون مرورگر متصل، متن ابتدا کپی می‌شود. پس از جای‌گذاری و بازگشت به نشرینو، بخش بعدی مانند پاسخ نظرسنجی، برچسب یا تصویر آماده می‌شود.',
               value: s.advanceHandoffOnReturn,
               onChanged: (v) => n.update((x) => x.copyWith(advanceHandoffOnReturn: v)),
             ),
@@ -290,8 +284,7 @@ class _BrowserExtensionSectionState extends ConsumerState<BrowserExtensionSectio
           const SizedBox(width: Space.sm),
           Expanded(
             child: Text(
-              'The terms of $named forbid scripted posting, and they can suspend accounts for it, so they start left out. '
-              'You can still put them in.',
+              'شرایط استفاده $named انتشار اسکریپتی را ممنوع کرده و ممکن است حساب را تعلیق کند؛ بنابراین پیش‌فرض غیرفعال هستند. فعال‌سازی همچنان اختیاری است.',
               style: context.text.bodySmall?.copyWith(color: nf.warning),
             ),
           ),
@@ -311,7 +304,7 @@ class _BrowserExtensionSectionState extends ConsumerState<BrowserExtensionSectio
                           : {...x.automaticHandoffExcludedPlatforms, id}.toList(),
                     ));
                 if (on && kAutomationRestrictedPlatforms.contains(id)) {
-                  showToast(context, '${registry.descriptor(id)?.name ?? id} forbids scripted posting: your account may be suspended.', icon: Icons.warning_amber_rounded);
+                  showToast(context, '${registry.descriptor(id)?.name ?? id} انتشار اسکریپتی را ممنوع کرده است؛ احتمال تعلیق حساب وجود دارد.', icon: Icons.warning_amber_rounded);
                 }
               },
             ),
@@ -322,25 +315,20 @@ class _BrowserExtensionSectionState extends ConsumerState<BrowserExtensionSectio
 
   static String? _statusText(BrowserBridgeStatus status, bool on) => switch (status.state) {
         BrowserBridgeState.listening => isFallbackPort(status.port)
-            ? 'Paired browsers can reach NEFORUM. Web pages cannot. The usual ports (${describePorts([...kBrowserBridgePorts.where((p) => !isFallbackPort(p))])}) could not be opened, '
-                'so the extension finds NEFORUM only from version 1.0.1 on. If it says NEFORUM is not running, update it (see the guide).'
-            : 'Paired browsers can reach NEFORUM. Web pages cannot.',
-        BrowserBridgeState.portBusy => 'Ports ${describePorts(kBrowserBridgePorts)} are all used by other programs. '
-            'Close one of them, then turn the extension off and on again.',
+            ? 'مرورگرهای متصل به نشرینو دسترسی دارند؛ صفحات وب دسترسی ندارند. پورت‌های معمول (${describePorts([...kBrowserBridgePorts.where((p) => !isFallbackPort(p))])}) باز نشدند؛ افزونه نسخه ۱٫۰٫۱ یا جدیدتر لازم است.'
+            : 'مرورگرهای متصل به نشرینو دسترسی دارند؛ صفحات وب دسترسی ندارند.',
+        BrowserBridgeState.portBusy => 'پورت‌های ${describePorts(kBrowserBridgePorts)} اشغال هستند؛ یک پورت آزاد کنید و افزونه را دوباره فعال کنید.',
         BrowserBridgeState.portBlocked => Env.isWindows
-            ? 'NEFORUM could not open ports ${describePorts(kBrowserBridgePorts)}: Windows refused them. '
-                'Windows may have reserved them for Hyper-V (used by WSL, Docker and Windows Sandbox), or other programs hold them. '
-                'Restarting the computer often frees them; then turn the extension off and on again. The guide has more.'
-            : 'NEFORUM could not open ports ${describePorts(kBrowserBridgePorts)}: the system refused them '
-                '(a firewall or security tool may block them), or other programs use them. Free one, then turn the extension off and on again.',
-        _ => on ? 'Starting…' : 'Hand-offs work as before: copy, open, paste.',
+            ? 'ویندوز اجازه باز کردن پورت‌های ${describePorts(kBrowserBridgePorts)} را نداد. ممکن است Hyper-V یا برنامه دیگری آن‌ها را رزرو کرده باشد. پس از آزادسازی یا راه‌اندازی مجدد، افزونه را دوباره فعال کنید.'
+            : 'سیستم اجازه باز کردن پورت‌های ${describePorts(kBrowserBridgePorts)} را نداد. فایروال یا برنامه دیگری ممکن است مانع باشد. پورت را آزاد و افزونه را دوباره فعال کنید.',
+        _ => on ? 'در حال راه‌اندازی…' : 'انتشار دستی مانند قبل: کپی، باز کردن و جای‌گذاری.',
       };
 
   static Widget _statusPill(BrowserBridgeStatus status) => switch (status.state) {
-        BrowserBridgeState.listening => StatusPill('Listening on port ${status.port}', tone: Tone.success, icon: Icons.check_rounded, dense: false),
-        BrowserBridgeState.portBusy => const StatusPill('Port busy', tone: Tone.warning, icon: Icons.warning_amber_rounded, dense: false),
-        BrowserBridgeState.portBlocked => const StatusPill('Ports blocked', tone: Tone.warning, icon: Icons.block_rounded, dense: false),
-        _ => const StatusPill('Off', dense: false),
+        BrowserBridgeState.listening => StatusPill('فعال روی پورت ${status.port}', tone: Tone.success, icon: Icons.check_rounded, dense: false),
+        BrowserBridgeState.portBusy => const StatusPill('پورت اشغال است', tone: Tone.warning, icon: Icons.warning_amber_rounded, dense: false),
+        BrowserBridgeState.portBlocked => const StatusPill('پورت‌ها مسدود هستند', tone: Tone.warning, icon: Icons.block_rounded, dense: false),
+        _ => const StatusPill('خاموش', dense: false),
       };
 
   Widget _codePanel(BuildContext context, PairingCode code) {
@@ -460,10 +448,10 @@ class _BrowserTile extends StatelessWidget {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
               Flexible(child: Text(browser.appName ?? browser.label, style: context.text.titleSmall, overflow: TextOverflow.ellipsis)),
-              if (first) ...[const SizedBox(width: Space.sm), const StatusPill('First choice', tone: Tone.success, icon: Icons.star_rounded)],
+              if (first) ...[const SizedBox(width: Space.sm), const StatusPill('گزینه اول', tone: Tone.success, icon: Icons.star_rounded)],
             ]),
             Text(
-              'Paired ${DateFormat('d MMM y').format(browser.createdAt.toLocal())} · Last used ${used == 'now' ? 'just now' : used}',
+              'اتصال در ${persianDate(browser.createdAt)} · آخرین استفاده ${used == 'now' ? 'همین حالا' : used}',
               style: context.text.bodySmall?.copyWith(color: nf.textMuted),
             ),
             _opensIn(context),

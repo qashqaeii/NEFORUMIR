@@ -44,7 +44,7 @@ class PassphraseInputFormatter extends TextInputFormatter {
 TextInputType get passphraseKeyboardType => Env.isAndroid ? TextInputType.visiblePassword : TextInputType.text;
 
 /// The note under a field that holds a code.
-const String kPassphraseCodeNote = 'Codes are not case-sensitive: NEFORUM writes them in capitals and adds the dashes as you type.';
+const String kPassphraseCodeNote = 'کدها به بزرگی و کوچکی حروف حساس نیستند؛ نشرینو حروف بزرگ و خط تیره‌ها را خودکار وارد می‌کند.';
 
 /// Whether [text] gets [kPassphraseCodeNote].
 bool showsPassphraseCodeNote(String text) => isCodeShaped(text);
