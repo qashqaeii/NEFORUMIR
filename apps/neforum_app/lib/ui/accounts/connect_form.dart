@@ -124,8 +124,8 @@ class _ConnectFormState extends ConsumerState<ConnectForm> {
       if (existing.isNotEmpty && existing.first.id != account.id && mounted) {
         final replace = await confirmDialog(
           context,
-          title: 'Replace the existing account?',
-          message: '${account.handle ?? account.displayName} is already connected. Replace its sign-in with this one? Your posts keep pointing to it.',
+          title: 'حساب موجود جایگزین شود؟',
+          message: 'حساب ${account.handle ?? account.displayName} قبلاً متصل شده است. اطلاعات ورود جایگزین شود؟ ارتباط پست‌ها با حساب حفظ می‌شود.',
           confirmLabel: 'Replace',
         );
         if (!replace) {
@@ -189,7 +189,7 @@ class _ConnectFormState extends ConsumerState<ConnectForm> {
           const SizedBox(width: Space.lg),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text('Connect ${d.name}', style: context.text.headlineMedium),
+              Text('اتصال به ${d.name}', style: context.text.headlineMedium),
               const SizedBox(height: Space.xs),
               TierBadge(widget.tier, dense: false),
               // 1.4.2: where to make an account first, for someone with none.
@@ -201,7 +201,7 @@ class _ConnectFormState extends ConsumerState<ConnectForm> {
             OutlinedButton.icon(
               onPressed: () => showGuideSheet(context, d.id),
               icon: const Icon(Icons.menu_book_outlined, size: 18),
-              label: Text(context.isCompact ? 'Guide' : 'Setup guide'),
+              label: Text(context.isCompact ? 'راهنما' : 'راهنمای راه‌اندازی'),
             ),
         ]),
         const SizedBox(height: Space.xl),
@@ -216,7 +216,7 @@ class _ConnectFormState extends ConsumerState<ConnectForm> {
             child: TextButton.icon(
               onPressed: () => setState(() => _showRedirect = true),
               icon: const Icon(Icons.expand_more_rounded, size: 18),
-              label: const Text('Browser sign-in instead? Show the redirect URI'),
+              label: const Text('ورود از مرورگر؟ نمایش آدرس بازگشت'),
             ),
           ),
         ] else if (redirect != null) ...[
@@ -234,10 +234,10 @@ class _ConnectFormState extends ConsumerState<ConnectForm> {
               Expanded(child: SelectableText('$redirect', style: monoStyle(context, size: 13, color: nf.text))),
               ToolButton(
                 icon: Icons.copy_rounded,
-                tooltip: 'Copy',
+                tooltip: 'کپی',
                 onPressed: () async {
                   await Clipboard.setData(ClipboardData(text: '$redirect'));
-                  if (context.mounted) showToast(context, 'Redirect URI copied', icon: Icons.check_rounded);
+                  if (context.mounted) showToast(context, 'آدرس بازگشت کپی شد', icon: Icons.check_rounded);
                 },
               ),
             ]),
@@ -266,7 +266,7 @@ class _ConnectFormState extends ConsumerState<ConnectForm> {
               Expanded(child: SelectableText(_error!, style: context.text.bodySmall?.copyWith(color: nf.text))),
               ToolButton(
                 icon: Icons.copy_rounded,
-                tooltip: 'Copy details',
+                tooltip: 'کپی جزئیات',
                 size: 32,
                 onPressed: () => Clipboard.setData(ClipboardData(text: _error!)),
               ),
@@ -287,7 +287,7 @@ class _ConnectFormState extends ConsumerState<ConnectForm> {
             const Spacer(),
           const SizedBox(width: Space.md),
           PrimaryAction(
-            label: _usesBrowser ? 'Sign in with ${d.name}' : (widget.tier == PlatformTier.handoff ? 'Add ${d.name}' : 'Connect'),
+            label: _usesBrowser ? 'ورود با ${d.name}' : (widget.tier == PlatformTier.handoff ? 'افزودن ${d.name}' : 'اتصال'),
             icon: _usesBrowser ? Icons.open_in_new_rounded : Icons.link_rounded,
             loading: _busy,
             onPressed: _connect,
@@ -303,11 +303,11 @@ class _ConnectFormState extends ConsumerState<ConnectForm> {
         ? null
         : Padding(padding: const EdgeInsets.only(top: Space.xs + 2, left: Space.xs), child: NfMarkdown(f.help!, small: true));
     String? validate(String? v) {
-      if (f.required && (v == null || v.trim().isEmpty)) return '${f.label} is required';
+      if (f.required && (v == null || v.trim().isEmpty)) return 'وارد کردن ${f.label} الزامی است';
       if (f.kind == FieldKind.url && v != null && v.trim().isNotEmpty) {
         final t = v.trim();
         final u = Uri.tryParse(t.contains('://') ? t : 'https://$t');
-        if (u == null || u.host.isEmpty) return 'That does not look like a web address';
+        if (u == null || u.host.isEmpty) return 'آدرس وب معتبر نیست';
       }
       return null;
     }
@@ -335,7 +335,7 @@ class _ConnectFormState extends ConsumerState<ConnectForm> {
             setState(() => _choice[f.key] = v);
             _edited(f.key);
           },
-          validator: (v) => f.required && v == null ? '${f.label} is required' : null,
+          validator: (v) => f.required && v == null ? 'وارد کردن ${f.label} الزامی است' : null,
         );
       default:
         final obscure = (f.kind == FieldKind.password || f.secret) && !_revealed.contains(f.key);
@@ -356,7 +356,7 @@ class _ConnectFormState extends ConsumerState<ConnectForm> {
           onChanged: (_) => _edited(f.key),
           validator: validate,
           decoration: InputDecoration(
-            labelText: f.required || f.label.toLowerCase().contains('optional') ? f.label : '${f.label} (optional)',
+            labelText: f.required || f.label.toLowerCase().contains('optional') ? f.label : '${f.label} (اختیاری)',
             hintText: f.placeholder,
             errorText: _fieldErrors[f.key],
             // Token errors explain which step to redo; don't cut them off.
@@ -365,7 +365,7 @@ class _ConnectFormState extends ConsumerState<ConnectForm> {
             prefixIcon: f.secret ? const Icon(Icons.key_rounded, size: 20) : null,
             suffixIcon: (f.kind == FieldKind.password || f.secret) && f.kind != FieldKind.multiline
                 ? IconButton(
-                    tooltip: obscure ? 'Show' : 'Hide',
+                    tooltip: obscure ? 'نمایش' : 'پنهان کردن',
                     icon: Icon(obscure ? Icons.visibility_outlined : Icons.visibility_off_outlined, size: 20),
                     onPressed: () => setState(() => _revealed.contains(f.key) ? _revealed.remove(f.key) : _revealed.add(f.key)),
                   )

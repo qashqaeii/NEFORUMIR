@@ -76,7 +76,7 @@ Future<void> pickAndAttachMedia(BuildContext context, WidgetRef ref, {int part =
   try {
     pick = await ref.read(mediaPickerProvider)(context);
   } on Object catch (e) {
-    if (context.mounted) showToast(context, 'Could not open the picker: $e', icon: Icons.error_outline_rounded);
+    if (context.mounted) showToast(context, 'باز کردن انتخابگر فایل ناموفق بود: $e', icon: Icons.error_outline_rounded);
     return;
   }
   if (pick == null) return;
@@ -95,12 +95,12 @@ Future<bool?> _askPhoneSource(BuildContext context) => showModalBottomSheet<bool
         child: Column(mainAxisSize: MainAxisSize.min, children: [
           ListTile(
             leading: const Icon(Icons.photo_library_outlined),
-            title: const Text('Photos and videos'),
+            title: const Text('تصاویر و ویدیوها'),
             onTap: () => Navigator.pop(context, false),
           ),
           ListTile(
             leading: const Icon(Icons.audio_file_outlined),
-            title: const Text('Sound file'),
+            title: const Text('فایل صوتی'),
             subtitle: const Text('MP3, M4A, WAV, FLAC, AIFF, Ogg'),
             onTap: () => Navigator.pop(context, true),
           ),
@@ -154,7 +154,7 @@ Future<bool> pasteMedia(BuildContext context, WidgetRef ref) async {
     final stamp = DateFormat('yyyy-MM-dd HH.mm.ss').format(DateTime.now());
     ref.read(composerProvider.notifier).addMedia([await library.importBytes(png, fileName: 'Pasted image $stamp.png', mimeHint: 'image/png')]);
   } on Object catch (e) {
-    if (context.mounted) showToast(context, 'Could not attach the pasted image: $e', icon: Icons.error_outline_rounded);
+    if (context.mounted) showToast(context, 'پیوست تصویر ناموفق بود: $e', icon: Icons.error_outline_rounded);
   }
   return true;
 }
@@ -242,7 +242,7 @@ class _MediaItemState extends ConsumerState<_MediaItem> {
         Positioned(
           right: 5,
           top: 5,
-          child: _RoundIcon(icon: Icons.close_rounded, tooltip: 'Remove', onTap: widget.onRemove),
+          child: _RoundIcon(icon: Icons.close_rounded, tooltip: 'حذف', onTap: widget.onRemove),
         ),
         // In a thread: which part shows this attachment, and a menu to move it.
         if (ref.watch(composerProvider.select((c) => c.additionalParts.length)) case final more when more > 0)
@@ -343,17 +343,17 @@ class _PartChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => PopupMenuButton<int>(
-        tooltip: 'Choose the part of the thread this goes with',
+        tooltip: 'انتخاب بخش مرتبط از رشته پست',
         initialValue: part,
         onSelected: onSelected,
         itemBuilder: (_) => [
-          for (var i = 0; i < count; i++) PopupMenuItem(value: i, child: Text('Part ${i + 1}')),
+          for (var i = 0; i < count; i++) PopupMenuItem(value: i, child: Text('بخش ${i + 1}')),
         ],
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2.5),
           decoration: BoxDecoration(color: Colors.black.withValues(alpha: 0.62), borderRadius: Radii.rXs),
           child: Row(mainAxisSize: MainAxisSize.min, children: [
-            Text('Part ${part + 1}', style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: Colors.white)),
+            Text('بخش ${part + 1}', style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: Colors.white)),
             const Icon(Icons.arrow_drop_down_rounded, size: 13, color: Colors.white),
           ]),
         ),
@@ -369,7 +369,7 @@ class _AltButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final nf = context.nf;
     return Tooltip(
-      message: hasAlt ? 'Edit description' : 'Add a description for people using screen readers',
+      message: hasAlt ? 'ویرایش توضیحات' : 'افزودن توضیح برای کاربران صفحه‌خوان',
       child: MouseRegion(
         cursor: SystemMouseCursors.click,
         child: GestureDetector(
@@ -400,7 +400,7 @@ class _TagChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Tooltip(
-        message: hasTags ? 'Edit the track details' : 'Add track details: title, artist, album, cover',
+        message: hasTags ? 'ویرایش اطلاعات صوت' : 'افزودن عنوان، هنرمند، آلبوم و کاور',
         child: MouseRegion(
           cursor: SystemMouseCursors.click,
           child: GestureDetector(
@@ -429,7 +429,7 @@ class _AddTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final nf = context.nf;
     return Tooltip(
-      message: 'Add photos, videos or sound',
+      message: 'افزودن تصویر، ویدیو یا صدا',
       child: MouseRegion(
         cursor: SystemMouseCursors.click,
         child: GestureDetector(
@@ -445,7 +445,7 @@ class _AddTile extends StatelessWidget {
                 child: Column(mainAxisSize: MainAxisSize.min, children: [
                   Icon(Icons.add_photo_alternate_outlined, color: nf.textMuted, size: 24),
                   const SizedBox(height: Space.xs),
-                  Text('Add', style: context.text.labelSmall?.copyWith(color: nf.textMuted)),
+                  Text('افزودن', style: context.text.labelSmall?.copyWith(color: nf.textMuted)),
                 ]),
               ),
             ),
@@ -535,9 +535,9 @@ class _AltDialogState extends State<_AltDialog> {
         TextButton(
           onPressed: () => Navigator.pop(context),
           style: TextButton.styleFrom(foregroundColor: nf.textMuted),
-          child: const Text('Cancel'),
+          child: const Text('انصراف'),
         ),
-        FilledButton(onPressed: () => Navigator.pop(context, _c.text.trim()), child: const Text('Save')),
+        FilledButton(onPressed: () => Navigator.pop(context, _c.text.trim()), child: const Text('ذخیره')),
       ],
     );
   }

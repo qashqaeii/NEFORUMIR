@@ -61,14 +61,14 @@ class _SignInsScreenState extends ConsumerState<SignInsScreen> {
   Future<void> _renew(SignInRow r) => _during(r.account.id, () async {
         final s = ref.read(servicesProvider);
         if (s.demo) {
-          showToast(context, 'This is the demo: nothing was renewed.', icon: Icons.info_outline_rounded);
+          showToast(context, 'در محیط آزمایشی اطلاعات ورود تمدید نمی‌شود.', icon: Icons.info_outline_rounded);
           return;
         }
         final SignInRenewalOutcome out;
         try {
           out = await s.publisher().renewSignIn(r.account.id);
         } on Object {
-          if (mounted) showToast(context, 'Could not renew ${r.network}. Nothing changed.', icon: Icons.error_outline_rounded);
+          if (mounted) showToast(context, 'تمدید ورود ${r.network} ناموفق بود. تغییری انجام نشد.', icon: Icons.error_outline_rounded);
           return;
         }
         if (!mounted) return;
@@ -79,7 +79,7 @@ class _SignInsScreenState extends ConsumerState<SignInsScreen> {
               : ('${r.network} had nothing to renew just now. Its sign-in is as it was.', Icons.info_outline_rounded),
           PublishErrorKind.auth => ('${r.network} refused the renewal. Reconnect it.', Icons.link_off_rounded),
           PublishErrorKind.network || PublishErrorKind.quota => ('Could not reach ${r.network}. Nothing changed. Try again later.', Icons.cloud_off_rounded),
-          _ => ('Could not renew ${r.network}. Nothing changed.', Icons.error_outline_rounded),
+          _ => ('تمدید ورود ${r.network} ناموفق بود. تغییری انجام نشد.', Icons.error_outline_rounded),
         };
         showToast(context, text, icon: icon);
       });
@@ -87,7 +87,7 @@ class _SignInsScreenState extends ConsumerState<SignInsScreen> {
   Future<void> _check(SignInRow r) => _during(r.account.id, () async {
         final s = ref.read(servicesProvider);
         if (s.demo) {
-          showToast(context, 'This is the demo: nothing was checked.', icon: Icons.info_outline_rounded);
+          showToast(context, 'در محیط آزمایشی بررسی واقعی انجام نمی‌شود.', icon: Icons.info_outline_rounded);
           return;
         }
         final asked = ref.read(signInClockProvider)();
@@ -117,12 +117,12 @@ class _SignInsScreenState extends ConsumerState<SignInsScreen> {
         child: TextButton.icon(
           onPressed: () => context.go(AppSection.accounts.path),
           icon: const Icon(Icons.arrow_back_rounded, size: 18),
-          label: const Text('Accounts'),
+          label: const Text('حساب‌ها'),
         ),
       ),
       const SizedBox(height: Space.xs),
       PageHeader(
-        title: 'Sign-ins',
+        title: 'وضعیت ورود حساب‌ها',
         subtitle: accounts.isEmpty
             ? 'When each connection ends, and what NEFORUM does about it.'
             : '${count(SignInGroup.mustReconnect)} need you · ${count(SignInGroup.renewsWhenPosting)} renew when NEFORUM posts · ${count(SignInGroup.noEndDate)} with no end date known',
@@ -132,9 +132,9 @@ class _SignInsScreenState extends ConsumerState<SignInsScreen> {
         EmptyState(
           compact: true,
           icon: Icons.key_off_rounded,
-          title: 'Nothing connected yet',
+          title: 'هنوز حسابی متصل نشده است',
           body: 'Each account you connect shows here with its end date.',
-          action: TextButton(onPressed: () => context.go('${AppSection.accounts.path}/add'), child: const Text('Add an account')),
+          action: TextButton(onPressed: () => context.go('${AppSection.accounts.path}/add'), child: const Text('افزودن حساب')),
         )
       else
         for (final g in SignInGroup.values)
@@ -167,7 +167,7 @@ class _SignInsScreenState extends ConsumerState<SignInsScreen> {
           child: TextButton.icon(
             onPressed: () => showGuideSheet(context, 'sign-in-lifetimes', asset: 'sign-in-lifetimes.md'),
             icon: const Icon(Icons.menu_book_outlined, size: 18),
-            label: const Text('How long each network keeps you signed in'),
+            label: const Text('مدت اعتبار ورود در هر شبکه'),
           ),
         ),
     ]);
@@ -235,7 +235,7 @@ class _SignInRowView extends StatelessWidget {
           style: context.text.titleSmall?.copyWith(color: urgency == SignInUrgency.ended ? nf.danger : nf.text),
         )
       else
-        Text(s.hasConnection ? _noDateTitle(s) : 'No sign-in stored', style: context.text.titleSmall?.copyWith(color: nf.textMuted)),
+        Text(s.hasConnection ? _noDateTitle(s) : 'اطلاعات ورود ذخیره نشده است', style: context.text.titleSmall?.copyWith(color: nf.textMuted)),
       const SizedBox(height: Space.xs),
       Wrap(spacing: Space.xs, runSpacing: Space.xs, children: [
         if (countdown != null)
@@ -253,10 +253,10 @@ class _SignInRowView extends StatelessWidget {
     final actions = busy
         ? const SizedBox(width: 48, height: 48, child: Center(child: SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))))
         : Wrap(spacing: Space.xs, runSpacing: Space.xs, alignment: WrapAlignment.end, children: [
-            if (mustAct && urgency == SignInUrgency.calm) OutlinedButton(onPressed: onReconnect, style: target, child: const Text('Reconnect')),
-            if (mustAct && urgency != SignInUrgency.calm) FilledButton(onPressed: onReconnect, style: target, child: const Text('Reconnect')),
-            if (canRenew) OutlinedButton(onPressed: onRenew, style: target, child: const Text('Renew now')),
-            if (row.canCheck && s.hasConnection) TextButton(onPressed: onCheck, style: target, child: const Text('Check now')),
+            if (mustAct && urgency == SignInUrgency.calm) OutlinedButton(onPressed: onReconnect, style: target, child: const Text('اتصال مجدد')),
+            if (mustAct && urgency != SignInUrgency.calm) FilledButton(onPressed: onReconnect, style: target, child: const Text('اتصال مجدد')),
+            if (canRenew) OutlinedButton(onPressed: onRenew, style: target, child: const Text('تمدید اکنون')),
+            if (row.canCheck && s.hasConnection) TextButton(onPressed: onCheck, style: target, child: const Text('بررسی اکنون')),
           ]);
     final hasActions = busy || mustAct || canRenew || (row.canCheck && s.hasConnection);
 
@@ -300,7 +300,7 @@ class _SignInRowView extends StatelessWidget {
   }
 
   static String _noDateTitle(SignInStatus s) {
-    if (s.renewsItself) return 'No end date known';
+    if (s.renewsItself) return 'تاریخ پایان اعتبار مشخص نیست';
     return switch (s.limit) {
       SignInLimit.none => 'No end date',
       SignInLimit.idleUnknown => 'No date can be known',

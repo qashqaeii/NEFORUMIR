@@ -78,7 +78,7 @@ class _AccountConnectionSectionState extends State<AccountConnectionSection> {
             child: Row(children: [
               Icon(Icons.cable_rounded, size: 18, color: nf.textMuted),
               const SizedBox(width: Space.sm),
-              Expanded(child: Text('Connection', style: context.text.bodyMedium)),
+              Expanded(child: Text('اتصال', style: context.text.bodyMedium)),
               Icon(_open ? Icons.expand_less_rounded : Icons.expand_more_rounded, size: 22, color: nf.textMuted),
             ]),
           ),
@@ -122,7 +122,7 @@ class _ConnectionDetails extends ConsumerWidget {
       );
     } else if (async.hasError) {
       // Never the error itself: it could quote what the keychain returned.
-      body = Text("Could not read this account's keys on this device.", style: context.text.bodySmall?.copyWith(color: nf.danger));
+      body = Text("خواندن کلیدهای این حساب روی دستگاه ناموفق بود.", style: context.text.bodySmall?.copyWith(color: nf.danger));
     } else {
       body = const Padding(
         padding: EdgeInsets.symmetric(vertical: Space.sm),
@@ -154,7 +154,7 @@ class _DetailsBody extends StatelessWidget {
     Future<void> copy() async {
       final text = '${connectionCopyHeader(deviceLabel, DateTime.now())}\n\n${connectionSetupText(account, c, travel: travel)}';
       await Clipboard.setData(ClipboardData(text: text));
-      if (context.mounted) showToast(context, 'Setup copied, without keys or passwords', icon: Icons.check_rounded);
+      if (context.mounted) showToast(context, 'تنظیمات اتصال بدون کلید و رمز عبور کپی شد', icon: Icons.check_rounded);
     }
 
     return _Panel(
@@ -163,20 +163,20 @@ class _DetailsBody extends StatelessWidget {
         // selected and copied on its own, or several rows at once.
         SelectionArea(
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            _Row(label: 'Network', child: Text(c.network, style: value)),
-            _Row(label: 'How it posts', child: Text(c.method, style: value)),
+            _Row(label: 'شبکه', child: Text(c.network, style: value)),
+            _Row(label: 'روش انتشار', child: Text(c.method, style: value)),
             for (final d in c.details)
               _Row(label: d.label, child: Text(d.value, style: d.withheld ? value?.copyWith(color: nf.textMuted, fontStyle: FontStyle.italic) : value)),
             if (sign != null)
               _Row(
-                label: 'Sign-in',
+                label: 'وضعیت ورود',
                 child: Text(
                   signInText(sign, when),
                   style: value?.copyWith(color: sign.needsReconnecting ? nf.danger : (sign.endsSoon ? nf.warning : null)),
                 ),
               ),
-            _Row(label: 'Keys on this device', child: _Keys(connection: c, travel: travel, style: value)),
-            _Row(label: 'Connected', last: true, child: Text(when(c.connectedAt), style: value)),
+            _Row(label: 'کلیدهای این دستگاه', child: _Keys(connection: c, travel: travel, style: value)),
+            _Row(label: 'زمان اتصال', last: true, child: Text(when(c.connectedAt), style: value)),
           ]),
         ),
         const SizedBox(height: Space.md),
@@ -185,7 +185,7 @@ class _DetailsBody extends StatelessWidget {
           child: OutlinedButton.icon(
             onPressed: copy,
             icon: const Icon(Icons.copy_rounded, size: 16),
-            label: const Text('Copy setup'),
+            label: const Text('کپی تنظیمات اتصال'),
           ),
         ),
       ],
@@ -253,7 +253,7 @@ class _Keys extends StatelessWidget {
           child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Padding(padding: const EdgeInsets.only(top: 2), child: Icon(Icons.key_rounded, size: 13, color: nf.textFaint)),
             const SizedBox(width: Space.xs + 2),
-            Expanded(child: Text('$k: stored', style: style)),
+            Expanded(child: Text('$k: ذخیره‌شده', style: style)),
           ]),
         ),
       const SizedBox(height: Space.xs),

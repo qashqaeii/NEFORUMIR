@@ -47,8 +47,8 @@ class GuideSheet extends ConsumerWidget {
         padding: const EdgeInsets.fromLTRB(Space.xxl, Space.xl, Space.md, Space.md),
         child: Row(children: [
           if (platformGuide) ...[PlatformTile(platformId, size: 36), const SizedBox(width: Space.md)],
-          Expanded(child: Text(platformGuide ? '$name setup guide' : 'Guide', style: context.text.headlineSmall)),
-          IconButton(onPressed: () => Navigator.pop(context), tooltip: 'Close', icon: const Icon(Icons.close_rounded)),
+          Expanded(child: Text(platformGuide ? 'راهنمای راه‌اندازی $name' : 'راهنما', style: context.text.headlineSmall)),
+          IconButton(onPressed: () => Navigator.pop(context), tooltip: 'بستن', icon: const Icon(Icons.close_rounded)),
         ]),
       ),
       Divider(height: 1, color: nf.border),
@@ -66,7 +66,7 @@ class GuideSheet extends ConsumerWidget {
                 ),
               );
             }
-            return GuideBody(markdown: snap.data!, section: section, title: platformGuide ? '$name setup guide' : null);
+            return GuideBody(markdown: snap.data!, section: section, title: platformGuide ? 'راهنمای راه‌اندازی $name' : null);
           },
         ),
       ),
@@ -282,11 +282,11 @@ class _GuideBodyState extends State<GuideBody> {
               const SizedBox(height: Space.xxl),
               SelectionContainer.disabled(
                 child: Row(children: [
-                  Expanded(child: Text('Details', style: context.text.titleMedium)),
+                  Expanded(child: Text('جزئیات', style: context.text.titleMedium)),
                   TextButton.icon(
                     onPressed: _toggleAll,
                     icon: Icon(allExpanded ? Icons.unfold_less_rounded : Icons.unfold_more_rounded, size: 18),
-                    label: Text(allExpanded ? 'Hide all details' : 'Show all details'),
+                    label: Text(allExpanded ? 'پنهان کردن همه جزئیات' : 'نمایش همه جزئیات'),
                   ),
                 ]),
               ),

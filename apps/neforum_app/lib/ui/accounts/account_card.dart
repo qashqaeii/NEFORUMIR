@@ -73,7 +73,7 @@ class AccountCard extends ConsumerWidget {
             child: Row(children: [
               Icon(Icons.link_off_rounded, size: 18, color: nf.danger),
               const SizedBox(width: Space.sm),
-              Expanded(child: Text('Needs reconnecting: ${a.lastError}', maxLines: 3, overflow: TextOverflow.ellipsis, style: context.text.bodySmall?.copyWith(color: nf.text))),
+              Expanded(child: Text('نیازمند اتصال مجدد: ${a.lastError}', maxLines: 3, overflow: TextOverflow.ellipsis, style: context.text.bodySmall?.copyWith(color: nf.text))),
               const SizedBox(width: Space.sm),
               _ReconnectButton(account: a),
             ]),
@@ -89,7 +89,7 @@ class AccountCard extends ConsumerWidget {
         Divider(height: 1, color: nf.border),
         _Toggle(
           // Art sites only receive artwork, so they join artwork posts only.
-          label: (d?.isArtPlatform ?? false) ? 'Include in new artwork posts' : 'Include in new posts',
+          label: (d?.isArtPlatform ?? false) ? 'افزودن به پست‌های هنری جدید' : 'افزودن به پست‌های جدید',
           value: a.enabled && isDefault,
           onChanged: a.enabled
               ? (v) async {
@@ -99,7 +99,7 @@ class AccountCard extends ConsumerWidget {
               : null,
         ),
         _Toggle(
-          label: 'Enabled',
+          label: 'فعال',
           value: a.enabled,
           onChanged: (v) async {
             await ref.read(servicesProvider).accounts.upsert(a.copyWith(enabled: v));
@@ -174,7 +174,7 @@ class _ReconnectButton extends ConsumerWidget {
     return FilledButton(
       key: ValueKey('reconnect-${account.id}'),
       onPressed: busy ? null : () => reconnectAccount(context, ref, account),
-      child: Text(busy ? 'Reconnecting…' : 'Reconnect'),
+      child: Text(busy ? 'در حال اتصال مجدد…' : 'اتصال مجدد'),
     );
   }
 }
@@ -260,7 +260,7 @@ class _PlanRowState extends ConsumerState<_PlanRow> {
         else
           PopupMenuButton<String>(
             key: ValueKey('plan-menu-${a.id}'),
-            tooltip: 'Change plan',
+            tooltip: 'تغییر طرح',
             icon: Icon(Icons.edit_outlined, size: 18, color: nf.textMuted),
             position: PopupMenuPosition.under,
             onSelected: (v) => _choose(adapter, v),
@@ -308,7 +308,7 @@ class _Menu extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final nf = context.nf;
     return PopupMenuButton<String>(
-      tooltip: 'More',
+      tooltip: 'بیشتر',
       icon: Icon(Icons.more_horiz_rounded, color: nf.textMuted),
       position: PopupMenuPosition.under,
       onSelected: (v) async {
@@ -319,7 +319,7 @@ class _Menu extends ConsumerWidget {
             await showGuideSheet(context, account.platformId);
           case 'copy':
             await Clipboard.setData(ClipboardData(text: account.profileUrl!));
-            if (context.mounted) showToast(context, 'Profile link copied', icon: Icons.check_rounded);
+            if (context.mounted) showToast(context, 'لینک پروفایل کپی شد', icon: Icons.check_rounded);
           case 'disconnect':
             await disconnectAccount(context, ref, account);
         }
@@ -327,15 +327,15 @@ class _Menu extends ConsumerWidget {
       itemBuilder: (_) => [
         const PopupMenuItem(
             value: 'another',
-            child: ListTile(leading: Icon(Icons.person_add_alt_outlined), title: Text('Add another account'), dense: true, contentPadding: EdgeInsets.zero)),
-        const PopupMenuItem(value: 'guide', child: ListTile(leading: Icon(Icons.menu_book_outlined), title: Text('Setup guide'), dense: true, contentPadding: EdgeInsets.zero)),
+            child: ListTile(leading: Icon(Icons.person_add_alt_outlined), title: Text('افزودن حساب دیگر'), dense: true, contentPadding: EdgeInsets.zero)),
+        const PopupMenuItem(value: 'guide', child: ListTile(leading: Icon(Icons.menu_book_outlined), title: Text('راهنمای راه‌اندازی'), dense: true, contentPadding: EdgeInsets.zero)),
         if (account.profileUrl != null)
-          const PopupMenuItem(value: 'copy', child: ListTile(leading: Icon(Icons.link_rounded), title: Text('Copy profile link'), dense: true, contentPadding: EdgeInsets.zero)),
+          const PopupMenuItem(value: 'copy', child: ListTile(leading: Icon(Icons.link_rounded), title: Text('کپی لینک پروفایل'), dense: true, contentPadding: EdgeInsets.zero)),
         PopupMenuItem(
           value: 'disconnect',
           child: ListTile(
             leading: Icon(Icons.logout_rounded, color: nf.danger),
-            title: Text('Disconnect', style: TextStyle(color: nf.danger)),
+            title: Text('قطع اتصال', style: TextStyle(color: nf.danger)),
             dense: true,
             contentPadding: EdgeInsets.zero,
           ),
@@ -351,9 +351,9 @@ Future<void> disconnectAccount(BuildContext context, WidgetRef ref, ConnectedAcc
   final name = s.registry.descriptor(a.platformId)?.name ?? a.platformId;
   final ok = await confirmDialog(
     context,
-    title: 'Disconnect $name?',
-    message: 'NEFORUM forgets ${a.handle ?? a.displayName} and its keys on this device. Posts already published stay online. You can connect it again any time.',
-    confirmLabel: 'Disconnect',
+    title: 'اتصال $name قطع شود؟',
+    message: 'حساب ${a.handle ?? a.displayName} و کلیدهای آن از این دستگاه حذف می‌شوند. پست‌های منتشرشده آنلاین باقی می‌مانند. اتصال مجدد امکان‌پذیر است.',
+    confirmLabel: 'قطع اتصال',
     destructive: true,
   );
   if (!ok) return;
@@ -386,6 +386,6 @@ Future<void> disconnectAccount(BuildContext context, WidgetRef ref, ConnectedAcc
   if (stillHeld > 0) {
     showToast(context, '$name disconnected. $stillHeld scheduled ${stillHeld == 1 ? 'post is' : 'posts are'} still held there; delete ${stillHeld == 1 ? 'it' : 'them'} on $name.', icon: Icons.warning_amber_rounded);
   } else {
-    showToast(context, '$name disconnected', icon: Icons.check_rounded);
+    showToast(context, 'اتصال $name قطع شد', icon: Icons.check_rounded);
   }
 }

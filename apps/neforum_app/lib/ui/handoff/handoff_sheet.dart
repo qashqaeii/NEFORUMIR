@@ -346,7 +346,7 @@ class _HandoffSheetState extends ConsumerState<HandoffSheet> {
                 _sendToExtension(_jobUrl!);
               },
               icon: const Icon(Icons.replay_rounded, size: 16),
-              label: const Text('Fill in again'),
+              label: const Text('تکمیل مجدد'),
             ),
     );
   }
@@ -365,7 +365,7 @@ class _HandoffSheetState extends ConsumerState<HandoffSheet> {
       if (_next == 0 && _text.isNotEmpty) _next = 1;
     });
     if (_text.isNotEmpty) _markCopied(0);
-    if (!quiet) showToast(context, 'Text copied. Paste it when the composer opens.', icon: Icons.check_circle_rounded);
+    if (!quiet) showToast(context, 'متن کپی شد. پس از باز شدن ویرایشگر مقصد آن را جای‌گذاری کنید.', icon: Icons.check_circle_rounded);
   }
 
   /// Ctrl+V, or ⌘V on a Mac.
@@ -412,7 +412,7 @@ class _HandoffSheetState extends ConsumerState<HandoffSheet> {
   List<({String label, MediaAttachment? photo, Future<bool> Function({bool quiet}) copy})> get _pasteItems {
     final photos = _photos;
     return [
-      if (_text.isNotEmpty) (label: 'Text', photo: null, copy: ({bool quiet = false}) => _copy(quiet: quiet).then((_) => true)),
+      if (_text.isNotEmpty) (label: 'متن', photo: null, copy: ({bool quiet = false}) => _copy(quiet: quiet).then((_) => true)),
       for (final s in plan.snippets)
         (
           label: s.label,
@@ -426,7 +426,7 @@ class _HandoffSheetState extends ConsumerState<HandoffSheet> {
       if (ClipboardMedia.supported)
         for (var i = 0; i < photos.length; i++)
           (
-            label: photos.length == 1 ? 'Photo' : 'Photo ${i + 1} of ${photos.length}',
+            label: photos.length == 1 ? 'تصویر' : 'تصویر ${i + 1} از ${photos.length}',
             photo: photos[i],
             copy: ({bool quiet = false}) => _copyPhoto(photos[i], quiet: quiet),
           ),
@@ -549,7 +549,7 @@ class _HandoffSheetState extends ConsumerState<HandoffSheet> {
     if (!mounted) return;
     setState(() => _launched = ok || _launched);
     if (!ok) {
-      showToast(context, 'Could not open $url', icon: Icons.error_outline_rounded);
+      showToast(context, 'باز کردن $url ناموفق بود', icon: Icons.error_outline_rounded);
       if (automatic) _endAutomatic('NEFORUM could not open the page, so nothing was posted automatically. Use the steps below.');
     }
   }
@@ -620,7 +620,7 @@ class _HandoffSheetState extends ConsumerState<HandoffSheet> {
       setState(() => _saved = r.location);
       showToast(context, 'Saved ${files.length} ${files.length == 1 ? 'file' : 'files'} to ${r.location}', icon: Icons.download_done_rounded);
     } on Object catch (e) {
-      if (mounted) showToast(context, 'Could not save the files: $e', icon: Icons.error_outline_rounded);
+      if (mounted) showToast(context, 'ذخیره فایل‌ها ناموفق بود: $e', icon: Icons.error_outline_rounded);
     }
   }
 
@@ -659,12 +659,12 @@ class _HandoffSheetState extends ConsumerState<HandoffSheet> {
     // the network's app, so there the composer link or manual steps lead.
     final shareFirst = plan.preferred == HandoffMethod.shareSheet && Env.isMobile;
     if (composer != null) {
-      if (opens) addAction(PrimaryAction(label: 'Open $name composer', icon: Icons.open_in_new_rounded, expand: true, onPressed: () => _openUrl(composer)));
+      if (opens) addAction(PrimaryAction(label: 'باز کردن ویرایشگر $name', icon: Icons.open_in_new_rounded, expand: true, onPressed: () => _openUrl(composer)));
     } else if (shareFirst) {
       addAction(
         Builder(
           builder: (bc) => PrimaryAction(
-            label: plan.hasMedia ? 'Share ${plan.shareFiles.length == 1 ? 'photo' : '${plan.shareFiles.length} files'} to $name' : 'Share to $name',
+            label: plan.hasMedia ? 'Share ${plan.shareFiles.length == 1 ? 'photo' : '${plan.shareFiles.length} files'} to $name' : 'اشتراک‌گذاری در $name',
             icon: Icons.ios_share_rounded,
             expand: true,
             onPressed: () => _share(bc),
@@ -673,13 +673,13 @@ class _HandoffSheetState extends ConsumerState<HandoffSheet> {
       );
     }
     if (composer == null && plan.webIntent != null && opens) {
-      final w = PrimaryAction(label: 'Open $name composer', icon: Icons.open_in_new_rounded, expand: true, onPressed: () => _openUrl(plan.webIntent!));
+      final w = PrimaryAction(label: 'باز کردن ویرایشگر $name', icon: Icons.open_in_new_rounded, expand: true, onPressed: () => _openUrl(plan.webIntent!));
       addAction(
         shareFirst
             ? OutlinedButton.icon(
                 onPressed: () => _openUrl(plan.webIntent!),
                 icon: const Icon(Icons.open_in_new_rounded, size: 18),
-                label: Text('Open $name composer'),
+                label: Text('باز کردن ویرایشگر $name'),
               )
             : w,
       );
@@ -688,14 +688,14 @@ class _HandoffSheetState extends ConsumerState<HandoffSheet> {
       addAction(
         Builder(
           builder: (bc) =>
-              OutlinedButton.icon(onPressed: () => _share(bc), icon: const Icon(Icons.ios_share_rounded, size: 18), label: const Text('Share with media')),
+              OutlinedButton.icon(onPressed: () => _share(bc), icon: const Icon(Icons.ios_share_rounded, size: 18), label: const Text('اشتراک‌گذاری همراه رسانه')),
         ),
       );
     }
     if (opens && composer == null && appTarget != null && plan.webIntent == null && !shareFirst) {
-      addAction(PrimaryAction(label: 'Open $name', icon: Icons.open_in_new_rounded, expand: true, onPressed: () => _openUrl(appTarget)));
+      addAction(PrimaryAction(label: 'باز کردن $name', icon: Icons.open_in_new_rounded, expand: true, onPressed: () => _openUrl(appTarget)));
     } else if (opens && composer == null && appTarget != null && (plan.webIntent == null || shareFirst)) {
-      addAction(OutlinedButton.icon(onPressed: () => _openUrl(appTarget), icon: const Icon(Icons.open_in_new_rounded, size: 18), label: Text('Open $name')));
+      addAction(OutlinedButton.icon(onPressed: () => _openUrl(appTarget), icon: const Icon(Icons.open_in_new_rounded, size: 18), label: Text('باز کردن $name')));
     }
     // On a computer: hand out the text, snippets and photos one per click,
     // so posting is click here, paste there, repeat.
@@ -705,14 +705,14 @@ class _HandoffSheetState extends ConsumerState<HandoffSheet> {
       addAction(OutlinedButton.icon(
         onPressed: _copyNext,
         icon: Icon(done ? Icons.replay_rounded : Icons.content_paste_go_rounded, size: 18),
-        label: Text(done ? 'All copied. Start again with the text' : 'Copy next: ${pasteItems[_next].label}'),
+        label: Text(done ? 'همه موارد کپی شدند. شروع دوباره از متن' : 'کپی بعدی: ${pasteItems[_next].label}'),
       ));
     }
     if (plan.hasMedia && (Env.isDesktop || Env.isWeb)) {
       addAction(OutlinedButton.icon(
         onPressed: () => _saveMedia(name),
         icon: Icon(_saved == null ? Icons.download_rounded : Icons.download_done_rounded, size: 18),
-        label: Text(_saved == null ? 'Save media to Downloads' : 'Saved: open again'),
+        label: Text(_saved == null ? 'ذخیره رسانه در دانلودها' : 'ذخیره شد؛ باز کردن مجدد'),
       ));
     }
 
@@ -723,20 +723,20 @@ class _HandoffSheetState extends ConsumerState<HandoffSheet> {
           TextButton(
             onPressed: () => Navigator.pop(context, HandoffChoice.skip),
             style: TextButton.styleFrom(foregroundColor: nf.textMuted),
-            child: const Text('Skip'),
+            child: const Text('رد کردن'),
           ),
           const Spacer(),
           TextButton(
             onPressed: () => Navigator.pop(context, HandoffChoice.later),
             style: TextButton.styleFrom(foregroundColor: nf.textMuted),
-            child: const Text('Later'),
+            child: const Text('بعداً'),
           ),
           const SizedBox(width: Space.sm),
           FilledButton.icon(
             onPressed: () => Navigator.pop(context, HandoffChoice.posted),
             style: FilledButton.styleFrom(backgroundColor: _launched ? nf.success : null),
             icon: const Icon(Icons.check_rounded, size: 18),
-            label: const Text('I posted it'),
+            label: const Text('منتشر کردم'),
           ),
         ],
       ),
@@ -761,7 +761,7 @@ class _HandoffSheetState extends ConsumerState<HandoffSheet> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('Finish on $name', style: context.text.headlineSmall),
+                          Text('تکمیل انتشار در $name', style: context.text.headlineSmall),
                           const SizedBox(height: 2),
                           Text(widget.account.handle ?? widget.account.displayName, style: context.text.bodySmall?.copyWith(color: nf.textFaint)),
                         ],
@@ -781,13 +781,13 @@ class _HandoffSheetState extends ConsumerState<HandoffSheet> {
                       Expanded(
                         child: ConstrainedBox(
                           constraints: const BoxConstraints(maxHeight: 160),
-                          child: SingleChildScrollView(child: SelectableText(_text.isEmpty ? '(no text)' : _text, style: context.text.bodyMedium)),
+                          child: SingleChildScrollView(child: SelectableText(_text.isEmpty ? '(بدون متن)' : _text, style: context.text.bodyMedium)),
                         ),
                       ),
                       const SizedBox(width: Space.sm),
                       ToolButton(
                         icon: _copied ? Icons.check_rounded : Icons.copy_rounded,
-                        tooltip: _copied ? 'Copied' : 'Copy text',
+                        tooltip: _copied ? 'کپی شد' : 'کپی متن',
                         active: _copied,
                         onPressed: _copy,
                       ),
@@ -821,7 +821,7 @@ class _HandoffSheetState extends ConsumerState<HandoffSheet> {
                               color: copied ? nf.success : Colors.black.withValues(alpha: 0.62),
                               shape: Radii.circleBorder,
                               child: IconButton(
-                                tooltip: _photos.length == 1 ? 'Copy photo' : 'Copy photo $n',
+                                tooltip: _photos.length == 1 ? 'کپی تصویر' : 'کپی تصویر $n',
                                 iconSize: 15,
                                 visualDensity: VisualDensity.compact,
                                 constraints: const BoxConstraints.tightFor(width: 28, height: 28),
@@ -894,7 +894,7 @@ class _HandoffSheetState extends ConsumerState<HandoffSheet> {
                   SwitchListTile.adaptive(
                     contentPadding: EdgeInsets.zero,
                     dense: true,
-                    title: Text('Copy the next part when I come back', style: context.text.bodyMedium),
+                    title: Text('پس از بازگشت، بخش بعدی کپی شود', style: context.text.bodyMedium),
                     value: ref.watch(settingsProvider).advanceHandoffOnReturn,
                     onChanged: (v) {
                       ref.read(settingsProvider.notifier).update((x) => x.copyWith(advanceHandoffOnReturn: v));
@@ -914,7 +914,7 @@ class _HandoffSheetState extends ConsumerState<HandoffSheet> {
                     TextButton(
                       onPressed: () => showGuideSheet(context, 'browser-extension', asset: 'browser-extension.md'),
                       style: TextButton.styleFrom(foregroundColor: nf.textMuted, visualDensity: VisualDensity.compact),
-                      child: const Text('Guide'),
+                      child: const Text('راهنما'),
                     ),
                   ]),
               ],
@@ -1045,7 +1045,7 @@ class _SnippetRowState extends State<_SnippetRow> {
         ),
         ToolButton(
           icon: _copied ? Icons.check_rounded : Icons.copy_rounded,
-          tooltip: _copied ? 'Copied' : 'Copy ${widget.snippet.label.toLowerCase()}',
+          tooltip: _copied ? 'کپی شد' : 'Copy ${widget.snippet.label.toLowerCase()}',
           active: _copied,
           onPressed: () async {
             await Clipboard.setData(ClipboardData(text: widget.snippet.text));

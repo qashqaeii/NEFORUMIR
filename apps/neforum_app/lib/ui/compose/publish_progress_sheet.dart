@@ -77,10 +77,10 @@ class PublishProgressSheet extends ConsumerWidget {
       headline = 'Could not post';
       sub = error;
     } else if (run.preparing) {
-      headline = run.cancelling ? 'Cancelling…' : kGettingReady;
+      headline = run.cancelling ? 'در حال لغو…' : kGettingReady;
       sub = 'Saving it and preparing the photos each network needs.';
     } else if (!done) {
-      headline = run.cancelling ? 'Cancelling…' : 'Posting to $total ${total == 1 ? 'network' : 'networks'}…';
+      headline = run.cancelling ? 'در حال لغو…' : 'Posting to $total ${total == 1 ? 'network' : 'networks'}…';
       sub = run.cancelling
           ? 'Stopping after the network being posted to now. Anything already posted stays online.'
           : 'You can keep this open. Hand-off networks will ask you to finish in their app.';
@@ -186,7 +186,7 @@ class PublishProgressSheet extends ConsumerWidget {
               // A failure shows in this sheet (the run's error).
               onPressed: () => ref.read(postActionsProvider).publishExisting(post.id, accountIds: retryIds).then((_) {}, onError: (Object _) {}),
               icon: const Icon(Icons.refresh_rounded, size: 18),
-              label: Text(cancelled == 0 ? 'Retry failed' : 'Retry'),
+              label: Text(cancelled == 0 ? 'تلاش مجدد موارد ناموفق' : 'تلاش مجدد'),
             ),
           if (done && error == null && waiting > 0 && post != null)
             OutlinedButton.icon(
@@ -210,7 +210,7 @@ class PublishProgressSheet extends ConsumerWidget {
                 Navigator.pop(context);
                 _clearLater(ref);
               },
-              child: Text(error != null ? 'Close' : 'Done'),
+              child: Text(error != null ? 'بستن' : 'انجام شد'),
             )
           else
             OutlinedButton(
@@ -224,7 +224,7 @@ class PublishProgressSheet extends ConsumerWidget {
                         ref.read(postActionsProvider).cancelPublishing(id);
                       }
                     },
-              child: Text(run.cancelling ? 'Cancelling…' : 'Cancel'),
+              child: Text(run.cancelling ? 'در حال لغو…' : 'انصراف'),
             ),
         ]),
       ),
@@ -251,8 +251,8 @@ class PublishSurfaceLine extends ConsumerWidget {
         if (stopped) ...[
           const SizedBox(height: Space.sm),
           Wrap(alignment: WrapAlignment.center, spacing: Space.sm, runSpacing: Space.sm, children: [
-            FilledButton(onPressed: () => ref.read(publishSurfaceProvider.notifier).continueRun(postId), child: const Text('Continue')),
-            OutlinedButton(onPressed: () => ref.read(postActionsProvider).cancelPublishing(postId), child: const Text('Cancel the rest')),
+            FilledButton(onPressed: () => ref.read(publishSurfaceProvider.notifier).continueRun(postId), child: const Text('ادامه')),
+            OutlinedButton(onPressed: () => ref.read(postActionsProvider).cancelPublishing(postId), child: const Text('لغو موارد باقی‌مانده')),
           ]),
         ],
       ]),
@@ -276,7 +276,7 @@ class _Closing extends StatelessWidget {
   @override
   Widget build(BuildContext context) => SizedBox(
         height: 120,
-        child: Center(child: TextButton(onPressed: onClose, child: const Text('Close'))),
+        child: Center(child: TextButton(onPressed: onClose, child: const Text('بستن'))),
       );
 }
 
@@ -351,7 +351,7 @@ class _Row extends StatelessWidget {
                 ? TextButton(
                     key: const ValueKey('open'),
                     onPressed: () => launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication),
-                    child: const Text('Open'),
+                    child: const Text('باز کردن'),
                   )
                 : StatusPill(label, key: ValueKey(label), tone: tone, icon: icon, dense: true),
           ),

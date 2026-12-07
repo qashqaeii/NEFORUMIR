@@ -33,7 +33,7 @@ class PreviewPane extends ConsumerWidget {
         child: EmptyState(
           compact: true,
           icon: Icons.visibility_outlined,
-          title: accounts.isEmpty ? 'Previews show up here' : 'Pick where to post',
+          title: accounts.isEmpty ? 'پیش‌نمایش‌ها در اینجا نمایش داده می‌شوند' : 'مقصد انتشار را انتخاب کنید',
           body: accounts.isEmpty
               ? 'Connect an account and you will see how your post looks on each network before it goes out.'
               : 'Select one or more accounts under "Post to" to see how your post will look on each network.',
@@ -71,14 +71,14 @@ class PreviewPane extends ConsumerWidget {
             return Padding(
               padding: const EdgeInsets.only(bottom: Space.xs),
               child: Row(children: [
-                Text('Preview', style: context.text.titleLarge),
+                Text('پیش‌نمایش', style: context.text.titleLarge),
                 const SizedBox(width: Space.sm),
-                Text('${previews.length} ${previews.length == 1 ? 'network' : 'networks'}', style: context.text.bodySmall?.copyWith(color: nf.textFaint)),
+                Text('${previews.length} شبکه', style: context.text.bodySmall?.copyWith(color: nf.textFaint)),
                 const Spacer(),
                 if (readiness.blocked > 0)
                   // Shortened rather than pushed past the pane's edge with large text.
                   Flexible(
-                    child: Text('${readiness.blocked} need attention',
+                    child: Text('${readiness.blocked} نیازمند بررسی',
                         maxLines: 1, overflow: TextOverflow.ellipsis, style: context.text.labelMedium?.copyWith(color: nf.danger)),
                   ),
               ]),
