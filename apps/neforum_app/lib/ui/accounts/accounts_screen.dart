@@ -34,17 +34,17 @@ class AccountsScreen extends ConsumerWidget {
     return PageBody(children: [
       PageHeader(
         eyebrow: 'Accounts',
-        title: 'Your networks',
-        subtitle: accounts.isEmpty ? 'Connect the places you post to.' : '${accounts.length} connected · $auto post automatically',
+        title: 'شبکه‌های اجتماعی شما',
+        subtitle: accounts.isEmpty ? 'شبکه‌های مقصد انتشار را متصل کنید.' : '${accounts.length} connected · $auto post automatically',
         actions: [
           if (accounts.isNotEmpty)
             OutlinedButton.icon(
               onPressed: () => context.go(kSignInsPath),
               icon: const Icon(Icons.event_rounded, size: 18),
-              label: const Text('Sign-ins'),
+              label: const Text('وضعیت ورود حساب‌ها'),
             ),
           if (accounts.isNotEmpty) _CopyAllSetupsButton(accounts: [for (final tier in _tierOrder) ...accounts.where((a) => a.tier == tier)]),
-          PrimaryAction(label: 'Add account', icon: Icons.add_rounded, onPressed: add, compact: context.isCompact),
+          PrimaryAction(label: 'افزودن حساب', icon: Icons.add_rounded, onPressed: add, compact: context.isCompact),
         ],
       ),
       const SizedBox(height: Space.x3),
@@ -146,7 +146,7 @@ class _CopyAllSetupsButtonState extends ConsumerState<_CopyAllSetupsButton> {
         icon: _busy
             ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2))
             : const Icon(Icons.copy_all_rounded, size: 18),
-        label: const Text('Copy all setups'),
+        label: const Text('کپی همه تنظیمات اتصال'),
       );
 }
 
@@ -163,7 +163,7 @@ class _Welcome extends ConsumerWidget {
         child: Column(children: [
           const NeforumMark(size: 64),
           const SizedBox(height: Space.xl),
-          Text('Connect your first network', textAlign: TextAlign.center, style: context.text.headlineMedium),
+          Text('اولین شبکه خود را متصل کنید', textAlign: TextAlign.center, style: context.text.headlineMedium),
           const SizedBox(height: Space.sm),
           ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 560),
@@ -175,12 +175,12 @@ class _Welcome extends ConsumerWidget {
           ),
           const SizedBox(height: Space.xxl),
           Wrap(alignment: WrapAlignment.center, spacing: Space.md, runSpacing: Space.md, children: [
-            PrimaryAction(label: 'Add an account', icon: Icons.add_rounded, onPressed: () => context.go('${AppSection.accounts.path}/add')),
+            PrimaryAction(label: 'افزودن حساب', icon: Icons.add_rounded, onPressed: () => context.go('${AppSection.accounts.path}/add')),
             if (!demo)
               OutlinedButton.icon(
                 onPressed: () => NeforumRoot.of(context).setDemo(true),
                 icon: const Icon(Icons.science_outlined, size: 18),
-                label: const Text('Explore the demo workspace'),
+                label: const Text('مشاهده محیط آزمایشی'),
               ),
           ]),
         ]),
