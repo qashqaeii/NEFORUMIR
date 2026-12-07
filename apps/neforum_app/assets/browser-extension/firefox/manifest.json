@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "NEFORUM",
-  "short_name": "NEFORUM",
+  "name": "نشرینو",
+  "short_name": "نشرینو",
   "version": "1.1.6",
-  "description": "Fills in NEFORUM hand-offs on each site (text, threads, polls, photos, videos, artwork). You post, or turn on automatic posting.",
+  "description": "تکمیل فرم انتشار نشرینو در شبکه‌های اجتماعی؛ متن، نظرسنجی، تصویر، ویدیو و آثار هنری با انتشار دستی یا خودکار.",
   "homepage_url": "https://neforus.com/neforum/",
   "browser_specific_settings": {
     "gecko": {
@@ -17,7 +17,7 @@
   },
   "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
   "action": {
-    "default_title": "NEFORUM",
+    "default_title": "نشرینو",
     "default_popup": "popup/popup.html",
     "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" }
   },

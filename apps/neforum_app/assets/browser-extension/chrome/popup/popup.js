@@ -6,7 +6,7 @@ const $ = (id) => document.getElementById(id);
 
 async function ask(type, extra = {}) {
   const r = await api.runtime.sendMessage({ type, ...extra });
-  if (!r?.ok) throw new Error(r?.error ?? 'The extension did not answer.');
+  if (!r?.ok) throw new Error(r?.error ?? 'افزونه پاسخ نداد.');
   return r.value;
 }
 
@@ -37,16 +37,16 @@ async function refresh() {
   $('access').hidden = granted;
 
   if (!s.app) {
-    setStatus('NEFORUM is not running on this computer. Start it, then open this again.', 'warn');
+    setStatus('نشرینو روی این رایانه اجرا نشده است؛ برنامه را باز کنید و دوباره تلاش کنید.', 'warn');
     return;
   }
   if (!s.paired) {
-    setStatus(s.hasToken ? 'NEFORUM no longer knows this browser. Pair it again.' : `Found NEFORUM ${s.version ?? ''}. Pair this browser once.`, 'warn');
+    setStatus(s.hasToken ? 'نشرینو دیگر این مرورگر را نمی‌شناسد؛ دوباره متصل شوید.' : `نشرینو ${s.version ?? ''} پیدا شد؛ مرورگر را یک‌بار متصل کنید.`, 'warn');
     $('pair').hidden = false;
     $('code').focus();
     return;
   }
-  setStatus(`Paired with NEFORUM ${s.version ?? ''}.`, 'ok');
+  setStatus(`به نشرینو ${s.version ?? ''} متصل شد.`, 'ok');
   $('ready').hidden = false;
   $('unpair').hidden = false;
 }
@@ -64,7 +64,7 @@ $('pair-form').addEventListener('submit', async (e) => {
 });
 
 $('fill').addEventListener('click', async () => {
-  setStatus('Filling in this page…');
+  setStatus('در حال تکمیل فرم…');
   try {
     await ask('fillTab');
     window.close();

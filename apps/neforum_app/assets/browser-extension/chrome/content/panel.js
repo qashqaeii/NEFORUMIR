@@ -92,9 +92,9 @@
    */
   function mount(job, actions) {
     document.getElementById('neforum-ext-panel')?.remove();
-    const host = el('div', { id: 'neforum-ext-panel' });
+    const host = el('div', { id: 'neforum-ext-panel', dir: 'rtl' });
     const root = host.attachShadow({ mode: 'closed' });
-    const status = el('div', { class: 's', role: 'status', 'aria-live': 'polite' }, 'Getting your post from NEFORUM…');
+    const status = el('div', { class: 's', role: 'status', 'aria-live': 'polite' }, 'در حال دریافت پست از نشرینو…');
     const list = el('ul');
     const logo = el('span');
     logo.append(svg(LOGO));
@@ -102,7 +102,7 @@
 
     // The other parts of a thread can be inserted by hand too (where the
     // site's composer holds one post at a time, as replies).
-    const parts = Array.isArray(job.parts) && job.parts.length > 1 ? job.parts.slice(1).map((text, i) => ({ label: `Part ${i + 2} of ${job.parts.length}`, text })) : [];
+    const parts = Array.isArray(job.parts) && job.parts.length > 1 ? job.parts.slice(1).map((text, i) => ({ label: `بخش ${i + 2} از ${job.parts.length}`, text })) : [];
     const snippets = [...(job.snippets ?? []), ...parts].map((s) =>
       el('div', { class: 'snip' }, el('span', { title: s.text }, `${s.label}: ${s.text}`),
         el('button', { class: 'a', onclick: () => navigator.clipboard.writeText(s.text).catch(() => {}) }, 'Copy'),
@@ -110,23 +110,23 @@
     );
 
     // Post now: only a real click (a script's click is not trusted) posts.
-    const postBtn = el('button', { class: 'a primary', hidden: '', title: `Press the site's Post button (${NF.postKeys})`, onclick: (e) => e.isTrusted && actions.post?.() },
-      'Post now ', el('kbd', {}, NF.postKeys));
-    const stopBtn = el('button', { class: 'a', hidden: '', title: 'Nothing is posted (Esc does the same)', onclick: (e) => e.isTrusted && actions.stop?.() }, 'Stop');
+    const postBtn = el('button', { class: 'a primary', hidden: '', title: `دکمه انتشار سایت را بزنید (${NF.postKeys})`, onclick: (e) => e.isTrusted && actions.post?.() },
+      'انتشار فوری ', el('kbd', {}, NF.postKeys));
+    const stopBtn = el('button', { class: 'a', hidden: '', title: 'چیزی منتشر نمی‌شود (یا کلید Esc)', onclick: (e) => e.isTrusted && actions.stop?.() }, 'توقف');
     // The post went up and NEFORUM did not see it (a site whose Post button
     // the extension cannot find): NEFORUM marks it as posted and moves on.
     // Only a real click counts, as for Post now.
-    const postedBtn = el('button', { class: 'a', hidden: '', title: 'Tell NEFORUM the post is up, so it moves on to the next network', onclick: (e) => e.isTrusted && actions.markPosted?.() },
-      'I posted it');
-    const fillBtn = el('button', { class: 'a primary', onclick: () => actions.fill() }, 'Fill in again');
+    const postedBtn = el('button', { class: 'a', hidden: '', title: 'انتشار را به نشرینو اعلام کنید تا به مقصد بعدی برود', onclick: (e) => e.isTrusted && actions.markPosted?.() },
+      'منتشر کردم');
+    const fillBtn = el('button', { class: 'a primary', onclick: () => actions.fill() }, 'تکمیل مجدد');
     const note = el('div', { class: 'note' },
       job.autoPost === true
-        ? 'You turned on automatic posting for this site: NEFORUM fills in the post, counts down 3 seconds, then posts it. Stop (or Esc) keeps it unposted.'
+        ? 'انتشار خودکار فعال است؛ نشرینو فرم را تکمیل می‌کند و پس از ۳ ثانیه منتشر می‌کند. توقف یا Esc از انتشار جلوگیری می‌کند.'
         : job.quickPost
-          ? `Check the post, then press ${NF.postKeys} (or Post now) to post it.`
-          : 'NEFORUM fills in the post. Check it, then press Post yourself.');
+          ? `پست را بررسی کنید و سپس ${NF.postKeys} یا انتشار فوری را بزنید.`
+          : 'نشرینو فرم را تکمیل می‌کند؛ بررسی کنید و دکمه انتشار را بزنید.');
 
-    const box = el('div', { class: 'p', role: 'dialog', 'aria-label': `NEFORUM: post to ${job.platformName}` },
+    const box = el('div', { class: 'p', role: 'dialog', 'aria-label': `نشرینو: انتشار در ${job.platformName}` },
       el('div', { class: 'h' }, logo.firstChild, el('b', {}, 'NEFORUM'), el('span', {}, job.platformName),
         el('button', { class: 'x', title: 'Hide', 'aria-label': 'Hide', onclick: close }, '×')),
       el('div', { class: 'b' },
@@ -137,8 +137,8 @@
           stopBtn,
           postedBtn,
           fillBtn,
-          job.text ? el('button', { class: 'a', title: 'Into the box you clicked last', onclick: () => actions.insertText() }, 'Insert text') : '',
-          job.media?.length ? el('button', { class: 'a', onclick: () => actions.attach() }, job.media.length === 1 ? 'Attach file' : `Attach ${job.media.length} files`) : ''),
+          job.text ? el('button', { class: 'a', title: 'در آخرین کادر انتخاب‌شده', onclick: () => actions.insertText() }, 'درج متن') : '',
+          job.media?.length ? el('button', { class: 'a', onclick: () => actions.attach() }, job.media.length === 1 ? 'پیوست فایل' : `پیوست ${job.media.length} فایل`) : ''),
         ...snippets,
         note));
 
@@ -168,7 +168,7 @@
         postedBtn.hidden = state === 'busy' || state === 'done';
         fillBtn.className = state === 'ready' ? 'a' : 'a primary';
         fillBtn.hidden = state === 'busy' || state === 'done';
-        if (state === 'done') note.textContent = 'Posted from this page. NEFORUM marks the hand-off as done.';
+        if (state === 'done') note.textContent = 'از این صفحه منتشر شد؛ نشرینو نتیجه را ثبت می‌کند.';
       },
       close,
     };

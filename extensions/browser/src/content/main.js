@@ -28,7 +28,7 @@
 
   async function ask(type, extra = {}) {
     const r = await api.runtime.sendMessage({ type, ...extra });
-    if (!r?.ok) throw Object.assign(new Error(r?.error ?? 'The extension did not answer.'), { code: r?.code });
+    if (!r?.ok) throw Object.assign(new Error(r?.error ?? 'افزونه پاسخ نداد.'), { code: r?.code });
     return r.value;
   }
 
@@ -99,7 +99,7 @@
         request();
       });
       port.onDisconnect.addListener(() => {
-        if (next < job.media.length) reject(new Error('The extension stopped while fetching the files.'));
+        if (next < job.media.length) reject(new Error('افزونه هنگام دریافت فایل‌ها متوقف شد.'));
       });
       request();
     });
@@ -158,7 +158,7 @@
     const done = { text: !job.text, media: 0, title: !job.title, problems: [], notes: [] };
     let titleExpected = false;
     try {
-      panel.set('Opening the composer…');
+      panel.set('در حال باز کردن ویرایشگر…');
       await recipe.open?.(job);
       // What goes into the text box: what the recipe says, else the first
       // part of a thread (the others get boxes of their own), else the text.
@@ -171,22 +171,22 @@
 
       const doText = async () => {
         if (!text) return;
-        panel.set('Filling in the text…');
+        panel.set('در حال درج متن…');
         const editor = (await recipe.editor?.()) ?? (await waitFor(() => findEditor(root()), { timeout: 8000 }));
         if (!editor) {
-          done.problems.push('Could not find the text box: click into it, then Insert text.');
+          done.problems.push('کادر متن پیدا نشد؛ روی آن کلیک و درج متن را انتخاب کنید.');
           return;
         }
         lastEditor = editor;
         done.text = !!(await insertText(editor, text, { replace: !!recipe.replaceText || refill, typeFirst: !!recipe.typeFirst }));
-        if (!done.text) done.problems.push('The text box did not take the text: click into it, then Insert text (or paste with Ctrl+V).');
+        if (!done.text) done.problems.push('درج متن ناموفق بود؛ کادر را انتخاب کنید و درج متن یا Ctrl+V را بزنید.');
       };
 
       const doTitle = async () => {
         const title = recipe.titleFor?.(job) ?? job.title;
         if (!title || !recipe.title) return;
         titleExpected = true;
-        panel.set('Filling in the title…');
+        panel.set('در حال درج عنوان…');
         const field = await recipe.title();
         done.title = !!(field && (await insertText(field, title, { replace: !!recipe.replaceTitle || refill })));
       };
@@ -195,7 +195,7 @@
         if (!files?.length) return;
         if (refill && attached === mediaKey(job)) {
           done.media = files.length;
-          done.notes.push('The files were already added, so they were not added again (Attach adds them once more).');
+          done.notes.push('فایل‌ها قبلاً اضافه شده‌اند؛ دوباره اضافه نشدند (پیوست برای افزودن مجدد).');
           return;
         }
         panel.set(`Adding ${files.length === 1 ? 'the file' : `${files.length} files`}…`);
@@ -227,7 +227,7 @@
       // The site's own fields: tags, poll answers, age rating, AI labels.
       const doFields = async () => {
         if (!recipe.fields) return;
-        panel.set('Filling in the other fields…');
+        panel.set('در حال تکمیل سایر فیلدها…');
         const r = await recipe.fields(job, files ?? []);
         if (!r) return;
         done.notes.push(...(r.lines ?? []));
@@ -239,16 +239,16 @@
       const doParts = async () => {
         if (!parts) return;
         if (refill && partsAdded) {
-          done.notes.push('The other parts of the thread were already added, so they were not added again.');
+          done.notes.push('سایر بخش‌های رشته قبلاً اضافه شده‌اند و تکرار نشدند.');
           return;
         }
         if (!recipe.addPart) {
-          done.problems.push(`This composer takes one post at a time: post the other ${parts.length - 1} parts as replies (they are in this panel).`);
+          done.problems.push(`این ویرایشگر هر بار یک پست می‌پذیرد؛ ${parts.length - 1} بخش دیگر را به‌صورت پاسخ منتشر کنید (در همین پنل موجودند).`);
           return;
         }
         let added = 0;
         for (let i = 1; i < parts.length; i++) {
-          panel.set(`Adding part ${i + 1} of ${parts.length}…`);
+          panel.set(`در حال افزودن بخش ${i + 1} از ${parts.length}…`);
           const box = await recipe.addPart(i);
           // Each part has a box of its own: what an earlier part says does
           // not mean this one is in already.
@@ -256,9 +256,9 @@
           added++;
         }
         if (added > 0) partsAdded = true;
-        if (added === parts.length - 1) done.notes.push(`All ${parts.length} parts of the thread filled in.`);
-        else if (added > 0) done.problems.push(`Only ${added + 1} of ${parts.length} parts went in: add the rest from this panel.`);
-        else done.problems.push(`Could not add the other ${parts.length - 1} parts here: post them as replies (they are in this panel).`);
+        if (added === parts.length - 1) done.notes.push(`تمام ${parts.length} بخش رشته تکمیل شدند.`);
+        else if (added > 0) done.problems.push(`فقط ${added + 1} از ${parts.length} بخش اضافه شد؛ بقیه را از این پنل وارد کنید.`);
+        else done.problems.push(`افزودن ${parts.length - 1} بخش دیگر ناموفق بود؛ آن‌ها را به‌صورت پاسخ منتشر کنید.`);
       };
 
       // Media goes with the first post of a thread, so before the other parts.
@@ -271,9 +271,9 @@
     }
 
     const lines = [];
-    if (job.text) lines.push(done.text ? 'Text filled in.' : 'Text not filled in.');
-    if (job.title) lines.push(done.title ? 'Title filled in.' : 'Add the title yourself.');
-    if (job.media?.length) lines.push(done.media ? `${done.media === 1 ? 'File' : `${done.media} files`} added.` : 'Files not added.');
+    if (job.text) lines.push(done.text ? 'متن درج شد.' : 'متن درج نشد.');
+    if (job.title) lines.push(done.title ? 'عنوان درج شد.' : 'عنوان را دستی اضافه کنید.');
+    if (job.media?.length) lines.push(done.media ? `${done.media === 1 ? 'File' : `${done.media} files`} added.` : 'فایل‌ها اضافه نشدند.');
     lines.push(...done.notes, ...done.problems);
     const all = done.text && (!job.media?.length || done.media > 0) && (!titleExpected || done.title);
     const status = all && !done.problems.length ? 'filled' : done.text || done.media ? 'partial' : 'failed';
@@ -283,25 +283,25 @@
     // asks for nothing only the user can decide.
     let state = null;
     if (automatic) {
-      const why = status !== 'filled' ? 'Not everything was filled in.' : recipe.manualPublish ?? null;
+      const why = status !== 'filled' ? 'فرم کامل نشد.' : recipe.manualPublish ?? null;
       state = why ? 'manual' : 'countdown';
       lastResult.automatic = state;
       if (why) lastResult.message = [why, lastResult.message].filter(Boolean).join(' ');
     }
-    const check = job.quickPost ? `Check it, then press ${NF.postKeys} to post.` : 'Check it and press Post.';
+    const check = job.quickPost ? `بررسی کنید و برای انتشار ${NF.postKeys} را بزنید.` : 'بررسی کنید و انتشار را بزنید.';
     panel.done({
       headline:
         state === 'countdown'
-          ? `Filled in. Posting on ${job.platformName} in ${COUNTDOWN_SECONDS} seconds…`
+          ? `فرم تکمیل شد؛ انتشار در ${job.platformName} تا ${COUNTDOWN_SECONDS} ثانیه دیگر…`
           : state === 'manual'
             ? status === 'filled'
-              ? `Filled in, not posted automatically. ${recipe.manualPublish}`
-              : 'Partly filled in, so not posted automatically. Finish it, then press Post.'
+              ? `فرم تکمیل شد؛ انتشار خودکار انجام نشد. ${recipe.manualPublish}`
+              : 'فرم ناقص است؛ انتشار خودکار انجام نشد. فرم را تکمیل و انتشار را بزنید.'
             : status === 'filled'
-              ? `Filled in. ${check}`
+              ? `فرم تکمیل شد. ${check}`
               : status === 'partial'
-                ? 'Partly filled in.'
-                : 'Could not fill this page in.',
+                ? 'فرم تا حدی تکمیل شد.'
+                : 'تکمیل فرم این صفحه ناموفق بود.',
       tone: status === 'filled' ? 'ok' : status === 'partial' ? 'warn' : 'err',
       lines,
     });
@@ -434,9 +434,9 @@
       const fresh = await jobNow();
       const same = fresh?.id === job.id;
       if (same && fresh.autoPost === true && fresh.preferred !== false) return true;
-      panel.set(same ? 'NEFORUM stopped automatic posting for this hand-off, so nothing was posted.' : 'NEFORUM no longer has this hand-off, so nothing was posted.', 'warn');
+      panel.set(same ? 'نشرینو انتشار خودکار را متوقف کرد؛ چیزی منتشر نشد.' : 'درخواست انتشار دیگر در نشرینو موجود نیست؛ چیزی منتشر نشد.', 'warn');
       panel.setPost(same && job.quickPost ? 'ready' : 'off');
-      if (same) report(job, { automatic: 'stopped', message: 'NEFORUM stopped automatic posting before Post was pressed.' });
+      if (same) report(job, { automatic: 'stopped', message: 'نشرینو قبل از زدن دکمه انتشار، عملیات را متوقف کرد.' });
       return false;
     };
     /**
@@ -448,7 +448,7 @@
     const mayPress = async () => {
       if (!(await stillAutomatic())) return 'withdrawn';
       if (!stopped()) return 'go';
-      panel.set('Stopped. Nothing was posted.', 'warn');
+      panel.set('متوقف شد؛ چیزی منتشر نشد.', 'warn');
       panel.setPost('ready');
       return 'stopped';
     };
@@ -456,20 +456,20 @@
       let t = target ?? locate(job);
       for (let step = 0; step < 3 && t; step++) {
         if (!ready(t.button)) {
-          panel.set(`Waiting for ${job.platformName} to be ready (an upload may still be running)… Esc stops.`);
+          panel.set(`در انتظار آماده‌شدن ${job.platformName} (ممکن است بارگذاری ادامه داشته باشد)… برای توقف Esc را بزنید.`);
           t = await waitFor(() => {
             if (stopped()) return 'stop';
             const again = locate(job);
             return again && ready(again.button) ? again : null;
           }, { timeout: 180000, interval: 300 });
           if (t === 'stop' || !t) {
-            panel.set(t ? 'Stopped. Nothing was posted.' : 'The Post button stayed greyed out. Check the page, then press Post yourself.', 'warn');
+            panel.set(t ? 'متوقف شد؛ چیزی منتشر نشد.' : 'دکمه انتشار غیرفعال باقی ماند؛ صفحه را بررسی و دستی منتشر کنید.', 'warn');
             panel.setPost('ready');
             return t ? 'stopped' : 'greyed';
           }
         }
         if (stopped()) {
-          panel.set('Stopped. Nothing was posted.', 'warn');
+          panel.set('متوقف شد؛ چیزی منتشر نشد.', 'warn');
           panel.setPost('ready');
           return 'stopped';
         }
@@ -478,20 +478,20 @@
         const next = await mayPress();
         if (next !== 'go') return next;
         pressPost(t.button);
-        panel.set('Going to the last screen…');
+        panel.set('در حال رفتن به مرحله آخر…');
         const after = await waitFor(() => (stopped() ? 'stop' : (() => {
           const x = locate(job);
           return x && !x.before ? x : null;
         })()), { timeout: 10000 });
         t = after === 'stop' ? null : after;
         if (!t) {
-          panel.set(after === 'stop' ? 'Stopped. Nothing was posted.' : 'Could not find the Post button on the next screen: press it yourself.', 'warn');
+          panel.set(after === 'stop' ? 'متوقف شد؛ چیزی منتشر نشد.' : 'دکمه انتشار در مرحله بعد پیدا نشد؛ دستی آن را بزنید.', 'warn');
           panel.setPost(after === 'stop' ? 'ready' : 'off');
           return after === 'stop' ? 'stopped' : 'missing';
         }
       }
       if (!t) {
-        panel.set('Could not find the Post button: press it yourself.', 'warn');
+        panel.set('دکمه انتشار پیدا نشد؛ دستی آن را بزنید.', 'warn');
         panel.setPost('ready');
         return 'missing';
       }
@@ -508,7 +508,7 @@
       await confirmAfterPost(job, t.button);
       const ok = await waitPosted({ button: t.button, editor: t.editor, text: job.text, posted: NF.recipeFor(job.platformId).postedPattern ?? null });
       panel.done({
-        headline: ok ? `Posted on ${job.platformName}.` : 'Pressed Post.',
+        headline: ok ? `در ${job.platformName} منتشر شد.` : 'دکمه انتشار زده شد.',
         tone: ok ? 'ok' : 'warn',
         lines: ok ? [] : [`${job.platformName} did not close the composer. Check the page: it may want something else first. If the post did not go, press its Post button.`],
       });
@@ -530,7 +530,7 @@
     panel.setPost('busy');
     try {
       for (let s = seconds; s > 0; s--) {
-        panel.set(`Posting on ${job.platformName} in ${s}… Stop (or Esc) keeps it unposted.`);
+        panel.set(`انتشار در ${job.platformName} تا ${s} ثانیه دیگر… توقف یا Esc مانع انتشار می‌شود.`);
         for (let tick = 0; tick < 10; tick++) {
           if (stopRequested) return false;
           await sleep(100);
@@ -548,9 +548,9 @@
    */
   async function postAutomatically(job, panel) {
     if (!(await countdown(job, panel, COUNTDOWN_SECONDS))) {
-      panel.set('Stopped. Nothing was posted. Check the post, then press Post yourself.', 'warn');
+      panel.set('متوقف شد؛ چیزی منتشر نشد. پست را بررسی و دستی منتشر کنید.', 'warn');
       panel.setPost(job.quickPost ? 'ready' : 'off');
-      report(job, { automatic: 'stopped', message: 'Stopped on the page before posting.' });
+      report(job, { automatic: 'stopped', message: 'پیش از انتشار در صفحه متوقف شد.' });
       return;
     }
     const outcome = await postNow(null, { automatic: true });
@@ -558,7 +558,7 @@
     report(job, {
       automatic: outcome === 'stopped' ? 'stopped' : 'manual',
       message: {
-        stopped: 'Stopped on the page before posting.',
+        stopped: 'پیش از انتشار در صفحه متوقف شد.',
         greyed: `${job.platformName}'s Post button stayed greyed out.`,
         missing: `Could not find ${job.platformName}'s Post button.`,
       }[outcome] ?? '',
@@ -582,7 +582,7 @@
     if (posting || counting) return swallow();
     if (busy) {
       swallow();
-      c.panel.set(`Still filling in. Press ${NF.postKeys} again when it is done.`, 'warn');
+      c.panel.set(`فرم در حال تکمیل است؛ پس از پایان دوباره ${NF.postKeys} را بزنید.`, 'warn');
       return;
     }
     const target = locate(c.job);
@@ -614,9 +614,9 @@
     remember(`neforum-posted-${job.id}`, JSON.stringify({ from: location.href, at: Date.now() }));
     remember(`neforum-reported-${job.id}`);
     panel.done({
-      headline: how === 'user' ? `Marked as posted on ${job.platformName}.` : `Posted on ${job.platformName}.`,
+      headline: how === 'user' ? `انتشار در ${job.platformName} تأیید شد.` : `در ${job.platformName} منتشر شد.`,
       tone: 'ok',
-      lines: ['NEFORUM moves on to the next network.'],
+      lines: ['نشرینو به مقصد بعدی می‌رود.'],
     });
     panel.setPost('done');
     report(job, { posted: how });
@@ -663,7 +663,7 @@
       return;
     }
     if (!job) {
-      if (trigger === 'popup') alert('NEFORUM: nothing is waiting for this site. In NEFORUM, open the hand-off and click Open.');
+      if (trigger === 'popup') alert('نشرینو: پستی برای این سایت در انتظار نیست؛ انتشار دستی را در نشرینو باز و «باز کردن» را بزنید.');
       return;
     }
     // NEFORUM opened the page in another browser (the user's first choice):
@@ -680,7 +680,7 @@
       insertText: async () => {
         const target = lastField ?? findEditor(document);
         const ok = target && (await insertText(target, job.text));
-        panel.set(ok ? 'Text inserted.' : 'Click into the text box first, then Insert text.', ok ? 'ok' : 'warn');
+        panel.set(ok ? 'متن درج شد.' : 'ابتدا کادر متن را انتخاب کنید و سپس درج متن را بزنید.', ok ? 'ok' : 'warn');
       },
       attach: async () => {
         job = await latest(job);
@@ -691,22 +691,22 @@
           how === 'picker'
             ? `Choose ${files.length === 1 ? 'the file' : 'the files'} in the window that opened (NEFORUM's Save media to Downloads puts ${files.length === 1 ? 'it' : 'them'} in Downloads).`
             : how
-              ? 'Files added.'
-              : 'Open the composer\'s photo or video option, then Attach again.',
+              ? 'فایل‌ها اضافه شدند.'
+              : 'گزینه تصویر یا ویدیو را در ویرایشگر باز کنید و دوباره پیوست را بزنید.',
           how && how !== 'picker' ? 'ok' : 'warn',
         );
       },
       markPosted: () => {
-        if (busy) return panel.set('Still filling in. Click I posted it again when it is done.', 'warn');
+        if (busy) return panel.set('فرم در حال تکمیل است؛ پس از پایان دوباره «منتشر کردم» را بزنید.', 'warn');
         markDone(job, panel, 'user');
       },
       insertSnippet: async (text) => {
         const target = lastField;
         const ok = target && (await insertText(target, text));
-        panel.set(ok ? 'Inserted.' : 'Click into the field first, then Insert.', ok ? 'ok' : 'warn');
+        panel.set(ok ? 'درج شد.' : 'ابتدا فیلد را انتخاب کنید و سپس درج را بزنید.', ok ? 'ok' : 'warn');
       },
       post: () => {
-        if (busy) return panel.set(`Still filling in. Press Post now again when it is done.`, 'warn');
+        if (busy) return panel.set(`فرم در حال تکمیل است؛ پس از پایان دوباره انتشار فوری را بزنید.`, 'warn');
         postNow(null);
       },
       stop: () => {
@@ -715,7 +715,7 @@
     });
     current = { job, panel, ready: false };
     if (posted) {
-      panel.set('Already posted from this page.', 'ok');
+      panel.set('قبلاً از این صفحه منتشر شده است.', 'ok');
       panel.setPost('done');
       // Post was pressed on the page before this one, and sent it away (a
       // form posted the classic way) before it could tell NEFORUM: this page
@@ -739,7 +739,7 @@
     const key = recipe.stepPages ? `neforum-filled-${job.id}-${location.pathname}` : `neforum-filled-${job.id}`;
     const filledBefore = !!stored(key);
     if (trigger === 'auto' && filledBefore) {
-      panel.set(job.quickPost ? `Already filled in once. Press ${NF.postKeys} to post, or Fill in again if something is missing.` : 'Already filled in once. Use Fill in again if something is missing.');
+      panel.set(job.quickPost ? `فرم قبلاً تکمیل شده است؛ برای انتشار ${NF.postKeys} را بزنید یا در صورت نقص تکمیل مجدد کنید.` : 'فرم قبلاً تکمیل شده است؛ در صورت نقص تکمیل مجدد کنید.');
       current.ready = true;
       panel.setPost(job.quickPost ? 'ready' : 'off');
       return;
