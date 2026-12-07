@@ -15,7 +15,7 @@ class WorkspaceSettingsSection extends ConsumerWidget {
     final demo = ref.watch(isDemoProvider);
     return SettingsSection(title: 'Workspace', icon: Icons.science_outlined, children: [
       SettingSwitch(
-        title: 'Demo workspace',
+        title: 'فضای کاری آزمایشی',
         description: Env.isWeb
             ? 'The web preview is always a demo. Install NEFORUM to post for real.'
             : 'Sample accounts and posts to explore NEFORUM. Nothing is really posted. Your real accounts come back when you turn it off.',
