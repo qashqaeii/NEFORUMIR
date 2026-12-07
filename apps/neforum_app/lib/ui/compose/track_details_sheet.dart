@@ -195,7 +195,7 @@ class _TrackDetailsEditorState extends ConsumerState<TrackDetailsEditor> {
       final bytes = await f.readAsBytes();
       final mime = lookupMimeType(f.name, headerBytes: bytes.length > 16 ? bytes.sublist(0, 16) : bytes) ?? 'image/jpeg';
       if (mime != 'image/jpeg' && mime != 'image/png') {
-        if (mounted) showToast(context, 'Choose a JPEG or PNG picture', icon: Icons.info_outline_rounded);
+        if (mounted) showToast(context, 'تصویری با فرمت JPEG یا PNG انتخاب کنید', icon: Icons.info_outline_rounded);
         return;
       }
       final path = await ref.read(servicesProvider).media.saveCover(bytes, mime);
@@ -206,7 +206,7 @@ class _TrackDetailsEditorState extends ConsumerState<TrackDetailsEditor> {
         _pickedMime = mime;
       });
     } on Object catch (e) {
-      if (mounted) showToast(context, 'Could not open the picture: $e', icon: Icons.error_outline_rounded);
+      if (mounted) showToast(context, 'باز کردن تصویر ناموفق بود: $e', icon: Icons.error_outline_rounded);
     }
   }
 
@@ -284,7 +284,7 @@ class _TrackDetailsEditorState extends ConsumerState<TrackDetailsEditor> {
       const SizedBox(width: Space.lg),
       Expanded(
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text('Cover', style: context.text.titleSmall),
+          Text('کاور', style: context.text.titleSmall),
           Text(
             switch (_cover) {
               _CoverChoice.file => _file.hasCover ? 'From the file' : 'The file has no cover',
@@ -294,14 +294,14 @@ class _TrackDetailsEditorState extends ConsumerState<TrackDetailsEditor> {
             style: context.text.bodySmall?.copyWith(color: nf.textMuted),
           ),
           Wrap(spacing: Space.xs, children: [
-            TextButton.icon(onPressed: _pickCover, icon: const Icon(Icons.image_outlined, size: 18), label: const Text('Choose a picture')),
+            TextButton.icon(onPressed: _pickCover, icon: const Icon(Icons.image_outlined, size: 18), label: const Text('انتخاب تصویر')),
             if (_file.hasCover && _cover != _CoverChoice.file)
-              TextButton(onPressed: () => setState(() => _cover = _CoverChoice.file), child: const Text('Use the file\'s cover')),
+              TextButton(onPressed: () => setState(() => _cover = _CoverChoice.file), child: const Text('استفاده از کاور فایل')),
             if (coverPath != null)
               TextButton(
                 onPressed: () => setState(() => _cover = _CoverChoice.removed),
                 style: TextButton.styleFrom(foregroundColor: nf.danger),
-                child: const Text('Remove'),
+                child: const Text('حذف'),
               ),
           ]),
         ]),
@@ -312,7 +312,7 @@ class _TrackDetailsEditorState extends ConsumerState<TrackDetailsEditor> {
       Padding(
         padding: const EdgeInsets.fromLTRB(Space.xxl, Space.xl, Space.xxl, Space.xs),
         child: Row(children: [
-          Expanded(child: Text('Track details', style: context.text.headlineSmall)),
+          Expanded(child: Text('اطلاعات فایل صوتی', style: context.text.headlineSmall)),
           const EmojiButton(),
         ]),
       ),
@@ -361,12 +361,12 @@ class _TrackDetailsEditorState extends ConsumerState<TrackDetailsEditor> {
               onChanged: (_) => setState(() {}),
               style: monoStyle(context, size: 13),
               decoration: InputDecoration(
-                labelText: 'Template',
+                labelText: 'الگو',
                 helperText: 'Tokens: ${audioTextTokens.map((t) => '{$t}').join(' ')}. Missing details drop out.',
                 helperMaxLines: 2,
                 suffixIcon: _template.text != kDefaultAudioTextTemplate
                     ? IconButton(
-                        tooltip: 'Back to the standard template',
+                        tooltip: 'بازگشت به الگوی پیش‌فرض',
                         icon: const Icon(Icons.undo_rounded, size: 18),
                         onPressed: () => setState(() => _template.text = kDefaultAudioTextTemplate),
                       )
@@ -384,11 +384,11 @@ class _TrackDetailsEditorState extends ConsumerState<TrackDetailsEditor> {
         padding: const EdgeInsets.fromLTRB(Space.xxl, Space.md, Space.xxl, Space.lg),
         child: Wrap(alignment: WrapAlignment.end, spacing: Space.sm, runSpacing: Space.xs, crossAxisAlignment: WrapCrossAlignment.center, children: [
           if (hasFileTags)
-            TextButton(onPressed: _resetAll, style: TextButton.styleFrom(foregroundColor: nf.textMuted), child: const Text('Reset to the file\'s tags')),
-          TextButton(onPressed: () => Navigator.pop(context), style: TextButton.styleFrom(foregroundColor: nf.textMuted), child: const Text('Cancel')),
+            TextButton(onPressed: _resetAll, style: TextButton.styleFrom(foregroundColor: nf.textMuted), child: const Text('بازنشانی به اطلاعات اصلی فایل')),
+          TextButton(onPressed: () => Navigator.pop(context), style: TextButton.styleFrom(foregroundColor: nf.textMuted), child: const Text('انصراف')),
           if (textEmpty && preview.isNotEmpty)
-            OutlinedButton(onPressed: () => _save(useAsText: true), child: const Text('Save and use as the text')),
-          FilledButton(onPressed: _save, child: const Text('Save')),
+            OutlinedButton(onPressed: () => _save(useAsText: true), child: const Text('ذخیره و استفاده به‌عنوان متن')),
+          FilledButton(onPressed: _save, child: const Text('ذخیره')),
         ]),
       ),
     ]);
@@ -447,21 +447,21 @@ class TrackDetailsRow extends ConsumerWidget {
         ),
         if (edited) ...[
           const SizedBox(width: Space.xs),
-          Text('· edited', style: context.text.labelSmall?.copyWith(color: nf.textMuted)),
+          Text('· ویرایش‌شده', style: context.text.labelSmall?.copyWith(color: nf.textMuted)),
         ],
       ]),
       TextButton.icon(
         key: const ValueKey('track-details-button'),
         onPressed: () => showTrackDetailsEditor(context, mediaId: soundId),
         icon: const Icon(Icons.edit_note_rounded, size: 18),
-        label: Text(name == null ? 'Add track details' : 'Track details'),
+        label: Text(name == null ? 'افزودن اطلاعات صوت' : 'اطلاعات فایل صوتی'),
       ),
       if (textEmpty && renderAudioText(template, tags).isNotEmpty)
         TextButton.icon(
           key: const ValueKey('track-use-as-text'),
           onPressed: () => ref.read(composerProvider.notifier).useTrackDetailsAsText(template, mediaId: soundId),
           icon: const Icon(Icons.short_text_rounded, size: 18),
-          label: const Text('Use track details as the text'),
+          label: const Text('استفاده از اطلاعات صوت به‌عنوان متن'),
         ),
     ]);
   }

@@ -261,7 +261,7 @@ class _CardDesignerSheetState extends ConsumerState<CardDesignerSheet> {
           ),
       ]),
       const SizedBox(height: Space.xs),
-      Text('Drawn exactly as it is saved. Each network gets it at its own size.',
+      Text('پیش‌نمایش مطابق خروجی ذخیره‌شده است؛ هر شبکه اندازه مخصوص خود را دریافت می‌کند.',
           textAlign: TextAlign.center, style: context.text.bodySmall?.copyWith(color: nf.textFaint)),
     ]);
   }
@@ -332,7 +332,7 @@ class _CardDesignerSheetState extends ConsumerState<CardDesignerSheet> {
   Widget _needsDesign(BuildContext context) => Padding(
         padding: const EdgeInsets.symmetric(vertical: Space.lg),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text('The classic card has no layers to edit.', style: context.text.bodyMedium),
+          Text('کارت کلاسیک لایه قابل ویرایش ندارد.', style: context.text.bodyMedium),
           const SizedBox(height: Space.sm),
           OutlinedButton.icon(
             key: const Key('card-designer-start'),
@@ -341,7 +341,7 @@ class _CardDesignerSheetState extends ConsumerState<CardDesignerSheet> {
               setState(() => _group = _Group.background);
             },
             icon: const Icon(Icons.auto_awesome_outlined, size: 18),
-            label: Text('Start from ${kCardTemplates.first.name}'),
+            label: Text('شروع با ${kCardTemplates.first.name}'),
           ),
         ]),
       );
@@ -399,7 +399,7 @@ class _CardDesignerSheetState extends ConsumerState<CardDesignerSheet> {
     final current = _design;
     return [
       _label(context, 'Templates'),
-      Text('Start from one, then change anything.', style: context.text.bodySmall),
+      Text('یک الگو انتخاب کنید و آن را شخصی‌سازی کنید.', style: context.text.bodySmall),
       const SizedBox(height: Space.sm),
       Wrap(spacing: Space.sm, runSpacing: Space.sm, children: [
         tile(
@@ -420,7 +420,7 @@ class _CardDesignerSheetState extends ConsumerState<CardDesignerSheet> {
           ),
       ]),
       _label(context, 'Your presets'),
-      if (presets.isEmpty) Text('Save a design you like to use it again.', style: context.text.bodySmall),
+      if (presets.isEmpty) Text('طرح دلخواه را برای استفاده مجدد ذخیره کنید.', style: context.text.bodySmall),
       Wrap(spacing: Space.xs, runSpacing: Space.xs, children: [
         for (final p in presets)
           InputChip(
@@ -438,7 +438,7 @@ class _CardDesignerSheetState extends ConsumerState<CardDesignerSheet> {
         key: const Key('card-preset-save'),
         onPressed: current == null ? null : () => _savePreset(current),
         icon: const Icon(Icons.bookmark_add_outlined, size: 18),
-        label: const Text('Save as preset…'),
+        label: const Text('ذخیره به‌عنوان الگو…'),
       ),
     ];
   }
@@ -461,7 +461,7 @@ class _CardDesignerSheetState extends ConsumerState<CardDesignerSheet> {
             if (CardPreset.tryParse(raw) case final q? when !(q.name == label && q.design.kind == _kind)) raw,
           CardPreset(name: label, design: design).toJson(),
         ]));
-    if (mounted) showToast(context, 'Saved “$label”', icon: Icons.bookmark_added_outlined);
+    if (mounted) showToast(context, '«$label» ذخیره شد', icon: Icons.bookmark_added_outlined);
   }
 
   List<Widget> _backgroundControls(BuildContext context, CardDesign d) {
@@ -503,7 +503,7 @@ class _CardDesignerSheetState extends ConsumerState<CardDesignerSheet> {
                 key: const Key('card-designer-photo'),
                 onPressed: _openPhotoEditor,
                 icon: const Icon(Icons.image_outlined, size: 18),
-                label: const Text('Choose and adjust the photo…'),
+                label: const Text('انتخاب و تنظیم تصویر…'),
               ),
             ),
         ] else ...[
@@ -579,7 +579,7 @@ class _CardDesignerSheetState extends ConsumerState<CardDesignerSheet> {
         _slider(context, 'Softness', c.shadowBlur, 0, 120, _px(c.shadowBlur), (v) => set((x) => x.copyWith(shadowBlur: v.roundToDouble()))),
         _slider(context, 'Drop', c.shadowOffsetY, -120, 120, _px(c.shadowOffsetY), (v) => set((x) => x.copyWith(shadowOffsetY: v.roundToDouble()))),
         const SizedBox(height: Space.sm),
-        Text('Move it in Layout.', style: context.text.bodySmall),
+        Text('موقعیت را در چیدمان تغییر دهید.', style: context.text.bodySmall),
       ],
     ];
   }
@@ -609,7 +609,7 @@ class _CardDesignerSheetState extends ConsumerState<CardDesignerSheet> {
         _slider(context, 'Height', w.height, 0.03, 0.8, _pct(w.height), (v) => set((x) => x.copyWith(height: _r(v)))),
         _slider(context, 'Width', w.width, 0.1, 1, _pct(w.width), (v) => set((x) => x.copyWith(width: _r(v)))),
         const SizedBox(height: Space.sm),
-        Text('Move it in Layout.', style: context.text.bodySmall),
+        Text('موقعیت را در چیدمان تغییر دهید.', style: context.text.bodySmall),
       ],
     ];
   }
@@ -641,7 +641,7 @@ class _CardDesignerSheetState extends ConsumerState<CardDesignerSheet> {
         ),
       PopupMenuButton<CardBlockRole>(
         key: const Key('card-block-add'),
-        tooltip: 'Add a text block',
+        tooltip: 'افزودن بلوک متن',
         onSelected: (role) {
           final last = d.blocks.isEmpty ? null : d.blocks.last;
           _apply(d.copyWith(blocks: [
@@ -663,7 +663,7 @@ class _CardDesignerSheetState extends ConsumerState<CardDesignerSheet> {
           child: Row(mainAxisSize: MainAxisSize.min, children: [
             Icon(Icons.add_rounded, size: 18, color: nf.accent),
             const SizedBox(width: 2),
-            Text('Add', style: context.text.labelMedium?.copyWith(color: nf.accent)),
+            Text('افزودن', style: context.text.labelMedium?.copyWith(color: nf.accent)),
           ]),
         ),
       ),
@@ -711,13 +711,13 @@ class _CardDesignerSheetState extends ConsumerState<CardDesignerSheet> {
       if (b.customFont != null && ref.watch(captionFontReadyProvider(b.customFont)).value == false) MissingFontDownloadButton(font: b.customFont!),
       _slider(context, 'Size', b.size, 12, 320, _px(b.size), (v) => set((x) => x.copyWith(size: v.roundToDouble())), key: const Key('card-block-size')),
       _switch(context, 'Shrink to fit', b.autoFit, (v) => set((x) => x.copyWith(autoFit: v)),
-          key: const Key('card-block-autofit'), subtitle: 'Long words get smaller instead of being cut.'),
+          key: const Key('card-block-autofit'), subtitle: 'کلمات طولانی به جای بریده شدن کوچک‌تر می‌شوند.'),
       _slider(context, 'Weight', b.weight.toDouble(), 100, 900, '${b.weight}', (v) => set((x) => x.copyWith(weight: weights.reduce((a, c) => (c - v).abs() < (a - v).abs() ? c : a))),
           key: const Key('card-block-weight')),
       Wrap(spacing: Space.xs, runSpacing: Space.xs, children: [
-        FilterChip(key: const Key('card-block-italic'), label: const Text('Italic'), selected: b.italic, onSelected: (v) => set((x) => x.copyWith(italic: v))),
+        FilterChip(key: const Key('card-block-italic'), label: const Text('مورب'), selected: b.italic, onSelected: (v) => set((x) => x.copyWith(italic: v))),
         FilterChip(
-            key: const Key('card-block-uppercase'), label: const Text('Capitals'), selected: b.uppercase, onSelected: (v) => set((x) => x.copyWith(uppercase: v))),
+            key: const Key('card-block-uppercase'), label: const Text('حروف بزرگ'), selected: b.uppercase, onSelected: (v) => set((x) => x.copyWith(uppercase: v))),
       ]),
       _slider(context, 'Letter spacing', b.letterSpacing, -0.1, 0.5, (b.letterSpacing * 100).round().toString(),
           (v) => set((x) => x.copyWith(letterSpacing: _r(v)))),
@@ -764,7 +764,7 @@ class _CardDesignerSheetState extends ConsumerState<CardDesignerSheet> {
                   setState(() => _block = index - 1);
                 },
           icon: const Icon(Icons.arrow_upward_rounded, size: 18),
-          label: const Text('Earlier'),
+          label: const Text('قبل'),
         ),
         OutlinedButton.icon(
           onPressed: index >= d.blocks.length - 1
@@ -776,7 +776,7 @@ class _CardDesignerSheetState extends ConsumerState<CardDesignerSheet> {
                   setState(() => _block = index + 1);
                 },
           icon: const Icon(Icons.arrow_downward_rounded, size: 18),
-          label: const Text('Later'),
+          label: const Text('بعد'),
         ),
         TextButton.icon(
           key: const Key('card-block-remove'),
@@ -785,7 +785,7 @@ class _CardDesignerSheetState extends ConsumerState<CardDesignerSheet> {
             setState(() => _block = (index - 1).clamp(0, 999));
           },
           icon: const Icon(Icons.delete_outline_rounded, size: 18),
-          label: const Text('Remove'),
+          label: const Text('حذف'),
           style: TextButton.styleFrom(foregroundColor: nf.danger),
         ),
       ]),
@@ -936,10 +936,10 @@ class _CardDesignerSheetState extends ConsumerState<CardDesignerSheet> {
               Text(subtitle, style: context.text.bodySmall),
             ]),
           ),
-          IconButton(key: const Key('card-designer-undo'), tooltip: 'Undo', onPressed: _at > 0 ? () => _step(-1) : null, icon: const Icon(Icons.undo_rounded)),
+          IconButton(key: const Key('card-designer-undo'), tooltip: 'بازگردانی', onPressed: _at > 0 ? () => _step(-1) : null, icon: const Icon(Icons.undo_rounded)),
           IconButton(
               key: const Key('card-designer-redo'),
-              tooltip: 'Redo',
+              tooltip: 'انجام مجدد',
               onPressed: _at < _history.length - 1 ? () => _step(1) : null,
               icon: const Icon(Icons.redo_rounded)),
         ]),

@@ -133,7 +133,7 @@ class _PollEditorState extends State<_PollEditor> {
                   onChanged: (_) => setState(() {}),
                   maxLength: max,
                   decoration: InputDecoration(
-                    labelText: _kind == _Kind.imagePoll ? 'Caption for image ${i + 1}' : 'Answer ${i + 1}',
+                    labelText: _kind == _Kind.imagePoll ? 'توضیح تصویر ${i + 1}' : 'پاسخ ${i + 1}',
                     counterText: max == null ? null : '${_options[i].text.characters.length}/$max',
                   ),
                 ),
@@ -141,7 +141,7 @@ class _PollEditorState extends State<_PollEditor> {
             ),
             if (_kind != _Kind.imagePoll && _options.length > r.minOptions)
               IconButton(
-                tooltip: 'Remove answer',
+                tooltip: 'حذف پاسخ',
                 icon: const Icon(Icons.close_rounded, size: 18),
                 onPressed: () => setState(() {
                   _options.removeAt(i).dispose();
@@ -156,13 +156,13 @@ class _PollEditorState extends State<_PollEditor> {
       Padding(
         padding: const EdgeInsets.fromLTRB(Space.xxl, Space.xl, Space.lg, Space.xs),
         child: Row(children: [
-          Expanded(child: Text('Poll or quiz', style: context.text.headlineSmall)),
+          Expanded(child: Text('نظرسنجی یا آزمون', style: context.text.headlineSmall)),
           const EmojiButton(),
         ]),
       ),
       Padding(
         padding: const EdgeInsets.symmetric(horizontal: Space.xxl),
-        child: Text('Goes to ${widget.networks}; other networks get the post without it. Your post text is the question.',
+        child: Text('به ${widget.networks} ارسال می‌شود؛ سایر شبکه‌ها پست را بدون نظرسنجی دریافت می‌کنند. متن پست، سؤال نظرسنجی است.',
             style: context.text.bodySmall),
       ),
       const SizedBox(height: Space.md),
@@ -172,15 +172,15 @@ class _PollEditorState extends State<_PollEditor> {
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             SegmentedButton<_Kind>(
               segments: [
-                const ButtonSegment(value: _Kind.poll, label: Text('Poll'), icon: Icon(Icons.poll_outlined, size: 18)),
-                if (r.quizzes) const ButtonSegment(value: _Kind.quiz, label: Text('Quiz'), icon: Icon(Icons.quiz_outlined, size: 18)),
+                const ButtonSegment(value: _Kind.poll, label: Text('نظرسنجی'), icon: Icon(Icons.poll_outlined, size: 18)),
+                if (r.quizzes) const ButtonSegment(value: _Kind.quiz, label: Text('آزمون'), icon: Icon(Icons.quiz_outlined, size: 18)),
                 if (r.imagePolls)
                   ButtonSegment(
                     value: _Kind.imagePoll,
-                    label: const Text('Image poll'),
+                    label: const Text('نظرسنجی تصویری'),
                     icon: const Icon(Icons.photo_library_outlined, size: 18),
                     enabled: _imagePollPossible,
-                    tooltip: _imagePollPossible ? null : 'Attach ${r.minOptions} to ${r.maxOptions} images to the post first',
+                    tooltip: _imagePollPossible ? null : 'ابتدا ${r.minOptions} تا ${r.maxOptions} تصویر به پست اضافه کنید',
                   ),
               ],
               selected: {_kind},
@@ -194,12 +194,12 @@ class _PollEditorState extends State<_PollEditor> {
             if (_kind == _Kind.quiz)
               Padding(
                 padding: const EdgeInsets.only(bottom: Space.sm),
-                child: Text('Pick the correct answer with the circle next to it.', style: context.text.bodySmall?.copyWith(color: nf.textMuted)),
+                child: Text('پاسخ صحیح را با دایره کنار آن انتخاب کنید.', style: context.text.bodySmall?.copyWith(color: nf.textMuted)),
               ),
             if (_kind == _Kind.imagePoll)
               Padding(
                 padding: const EdgeInsets.only(bottom: Space.sm),
-                child: Text('Each answer is one of the post\'s images, in order.', style: context.text.bodySmall?.copyWith(color: nf.textMuted)),
+                child: Text('هر پاسخ به ترتیب یکی از تصاویر پست است.', style: context.text.bodySmall?.copyWith(color: nf.textMuted)),
               ),
             if (_kind == _Kind.quiz)
               RadioGroup<int>(
@@ -215,7 +215,7 @@ class _PollEditorState extends State<_PollEditor> {
                 child: TextButton.icon(
                   onPressed: () => setState(() => _options.add(TextEditingController())),
                   icon: const Icon(Icons.add_rounded, size: 18),
-                  label: const Text('Add answer'),
+                  label: const Text('افزودن پاسخ'),
                 ),
               ),
             if (_kind == _Kind.quiz) ...[
@@ -229,7 +229,7 @@ class _PollEditorState extends State<_PollEditor> {
                   minLines: 2,
                   maxLines: 5,
                   maxLength: r.quizExplanationMaxLength,
-                  decoration: const InputDecoration(labelText: 'Explanation (optional, shown after answering)'),
+                  decoration: const InputDecoration(labelText: 'توضیح (اختیاری، پس از پاسخ نمایش داده می‌شود)'),
                 ),
               ),
             ],
@@ -246,12 +246,12 @@ class _PollEditorState extends State<_PollEditor> {
             TextButton(
               onPressed: () => Navigator.pop(context, kRemovePoll),
               style: TextButton.styleFrom(foregroundColor: nf.danger),
-              child: const Text('Remove poll'),
+              child: const Text('حذف نظرسنجی'),
             ),
           const Spacer(),
-          TextButton(onPressed: () => Navigator.pop(context), style: TextButton.styleFrom(foregroundColor: nf.textMuted), child: const Text('Cancel')),
+          TextButton(onPressed: () => Navigator.pop(context), style: TextButton.styleFrom(foregroundColor: nf.textMuted), child: const Text('انصراف')),
           const SizedBox(width: Space.sm),
-          FilledButton(onPressed: _valid ? () => Navigator.pop(context, _result()) : null, child: const Text('Done')),
+          FilledButton(onPressed: _valid ? () => Navigator.pop(context, _result()) : null, child: const Text('تأیید')),
         ]),
       ),
     ]);

@@ -298,7 +298,7 @@ class _CaptionEditorSheetState extends ConsumerState<CaptionEditorSheet> {
       for (final id in networks)
         SwitchListTile(
           contentPadding: EdgeInsets.zero,
-          title: Text('Write the caption on the ${registry.descriptor(id)?.name ?? id} photo', style: context.text.bodyMedium),
+          title: Text('درج کپشن روی تصویر ${registry.descriptor(id)?.name ?? id}', style: context.text.bodyMedium),
           value: captionOnPhotoFor(id, settings, composer.captionOnPhoto),
           onChanged: (on) => _setCaptionOn(id, on),
         ),
@@ -306,8 +306,8 @@ class _CaptionEditorSheetState extends ConsumerState<CaptionEditorSheet> {
         SwitchListTile(
           key: const Key('caption-on-story'),
           contentPadding: EdgeInsets.zero,
-          title: Text('Write it on the Instagram story too', style: context.text.bodyMedium),
-          subtitle: Text('A story has no caption field: its photo gets your caption, in the story\'s 9:16 frame.', style: context.text.bodySmall),
+          title: Text('درج کپشن روی استوری اینستاگرام', style: context.text.bodyMedium),
+          subtitle: Text('استوری فیلد کپشن ندارد؛ کپشن روی تصویر با نسبت ۹:۱۶ درج می‌شود.', style: context.text.bodySmall),
           value: settings.captionOnStory,
           onChanged: captionOnPhotoFor('instagram', settings, composer.captionOnPhoto)
               ? (on) => ref.read(settingsProvider.notifier).update((x) => x.copyWith(captionOnStory: on))
@@ -327,13 +327,13 @@ class _CaptionEditorSheetState extends ConsumerState<CaptionEditorSheet> {
                 minLines: 1,
                 maxLines: 4,
                 decoration: InputDecoration(
-                  hintText: 'Same as the caption',
+                  hintText: 'مطابق کپشن',
                   helperText: 'Leave empty to use your caption, without trailing hashtags and links.',
                   helperMaxLines: 2,
                   suffixIcon: _words.text.isEmpty
                       ? null
                       : IconButton(
-                          tooltip: 'Use the caption',
+                          tooltip: 'استفاده از کپشن',
                           icon: const Icon(Icons.close_rounded, size: 18),
                           onPressed: () {
                             _words.clear();
@@ -366,7 +366,7 @@ class _CaptionEditorSheetState extends ConsumerState<CaptionEditorSheet> {
       Row(children: [
         FilterChip(
           key: const Key('caption-size-automatic'),
-          label: const Text('Fit automatically'),
+          label: const Text('تنظیم خودکار اندازه'),
           selected: !_style.fixedSize,
           onSelected: (on) => _apply(on ? _style.copyWith(automaticSize: true) : _style.copyWith(textScale: 1)),
         ),
@@ -434,7 +434,7 @@ class _CaptionEditorSheetState extends ConsumerState<CaptionEditorSheet> {
         ActionChip(
           key: const Key('caption-more-fonts'),
           avatar: const Icon(Icons.more_horiz_rounded, size: 16),
-          label: const Text('More fonts…'),
+          label: const Text('فونت‌های بیشتر…'),
           onPressed: () => _pickFont(platform),
         ),
       ]),
@@ -454,14 +454,14 @@ class _CaptionEditorSheetState extends ConsumerState<CaptionEditorSheet> {
         FilterChip(
           key: const Key('caption-bold'),
           avatar: _style.bold ? null : const Icon(Icons.format_bold_rounded, size: 16),
-          label: const Text('Bold'),
+          label: const Text('ضخیم'),
           selected: _style.bold,
           onSelected: (v) => _apply(_style.copyWith(bold: v)),
         ),
         FilterChip(
           key: const Key('caption-shadow'),
           avatar: _style.shadow ? null : const Icon(Icons.blur_on_rounded, size: 16),
-          label: const Text('Shadow'),
+          label: const Text('سایه'),
           selected: _style.shadow,
           onSelected: (v) => _apply(_style.copyWith(shadow: v)),
         ),
@@ -476,7 +476,7 @@ class _CaptionEditorSheetState extends ConsumerState<CaptionEditorSheet> {
       Padding(
         padding: const EdgeInsets.fromLTRB(Space.xxl, Space.xl, Space.lg, Space.sm),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(widget.defaults ? 'Default caption style' : 'Caption on photo', style: context.text.headlineSmall),
+          Text(widget.defaults ? 'استایل پیش‌فرض کپشن' : 'کپشن روی تصویر', style: context.text.headlineSmall),
           const SizedBox(height: 2),
           Text(
             widget.defaults
@@ -513,18 +513,18 @@ class _CaptionEditorSheetState extends ConsumerState<CaptionEditorSheet> {
               _apply(base);
             },
             icon: const Icon(Icons.restart_alt_rounded, size: 18),
-            label: Text(widget.defaults ? 'Reset' : 'Use the default'),
+            label: Text(widget.defaults ? 'بازنشانی' : 'استفاده از پیش‌فرض'),
             style: TextButton.styleFrom(foregroundColor: nf.textMuted),
           ),
           if (!widget.defaults)
             OutlinedButton(
               onPressed: () {
                 ref.read(settingsProvider.notifier).update((x) => x.copyWith(captionStyle: _style.copyWith(clearText: true).toJson()));
-                showToast(context, 'Saved as the default caption style', icon: Icons.check_rounded);
+                showToast(context, 'به‌عنوان استایل پیش‌فرض کپشن ذخیره شد', icon: Icons.check_rounded);
               },
-              child: const Text('Save as default'),
+              child: const Text('ذخیره به‌عنوان پیش‌فرض'),
             ),
-          FilledButton(onPressed: () => Navigator.pop(context), child: const Text('Done')),
+          FilledButton(onPressed: () => Navigator.pop(context), child: const Text('تأیید')),
         ]),
       ),
     ]);

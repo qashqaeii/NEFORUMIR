@@ -35,10 +35,10 @@ const Map<Category, IconData> _categoryIcons = {
 
 /// The tabs of the character panel, with what they show.
 const List<({CharacterTab tab, String label, IconData icon, String hint})> kCharacterTabs = [
-  (tab: CharacterTab.emoji, label: 'Emoji', icon: Icons.emoji_emotions_outlined, hint: 'Search emoji'),
-  (tab: CharacterTab.symbols, label: 'Symbols', icon: Icons.emoji_symbols_outlined, hint: 'Search symbols'),
-  (tab: CharacterTab.kaomoji, label: 'Kaomoji', icon: Icons.mood_outlined, hint: 'Search kaomoji'),
-  (tab: CharacterTab.textStyles, label: 'Text styles', icon: Icons.text_format_rounded, hint: 'Search styles'),
+  (tab: CharacterTab.emoji, label: 'ایموجی', icon: Icons.emoji_emotions_outlined, hint: 'جست‌وجوی ایموجی'),
+  (tab: CharacterTab.symbols, label: 'نمادها', icon: Icons.emoji_symbols_outlined, hint: 'جست‌وجوی نماد'),
+  (tab: CharacterTab.kaomoji, label: 'شکلک متنی', icon: Icons.mood_outlined, hint: 'جست‌وجوی شکلک متنی'),
+  (tab: CharacterTab.textStyles, label: 'استایل‌های متن', icon: Icons.text_format_rounded, hint: 'جست‌وجوی استایل'),
 ];
 
 /// The character panel (the emoji sheet since 1.4): Emoji, Symbols, Kaomoji
@@ -128,7 +128,7 @@ class _EmojiPanelState extends ConsumerState<EmojiPanel> {
           _ => TextStylesTab(catalog: c, query: query, selection: widget.selection ?? () => '', onStyle: widget.onStyle ?? widget.onPick, showCosts: widget.showBudget),
         },
         loading: () => const Center(child: SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2))),
-        error: (e, _) => Center(child: Text('The symbols could not be read: $e', style: context.text.bodySmall?.copyWith(color: nf.danger))),
+        error: (e, _) => Center(child: Text('خواندن نمادها ناموفق بود: $e', style: context.text.bodySmall?.copyWith(color: nf.danger))),
       );
     }
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -144,7 +144,7 @@ class _EmojiPanelState extends ConsumerState<EmojiPanel> {
               decoration: InputDecoration(hintText: hint, prefixIcon: const Icon(Icons.search_rounded, size: 20), isDense: true),
             ),
           ),
-          IconButton(key: const Key('emoji-close'), tooltip: 'Close', icon: const Icon(Icons.close_rounded, size: 20), onPressed: widget.onClose),
+          IconButton(key: const Key('emoji-close'), tooltip: 'بستن', icon: const Icon(Icons.close_rounded, size: 20), onPressed: widget.onClose),
         ]),
       ),
       Padding(
@@ -194,7 +194,7 @@ class _EmojiPanelState extends ConsumerState<EmojiPanel> {
       Padding(
         padding: const EdgeInsets.symmetric(horizontal: Space.md),
         child: Row(children: [
-          Flexible(child: Text('Skin tone', maxLines: 1, overflow: TextOverflow.ellipsis, style: context.text.labelMedium?.copyWith(color: nf.textMuted))),
+          Flexible(child: Text('رنگ پوست', maxLines: 1, overflow: TextOverflow.ellipsis, style: context.text.labelMedium?.copyWith(color: nf.textMuted))),
           const SizedBox(width: Space.sm),
           for (var i = 0; i < kEmojiTones.length; i++) _ToneSwatch(index: i, selected: i == tone, onTap: () => _setTone(i)),
         ]),
@@ -204,13 +204,13 @@ class _EmojiPanelState extends ConsumerState<EmojiPanel> {
           padding: const EdgeInsets.symmetric(horizontal: Space.xs),
           child: Row(children: [
             if (_recents.isNotEmpty)
-              Expanded(child: _CategoryButton(key: const Key('emoji-category-recent'), icon: Icons.history_rounded, tooltip: 'Recent', selected: _category == null && !_favourites, onTap: () => _showCategory(null))),
+              Expanded(child: _CategoryButton(key: const Key('emoji-category-recent'), icon: Icons.history_rounded, tooltip: 'اخیر', selected: _category == null && !_favourites, onTap: () => _showCategory(null))),
             if (starred.isNotEmpty || _favourites)
               Expanded(
                 child: _CategoryButton(
                   key: const Key('emoji-category-favourites'),
                   icon: Icons.star_outline_rounded,
-                  tooltip: 'Favourites',
+                  tooltip: 'علاقه‌مندی‌ها',
                   selected: _favourites,
                   onTap: () => setState(() => _favourites = true),
                 ),
@@ -226,18 +226,18 @@ class _EmojiPanelState extends ConsumerState<EmojiPanel> {
                 ? Center(
                     child: Padding(
                       padding: const EdgeInsets.all(Space.lg),
-                      child: Text('Long press or right-click an emoji to add it to your favourites.', textAlign: TextAlign.center, style: context.text.bodyMedium?.copyWith(color: nf.textFaint)),
+                      child: Text('برای افزودن ایموجی به علاقه‌مندی‌ها، آن را نگه دارید یا راست‌کلیک کنید.', textAlign: TextAlign.center, style: context.text.bodyMedium?.copyWith(color: nf.textFaint)),
                     ),
                   )
                 : _Grid(
                     key: PageStorageKey(_favourites ? 'emoji-favourites' : 'emoji-recent'),
-                    glyphs: [for (final g in list) (glyph: g, name: emojiByGlyph(g)?.name ?? catalog?.entryFor(g)?.name ?? 'Emoji', drawn: _drawsRecent(g), id: g)],
+                    glyphs: [for (final g in list) (glyph: g, name: emojiByGlyph(g)?.name ?? catalog?.entryFor(g)?.name ?? 'ایموجی', drawn: _drawsRecent(g), id: g)],
                     favourites: favourites,
                     onPick: widget.onPick,
                     onToggleFavourite: toggle,
                   )
             : found.isEmpty
-                ? Center(child: Padding(padding: const EdgeInsets.all(Space.lg), child: Text(!_support.anyFont && !searching ? 'Search by name to add an emoji.' : 'No emoji found', textAlign: TextAlign.center, style: context.text.bodyMedium?.copyWith(color: nf.textFaint))))
+                ? Center(child: Padding(padding: const EdgeInsets.all(Space.lg), child: Text(!_support.anyFont && !searching ? 'برای افزودن ایموجی نام آن را جست‌وجو کنید.' : 'ایموجی یافت نشد', textAlign: TextAlign.center, style: context.text.bodyMedium?.copyWith(color: nf.textFaint))))
                 : _Grid(
                     key: PageStorageKey('emoji-${_category?.name}-$searching'),
                     glyphs: [
@@ -291,7 +291,7 @@ class _Grid extends StatelessWidget {
             button: true,
             label: g.name,
             excludeSemantics: true,
-            customSemanticsActions: {CustomSemanticsAction(label: starred ? 'Remove from favourites' : 'Add to favourites'): () => onToggleFavourite(g.glyph)},
+            customSemanticsActions: {CustomSemanticsAction(label: starred ? 'حذف از علاقه‌مندی‌ها' : 'افزودن به علاقه‌مندی‌ها'): () => onToggleFavourite(g.glyph)},
             child: InkWell(
               key: ValueKey('emoji-${g.id}'),
               borderRadius: Radii.rSm,

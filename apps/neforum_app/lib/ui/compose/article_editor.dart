@@ -41,7 +41,7 @@ class ArticleEditor extends ConsumerStatefulWidget {
 /// The menu entries of "Add block".
 enum _NewBlock {
   paragraph('Paragraph', Icons.notes_rounded),
-  heading('Heading', Icons.title_rounded),
+  heading('عنوان', Icons.title_rounded),
   image('Photo', Icons.image_outlined),
   gallery('Gallery', Icons.collections_outlined),
   video('Video', Icons.movie_outlined),
@@ -51,7 +51,7 @@ enum _NewBlock {
   list('List', Icons.format_list_bulleted_rounded),
   numbered('Numbered list', Icons.format_list_numbered_rounded),
   code('Code', Icons.code_rounded),
-  divider('Divider', Icons.horizontal_rule_rounded);
+  divider('جداکننده', Icons.horizontal_rule_rounded);
 
   const _NewBlock(this.label, this.icon);
   final String label;
@@ -395,7 +395,7 @@ class _ArticleEditorState extends ConsumerState<ArticleEditor> {
           child: doc.blocks.isEmpty
               ? Padding(
                   padding: const EdgeInsets.all(Space.lg),
-                  child: Text('Your article is empty. Add a paragraph, a heading or a photo to start.',
+                  child: Text('مقاله خالی است. برای شروع یک پاراگراف، عنوان یا تصویر اضافه کنید.',
                       style: context.text.bodyMedium?.copyWith(color: nf.textMuted)),
                 )
               : blocks,
@@ -491,7 +491,7 @@ class _ArticleEditorState extends ConsumerState<ArticleEditor> {
         return Row(children: [
           _LevelButton(level: level, onChanged: (l) => _replace(ArticleHeading(b.id, b.spans, level: l))),
           const SizedBox(width: Space.sm),
-          Expanded(child: text(b, hint: 'Heading', style: style, maxLines: 1)),
+          Expanded(child: text(b, hint: 'عنوان', style: style, maxLines: 1)),
         ]);
       case ArticleQuote(:final citation):
         return Container(
@@ -510,7 +510,7 @@ class _ArticleEditorState extends ConsumerState<ArticleEditor> {
             child: ToolButton(
               key: ValueKey('article-list-kind-${b.id}'),
               icon: ordered ? Icons.format_list_numbered_rounded : Icons.format_list_bulleted_rounded,
-              tooltip: ordered ? 'Numbered list (tap for bullets)' : 'Bulleted list (tap for numbers)',
+              tooltip: ordered ? 'فهرست شماره‌دار (تغییر به نشانه‌دار)' : 'فهرست نشانه‌دار (تغییر به شماره‌دار)',
               size: 32,
               onPressed: () => _replace(ArticleList(b.id, b.items, ordered: !ordered, marker: b.marker)),
             ),
@@ -531,7 +531,7 @@ class _ArticleEditorState extends ConsumerState<ArticleEditor> {
           padding: const EdgeInsets.symmetric(vertical: Space.md),
           child: Row(children: [
             Expanded(child: Divider(color: nf.hairline)),
-            Padding(padding: const EdgeInsets.symmetric(horizontal: Space.sm), child: Text('Divider', style: t.labelSmall?.copyWith(color: nf.textFaint))),
+            Padding(padding: const EdgeInsets.symmetric(horizontal: Space.sm), child: Text('جداکننده', style: t.labelSmall?.copyWith(color: nf.textFaint))),
             Expanded(child: Divider(color: nf.hairline)),
           ]),
         );
@@ -549,7 +549,7 @@ class _ArticleEditorState extends ConsumerState<ArticleEditor> {
           field(b, 'caption', caption, 'Caption (optional)', (v) => ArticleEmbed(b.id, url, caption: v)),
           Padding(
             padding: const EdgeInsets.only(top: Space.xs, bottom: Space.sm),
-            child: Text('Shown as a player or card where the blog can, as a link elsewhere.', style: t.bodySmall?.copyWith(color: nf.textFaint)),
+            child: Text('در وبلاگ‌های سازگار به شکل پخش‌کننده یا کارت و در سایر مقصدها به شکل لینک نمایش داده می‌شود.', style: t.bodySmall?.copyWith(color: nf.textFaint)),
           ),
         ]);
       case ArticleImage(media: final ref):
@@ -603,7 +603,7 @@ class _ArticleEditorState extends ConsumerState<ArticleEditor> {
       case ArticleUnknownBlock():
         return Padding(
           padding: const EdgeInsets.symmetric(vertical: Space.sm),
-          child: Text('A block made by a newer NEFORUM. It is kept, but not sent until NEFORUM is updated.',
+          child: Text('این بلوک در نسخه جدیدتر ساخته شده و تا به‌روزرسانی برنامه ارسال نمی‌شود.',
               style: t.bodySmall?.copyWith(color: nf.textMuted)),
         );
     }
@@ -744,12 +744,12 @@ class _LevelButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final nf = context.nf;
     return PopupMenuButton<int>(
-      tooltip: 'Heading level',
+      tooltip: 'سطح عنوان',
       initialValue: level,
       onSelected: onChanged,
       itemBuilder: (_) => [
         for (final l in const [2, 3, 4])
-          PopupMenuItem(value: l, child: Text(switch (l) { 2 => 'Heading', 3 => 'Subheading', _ => 'Small heading' })),
+          PopupMenuItem(value: l, child: Text(switch (l) { 2 => 'عنوان', 3 => 'زیرعنوان', _ => 'عنوان کوچک' })),
       ],
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: Space.sm, vertical: Space.xs),
@@ -773,10 +773,10 @@ class _FormatBar extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: Space.sm, vertical: Space.xs),
       child: Row(children: [
-        ToolButton(key: const ValueKey('article-bold'), icon: Icons.format_bold_rounded, tooltip: 'Bold (${mod}B)', onPressed: () => onMark('**'), size: 36),
-        ToolButton(key: const ValueKey('article-italic'), icon: Icons.format_italic_rounded, tooltip: 'Italic (${mod}I)', onPressed: () => onMark('*'), size: 36),
-        ToolButton(key: const ValueKey('article-code'), icon: Icons.code_rounded, tooltip: 'Code (${mod}E)', onPressed: () => onMark('`'), size: 36),
-        ToolButton(key: const ValueKey('article-link'), icon: Icons.link_rounded, tooltip: 'Link (${mod}K)', onPressed: onLink, size: 36),
+        ToolButton(key: const ValueKey('article-bold'), icon: Icons.format_bold_rounded, tooltip: 'ضخیم (${mod}B)', onPressed: () => onMark('**'), size: 36),
+        ToolButton(key: const ValueKey('article-italic'), icon: Icons.format_italic_rounded, tooltip: 'مورب (${mod}I)', onPressed: () => onMark('*'), size: 36),
+        ToolButton(key: const ValueKey('article-code'), icon: Icons.code_rounded, tooltip: 'کد (${mod}E)', onPressed: () => onMark('`'), size: 36),
+        ToolButton(key: const ValueKey('article-link'), icon: Icons.link_rounded, tooltip: 'لینک (${mod}K)', onPressed: onLink, size: 36),
         const Spacer(),
         _AddBlockButton(onAdd: onAdd, compact: true),
       ]),
@@ -806,7 +806,7 @@ class _AddBlockButton extends StatelessWidget {
           ? ToolButton(
               key: const ValueKey('article-add-block-bar'),
               icon: Icons.add_box_outlined,
-              tooltip: 'Add a block after this one',
+              tooltip: 'افزودن بلوک پس از این بخش',
               size: 36,
               onPressed: () => controller.isOpen ? controller.close() : controller.open(),
             )
@@ -814,7 +814,7 @@ class _AddBlockButton extends StatelessWidget {
               key: const ValueKey('article-add-block'),
               onPressed: () => controller.isOpen ? controller.close() : controller.open(),
               icon: const Icon(Icons.add_rounded, size: 18),
-              label: const Text('Add block'),
+              label: const Text('افزودن بلوک'),
             ),
     );
   }
@@ -862,7 +862,7 @@ class _MediaBody extends ConsumerWidget {
             height: size,
             decoration: BoxDecoration(color: nf.surfaceSunken, borderRadius: Radii.rMd),
             alignment: Alignment.center,
-            child: Text('File removed', style: context.text.bodySmall?.copyWith(color: nf.textFaint)),
+            child: Text('فایل حذف شده', style: context.text.bodySmall?.copyWith(color: nf.textFaint)),
           )
         else
           Stack(clipBehavior: Clip.none, children: [
@@ -874,7 +874,7 @@ class _MediaBody extends ConsumerWidget {
                 child: ToolButton(
                   key: ValueKey('article-gallery-remove-${block.id}-$i'),
                   icon: Icons.close_rounded,
-                  tooltip: 'Take this photo out of the gallery',
+                  tooltip: 'حذف تصویر از گالری',
                   size: 26,
                   onPressed: () => onChange([for (final r in refs) if (r.mediaId != m.id) r.mediaId]),
                 ),
@@ -887,7 +887,7 @@ class _MediaBody extends ConsumerWidget {
           key: ValueKey('article-media-change-${block.id}'),
           onPressed: change,
           icon: Icon(multiple ? Icons.add_rounded : Icons.swap_horiz_rounded, size: 18),
-          label: Text(multiple ? 'Photos' : 'Change'),
+          label: Text(multiple ? 'تصاویر' : 'تغییر'),
         ),
       ),
     ]);
@@ -902,7 +902,7 @@ class _MediaBody extends ConsumerWidget {
               if (text != null) ref.read(composerProvider.notifier).setAltText(single.id, text);
             },
             icon: Icon((single.altText ?? '').isEmpty ? Icons.add_rounded : Icons.check_rounded, size: 16),
-            label: Text((single.altText ?? '').isEmpty ? 'Alt text' : 'Alt text: ${single.altText}', maxLines: 1, overflow: TextOverflow.ellipsis),
+            label: Text((single.altText ?? '').isEmpty ? 'متن جایگزین' : 'متن جایگزین: ${single.altText}', maxLines: 1, overflow: TextOverflow.ellipsis),
             style: TextButton.styleFrom(foregroundColor: (single.altText ?? '').isEmpty ? nf.warning : nf.textMuted),
           );
 
@@ -932,12 +932,12 @@ class _ArticleFiles extends ConsumerWidget {
     final unplaced = media.where((m) => !placed.contains(m.id)).length;
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       Row(children: [
-        Expanded(child: Text('Files in this post', style: context.text.titleSmall)),
+        Expanded(child: Text('فایل‌های این پست', style: context.text.titleSmall)),
         TextButton.icon(
           key: const ValueKey('article-files-add'),
           onPressed: () => pickAndAttachMedia(context, ref),
           icon: const Icon(Icons.add_rounded, size: 18),
-          label: const Text('Add files'),
+          label: const Text('افزودن فایل'),
         ),
       ]),
       Text(
@@ -967,7 +967,7 @@ class _ArticleFiles extends ConsumerWidget {
                 ),
               ]),
               const SizedBox(height: Space.xxs),
-              Text(placed.contains(m.id) ? 'In the article' : 'Social only', style: context.text.labelSmall?.copyWith(color: nf.textFaint)),
+              Text(placed.contains(m.id) ? 'در مقاله' : 'فقط شبکه‌های اجتماعی', style: context.text.labelSmall?.copyWith(color: nf.textFaint)),
             ]),
         ]),
       ],
@@ -1003,7 +1003,7 @@ class _LinkDialogState extends State<_LinkDialog> {
 
   @override
   Widget build(BuildContext context) => AlertDialog(
-        title: const Text('Link'),
+        title: const Text('لینک'),
         content: SizedBox(
           width: 420,
           child: TextField(
@@ -1011,13 +1011,13 @@ class _LinkDialogState extends State<_LinkDialog> {
             controller: _c,
             autofocus: true,
             keyboardType: TextInputType.url,
-            decoration: const InputDecoration(labelText: 'Address', hintText: 'https://'),
+            decoration: const InputDecoration(labelText: 'آدرس', hintText: 'https://'),
             onSubmitted: (_) => _done(),
           ),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
-          FilledButton(key: const ValueKey('article-link-done'), onPressed: _done, child: const Text('Add link')),
+          TextButton(onPressed: () => Navigator.pop(context), child: const Text('انصراف')),
+          FilledButton(key: const ValueKey('article-link-done'), onPressed: _done, child: const Text('افزودن لینک')),
         ],
       );
 }

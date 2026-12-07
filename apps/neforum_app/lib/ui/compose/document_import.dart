@@ -32,7 +32,7 @@ Future<void> pickDocumentForThread(BuildContext context, WidgetRef ref) async {
       allowedExtensions: DocumentFormat.allExtensions,
     );
   } on Object catch (e) {
-    if (context.mounted) showToast(context, 'Could not open the picker: $e', icon: Icons.error_outline_rounded);
+    if (context.mounted) showToast(context, 'باز کردن انتخابگر فایل ناموفق بود: $e', icon: Icons.error_outline_rounded);
     return;
   }
   if (files.isEmpty || !context.mounted) return;
@@ -63,7 +63,7 @@ Future<void> importDocumentAsThread(BuildContext context, WidgetRef ref, {requir
   if (!c.isEmpty || c.additionalParts.isNotEmpty) {
     final ok = await confirmDialog(
       context,
-      title: 'Replace the post you are writing?',
+      title: 'پست در حال نگارش جایگزین شود؟',
       message: 'The ${thread.parts.length} parts of $name take the place of the words and attachments in the composer. '
           'Your networks and schedule stay.',
       confirmLabel: 'Replace',
@@ -204,7 +204,7 @@ class _DocumentImportDialogState extends State<DocumentImportDialog> {
       body = Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         LinearProgressIndicator(value: _total == 0 ? null : _done / _total),
         const SizedBox(height: Space.md),
-        Text(_total == 0 ? 'Reading the document…' : 'Reading page ${math.min(_done + 1, _total)} of $_total…', style: context.text.bodySmall),
+        Text(_total == 0 ? 'در حال خواندن سند…' : 'خواندن صفحه ${math.min(_done + 1, _total)} از $_total…', style: context.text.bodySmall),
       ]);
     } else {
       body = Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -216,7 +216,7 @@ class _DocumentImportDialogState extends State<DocumentImportDialog> {
           style: context.text.titleSmall,
         ),
         const SizedBox(height: Space.xs),
-        Text('Nothing is posted: the parts go into the composer, where you can edit them first.', style: context.text.bodySmall),
+        Text('چیزی منتشر نمی‌شود؛ بخش‌ها ابتدا به ویرایشگر منتقل می‌شوند.', style: context.text.bodySmall),
         for (final w in document.warnings) ...[
           const SizedBox(height: Space.sm),
           _Notice(icon: Icons.info_outline_rounded, color: nf.warning, text: w),
@@ -234,18 +234,18 @@ class _DocumentImportDialogState extends State<DocumentImportDialog> {
     }
     return AlertDialog(
       insetPadding: EdgeInsets.symmetric(horizontal: compact ? Space.lg : Space.x4, vertical: Space.xxl),
-      title: Text('Make a thread from ${widget.name}', maxLines: 2, overflow: TextOverflow.ellipsis),
+      title: Text('ساخت رشته پست از ${widget.name}', maxLines: 2, overflow: TextOverflow.ellipsis),
       content: SizedBox(width: compact ? double.maxFinite : 620, child: body),
       actionsPadding: const EdgeInsets.fromLTRB(Space.xxl, 0, Space.xxl, Space.xl),
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
           style: TextButton.styleFrom(foregroundColor: nf.textMuted),
-          child: const Text('Cancel'),
+          child: const Text('انصراف'),
         ),
         FilledButton(
           onPressed: thread == null || thread.parts.isEmpty ? null : () => Navigator.pop(context, thread),
-          child: const Text('Make a thread'),
+          child: const Text('ساخت رشته پست'),
         ),
       ],
     );
@@ -264,8 +264,8 @@ class _PartPreview extends StatelessWidget {
       padding: const EdgeInsets.all(Space.md),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Row(children: [
-          Expanded(child: Text('Part ${index + 1}', style: context.text.labelMedium?.copyWith(color: nf.textMuted))),
-          Text('${part.text.characters.length} characters', style: monoStyle(context, size: 11, color: nf.textFaint)),
+          Expanded(child: Text('بخش ${index + 1}', style: context.text.labelMedium?.copyWith(color: nf.textMuted))),
+          Text('${part.text.characters.length} کاراکتر', style: monoStyle(context, size: 11, color: nf.textFaint)),
         ]),
         const SizedBox(height: Space.xs),
         Text(part.text, maxLines: 6, overflow: TextOverflow.ellipsis, style: context.text.bodyMedium),
@@ -274,7 +274,7 @@ class _PartPreview extends StatelessWidget {
           Wrap(spacing: Space.xs, runSpacing: Space.xs, children: [
             for (final image in part.images)
               Tooltip(
-                message: image.altText ?? 'No description',
+                message: image.altText ?? 'بدون توضیح',
                 child: ClipRRect(
                   borderRadius: Radii.rXs,
                   child: Image.memory(image.bytes, width: 64, height: 64, fit: BoxFit.cover, cacheWidth: 128, gaplessPlayback: true),

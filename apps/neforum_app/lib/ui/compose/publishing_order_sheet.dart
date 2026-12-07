@@ -52,7 +52,7 @@ class PublishingOrderLink extends ConsumerWidget {
           key: linkKey,
           onPressed: () => showPublishingOrder(context, inPost: selected),
           icon: const Icon(Icons.swap_vert_rounded, size: 18),
-          label: const Text('Publishing order'),
+          label: const Text('ترتیب انتشار'),
           style: TextButton.styleFrom(foregroundColor: context.nf.textMuted, minimumSize: const Size(48, 48)),
         ),
       ),
@@ -131,17 +131,17 @@ class PublishingOrderEditor extends ConsumerWidget {
     return Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       Padding(
         padding: const EdgeInsets.fromLTRB(Space.xxl, Space.xl, Space.xxl, Space.xs),
-        child: Text('Publishing order', style: context.text.headlineSmall),
+        child: Text('ترتیب انتشار', style: context.text.headlineSmall),
       ),
       Padding(
         padding: const EdgeInsets.symmetric(horizontal: Space.xxl),
-        child: Text('$kPublishingOrderDescription Drag an account by its handle to move it.', style: context.text.bodySmall),
+        child: Text('$kPublishingOrderDescription برای تغییر ترتیب، دستگیره حساب را بکشید.', style: context.text.bodySmall),
       ),
       Flexible(
         child: all.isEmpty
             ? Padding(
                 padding: const EdgeInsets.all(Space.xxl),
-                child: Text('Connect an account first.', style: context.text.bodyMedium?.copyWith(color: nf.textMuted)),
+                child: Text('ابتدا یک حساب متصل کنید.', style: context.text.bodyMedium?.copyWith(color: nf.textMuted)),
               )
             : CustomScrollView(shrinkWrap: true, slivers: [
                 if (automatic.isNotEmpty) group('Automatic', 'Posted one after another as soon as you post.', automatic, inHandoffs: false, first: 0),
@@ -158,9 +158,9 @@ class PublishingOrderEditor extends ConsumerWidget {
             key: resetKey,
             onPressed: sequence.order.isEmpty ? null : () => ref.read(settingsProvider.notifier).update((s) => s.copyWith(publishingOrder: const [])),
             style: TextButton.styleFrom(foregroundColor: nf.textMuted),
-            child: const Text('Order they were connected in'),
+            child: const Text('ترتیب اولیه اتصال'),
           ),
-          FilledButton(onPressed: () => Navigator.pop(context), child: const Text('Done')),
+          FilledButton(onPressed: () => Navigator.pop(context), child: const Text('تأیید')),
         ]),
       ),
     ]);
@@ -196,8 +196,8 @@ class _Row extends ConsumerWidget {
     return Semantics(
       label: '$position. $name, $who${inPost ? ', in this post' : ''}',
       customSemanticsActions: {
-        if (index > 0) const CustomSemanticsAction(label: 'Move up'): () => onMove(index - 1),
-        if (index < count - 1) const CustomSemanticsAction(label: 'Move down'): () => onMove(index + 1),
+        if (index > 0) const CustomSemanticsAction(label: 'انتقال به بالا'): () => onMove(index - 1),
+        if (index < count - 1) const CustomSemanticsAction(label: 'انتقال به پایین'): () => onMove(index + 1),
       },
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: Space.lg, vertical: Space.xxs),
@@ -207,7 +207,7 @@ class _Row extends ConsumerWidget {
             child: MouseRegion(
               cursor: SystemMouseCursors.grab,
               child: Tooltip(
-                message: 'Drag to move',
+                message: 'برای جابه‌جایی بکشید',
                 child: SizedBox(width: 48, height: 48, child: Icon(Icons.drag_indicator_rounded, color: nf.textMuted)),
               ),
             ),
@@ -233,7 +233,7 @@ class _Row extends ConsumerWidget {
           Icon(tierIcon(a.tier), size: 14, color: nf.textFaint),
           if (inPost) ...[
             const SizedBox(width: Space.sm),
-            Tooltip(message: 'In this post', child: Icon(Icons.check_circle_rounded, size: 18, color: nf.accent)),
+            Tooltip(message: 'در این پست', child: Icon(Icons.check_circle_rounded, size: 18, color: nf.accent)),
           ],
           const SizedBox(width: Space.sm),
         ]),

@@ -220,7 +220,7 @@ class _CustomizeSheetState extends ConsumerState<CustomizeSheet> {
           const SizedBox(width: Space.md),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text('Customize for ${d.name}', style: context.text.headlineSmall),
+              Text('شخصی‌سازی برای ${d.name}', style: context.text.headlineSmall),
               Text(p.account.handle ?? p.account.displayName, style: context.text.bodySmall?.copyWith(color: nf.textFaint)),
             ]),
           ),
@@ -243,7 +243,7 @@ class _CustomizeSheetState extends ConsumerState<CustomizeSheet> {
               EmojiTargetField(
                 controller: _title,
                 onChanged: (_) => setState(() {}),
-                child: TextField(controller: _title, decoration: InputDecoration(labelText: 'Title', counterText: rules.titleMax == null ? null : '${_title.text.length}/${rules.titleMax}'), onChanged: (_) => setState(() {})),
+                child: TextField(controller: _title, decoration: InputDecoration(labelText: 'عنوان', counterText: rules.titleMax == null ? null : '${_title.text.length}/${rules.titleMax}'), onChanged: (_) => setState(() {})),
               ),
               const SizedBox(height: Space.md),
             ],
@@ -257,7 +257,7 @@ class _CustomizeSheetState extends ConsumerState<CustomizeSheet> {
                   minLines: 5,
                   maxLines: 12,
                   onChanged: (_) => setState(() {}),
-                  decoration: const InputDecoration(labelText: 'Text', alignLabelWithHint: true, contentPadding: EdgeInsets.fromLTRB(Space.lg, Space.lg, Space.x4, Space.lg)),
+                  decoration: const InputDecoration(labelText: 'متن', alignLabelWithHint: true, contentPadding: EdgeInsets.fromLTRB(Space.lg, Space.lg, Space.x4, Space.lg)),
                 ),
               ),
               Positioned(right: 10, bottom: 10, child: CharRing(used: used, max: rules.maxLength, size: 22)),
@@ -266,12 +266,12 @@ class _CustomizeSheetState extends ConsumerState<CustomizeSheet> {
               const SizedBox(height: Space.md),
               EmojiTargetField(
                 controller: _cw,
-                child: TextField(controller: _cw, decoration: const InputDecoration(labelText: 'Content warning', prefixIcon: Icon(Icons.warning_amber_rounded))),
+                child: TextField(controller: _cw, decoration: const InputDecoration(labelText: 'هشدار محتوا', prefixIcon: Icon(Icons.warning_amber_rounded))),
               ),
             ],
             if (c.media.isNotEmpty && d.media.supportsAnyMedia) ...[
               const SizedBox(height: Space.lg),
-              Text('Media to include', style: context.text.titleSmall),
+              Text('رسانه‌های قابل انتشار', style: context.text.titleSmall),
               const SizedBox(height: Space.sm),
               Wrap(spacing: Space.sm, runSpacing: Space.sm, children: [
                 for (final m in c.media)
@@ -298,16 +298,16 @@ class _CustomizeSheetState extends ConsumerState<CustomizeSheet> {
             const SizedBox(height: Space.lg),
             DropdownButtonFormField<PostVisibility?>(
               initialValue: _visibility,
-              decoration: const InputDecoration(labelText: 'Visibility'),
+              decoration: const InputDecoration(labelText: 'محدوده نمایش'),
               items: [
-                const DropdownMenuItem(value: null, child: Text('Same as the main post')),
+                const DropdownMenuItem(value: null, child: Text('مطابق پست اصلی')),
                 for (final v in PostVisibility.values) DropdownMenuItem(value: v, child: Text(_visLabel(v))),
               ],
               onChanged: (v) => setState(() => _visibility = v),
             ),
             if (upFront.isNotEmpty || more.isNotEmpty) ...[
               const SizedBox(height: Space.xl),
-              Text('${d.name} options', style: context.text.titleSmall),
+              Text('گزینه‌های ${d.name}', style: context.text.titleSmall),
               const SizedBox(height: Space.sm),
               for (final opt in upFront) _optionRow(opt, c),
               if (more.isNotEmpty) ...[
@@ -317,7 +317,7 @@ class _CustomizeSheetState extends ConsumerState<CustomizeSheet> {
                     key: const Key('more-options'),
                     onPressed: () => setState(() => _showMore = !_showMore),
                     icon: Icon(_showMore ? Icons.expand_less_rounded : Icons.expand_more_rounded, size: 18),
-                    label: Text(_showMore ? 'Fewer options' : 'More options (${more.length})'),
+                    label: Text(_showMore ? 'گزینه‌های کمتر' : 'گزینه‌های بیشتر (${more.length})'),
                   ),
                 ),
                 AnimatedSize(
@@ -335,7 +335,7 @@ class _CustomizeSheetState extends ConsumerState<CustomizeSheet> {
                   controlAffinity: ListTileControlAffinity.leading,
                   value: _remember,
                   onChanged: (v) => setState(() => _remember = v ?? false),
-                  title: Text('Keep these for every ${d.name} post from this account', style: context.text.bodyMedium),
+                  title: Text('حفظ این تنظیمات برای همه پست‌های ${d.name} از این حساب', style: context.text.bodyMedium),
                   subtitle: Text(_rememberSummary(), style: context.text.bodySmall),
                 ),
             ],
@@ -362,13 +362,13 @@ class _CustomizeSheetState extends ConsumerState<CustomizeSheet> {
                 Navigator.pop(context);
               },
               icon: const Icon(Icons.restart_alt_rounded, size: 18),
-              label: const Text('Reset'),
+              label: const Text('بازنشانی'),
               style: TextButton.styleFrom(foregroundColor: nf.textMuted),
             ),
           const Spacer(),
-          TextButton(onPressed: () => Navigator.pop(context), style: TextButton.styleFrom(foregroundColor: nf.textMuted), child: const Text('Cancel')),
+          TextButton(onPressed: () => Navigator.pop(context), style: TextButton.styleFrom(foregroundColor: nf.textMuted), child: const Text('انصراف')),
           const SizedBox(width: Space.sm),
-          FilledButton(onPressed: _save, child: const Text('Save')),
+          FilledButton(onPressed: _save, child: const Text('ذخیره')),
         ]),
       ),
     ]);
@@ -389,14 +389,14 @@ class _CustomizeSheetState extends ConsumerState<CustomizeSheet> {
       final bytes = await f.readAsBytes();
       final mime = lookupMimeType(f.name, headerBytes: bytes.length > 16 ? bytes.sublist(0, 16) : bytes) ?? '';
       if (!YouTubeAdapter.thumbnailMimeTypes.contains(mime)) {
-        if (mounted) showToast(context, 'YouTube takes a JPEG or PNG thumbnail', icon: Icons.info_outline_rounded);
+        if (mounted) showToast(context, 'تصویر بندانگشتی یوتیوب باید JPEG یا PNG باشد', icon: Icons.info_outline_rounded);
         return;
       }
       final made = await ref.read(servicesProvider).media.importBytes(bytes, fileName: f.name, mimeHint: mime);
       if (!mounted) return;
       setState(() => _extra[YouTubeAdapter.thumbnailKey] = made.toJson());
     } on Object catch (e) {
-      if (mounted) showToast(context, 'Could not open the picture: $e', icon: Icons.error_outline_rounded);
+      if (mounted) showToast(context, 'باز کردن تصویر ناموفق بود: $e', icon: Icons.error_outline_rounded);
     }
   }
 
@@ -407,7 +407,7 @@ class _CustomizeSheetState extends ConsumerState<CustomizeSheet> {
     return Padding(
       padding: const EdgeInsets.only(top: Space.sm),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text('Thumbnail', style: context.text.titleSmall),
+        Text('تصویر بندانگشتی', style: context.text.titleSmall),
         const SizedBox(height: Space.xs),
         Text(
           'Your own picture for the video, instead of a frame YouTube picks: JPEG or PNG, 1280 x 720 and under 2 MB '
@@ -421,19 +421,19 @@ class _CustomizeSheetState extends ConsumerState<CustomizeSheet> {
             const SizedBox(width: Space.md),
             Expanded(
               child: Text(
-                [thumb.fileName ?? 'Thumbnail', if (thumb.width != null) '${thumb.width} x ${thumb.height}', ?size].join(' · '),
+                [thumb.fileName ?? 'تصویر بندانگشتی', if (thumb.width != null) '${thumb.width} x ${thumb.height}', ?size].join(' · '),
                 style: context.text.bodySmall?.copyWith(color: nf.textMuted),
               ),
             ),
           ] else
             const Spacer(),
           if (thumb != null)
-            TextButton(onPressed: () => setState(() => _extra.remove(YouTubeAdapter.thumbnailKey)), child: const Text('Remove')),
+            TextButton(onPressed: () => setState(() => _extra.remove(YouTubeAdapter.thumbnailKey)), child: const Text('حذف')),
           OutlinedButton.icon(
             key: const Key('youtube-thumbnail'),
             onPressed: _pickThumbnail,
             icon: const Icon(Icons.image_outlined, size: 18),
-            label: Text(thumb == null ? 'Choose thumbnail' : 'Change'),
+            label: Text(thumb == null ? 'انتخاب تصویر بندانگشتی' : 'تغییر'),
           ),
         ]),
       ]),
@@ -520,7 +520,7 @@ class _CustomizeSheetState extends ConsumerState<CustomizeSheet> {
       if (opt.help != null) Text(opt.help!, style: context.text.bodySmall),
       const SizedBox(height: Space.sm),
       if (media.isEmpty)
-        Text('This post has no photos or videos for ${p.descriptor.name}.', style: context.text.bodySmall?.copyWith(color: nf.textFaint))
+        Text('این پست تصویر یا ویدیویی برای ${p.descriptor.name} ندارد.', style: context.text.bodySmall?.copyWith(color: nf.textFaint))
       else
         Wrap(spacing: Space.sm, runSpacing: Space.sm, children: [
           for (final m in media)

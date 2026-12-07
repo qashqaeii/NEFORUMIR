@@ -87,7 +87,7 @@ class _ArticleFieldsPanelState extends ConsumerState<ArticleFieldsPanel> {
 
   Future<void> _chooseCover() async {
     final current = _doc.cover;
-    final ids = await showArticleMediaChooser(context, kind: ArticleMediaKind.photo, title: 'Choose the cover photo');
+    final ids = await showArticleMediaChooser(context, kind: ArticleMediaKind.photo, title: 'انتخاب تصویر کاور');
     if (ids == null || ids.isEmpty || !mounted) return;
     final doc = _doc;
     _set(doc.copyWith(cover: ArticleMediaRef(ids.first, caption: current?.caption, credit: current?.credit)));
@@ -167,10 +167,10 @@ class _ArticleFieldsPanelState extends ConsumerState<ArticleFieldsPanel> {
             child: Row(children: [
               Icon(Icons.tune_rounded, size: 18, color: nf.textMuted),
               const SizedBox(width: Space.sm),
-              Text('Article details', style: t.labelLarge),
+              Text('جزئیات مقاله', style: t.labelLarge),
               const SizedBox(width: Space.sm),
               Expanded(
-                child: Text(summary.isEmpty ? 'Cover, excerpt, address, tags' : summary.join(' · '),
+                child: Text(summary.isEmpty ? 'کاور، خلاصه، آدرس و برچسب‌ها' : summary.join(' · '),
                     maxLines: 1, overflow: TextOverflow.ellipsis, style: t.bodySmall?.copyWith(color: nf.textFaint)),
               ),
               Icon(open ? Icons.expand_less_rounded : Icons.expand_more_rounded, color: nf.textMuted),
@@ -196,17 +196,17 @@ class _ArticleFieldsPanelState extends ConsumerState<ArticleFieldsPanel> {
                 const SizedBox(width: Space.md),
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text('Cover photo', style: t.labelLarge),
-                    Text(cover == null ? 'Shown above the article and in link previews' : (cover.fileName ?? 'Photo'),
+                    Text('تصویر کاور', style: t.labelLarge),
+                    Text(cover == null ? 'در بالای مقاله و پیش‌نمایش لینک نمایش داده می‌شود' : (cover.fileName ?? 'تصویر'),
                         maxLines: 1, overflow: TextOverflow.ellipsis, style: t.bodySmall?.copyWith(color: nf.textMuted)),
                   ]),
                 ),
-                TextButton(key: const ValueKey('article-cover-choose'), onPressed: _chooseCover, child: Text(cover == null ? 'Choose' : 'Change')),
+                TextButton(key: const ValueKey('article-cover-choose'), onPressed: _chooseCover, child: Text(cover == null ? 'انتخاب' : 'تغییر')),
                 if (doc.cover != null)
                   ToolButton(
                     key: const ValueKey('article-cover-remove'),
                     icon: Icons.close_rounded,
-                    tooltip: 'No cover photo',
+                    tooltip: 'حذف تصویر کاور',
                     size: 32,
                     onPressed: () => _set(_doc.copyWith(clearCover: true)),
                   ),
@@ -217,7 +217,7 @@ class _ArticleFieldsPanelState extends ConsumerState<ArticleFieldsPanel> {
                 controller: _excerpt,
                 minLines: 1,
                 maxLines: 4,
-                decoration: const InputDecoration(labelText: 'Excerpt', helperText: 'A short summary for lists, previews and search results'),
+                decoration: const InputDecoration(labelText: 'خلاصه مقاله', helperText: 'خلاصه کوتاه برای فهرست‌ها، پیش‌نمایش و نتایج جست‌وجو'),
                 onChanged: (v) => _set(v.trim().isEmpty ? _doc.copyWith(clearExcerpt: true) : _doc.copyWith(excerpt: v)),
               ),
               const SizedBox(height: Space.md),
@@ -226,12 +226,12 @@ class _ArticleFieldsPanelState extends ConsumerState<ArticleFieldsPanel> {
                 controller: _slug,
                 style: monoStyle(context, size: 13),
                 decoration: InputDecoration(
-                  labelText: 'Address ending (slug)',
-                  hintText: autoSlug.isEmpty ? 'made from the title' : autoSlug,
+                  labelText: 'نامک آدرس (Slug)',
+                  hintText: autoSlug.isEmpty ? 'ساخته‌شده از عنوان' : autoSlug,
                   helperText: _slug.text.trim().isEmpty ? 'Empty: made from the title${autoSlug.isEmpty ? '' : ' ($autoSlug)'}' : null,
                   suffixIcon: _slug.text.trim().isEmpty && autoSlug.isNotEmpty
                       ? IconButton(
-                          tooltip: 'Edit the address made from the title',
+                          tooltip: 'ویرایش آدرس ساخته‌شده از عنوان',
                           icon: const Icon(Icons.edit_outlined, size: 18),
                           onPressed: () {
                             _slug.text = autoSlug;
@@ -261,7 +261,7 @@ class _ArticleFieldsPanelState extends ConsumerState<ArticleFieldsPanel> {
                   child: TextField(
                     key: const ValueKey('article-tag-input'),
                     controller: _tag,
-                    decoration: const InputDecoration(labelText: 'Add tags', hintText: 'travel, photography', isDense: true),
+                    decoration: const InputDecoration(labelText: 'افزودن برچسب', hintText: 'سفر، عکاسی', isDense: true),
                     onChanged: (v) {
                       if (v.contains(',')) _addTags(v);
                     },
@@ -275,22 +275,22 @@ class _ArticleFieldsPanelState extends ConsumerState<ArticleFieldsPanel> {
                 controller: _canonical,
                 keyboardType: TextInputType.url,
                 decoration: const InputDecoration(
-                  labelText: 'Canonical URL (optional)',
+                  labelText: 'آدرس اصلی (اختیاری)',
                   helperText: 'Where the article first appeared, so search engines credit that page',
                 ),
                 onChanged: (v) => _set(v.trim().isEmpty ? _doc.copyWith(clearCanonicalUrl: true) : _doc.copyWith(canonicalUrl: v)),
               ),
               const SizedBox(height: Space.lg),
-              Text('Publish as', style: t.labelLarge),
+              Text('وضعیت انتشار', style: t.labelLarge),
               const SizedBox(height: Space.sm),
               SizedBox(
                 width: double.infinity,
                 child: SegmentedButton<ArticleStatus?>(
                   key: const ValueKey('article-status'),
                   segments: const [
-                    ButtonSegment(value: null, label: Text('As set')),
-                    ButtonSegment(value: ArticleStatus.published, label: Text('Published')),
-                    ButtonSegment(value: ArticleStatus.draft, label: Text('Draft')),
+                    ButtonSegment(value: null, label: Text('طبق تنظیمات')),
+                    ButtonSegment(value: ArticleStatus.published, label: Text('منتشرشده')),
+                    ButtonSegment(value: ArticleStatus.draft, label: Text('پیش‌نویس')),
                   ],
                   selected: {doc.status},
                   onSelectionChanged: (s) => _set(s.first == null ? _doc.copyWith(clearStatus: true) : _doc.copyWith(status: s.first)),
@@ -317,7 +317,7 @@ class _ArticleFieldsPanelState extends ConsumerState<ArticleFieldsPanel> {
                     style: t.bodyMedium,
                   ),
                 ),
-                TextButton(key: const ValueKey('article-schedule'), onPressed: _schedule, child: Text(c.scheduledAt == null ? 'Schedule' : 'Change')),
+                TextButton(key: const ValueKey('article-schedule'), onPressed: _schedule, child: Text(c.scheduledAt == null ? 'زمان‌بندی' : 'تغییر')),
               ]),
             ]),
           ),

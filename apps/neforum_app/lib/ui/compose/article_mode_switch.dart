@@ -50,8 +50,8 @@ class ArticleModeSwitch extends ConsumerWidget {
           SegmentedButton<bool>(
             key: const ValueKey('article-mode-switch'),
             segments: const [
-              ButtonSegment(value: false, label: Text('Post'), icon: Icon(Icons.short_text_rounded, size: 18)),
-              ButtonSegment(value: true, label: Text('Article'), icon: Icon(Icons.article_outlined, size: 18)),
+              ButtonSegment(value: false, label: Text('پست'), icon: Icon(Icons.short_text_rounded, size: 18)),
+              ButtonSegment(value: true, label: Text('مقاله'), icon: Icon(Icons.article_outlined, size: 18)),
             ],
             selected: {article},
             showSelectedIcon: false,
@@ -61,7 +61,7 @@ class ArticleModeSwitch extends ConsumerWidget {
             key: const ValueKey('article-guide'),
             onPressed: () => showGuideSheet(context, 'articles', asset: 'articles.md'),
             icon: const Icon(Icons.help_outline_rounded, size: 16),
-            label: const Text('How articles work'),
+            label: const Text('راهنمای انتشار مقاله'),
             style: TextButton.styleFrom(foregroundColor: nf.textMuted),
           ),
         ]),
