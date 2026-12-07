@@ -77,9 +77,9 @@ artwork: turn on **Artwork** under **Post to**.''';
     final a = variant.artwork;
     if (a == null) return const [];
     return [
-      if (a.aiGenerated) const ValidationIssue.error('artfol.ai', 'Artfol does not accept AI-generated art', field: 'artwork'),
+      if (a.aiGenerated) const ValidationIssue.error('artfol.ai', 'آرت‌فول آثار تولیدشده با هوش مصنوعی را نمی‌پذیرد', field: 'artwork'),
       if (a.maturity == ArtworkMaturity.adult)
-        const ValidationIssue.warning('artfol.adult', 'Artfol is for a general audience: check its rules before posting explicit work', field: 'artwork'),
+        const ValidationIssue.warning('artfol.adult', 'آرت‌فول برای مخاطب عمومی است؛ پیش از انتشار آثار بزرگسالان قوانین آن را بررسی کنید', field: 'artwork'),
     ];
   }
 }

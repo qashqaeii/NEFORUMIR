@@ -113,27 +113,26 @@ class GhostAdapter extends PlatformAdapter {
           fields: [
             ConnectField(
               key: 'apiUrl',
-              label: 'API URL',
+              label: 'آدرس API',
               kind: FieldKind.url,
               placeholder: 'https://your-site.ghost.io',
-              help: 'Shown on the integration page. It can differ from your public address (e.g. `*.ghost.io`).',
+              help: 'در صفحه اتصال نمایش داده می‌شود و ممکن است با آدرس عمومی متفاوت باشد (مانند `*.ghost.io`).',
             ),
             ConnectField(
               key: 'adminKey',
-              label: 'Admin API key',
+              label: 'کلید API مدیر',
               kind: FieldKind.password,
               secret: true,
-              help: 'The long key with a colon in the middle, from the same integration page. Keep it private: it can '
-                  'edit everything on your site.',
+              help: 'کلید طولانی دارای دونقطه را از همان صفحه اتصال بردارید. محرمانه نگه دارید؛ امکان ویرایش تمام محتوای سایت را دارد.',
             ),
             ConnectField(
               key: 'defaultStatus',
-              label: 'Publish as',
+              label: 'وضعیت انتشار',
               kind: FieldKind.select,
               required: false,
               options: ['published', 'draft'],
               defaultValue: 'published',
-              help: '`published` makes the post live immediately; `draft` leaves it in Ghost for you to finish.',
+              help: 'حالت `published` فوراً منتشر می‌کند؛ حالت `draft` پست را برای تکمیل در گوست نگه می‌دارد.',
             ),
           ],
         ),
@@ -144,10 +143,10 @@ class GhostAdapter extends PlatformAdapter {
           fields: [
             ConnectField(
               key: 'site',
-              label: 'Site address',
+              label: 'آدرس سایت',
               kind: FieldKind.url,
               placeholder: 'https://your-site.ghost.io',
-              help: 'The address you use to open Ghost admin (without /ghost/).',
+              help: 'آدرس ورود به مدیریت گوست (بدون /ghost/).',
             ),
           ],
         ),
@@ -243,35 +242,35 @@ class GhostAdapter extends PlatformAdapter {
     if (account.tier == PlatformTier.handoff) {
       if (variant.hasMedia) {
         issues.add(const ValidationIssue.warning('ghost.handoff_media',
-            'Ghost\'s editor cannot receive files from NEFORUM; add the images yourself', field: 'media'));
+            'ویرایشگر گوست فایل‌های نشرینو را دریافت نمی‌کند؛ تصاویر را دستی اضافه کنید', field: 'media'));
       }
       return issues;
     }
     final explicit = blogStr(variant.extra['status']);
     if (explicit != null && !ghostStatuses.contains(explicit)) {
       issues.add(ValidationIssue.error('ghost.bad_status',
-          'Unknown Ghost status "$explicit" (use published, draft or scheduled)', field: 'extra'));
+          'وضعیت نامعتبر گوست «$explicit»؛ از published، draft یا scheduled استفاده کنید', field: 'extra'));
     }
     if (explicit == 'scheduled' && variant.scheduledAt == null) {
       issues.add(const ValidationIssue.error('ghost.schedule_without_date',
-          'A scheduled Ghost post needs a date; set one or choose published/draft', field: 'scheduledAt'));
+          'پست زمان‌بندی‌شده گوست تاریخ می‌خواهد؛ تاریخ تعیین کنید یا published/draft را انتخاب کنید', field: 'scheduledAt'));
     }
     if (variant.scheduledAt != null && _status(variant, account) != 'scheduled') {
       // Ghost only publishes `scheduled` posts by itself; a draft keeps its date and stays a draft.
       issues.add(const ValidationIssue.error('ghost.cannot_schedule',
-          'Ghost can only hold posts that it will publish; a draft cannot be scheduled on the site', field: 'scheduledAt'));
+          'گوست فقط پست‌های قابل انتشار را زمان‌بندی می‌کند؛ پیش‌نویس در سایت زمان‌بندی نمی‌شود', field: 'scheduledAt'));
     }
     final vis = blogStr(variant.extra['ghostVisibility']);
     if (vis != null && !ghostVisibilities.contains(vis)) {
       issues.add(ValidationIssue.error('ghost.bad_visibility',
-          'Unknown Ghost visibility "$vis" (use public, members, paid or tiers)', field: 'extra'));
+          'محدوده نمایش نامعتبر گوست «$vis»؛ از public، members، paid یا tiers استفاده کنید', field: 'extra'));
     }
     if (variant.visibility == Visibility.unlisted) {
       issues.add(const ValidationIssue.warning('ghost.unlisted',
-          'Ghost has no unlisted posts; this one will be public', field: 'visibility'));
+          'گوست پست فهرست‌نشده ندارد؛ این پست عمومی خواهد بود', field: 'visibility'));
     } else if (variant.visibility == Visibility.followers || variant.visibility == Visibility.private) {
       issues.add(const ValidationIssue.info('ghost.members_only',
-          'The post will be visible to signed-in members only', field: 'visibility'));
+          'پست فقط برای اعضای واردشده نمایش داده خواهد شد', field: 'visibility'));
     }
     return issues;
   }

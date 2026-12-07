@@ -106,14 +106,14 @@ ask not to train AI), and saves your files to Downloads so you can add them. Art
       for (final m in files.where((m) => m.isImage && m.width != null && m.height != null))
         if (m.width! <= imageMinSide || m.height! <= imageMinSide)
           ValidationIssue.error('artstation.image_too_small',
-              '${m.fileName ?? 'An image'} is ${m.width} x ${m.height}; ArtStation needs images larger than 400 x 400 pixels', field: 'media')
+              'ابعاد ${m.fileName ?? 'تصویر'} برابر ${m.width} × ${m.height} است؛ آرت‌استیشن تصاویر بزرگ‌تر از ۴۰۰ × ۴۰۰ پیکسل می‌خواهد', field: 'media')
         else if (m.width! >= imageMaxSide || m.height! >= imageMaxSide)
           ValidationIssue.error('artstation.image_too_large',
-              '${m.fileName ?? 'An image'} is ${m.width} x ${m.height}; ArtStation takes images smaller than 10,000 x 10,000 pixels', field: 'media'),
+              'ابعاد ${m.fileName ?? 'تصویر'} برابر ${m.width} × ${m.height} است؛ آرت‌استیشن تصاویر کوچک‌تر از ۱۰٬۰۰۰ × ۱۰٬۰۰۰ پیکسل می‌پذیرد', field: 'media'),
       if (files.any((m) => m.isVideo && m.sizeBytes > freeVideoMaxBytes))
-        const ValidationIssue.warning('artstation.video_size', 'ArtStation takes clips over 25 MB only with Premium', field: 'media'),
+        const ValidationIssue.warning('artstation.video_size', 'ویدیوهای بیش از ۲۵ مگابایت در آرت‌استیشن به اشتراک ویژه نیاز دارند', field: 'media'),
       if (a != null && a.maturity != ArtworkMaturity.general)
-        const ValidationIssue.info('artstation.mature', 'Tick the mature content checkbox on ArtStation', field: 'artwork'),
+        const ValidationIssue.info('artstation.mature', 'گزینه محتوای بزرگسالان را در آرت‌استیشن فعال کنید', field: 'artwork'),
     ];
   }
 }

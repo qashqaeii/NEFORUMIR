@@ -92,11 +92,11 @@ artwork: turn on **Artwork** under **Post to**.''';
     if (a == null) return const [];
     return [
       if (a.maturity == ArtworkMaturity.adult)
-        const ValidationIssue.error('cara.adult', 'Cara does not host NSFW work', field: 'artwork')
+        const ValidationIssue.error('cara.adult', 'کارا محتوای نامناسب برای محیط کار را نمی‌پذیرد', field: 'artwork')
       else if (a.maturity == ArtworkMaturity.mature)
-        const ValidationIssue.warning('cara.mature', 'Cara does not host NSFW work: check that this piece is within its rules', field: 'artwork'),
+        const ValidationIssue.warning('cara.mature', 'کارا محتوای نامناسب برای محیط کار را نمی‌پذیرد؛ انطباق اثر با قوانین را بررسی کنید', field: 'artwork'),
       if (a.aiGenerated)
-        const ValidationIssue.warning('cara.ai', 'Cara keeps AI-generated work out of portfolios and asks for an AI label', field: 'artwork'),
+        const ValidationIssue.warning('cara.ai', 'کارا آثار تولیدشده با هوش مصنوعی را از نمونه‌کارها کنار می‌گذارد و برچسب هوش مصنوعی می‌خواهد', field: 'artwork'),
     ];
   }
 }

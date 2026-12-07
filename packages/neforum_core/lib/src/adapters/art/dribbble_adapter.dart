@@ -166,7 +166,7 @@ class DribbbleAdapter extends PlatformAdapter {
               'the title and tags to copy; you add the images and press **Publish** yourself. With the NEFORUM browser '
               'extension the uploader is filled in for you.',
           fields: [
-            ConnectField(key: 'displayName', label: 'Name to show in NEFORUM', required: false, placeholder: 'My Dribbble'),
+            ConnectField(key: 'displayName', label: 'نام نمایشی در نشرینو', required: false, placeholder: 'My Dribbble'),
           ],
         ),
         ConnectSpec(
@@ -180,24 +180,23 @@ class DribbbleAdapter extends PlatformAdapter {
           fields: [
             ConnectField(
               key: 'clientId',
-              label: 'Client ID',
-              help: 'dribbble.com/account/applications > your app > "Client ID".',
+              label: 'شناسه کلاینت',
+              help: 'در dribbble.com/account/applications، برنامه خود و گزینه Client ID را باز کنید.',
             ),
             ConnectField(
               key: 'clientSecret',
-              label: 'Client Secret',
+              label: 'رمز کلاینت',
               kind: FieldKind.password,
               secret: true,
-              help: 'Same page, "Client Secret". NEFORUM uses it once to sign in and does not keep it.',
+              help: 'در همان صفحه، Client Secret؛ نشرینو فقط یک‌بار برای ورود استفاده می‌کند و آن را نگه نمی‌دارد.',
             ),
             ConnectField(
               key: 'redirectUri',
-              label: 'Redirect URI (advanced)',
+              label: 'آدرس بازگشت (پیشرفته)',
               kind: FieldKind.url,
               required: false,
               placeholder: 'http://127.0.0.1:52771/callback',
-              help: 'Leave empty: NEFORUM uses http://127.0.0.1:52771/callback. Only if your app\'s Callback URL is '
-                  'http://localhost:52771/callback, enter that here.',
+              help: 'خالی بگذارید؛ نشرینو از http://127.0.0.1:52771/callback استفاده می‌کند. فقط اگر آدرس Callback برنامه http://localhost:52771/callback است، آن را وارد کنید.',
             ),
           ],
         ),
@@ -347,16 +346,16 @@ NEFORUM asks for `public` and `upload`: read your profile and create shots. Shot
     final issues = validateArtwork(variant, descriptorForAccount(account), tier: account.tier);
     final art = variant.artwork;
     if (art?.maturity == ArtworkMaturity.adult) {
-      issues.add(const ValidationIssue.error('dribbble.adult', 'Dribbble does not accept adult (explicit) work',
+      issues.add(const ValidationIssue.error('dribbble.adult', 'دریبل آثار صریح بزرگسالان را نمی‌پذیرد',
           field: 'account'));
     } else if (art?.maturity == ArtworkMaturity.mature) {
       issues.add(const ValidationIssue.warning(
-          'dribbble.mature', 'Dribbble\'s guidelines leave no room for mature work; the shot may be removed in review',
+          'dribbble.mature', 'قوانین دریبل محتوای بزرگسالان را مجاز نمی‌داند؛ ممکن است اثر در بررسی حذف شود',
           field: 'account'));
     }
     if (art?.aiGenerated ?? false) {
       issues.add(const ValidationIssue.warning('dribbble.ai',
-          'Dribbble does not accept work made entirely with AI; say in the description how AI helped', field: 'account'));
+          'دریبل اثر کاملاً تولیدشده با هوش مصنوعی را نمی‌پذیرد؛ نقش هوش مصنوعی را در توضیحات بنویسید', field: 'account'));
     }
     if (account.tier == PlatformTier.byokApi) {
       for (final m in variant.media.where((m) => m.isImage)) {
@@ -373,8 +372,7 @@ NEFORUM asks for `public` and `upload`: read your profile and create shots. Shot
       if (account.config[cfgCanUploadShot] == false) {
         issues.add(const ValidationIssue.warning(
             'dribbble.cannot_upload',
-            'When you connected, Dribbble did not yet let this account upload shots (it needs an approved Designer '
-            'account or a team)',
+            'هنگام اتصال، دریبل هنوز اجازه بارگذاری اثر به این حساب نداده بود؛ حساب طراح تأییدشده یا تیم لازم است.',
             field: 'account'));
       }
     }

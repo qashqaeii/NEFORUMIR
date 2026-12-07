@@ -108,7 +108,7 @@ class FlickrAdapter extends PlatformAdapter {
               'the title and tags to copy; on a phone it shares your photos to the Flickr app. You set the safety '
               'level and press **Upload** yourself.',
           fields: [
-            ConnectField(key: 'displayName', label: 'Name to show in NEFORUM', required: false, placeholder: 'My Flickr'),
+            ConnectField(key: 'displayName', label: 'نام نمایشی در نشرینو', required: false, placeholder: 'My Flickr'),
           ],
         ),
         ConnectSpec(
@@ -122,15 +122,15 @@ class FlickrAdapter extends PlatformAdapter {
           fields: [
             ConnectField(
               key: 'apiKey',
-              label: 'Key',
-              help: 'flickr.com/services/apps/by/me > your app > "Key".',
+              label: 'کلید',
+              help: 'در flickr.com/services/apps/by/me، برنامه خود و گزینه Key را باز کنید.',
             ),
             ConnectField(
               key: 'apiSecret',
-              label: 'Secret',
+              label: 'رمز محرمانه',
               kind: FieldKind.password,
               secret: true,
-              help: 'Same page, "Secret". It stays on this device.',
+              help: 'در همان صفحه، Secret؛ فقط روی این دستگاه باقی می‌ماند.',
             ),
           ],
         ),
@@ -255,7 +255,7 @@ NEFORUM asks for `write`: upload photos. Flickr publishes no end date for the si
     final type = variant.extraAs<String>(extraContentType);
     if (type != null && !_contentTypes.containsKey(type)) {
       issues.add(ValidationIssue.error(
-          'flickr.content_type', '$extraContentType must be photo, screenshot or art, not "$type"',
+          'flickr.content_type', 'مقدار $extraContentType باید photo، screenshot یا art باشد، نه «$type»',
           field: 'account'));
     }
     return issues;

@@ -110,10 +110,10 @@ class WordPressAdapter extends PlatformAdapter {
 
   static const ConnectField _siteField = ConnectField(
     key: 'site',
-    label: 'Site address',
+    label: 'آدرس سایت',
     kind: FieldKind.url,
     placeholder: 'https://example.com',
-    help: 'The address of your WordPress site (include the folder if WordPress lives in one, e.g. `https://example.com/blog`).',
+    help: 'آدرس سایت وردپرس، همراه مسیر پوشه در صورت نصب در پوشه‌ای مانند `https://example.com/blog`.',
   );
 
   @override
@@ -138,27 +138,26 @@ class WordPressAdapter extends PlatformAdapter {
             _siteField,
             ConnectField(
               key: 'username',
-              label: 'WordPress username',
+              label: 'نام کاربری وردپرس',
               required: false,
-              help: 'The name you log in with (not the display name). Needed when you paste a password.',
+              help: 'نام ورود، نه نام نمایشی؛ هنگام وارد کردن رمز الزامی است.',
             ),
             ConnectField(
               key: 'password',
-              label: 'Application password',
+              label: 'رمز اختصاصی برنامه',
               kind: FieldKind.password,
               required: false,
               secret: true,
-              help: 'From Users > Profile > Application Passwords. Not your normal login password. '
-                  'Leave empty to approve NEFORUM in the browser.',
+              help: 'از Users > Profile > Application Passwords دریافت کنید؛ رمز عادی ورود نیست. برای تأیید نشرینو در مرورگر خالی بگذارید.',
             ),
             ConnectField(
               key: 'defaultStatus',
-              label: 'Publish as',
+              label: 'وضعیت انتشار',
               kind: FieldKind.select,
               required: false,
               options: ['publish', 'draft', 'pending'],
               defaultValue: 'publish',
-              help: '`publish` posts immediately, `draft` keeps it private for you to finish, `pending` submits it for review.',
+              help: 'حالت `publish` فوراً منتشر می‌کند، `draft` پیش‌نویس خصوصی می‌سازد و `pending` برای بررسی ارسال می‌کند.',
             ),
           ],
         ),
@@ -170,11 +169,11 @@ class WordPressAdapter extends PlatformAdapter {
           fields: [
             ConnectField(
               key: 'site',
-              label: 'Site address (optional)',
+              label: 'آدرس سایت (اختیاری)',
               kind: FieldKind.url,
               required: false,
               placeholder: 'https://example.com',
-              help: 'Your self-hosted site. Leave empty for WordPress.com.',
+              help: 'آدرس سایت شخصی؛ برای WordPress.com خالی بگذارید.',
             ),
           ],
         ),
@@ -335,27 +334,27 @@ class WordPressAdapter extends PlatformAdapter {
     if (account.tier == PlatformTier.handoff) {
       if (variant.hasMedia) {
         issues.add(const ValidationIssue.warning('wordpress.handoff_media',
-            'The WordPress editor cannot receive files from a link; add the images yourself', field: 'media'));
+            'ویرایشگر وردپرس فایل را از لینک دریافت نمی‌کند؛ تصاویر را دستی اضافه کنید', field: 'media'));
       }
       return issues;
     }
     final status = _requestedStatus(variant, account);
     if (account.config['canPublish'] == false && (status == 'publish' || status == 'future' || status == 'private')) {
       issues.add(const ValidationIssue.warning('wordpress.cannot_publish',
-          'Your WordPress role cannot publish; the post will be submitted for review (pending)', field: 'account'));
+          'نقش شما در وردپرس مجوز انتشار ندارد؛ پست برای بررسی ارسال می‌شود (pending)', field: 'account'));
     }
     if (variant.hasMedia && account.config['canUpload'] == false) {
       issues.add(const ValidationIssue.error('wordpress.cannot_upload',
-          'Your WordPress role cannot upload files; remove the media or use an Author account', field: 'media'));
+          'نقش شما مجوز بارگذاری فایل ندارد؛ رسانه را حذف کنید یا از حساب نویسنده استفاده کنید', field: 'media'));
     }
     final explicit = blogStr(variant.extra['status']);
     if (explicit != null && !wordPressStatuses.contains(explicit)) {
       issues.add(ValidationIssue.error('wordpress.bad_status',
-          'Unknown WordPress status "$explicit" (use publish, draft, pending or private)', field: 'extra'));
+          'وضعیت نامعتبر وردپرس «$explicit»؛ از publish، draft، pending یا private استفاده کنید', field: 'extra'));
     }
     if (variant.visibility == Visibility.unlisted || variant.visibility == Visibility.followers) {
       issues.add(const ValidationIssue.warning('wordpress.visibility',
-          'WordPress posts are either public or private; this one will be public', field: 'visibility'));
+          'پست وردپرس عمومی یا خصوصی است؛ این پست عمومی خواهد بود', field: 'visibility'));
     }
     if (variant.scheduledAt != null) {
       // Only `future` posts are published by WordPress at their date; a
@@ -363,7 +362,7 @@ class WordPressAdapter extends PlatformAdapter {
       final effective = _status(variant, account);
       if (effective != 'future') {
         issues.add(ValidationIssue.error('wordpress.cannot_schedule',
-            'WordPress can only hold posts that it will publish; a "$effective" post cannot be scheduled on the site',
+            'وردپرس فقط پست‌های قابل انتشار را زمان‌بندی می‌کند؛ پست با وضعیت «$effective» در سایت زمان‌بندی نمی‌شود',
             field: 'scheduledAt'));
       }
     }

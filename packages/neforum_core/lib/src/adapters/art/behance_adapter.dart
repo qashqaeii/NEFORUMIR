@@ -113,13 +113,13 @@ saves your images to Downloads so you can add them. Behance only receives artwor
     final stills = images.where((m) => m.mimeType != 'image/gif').toList();
     return [
       if (a != null && a.maturity != ArtworkMaturity.general)
-        const ValidationIssue.info('behance.adult_content', 'Tick "This project contains adult content" on Behance', field: 'artwork'),
+        const ValidationIssue.info('behance.adult_content', 'گزینه «This project contains adult content» را در بیهنس فعال کنید', field: 'artwork'),
       if (a != null && a.aiGenerated)
-        const ValidationIssue.info('behance.ai_tools', 'Behance asks you to list the AI tools you used under Tools Used', field: 'artwork'),
+        const ValidationIssue.info('behance.ai_tools', 'بیهنس می‌خواهد ابزارهای هوش مصنوعی استفاده‌شده را در بخش Tools Used ثبت کنید', field: 'artwork'),
       if (images.isNotEmpty && stills.isEmpty)
-        const ValidationIssue.warning('behance.cover_gif', 'A Behance cover cannot be a GIF: add a JPEG or PNG for it', field: 'media'),
+        const ValidationIssue.warning('behance.cover_gif', 'کاور بیهنس نمی‌تواند GIF باشد؛ تصویر JPEG یا PNG اضافه کنید', field: 'media'),
       if (stills.isNotEmpty && stills.every((m) => m.width != null && m.height != null && (m.width! < coverMinWidth || m.height! < coverMinHeight)))
-        const ValidationIssue.warning('behance.cover_size', 'A Behance cover needs an image of at least 808 x 632 pixels', field: 'media'),
+        const ValidationIssue.warning('behance.cover_size', 'کاور بیهنس به تصویری با حداقل ابعاد ۸۰۸ × ۶۳۲ پیکسل نیاز دارد', field: 'media'),
     ];
   }
 }

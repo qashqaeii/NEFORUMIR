@@ -134,27 +134,25 @@ class DeviantArtAdapter extends PlatformAdapter {
           fields: [
             ConnectField(
               key: 'clientId',
-              label: 'Client ID',
-              help: 'deviantart.com/studio/apps > your app > "client_id".',
+              label: 'شناسه کلاینت',
+              help: 'در deviantart.com/studio/apps، برنامه خود و گزینه client_id را باز کنید.',
               placeholder: '12345',
             ),
             ConnectField(
               key: 'clientSecret',
-              label: 'Client secret (only for a Confidential app)',
+              label: 'رمز کلاینت (فقط برنامه محرمانه)',
               kind: FieldKind.password,
               required: false,
               secret: true,
-              help: 'Leave empty when your app\'s client type is **Public**. A Confidential app shows its '
-                  '"client_secret" on the same page. It stays on this device.',
+              help: 'اگر نوع کلاینت برنامه Public است خالی بگذارید؛ برنامه محرمانه client_secret را در همان صفحه نمایش می‌دهد. روی دستگاه باقی می‌ماند.',
             ),
             ConnectField(
               key: 'redirectUri',
-              label: 'Redirect URI (advanced)',
+              label: 'آدرس بازگشت (پیشرفته)',
               kind: FieldKind.url,
               required: false,
               placeholder: 'http://127.0.0.1:52771/callback',
-              help: 'Leave empty: NEFORUM uses http://127.0.0.1:52771/callback. Only if you whitelisted '
-                  'http://localhost:52771/callback instead, enter that here.',
+              help: 'خالی بگذارید؛ نشرینو از http://127.0.0.1:52771/callback استفاده می‌کند. فقط اگر http://localhost:52771/callback را ثبت کرده‌اید، آن را وارد کنید.',
             ),
           ],
         ),
@@ -164,7 +162,7 @@ class DeviantArtAdapter extends PlatformAdapter {
               'lists the title and tags to copy. On a phone it shares your images to the DeviantArt app. You set the '
               'rating and press **Submit** yourself.',
           fields: [
-            ConnectField(key: 'displayName', label: 'Name to show in NEFORUM', required: false, placeholder: 'My DeviantArt'),
+            ConnectField(key: 'displayName', label: 'نام نمایشی در نشرینو', required: false, placeholder: 'My DeviantArt'),
           ],
         ),
       ];
