@@ -97,11 +97,11 @@ class TextCardSettingsSection extends ConsumerWidget {
     // Any installed or imported font, from the same picker as the caption's.
     final moreFonts = swatch(
       key: const Key('text-card-font-more-setting'),
-      label: customFont?.family ?? 'More fonts…',
+      label: customFont?.family ?? 'فونت‌های بیشتر…',
       selected: customFont != null,
       onTap: () async {
         final choice = await showFontChoiceSheet(context,
-            current: FontChoice(s.textCardFont, customFont), platformId: 'instagram', title: 'Text card font');
+            current: FontChoice(s.textCardFont, customFont), platformId: 'instagram', title: 'فونت کارت متنی');
         if (choice == null) return;
         final custom = choice.customFont;
         n.update((x) => custom == null
@@ -116,17 +116,17 @@ class TextCardSettingsSection extends ConsumerWidget {
     return SettingsSection(
       title: 'Text cards',
       icon: Icons.text_fields_rounded,
-      subtitle: 'For networks that only take photos: Instagram, Pinterest, TikTok, Snapchat.',
+      subtitle: 'برای شبکه‌هایی که به تصویر نیاز دارند؛ مانند اینستاگرام، پینترست، تیک‌تاک و اسنپ‌چت.',
       children: [
         SettingSwitch(
-          title: 'Turn text-only posts into an image',
+          title: 'تبدیل پست متنی به تصویر',
           description: 'Your words, set large on a plain card with the NEFORUM signature. The caption still carries the full text, hashtags and link.',
           value: s.textCards,
           onChanged: (v) => n.update((x) => x.copyWith(textCards: v)),
         ),
         SettingSwitch(
           key: const Key('text-card-every-network-setting'),
-          title: 'Use the text card on every network',
+          title: 'استفاده از کارت متنی در همه شبکه‌ها',
           description: 'Text-only posts get the same card on every network that takes images, at each network\'s usual size, '
               'with your words as its description. Networks without images get plain text. Each post can change it with the card button '
               'in the toolbar, and under each card you choose whether your text goes along.',
@@ -134,7 +134,7 @@ class TextCardSettingsSection extends ConsumerWidget {
           onChanged: !s.textCards ? null : (v) => n.update((x) => x.copyWith(textCardEveryNetwork: v)),
         ),
         SettingRow(
-          title: 'NEFORUM signature',
+          title: 'امضای NEFORUM',
           description: 'The purple rule, mark and name on the card. Turn it off for a plain card with just your words and handle. '
               'You can also switch it per post under the preview.',
           enabled: s.textCards,
@@ -153,7 +153,7 @@ class TextCardSettingsSection extends ConsumerWidget {
           ]),
         ),
         SettingRow(
-          title: 'Show @handle',
+          title: 'نمایش شناسه حساب',
           description: 'Your account\'s handle in the corner of the card. Turn it off where you would rather not show it. '
               'You can also switch it per post under the preview.',
           enabled: s.textCards,
@@ -176,7 +176,7 @@ class TextCardSettingsSection extends ConsumerWidget {
         // 1.3.1: cards. The card designer's defaults, for text cards and for the
         // picture of a sound file's video.
         SettingRow(
-          title: 'Card designer',
+          title: 'طراح کارت',
           description: 'Templates, gradients, patterns, grain, a framed photo or cover art, the waveform of a sound, and every text block '
               'in any font. Text cards: ${_designLabel(s.textCardDesign)}. Sound videos: ${_designLabel(s.audioCardDesign)}. '
               'Each post can change it under its preview.',
@@ -187,18 +187,18 @@ class TextCardSettingsSection extends ConsumerWidget {
               key: const Key('text-card-design-setting'),
               onPressed: !s.textCards ? null : () => showCardDesignerSheet(context, kind: CardKind.text, scope: CardDesignerScope.defaults),
               icon: const Icon(Icons.palette_outlined, size: 18),
-              label: const Text('Design text cards…'),
+              label: const Text('طراحی کارت‌های متنی…'),
             ),
             OutlinedButton.icon(
               key: const Key('audio-card-design-setting'),
               onPressed: () => showCardDesignerSheet(context, kind: CardKind.audio, scope: CardDesignerScope.defaults),
               icon: const Icon(Icons.album_outlined, size: 18),
-              label: const Text('Design sound video pictures…'),
+              label: const Text('طراحی تصویر ویدیوی صوتی…'),
             ),
           ]),
         ),
         SettingRow(
-          title: 'Card style',
+          title: 'استایل کارت',
           description: 'You can also switch it per post under the preview, or set your words over a photo there.',
           enabled: s.textCards,
           below: Opacity(
@@ -207,7 +207,7 @@ class TextCardSettingsSection extends ConsumerWidget {
           ),
         ),
         SettingRow(
-          title: 'Font',
+          title: 'فونت',
           description: 'The typeface of your words on the card: a built-in font, one installed on this device, or a font file you import. '
               'The NEFORUM signature keeps its own. You can also switch it per post under the preview.',
           enabled: s.textCards,
@@ -217,7 +217,7 @@ class TextCardSettingsSection extends ConsumerWidget {
           ),
         ),
         SettingRow(
-          title: 'Alignment',
+          title: 'تراز متن',
           description: 'How the lines of your words are lined up. Distributed spreads every line across the card, the last one too. '
               'You can also switch it per post under the preview.',
           enabled: s.textCards,
@@ -238,7 +238,7 @@ class TextCardSettingsSection extends ConsumerWidget {
         ),
         // 1.4.3: cards. The shape and layout new posts' cards start with.
         SettingRow(
-          title: 'Shape and layout',
+          title: 'شکل و چیدمان',
           description: "Each network's own shape, square, or landscape (16:9, or 1.91:1, the widest Instagram, Facebook and LinkedIn show whole). "
               'A network that shows pictures full screen, such as TikTok or a story, gets its own frame with your card whole inside it. '
               'A quote card sets your words on a card with rounded corners. You can also switch them per post in the text card editor.',
@@ -266,13 +266,13 @@ class TextCardSettingsSection extends ConsumerWidget {
           ]),
         ),
         SettingRow(
-          title: 'Caption on photos',
+          title: 'کپشن روی تصاویر',
           description: 'How your caption is written on TikTok and Instagram photos: on the photo or in a block above it, '
               'its size, colours, background, alignment and font. Turn it on per network in Posting, or per post under the preview.',
           trailing: OutlinedButton(
             key: const Key('caption-style-edit'),
             onPressed: () => showCaptionEditorSheet(context, defaults: true),
-            child: const Text('Edit style'),
+            child: const Text('ویرایش استایل'),
           ),
           stackOnCompact: true,
           below: Align(
