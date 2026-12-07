@@ -1,0 +1,28 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:neforum_app/ui/activity/persian_date.dart';
+import 'package:neforum_app/ui/activity/persian_calendar.dart';
+
+void main() {
+  test('Persian digits preserve non-numeric characters', () {
+    expect(persianDigits('12:05 / API'), '۱۲:۰۵ / API');
+  });
+  test('Nowruz 1404 and leap day conversion', () {
+    expect(persianDate(DateTime(2025, 3, 21), weekday: false), '۱ فروردین ۱۴۰۴');
+    expect(persianDate(DateTime(2025, 3, 20), weekday: false), '۳۰ اسفند ۱۴۰۳');
+  });
+  testWidgets('Calendar returns Gregorian day and rejects disabled days', (tester) async {
+    DateTime? chosen;
+    await tester.pumpWidget(MaterialApp(home: Scaffold(body: PersianCalendar(
+      initialDate: DateTime(2025, 3, 21),
+      firstDate: DateTime(2025, 3, 21),
+      lastDate: DateTime(2025, 3, 23),
+      onDateChanged: (day) => chosen = day,
+    ))));
+    await tester.tap(find.text('۴'));
+    expect(chosen, isNull);
+    await tester.tap(find.text('۲'));
+    expect(chosen, DateTime(2025, 3, 22));
+    expect(tester.takeException(), isNull);
+  });
+}

@@ -162,47 +162,47 @@ class _BrowserExtensionSectionState extends ConsumerState<BrowserExtensionSectio
         builder: (context, browsers, _) => SettingsSection(
           title: 'Browser extension',
           icon: Icons.extension_outlined,
-          subtitle: 'Fills in hand-offs on the website for you. You check the post and post it, or let it post for you.',
+          subtitle: 'محتوا را در سایت مقصد تکمیل می‌کند؛ می‌توانید انتشار را تأیید کنید یا به افزونه بسپارید.',
           children: [
             SettingSwitch(
-              title: 'Let the extension fill in posts',
-              description: 'When you open a hand-off, the NEFORUM extension puts the text, photos and videos into the page. Only this computer can connect.',
+              title: 'تکمیل پست‌ها توسط افزونه',
+              description: 'هنگام انتشار دستی، افزونه متن و رسانه را در صفحه مقصد وارد می‌کند. فقط همین رایانه می‌تواند متصل شود.',
               value: s.browserExtension,
               onChanged: (v) {
                 if (!v) _cancel();
                 n.update((x) => x.copyWith(browserExtension: v));
               },
             ),
-            SettingRow(title: 'Status', description: _statusText(status, s.browserExtension), trailing: _statusPill(status), stackOnCompact: true),
+            SettingRow(title: 'وضعیت', description: _statusText(status, s.browserExtension), trailing: _statusPill(status), stackOnCompact: true),
             SettingRow(
-              title: 'Install the extension',
-              description: 'Load the bundled extension in Chrome, Edge or Firefox. The guide shows how.',
+              title: 'نصب افزونه',
+              description: 'افزونه همراه برنامه را در Chrome، Edge یا Firefox نصب کنید؛ مراحل در راهنما آمده است.',
               below: Wrap(spacing: Space.sm, runSpacing: Space.sm, children: [
-                OutlinedButton.icon(onPressed: _showFiles, icon: const Icon(Icons.folder_open_outlined, size: 18), label: const Text('Show extension files')),
+                OutlinedButton.icon(onPressed: _showFiles, icon: const Icon(Icons.folder_open_outlined, size: 18), label: const Text('نمایش فایل‌های افزونه')),
                 TextButton.icon(
                   onPressed: () => showGuideSheet(context, 'browser-extension', asset: 'browser-extension.md'),
                   icon: const Icon(Icons.menu_book_outlined, size: 18),
-                  label: const Text('Guide'),
+                  label: const Text('راهنما'),
                 ),
               ]),
             ),
             SettingRow(
-              title: 'Pair a browser',
-              description: 'In the extension, choose Pair and type the code NEFORUM shows here.',
+              title: 'اتصال مرورگر',
+              description: 'در افزونه گزینه اتصال را انتخاب و کد نمایش‌داده‌شده را وارد کنید.',
               stackOnCompact: true,
               trailing: _shown != null
                   ? null
-                  : OutlinedButton.icon(onPressed: status.listening ? _pair : null, icon: const Icon(Icons.link_rounded, size: 18), label: const Text('Pair a browser')),
+                  : OutlinedButton.icon(onPressed: status.listening ? _pair : null, icon: const Icon(Icons.link_rounded, size: 18), label: const Text('اتصال مرورگر')),
               below: _shown == null ? null : _codePanel(context, _shown!),
             ),
             SettingRow(
-              title: 'Paired browsers',
+              title: 'مرورگرهای متصل',
               description: browsers.isEmpty
                   ? 'None yet.'
                   : '${_programs(browsers) > 1 ? 'In order of choice. Hand-offs open in the first one, and only that one fills them in on its own. ' : ''}'
                       '"Opens in" is the program each browser is. Chromium browsers (Chrome, Helium, Vivaldi, Brave...) can look alike, so change it if it is wrong.',
               trailing: _programs(browsers) > 1
-                  ? OutlinedButton.icon(onPressed: _swap, icon: const Icon(Icons.swap_vert_rounded, size: 18), label: const Text('Swap'))
+                  ? OutlinedButton.icon(onPressed: _swap, icon: const Icon(Icons.swap_vert_rounded, size: 18), label: const Text('جابه‌جایی'))
                   : null,
               stackOnCompact: true,
               below: browsers.isEmpty
@@ -222,7 +222,7 @@ class _BrowserExtensionSectionState extends ConsumerState<BrowserExtensionSectio
                     ]),
             ),
             SettingSwitch(
-              title: 'Open hand-offs in my first-choice browser',
+              title: 'باز کردن انتشار دستی در مرورگر منتخب',
               description: browsers.isEmpty
                   ? 'Once a browser is paired, hand-offs open in it instead of your default browser.'
                   : 'Hand-offs open in ${_nameOf(browsers.first)}${browsers.length > 1 ? ' (the first one above that is installed)' : ''}, not your default browser.',
@@ -230,14 +230,14 @@ class _BrowserExtensionSectionState extends ConsumerState<BrowserExtensionSectio
               onChanged: (v) => n.update((x) => x.copyWith(browserOpenInFirst: v)),
             ),
             SettingSwitch(
-              title: 'Post with ${_postKeys()}',
+              title: 'انتشار با ${_postKeys()}',
               description: 'After filling in a page, the extension presses the site\'s Post button when you press ${_postKeys()} '
                   'or its Post now button. Sites may count scripted clicks as automation, so check the post first.',
               value: s.browserQuickPost,
               onChanged: (v) => n.update((x) => x.copyWith(browserQuickPost: v)),
             ),
             SettingSwitch(
-              title: 'Post automatically',
+              title: 'انتشار خودکار',
               description: 'NEFORUM opens each hand-off in your browser by itself. The extension fills it in, counts down 3 seconds '
                   '(Stop on the page keeps it unposted), then presses the site\'s Post button. Scheduled posts go out the same way '
                   'while NEFORUM is open on this computer. If anything is missing, nothing is posted and the hand-off waits for you. '
@@ -248,7 +248,7 @@ class _BrowserExtensionSectionState extends ConsumerState<BrowserExtensionSectio
             ),
             if (s.automaticHandoffPosting) _automaticNetworks(context, s, n),
             SettingSwitch(
-              title: 'Copy the next part when I come back',
+              title: 'کپی بخش بعدی پس از بازگشت',
               description: 'Without a paired browser, a hand-off copies its text first. When you come back to NEFORUM after pasting '
                   'it, the next part (a poll answer, the tags, a photo) is already copied, and the hand-off says what it is.',
               value: s.advanceHandoffOnReturn,
@@ -281,8 +281,8 @@ class _BrowserExtensionSectionState extends ConsumerState<BrowserExtensionSectio
     final restricted = [for (final id in kAutomationRestrictedPlatforms) registry.descriptor(id)?.name ?? id];
     final named = '${restricted.sublist(0, restricted.length - 1).join(', ')} and ${restricted.last}';
     return SettingRow(
-      title: 'Networks that post automatically',
-      description: 'Tap a network to leave it out (it then waits for you, as before) or to put it back.',
+      title: 'شبکه‌های دارای انتشار خودکار',
+      description: 'برای خارج کردن شبکه از انتشار خودکار یا بازگرداندن آن، شبکه را انتخاب کنید.',
       stackOnCompact: true,
       below: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -354,7 +354,7 @@ class _BrowserExtensionSectionState extends ConsumerState<BrowserExtensionSectio
       child: Row(children: [
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(expired ? 'This code has expired' : 'Your pairing code', style: context.text.labelSmall?.copyWith(color: nf.textFaint)),
+            Text(expired ? 'اعتبار کد پایان یافته است' : 'کد اتصال شما', style: context.text.labelSmall?.copyWith(color: nf.textFaint)),
             const SizedBox(height: Space.xs),
             FittedBox(
               fit: BoxFit.scaleDown,
@@ -365,13 +365,13 @@ class _BrowserExtensionSectionState extends ConsumerState<BrowserExtensionSectio
               ),
             ),
             const SizedBox(height: Space.xs),
-            Text(expired ? 'Make a new one to pair.' : 'Works once, for $mmss more.', style: context.text.bodySmall?.copyWith(color: nf.textMuted)),
+            Text(expired ? 'برای اتصال کد جدید بسازید.' : 'یک‌بار مصرف؛ اعتبار باقی‌مانده $mmss.', style: context.text.bodySmall?.copyWith(color: nf.textMuted)),
           ]),
         ),
         const SizedBox(width: Space.md),
         Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.end, children: [
-          if (expired) ...[FilledButton(onPressed: _pair, child: const Text('New code')), const SizedBox(height: Space.xs)],
-          TextButton(onPressed: _cancel, style: TextButton.styleFrom(foregroundColor: nf.textMuted), child: const Text('Cancel')),
+          if (expired) ...[FilledButton(onPressed: _pair, child: const Text('کد جدید')), const SizedBox(height: Space.xs)],
+          TextButton(onPressed: _cancel, style: TextButton.styleFrom(foregroundColor: nf.textMuted), child: const Text('انصراف')),
         ]),
       ]),
     );
@@ -416,16 +416,16 @@ class _BrowserTile extends StatelessWidget {
       for (final b in installed) DropdownMenuItem(value: b.id, child: Text(b.name, overflow: TextOverflow.ellipsis)),
       if (current != null && !listed)
         DropdownMenuItem(value: current, child: Text(browser.appName ?? current, overflow: TextOverflow.ellipsis)),
-      if (onPickProgram != null) const DropdownMenuItem(value: _other, child: Text('Other program…')),
+      if (onPickProgram != null) const DropdownMenuItem(value: _other, child: Text('برنامه دیگر…')),
     ];
     final value = current == null ? null : (listed ? installed.firstWhere((b) => b.id.toLowerCase() == current.toLowerCase()).id : current);
     return Row(children: [
-      Text('Opens in ', style: context.text.bodySmall?.copyWith(color: nf.textMuted)),
+      Text('باز شدن در ', style: context.text.bodySmall?.copyWith(color: nf.textMuted)),
       Flexible(
         child: DropdownButton<String>(
           key: ValueKey('opens-in-${browser.token}'),
           value: value,
-          hint: Text('Choose the browser', style: context.text.bodySmall?.copyWith(color: nf.warning)),
+          hint: Text('انتخاب مرورگر', style: context.text.bodySmall?.copyWith(color: nf.warning)),
           isDense: true,
           isExpanded: true,
           underline: const SizedBox.shrink(),
@@ -470,8 +470,8 @@ class _BrowserTile extends StatelessWidget {
           ]),
         ),
         if (onMakeFirst != null)
-          IconButton(onPressed: onMakeFirst, tooltip: 'Make first choice', icon: const Icon(Icons.arrow_upward_rounded, size: 18), color: nf.textMuted),
-        TextButton(onPressed: onRemove, style: TextButton.styleFrom(foregroundColor: nf.danger), child: const Text('Remove')),
+          IconButton(onPressed: onMakeFirst, tooltip: 'انتخاب به‌عنوان گزینه اول', icon: const Icon(Icons.arrow_upward_rounded, size: 18), color: nf.textMuted),
+        TextButton(onPressed: onRemove, style: TextButton.styleFrom(foregroundColor: nf.danger), child: const Text('حذف')),
       ]),
     );
   }

@@ -36,9 +36,9 @@ class _DesktopSettingsSectionState extends ConsumerState<DesktopSettingsSection>
     final s = ref.watch(settingsProvider);
     final n = ref.read(settingsProvider.notifier);
     final supported = DesktopIntegration.instance.launchAtLoginSupported;
-    return SettingsSection(title: 'Desktop', icon: Icons.desktop_windows_outlined, subtitle: 'Scheduled posts go out while NEFORUM is running.', children: [
+    return SettingsSection(title: 'Desktop', icon: Icons.desktop_windows_outlined, subtitle: 'پست‌های زمان‌بندی‌شده هنگام اجرای برنامه منتشر می‌شوند.', children: [
       SettingSwitch(
-        title: 'Start NEFORUM when I sign in',
+        title: 'اجرای برنامه هنگام ورود به سیستم',
         description: !supported
             ? 'Not available on this system.'
             : _trayAvailable
@@ -59,7 +59,7 @@ class _DesktopSettingsSectionState extends ConsumerState<DesktopSettingsSection>
               },
       ),
       SettingSwitch(
-        title: 'Keep running in the tray when I close the window',
+        title: 'ادامه اجرا در پس‌زمینه پس از بستن پنجره',
         description: _trayAvailable
             ? 'Recommended: scheduled posts only go out while NEFORUM runs.'
             : 'This desktop shows no tray icons, so closing the window quits NEFORUM. On GNOME, the AppIndicator extension adds them.',

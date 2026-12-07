@@ -5,6 +5,12 @@ import 'persian_date.dart';
 
 DateTime _day(DateTime d) => DateTime(d.year, d.month, d.day);
 
+DateTime _clampDay(DateTime value, DateTime first, DateTime last) {
+  final d = _day(value), lo = _day(first), hi = _day(last);
+  if (lo.isAfter(hi)) throw ArgumentError('Invalid calendar bounds');
+  return d.isBefore(lo) ? lo : d.isAfter(hi) ? hi : d;
+}
+
 /// A Jalali month grid. Dates returned to scheduling remain Gregorian DateTime.
 class PersianCalendar extends StatefulWidget {
   const PersianCalendar({super.key, required this.initialDate, required this.firstDate, required this.lastDate, required this.onDateChanged});
@@ -16,7 +22,7 @@ class PersianCalendar extends StatefulWidget {
 }
 
 class _PersianCalendarState extends State<PersianCalendar> {
-  late DateTime selected = _day(widget.initialDate);
+  late DateTime selected = _clampDay(widget.initialDate, widget.firstDate, widget.lastDate);
   late Jalali month = _monthOf(selected);
 
   Jalali _monthOf(DateTime d) {
@@ -27,8 +33,8 @@ class _PersianCalendarState extends State<PersianCalendar> {
   @override
   void didUpdateWidget(PersianCalendar oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (_day(widget.initialDate) != selected) {
-      selected = _day(widget.initialDate);
+    if (widget.initialDate != oldWidget.initialDate || widget.firstDate != oldWidget.firstDate || widget.lastDate != oldWidget.lastDate) {
+      selected = _clampDay(widget.initialDate, widget.firstDate, widget.lastDate);
       month = _monthOf(selected);
     }
   }
@@ -89,6 +95,7 @@ class _PersianCalendarState extends State<PersianCalendar> {
       label: persianDate(date),
       selected: active,
       button: true,
+      enabled: allowed,
       child: Padding(
         padding: const EdgeInsets.all(2),
         child: InkWell(
@@ -114,7 +121,7 @@ class _PersianCalendarState extends State<PersianCalendar> {
 }
 
 Future<DateTime?> showPersianDatePicker({required BuildContext context, required DateTime initialDate, required DateTime firstDate, required DateTime lastDate, String title = 'انتخاب تاریخ'}) {
-  var selected = _day(initialDate);
+  var selected = _clampDay(initialDate, firstDate, lastDate);
   return showDialog<DateTime>(context: context, builder: (context) => AlertDialog(
     title: Text(title),
     content: SizedBox(width: 340, child: SingleChildScrollView(child: PersianCalendar(initialDate: selected, firstDate: firstDate, lastDate: lastDate, onDateChanged: (d) => selected = d))),

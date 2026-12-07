@@ -101,7 +101,7 @@ class NeforumApp extends ConsumerWidget {
       routerConfig: router,
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
       locale: const Locale('fa', 'IR'),
-      supportedLocales: const [Locale('fa', 'IR'), Locale('en')],
+      supportedLocales: const [Locale('fa', 'IR')],
       builder: (context, child) {
         final current = Theme.of(context);
         return Theme(
@@ -182,8 +182,8 @@ class _RenderWarningBannerState extends ConsumerState<RenderWarningBanner> {
       ..._messages,
       for (final o in _offers)
         offering.contains(o)
-            ? 'The font ${o.font.family} is not on this device, so ${o.usage} uses the default font.'
-            : 'The font ${o.font.family} is not on this device, so ${o.usage} uses the default font. Install or import ${o.font.family} here to use it.',
+            ? 'فونت ${o.font.family} روی دستگاه موجود نیست؛ ${o.usage} از فونت پیش‌فرض استفاده می‌کند.'
+            : 'فونت ${o.font.family} روی دستگاه موجود نیست؛ ${o.usage} از فونت پیش‌فرض استفاده می‌کند. برای استفاده، فونت را نصب یا وارد کنید.',
     ];
     final seen = <String>{};
     messenger
