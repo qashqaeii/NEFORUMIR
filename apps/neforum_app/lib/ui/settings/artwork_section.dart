@@ -17,7 +17,7 @@ class ArtworkSettingsSection extends ConsumerWidget {
     const subtitle = 'Defaults for posts to art sites. Turn on Artwork under Post to when you write one.';
     return SettingsSection(title: 'Artwork', icon: Icons.brush_outlined, subtitle: subtitle, children: [
       SettingChoice<ArtworkMaturity>(
-        title: 'Rating of new artwork',
+        title: 'رده‌بندی آثار هنری جدید',
         value: s.artworkMaturity,
         onChanged: (v) => n.update((x) => x.copyWith(artworkMaturity: v)),
         options: const [
@@ -27,8 +27,8 @@ class ArtworkSettingsSection extends ConsumerWidget {
         ],
       ),
       SettingSwitch(
-        title: 'Ask sites not to use my work for AI training',
-        description: 'Sets the NoAI option where a site has one (DeviantArt, ArtStation).',
+        title: 'درخواست عدم استفاده از آثار من برای آموزش هوش مصنوعی',
+        description: 'گزینه NoAI را در سایت‌های پشتیبان آن فعال می‌کند.',
         value: s.artworkDisallowAiTraining,
         onChanged: (v) => n.update((x) => x.copyWith(artworkDisallowAiTraining: v)),
       ),
