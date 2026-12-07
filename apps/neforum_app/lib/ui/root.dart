@@ -89,7 +89,7 @@ class NeforumApp extends ConsumerWidget {
     // Above MaterialApp there is no MediaQuery yet: the platform's own flag.
     final reduceMotion = WidgetsBinding.instance.platformDispatcher.accessibilityFeatures.disableAnimations;
     return MaterialApp.router(
-      title: 'NEFORUM',
+      title: 'NEFORUMIR',
       debugShowCheckedModeBanner: false,
       theme: theme(Brightness.light),
       darkTheme: theme(Brightness.dark),
@@ -100,7 +100,8 @@ class NeforumApp extends ConsumerWidget {
       themeAnimationDuration: reduceMotion ? Duration.zero : Motion.medium,
       routerConfig: router,
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
-      supportedLocales: const [Locale('en')],
+      locale: const Locale('fa', 'IR'),
+      supportedLocales: const [Locale('fa', 'IR'), Locale('en')],
       builder: (context, child) {
         final current = Theme.of(context);
         return Theme(
@@ -207,7 +208,7 @@ class _RenderWarningBannerState extends ConsumerState<RenderWarningBanner> {
               _offers.clear();
               messenger.hideCurrentMaterialBanner();
             },
-            child: const Text('Dismiss'),
+            child: const Text('بستن'),
           ),
         ],
       ));
