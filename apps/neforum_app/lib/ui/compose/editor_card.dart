@@ -125,7 +125,7 @@ class _EditorCardState extends ConsumerState<EditorCard> {
                     onChanged: notifier.setContentWarning,
                     style: context.text.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
                     decoration: const InputDecoration(
-                      hintText: 'Content warning (shown before the post, where supported)',
+                      hintText: 'هشدار محتوا (در شبکه‌های سازگار)',
                       filled: false,
                       border: InputBorder.none,
                       enabledBorder: InputBorder.none,
@@ -137,7 +137,7 @@ class _EditorCardState extends ConsumerState<EditorCard> {
               ),
               ToolButton(
                 icon: Icons.close_rounded,
-                tooltip: 'Remove content warning',
+                tooltip: 'حذف هشدار محتوا',
                 size: 32,
                 onPressed: () => setState(() {
                   _showCw = false;
@@ -159,7 +159,7 @@ class _EditorCardState extends ConsumerState<EditorCard> {
                 style: context.text.titleLarge?.copyWith(fontSize: 20),
                 textInputAction: TextInputAction.next,
                 decoration: InputDecoration(
-                  hintText: 'Title (for Reddit, YouTube, blogs…)',
+                  hintText: 'عنوان (برای یوتیوب، ردیت و وبلاگ‌ها)',
                   hintStyle: context.text.titleLarge?.copyWith(fontSize: 20, color: nf.textFaint),
                   filled: false,
                   border: InputBorder.none,
@@ -189,7 +189,7 @@ class _EditorCardState extends ConsumerState<EditorCard> {
                   keyboardType: TextInputType.multiline,
                   style: context.text.bodyLarge?.copyWith(fontSize: 17, height: 1.55),
                   decoration: InputDecoration(
-                    hintText: "What's happening? Write once, NEFORUM adapts it for every network.",
+                    hintText: "چه خبر؟ یک بار بنویسید و برای شبکه‌های مختلف آماده کنید.",
                     hintStyle: context.text.bodyLarge?.copyWith(fontSize: 17, color: nf.textFaint, height: 1.55),
                     filled: false,
                     border: InputBorder.none,
@@ -207,7 +207,7 @@ class _EditorCardState extends ConsumerState<EditorCard> {
               maintainSize: true,
               maintainAnimation: true,
               maintainState: true,
-              child: ToolButton(icon: Icons.close_rounded, tooltip: 'Clear post', size: 32, onPressed: _clearPost),
+              child: ToolButton(icon: Icons.close_rounded, tooltip: 'پاک کردن پست', size: 32, onPressed: _clearPost),
             ),
           ]),
         ),
@@ -315,7 +315,7 @@ class _EditorCardState extends ConsumerState<EditorCard> {
                 child: Column(mainAxisSize: MainAxisSize.min, children: [
                   Icon(Icons.file_download_outlined, size: 36, color: nf.accent),
                   const SizedBox(height: Space.sm),
-                  Text('Drop to attach', style: context.text.titleLarge?.copyWith(color: nf.accent)),
+                  Text('برای پیوست رها کنید', style: context.text.titleLarge?.copyWith(color: nf.accent)),
                   const SizedBox(height: Space.xs),
                   Text('Photos and videos are attached; a document becomes a thread', style: context.text.bodySmall?.copyWith(color: nf.accent)),
                 ]),
@@ -560,7 +560,7 @@ class _ThreadPartEditorsState extends ConsumerState<ThreadPartEditors> {
             child: TextButton.icon(
               onPressed: _add,
               icon: const Icon(Icons.add_rounded, size: 18),
-              label: const Text('Add to thread'),
+              label: const Text('افزودن به رشته پست'),
               style: TextButton.styleFrom(foregroundColor: context.nf.textMuted),
             ),
           ),
@@ -621,7 +621,7 @@ class _PartEditor extends ConsumerWidget {
         Row(children: [
           Icon(Icons.subdirectory_arrow_right_rounded, size: 16, color: nf.textFaint),
           const SizedBox(width: Space.xs),
-          Expanded(child: Text('Part $number', style: context.text.labelMedium?.copyWith(color: nf.textMuted))),
+          Expanded(child: Text('بخش $number', style: context.text.labelMedium?.copyWith(color: nf.textMuted))),
           CharRing(used: budget.used, max: budget.max, parts: budget.parts, size: 20, alwaysShowCount: true),
           const SizedBox(width: Space.xs),
           if (perPart)
@@ -662,7 +662,7 @@ class _PartEditor extends ConsumerWidget {
             keyboardType: TextInputType.multiline,
             style: context.text.bodyLarge?.copyWith(fontSize: 17, height: 1.55),
             decoration: InputDecoration(
-              hintText: 'Continue the thread',
+              hintText: 'ادامه رشته پست',
               hintStyle: context.text.bodyLarge?.copyWith(fontSize: 17, color: nf.textFaint, height: 1.55),
               filled: false,
               border: InputBorder.none,
@@ -684,7 +684,7 @@ class _PartEditor extends ConsumerWidget {
           const SizedBox(height: Space.sm),
           Wrap(spacing: Space.xs, runSpacing: Space.xs, children: [
             for (final m in own)
-              Tooltip(message: m.altText ?? m.fileName ?? 'Attachment', child: MediaThumb(m, size: 56, showAltTag: false)),
+              Tooltip(message: m.altText ?? m.fileName ?? 'پیوست', child: MediaThumb(m, size: 56, showAltTag: false)),
           ]),
         ],
       ]),
@@ -766,17 +766,17 @@ class _Toolbar extends ConsumerWidget {
             child: Row(children: [
               ToolButton(
                 icon: Icons.add_photo_alternate_outlined,
-                tooltip: 'Add photos, videos or sound',
+                tooltip: 'افزودن تصویر، ویدیو یا صدا',
                 onPressed: onMedia,
                 size: s,
                 badge: mediaCount == 0 ? null : '$mediaCount',
               ),
               EmojiButton(size: s, showBudget: true),
               ToolButton(icon: Icons.description_outlined, tooltip: 'Make a thread from a document (PDF, Word, EPUB, Markdown, text, web page)', onPressed: onDocument, size: s),
-              ToolButton(icon: Icons.link_rounded, tooltip: 'Add a link', onPressed: onLink, active: c.link != null, size: s),
-              ToolButton(icon: Icons.tag_rounded, tooltip: 'Hashtags', onPressed: onTags, active: c.tags.isNotEmpty, size: s),
-              if (onCw != null) ToolButton(icon: Icons.warning_amber_rounded, tooltip: 'Content warning', onPressed: onCw, active: cwActive, size: s),
-              if (onTitle != null) ToolButton(icon: Icons.title_rounded, tooltip: 'Title', onPressed: onTitle, active: titleActive, size: s),
+              ToolButton(icon: Icons.link_rounded, tooltip: 'افزودن لینک', onPressed: onLink, active: c.link != null, size: s),
+              ToolButton(icon: Icons.tag_rounded, tooltip: 'هشتگ‌ها', onPressed: onTags, active: c.tags.isNotEmpty, size: s),
+              if (onCw != null) ToolButton(icon: Icons.warning_amber_rounded, tooltip: 'هشدار محتوا', onPressed: onCw, active: cwActive, size: s),
+              if (onTitle != null) ToolButton(icon: Icons.title_rounded, tooltip: 'عنوان', onPressed: onTitle, active: titleActive, size: s),
               if (onPoll != null) ToolButton(icon: Icons.poll_outlined, tooltip: pollTooltip, onPressed: onPoll, active: pollActive, size: s),
               if (settings.textCards && c.media.isEmpty && !c.isArtwork)
                 ToolButton(
@@ -919,7 +919,7 @@ class _MetaChip extends StatelessWidget {
             ),
             IconButton(
               onPressed: onRemove,
-              tooltip: 'Remove',
+              tooltip: 'حذف',
               iconSize: 14,
               visualDensity: VisualDensity.compact,
               constraints: const BoxConstraints.tightFor(width: 26, height: 26),
@@ -965,7 +965,7 @@ class _LinkDialogState extends State<_LinkDialog> {
     final n = _normalized;
     final host = n == null || n.isEmpty ? null : Uri.parse(n).host;
     return AlertDialog(
-      title: const Text('Add a link'),
+      title: const Text('افزودن لینک'),
       content: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 460),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -1001,9 +1001,9 @@ class _LinkDialogState extends State<_LinkDialog> {
       actionsPadding: const EdgeInsets.fromLTRB(Space.xxl, 0, Space.xxl, Space.xl),
       actions: [
         if (widget.initial.isNotEmpty)
-          TextButton(onPressed: () => Navigator.pop(context, ''), style: TextButton.styleFrom(foregroundColor: nf.danger), child: const Text('Remove')),
-        TextButton(onPressed: () => Navigator.pop(context), style: TextButton.styleFrom(foregroundColor: nf.textMuted), child: const Text('Cancel')),
-        FilledButton(onPressed: n == null ? null : () => Navigator.pop(context, n), child: const Text('Save')),
+          TextButton(onPressed: () => Navigator.pop(context, ''), style: TextButton.styleFrom(foregroundColor: nf.danger), child: const Text('حذف')),
+        TextButton(onPressed: () => Navigator.pop(context), style: TextButton.styleFrom(foregroundColor: nf.textMuted), child: const Text('انصراف')),
+        FilledButton(onPressed: n == null ? null : () => Navigator.pop(context, n), child: const Text('ذخیره')),
       ],
     );
   }
@@ -1040,7 +1040,7 @@ class _TagsDialogState extends State<_TagsDialog> {
   Widget build(BuildContext context) {
     final nf = context.nf;
     return AlertDialog(
-      title: const Text('Hashtags'),
+      title: const Text('هشتگ‌ها'),
       content: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 460),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -1056,11 +1056,11 @@ class _TagsDialogState extends State<_TagsDialog> {
               if (v.endsWith(' ') || v.endsWith(',')) _commit();
             },
             onSubmitted: (_) => _commit(),
-            decoration: const InputDecoration(hintText: 'Type a tag and press Enter', prefixIcon: Icon(Icons.tag_rounded)),
+            decoration: const InputDecoration(hintText: 'هشتگ را وارد کنید و Enter بزنید', prefixIcon: Icon(Icons.tag_rounded)),
           ),
           const SizedBox(height: Space.md),
           if (_tags.isEmpty)
-            Text('No hashtags yet', style: context.text.bodySmall?.copyWith(color: nf.textFaint))
+            Text('هنوز هشتگی وجود ندارد', style: context.text.bodySmall?.copyWith(color: nf.textFaint))
           else
             Wrap(spacing: Space.xs + 2, runSpacing: Space.xs + 2, children: [
               for (final t in _tags)
@@ -1074,13 +1074,13 @@ class _TagsDialogState extends State<_TagsDialog> {
       ),
       actionsPadding: const EdgeInsets.fromLTRB(Space.xxl, 0, Space.xxl, Space.xl),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(context), style: TextButton.styleFrom(foregroundColor: nf.textMuted), child: const Text('Cancel')),
+        TextButton(onPressed: () => Navigator.pop(context), style: TextButton.styleFrom(foregroundColor: nf.textMuted), child: const Text('انصراف')),
         FilledButton(
           onPressed: () {
             _commit();
             Navigator.pop(context, _tags);
           },
-          child: const Text('Save'),
+          child: const Text('ذخیره'),
         ),
       ],
     );
