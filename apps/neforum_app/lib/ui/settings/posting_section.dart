@@ -31,20 +31,20 @@ class PostingSettingsSection extends ConsumerWidget {
         ? null
         : 'Now: ${[for (var i = 0; i < shown.length; i++) '${i + 1}. ${nameOf(shown[i])}'].join(', ')}'
             '${ordered.length > shown.length ? ', and ${ordered.length - shown.length} more' : ''}.';
-    return SettingsSection(title: 'Posting', icon: Icons.send_outlined, subtitle: 'How NEFORUM adapts one post for many networks.', children: [
+    return SettingsSection(title: 'Posting', icon: Icons.send_outlined, subtitle: 'روش تطبیق محتوا برای شبکه‌های مختلف.', children: [
       // 1.4.3: publishing order
       SettingRow(
         key: kPublishingOrderRowKey,
-        title: 'Publishing order',
+        title: 'ترتیب انتشار',
         description: now == null ? kPublishingOrderDescription : '$kPublishingOrderDescription $now',
         stackOnCompact: true,
         trailing: OutlinedButton(
           onPressed: ordered.isEmpty ? null : () => showPublishingOrder(context),
-          child: const Text('Change order'),
+          child: const Text('تغییر ترتیب'),
         ),
       ),
       SettingChoice<OverflowStrategy>(
-        title: 'When a post is too long for a network',
+        title: 'زمانی که متن پست بیش از حد مجاز است',
         value: s.overflow,
         onChanged: (v) => n.update((x) => x.copyWith(overflow: v)),
         options: const [
@@ -55,7 +55,7 @@ class PostingSettingsSection extends ConsumerWidget {
         ],
       ),
       SettingChoice<PhotoFitMode>(
-        title: 'When a photo does not fit a network',
+        title: 'زمانی که تصویر متناسب با شبکه نیست',
         description: 'Instagram takes photos from 4:5 (portrait) to 1.91:1 (wide), some networks only JPEG or files up to a size. '
             'That network gets an adjusted copy; your photo stays as it is everywhere else.',
         value: s.photoFit,
@@ -69,7 +69,7 @@ class PostingSettingsSection extends ConsumerWidget {
         ],
       ),
       SettingRow(
-        title: 'Fill the whole frame',
+        title: 'پر کردن کل قاب',
         description: 'Fit every photo to the frame these networks show it in, the way chosen above, so nothing is cut off and there '
             'are no black bars: TikTok 9:16, Instagram 4:5 (stories 9:16). You can also switch it under the preview.',
         enabled: s.photoFit != PhotoFitMode.off,
@@ -124,11 +124,11 @@ class PostingSettingsSection extends ConsumerWidget {
         value: s.shrinkOversizedVideos,
         onChanged: canShrink ? (v) => n.update((x) => x.copyWith(shrinkOversizedVideos: v)) : null,
       ),
-      SettingSwitch(title: 'Number thread parts', description: 'Adds (1/3), (2/3)… to each part.', value: s.threadNumbering, onChanged: (v) => n.update((x) => x.copyWith(threadNumbering: v))),
+      SettingSwitch(title: 'شماره‌گذاری بخش‌های رشته پست', description: 'Adds (1/3), (2/3)… to each part.', value: s.threadNumbering, onChanged: (v) => n.update((x) => x.copyWith(threadNumbering: v))),
       // 1.4.3: thread media
       SettingChoice<ThreadMediaLayout>(
         key: const Key('thread-media-layout'),
-        title: 'Media in a thread',
+        title: 'رسانه در رشته پست',
         description: 'X, Bluesky, Mastodon and Misskey post each part with its own media. Other networks get all of it on the '
             'first post. Switching keeps every photo and video in the part it is in.',
         value: s.threadMediaLayout,
@@ -138,8 +138,8 @@ class PostingSettingsSection extends ConsumerWidget {
           (ThreadMediaLayout.singleTray, 'One media tray for the post', 'Everything is added under the first part. The Part chip on each item moves it to another part.'),
         ],
       ),
-      SettingSwitch(title: 'Add my hashtags to the text', description: 'Where the network has no separate tags field.', value: s.appendHashtags, onChanged: (v) => n.update((x) => x.copyWith(appendHashtags: v))),
-      SettingSwitch(title: 'Add my link to the text', description: 'Where the network has no link field and the link is not in the text yet.', value: s.appendLink, onChanged: (v) => n.update((x) => x.copyWith(appendLink: v))),
+      SettingSwitch(title: 'افزودن هشتگ‌ها به متن', description: 'Where the network has no separate tags field.', value: s.appendHashtags, onChanged: (v) => n.update((x) => x.copyWith(appendHashtags: v))),
+      SettingSwitch(title: 'افزودن لینک به متن', description: 'Where the network has no link field and the link is not in the text yet.', value: s.appendLink, onChanged: (v) => n.update((x) => x.copyWith(appendLink: v))),
       SettingSwitch(
         title: 'Mention @everyone on Discord',
         description: 'Discord posts start with @everyone, which notifies everyone in the channel. '
@@ -153,19 +153,19 @@ class PostingSettingsSection extends ConsumerWidget {
         value: s.fallbackToHandoff,
         onChanged: (v) => n.update((x) => x.copyWith(fallbackToHandoff: v)),
       ),
-      SettingSwitch(title: 'Ask before posting', value: s.confirmBeforePosting, onChanged: (v) => n.update((x) => x.copyWith(confirmBeforePosting: v))),
+      SettingSwitch(title: 'تأیید پیش از انتشار', value: s.confirmBeforePosting, onChanged: (v) => n.update((x) => x.copyWith(confirmBeforePosting: v))),
       SettingRow(
-        title: 'Default visibility',
+        title: 'محدوده نمایش پیش‌فرض',
         description: 'For networks that support it.',
         trailing: DropdownButton<PostVisibility>(
           value: s.defaultVisibility,
           underline: const SizedBox.shrink(),
           borderRadius: Radii.rMd,
           items: const [
-            DropdownMenuItem(value: PostVisibility.public, child: Text('Public')),
-            DropdownMenuItem(value: PostVisibility.unlisted, child: Text('Unlisted')),
-            DropdownMenuItem(value: PostVisibility.followers, child: Text('Followers only')),
-            DropdownMenuItem(value: PostVisibility.private, child: Text('Private')),
+            DropdownMenuItem(value: PostVisibility.public, child: Text('عمومی')),
+            DropdownMenuItem(value: PostVisibility.unlisted, child: Text('فهرست‌نشده')),
+            DropdownMenuItem(value: PostVisibility.followers, child: Text('فقط دنبال‌کنندگان')),
+            DropdownMenuItem(value: PostVisibility.private, child: Text('خصوصی')),
           ],
           onChanged: (v) {
             if (v != null) n.update((x) => x.copyWith(defaultVisibility: v));
