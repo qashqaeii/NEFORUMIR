@@ -33,11 +33,11 @@ class SyncSection extends ConsumerWidget {
     return SettingsSection(
       title: 'Sync',
       icon: Icons.sync_rounded,
-      subtitle: 'The same accounts, keys, posts and settings on every device, through storage you already have.',
+      subtitle: 'همگام‌سازی حساب‌ها، کلیدها، پست‌ها و تنظیمات بین دستگاه‌ها از طریق فضای ذخیره‌سازی شما.',
       children: [
         if (!settings.syncOn)
           SettingRow(
-            title: 'Sync between devices',
+            title: 'همگام‌سازی بین دستگاه‌ها',
             description: available
                 ? 'NEFORUM keeps one encrypted file in a folder your cloud app syncs (OneDrive, Google Drive, Dropbox, iCloud Drive, '
                     'Syncthing and more), on a WebDAV server (Nextcloud, Koofr, pCloud, a NAS...) or in an S3 bucket. Each device '
@@ -47,9 +47,9 @@ class SyncSection extends ConsumerWidget {
               FilledButton.icon(
                 onPressed: available ? () => showDialog<void>(context: context, builder: (_) => const SyncSetupDialog()) : null,
                 icon: const Icon(Icons.sync_rounded, size: 18),
-                label: const Text('Set up…'),
+                label: const Text('راه‌اندازی…'),
               ),
-              TextButton(onPressed: () => showGuideSheet(context, 'sync', asset: 'sync.md'), child: const Text('How it works')),
+              TextButton(onPressed: () => showGuideSheet(context, 'sync', asset: 'sync.md'), child: const Text('راهنمای عملکرد')),
             ]),
             stackOnCompact: true,
           )
@@ -91,12 +91,12 @@ class _OnRows extends ConsumerWidget {
       final sure = await showDialog<bool>(
         context: context,
         builder: (c) => AlertDialog(
-          title: const Text('Turn off sync on this device?'),
+          title: const Text('همگام‌سازی روی این دستگاه غیرفعال شود؟'),
           content: const Text(
               'This device keeps everything it has and stops reading and writing the sync file. The file and your other devices are not changed.'),
           actions: [
-            TextButton(onPressed: () => Navigator.of(c).pop(false), child: const Text('Cancel')),
-            FilledButton(onPressed: () => Navigator.of(c).pop(true), child: const Text('Turn off')),
+            TextButton(onPressed: () => Navigator.of(c).pop(false), child: const Text('انصراف')),
+            FilledButton(onPressed: () => Navigator.of(c).pop(true), child: const Text('غیرفعال کردن')),
           ],
         ),
       );
@@ -121,17 +121,17 @@ class _OnRows extends ConsumerWidget {
           OutlinedButton.icon(
             onPressed: status.phase == CloudSyncPhase.syncing ? null : () => s.cloudSync.syncNow(),
             icon: const Icon(Icons.sync_rounded, size: 18),
-            label: const Text('Sync now'),
+            label: const Text('همگام‌سازی اکنون'),
           ),
-          TextButton(onPressed: () => showDialog<void>(context: context, builder: (_) => const SyncSetupDialog()), child: const Text('Change…')),
-          TextButton(onPressed: turnOff, child: const Text('Turn off')),
-          TextButton(onPressed: () => showGuideSheet(context, 'sync', asset: 'sync.md'), child: const Text('How it works')),
+          TextButton(onPressed: () => showDialog<void>(context: context, builder: (_) => const SyncSetupDialog()), child: const Text('تغییر…')),
+          TextButton(onPressed: turnOff, child: const Text('غیرفعال کردن')),
+          TextButton(onPressed: () => showGuideSheet(context, 'sync', asset: 'sync.md'), child: const Text('راهنمای عملکرد')),
         ]),
         stackOnCompact: true,
       ),
       if (others.isNotEmpty)
         SettingRow(
-          title: 'Other devices',
+          title: 'دستگاه‌های دیگر',
           below: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             for (final d in others)
               Padding(
@@ -167,7 +167,7 @@ class SyncJoinDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     final nf = context.nf;
     return AlertDialog(
-      title: const Text('Join the sync file?'),
+      title: const Text('به فایل همگام‌سازی متصل شوید؟'),
       content: SizedBox(
         width: 480,
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -181,9 +181,9 @@ class SyncJoinDialog extends StatelessWidget {
         ]),
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Cancel')),
+        TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('انصراف')),
         TextButton(onPressed: () => Navigator.of(context).pop(SyncJoinChoice.swap), child: Text(summary.swapLabel)),
-        FilledButton(onPressed: () => Navigator.of(context).pop(SyncJoinChoice.join), child: const Text('Join')),
+        FilledButton(onPressed: () => Navigator.of(context).pop(SyncJoinChoice.join), child: const Text('اتصال')),
       ],
     );
   }
@@ -365,7 +365,7 @@ class _SyncSetupDialogState extends ConsumerState<SyncSetupDialog> {
 
   String? _missing() {
     final p = _provider;
-    if (p == null) return 'Choose where the sync file goes.';
+    if (p == null) return 'محل ذخیره فایل همگام‌سازی را انتخاب کنید.';
     final c = _config;
     switch (p.kind) {
       case SyncBackendKind.folder:
@@ -377,7 +377,7 @@ class _SyncSetupDialogState extends ConsumerState<SyncSetupDialog> {
       case SyncBackendKind.webdav:
         final u = Uri.tryParse(c['url'] ?? '');
         if (u == null || !u.hasScheme || u.host.isEmpty || (c['url'] ?? '').contains('<')) return 'Fill in the WebDAV address (replace the <parts>).';
-        if ((c['username'] ?? '').isEmpty || _c('password').text.isEmpty) return 'Fill in the username and password.';
+        if ((c['username'] ?? '').isEmpty || _c('password').text.isEmpty) return 'نام کاربری و رمز عبور را وارد کنید.';
       case SyncBackendKind.s3:
         final u = Uri.tryParse(c['endpoint'] ?? '');
         if (u == null || !u.hasScheme || u.host.isEmpty || (c['endpoint'] ?? '').contains('<')) return 'Fill in the endpoint (replace the <parts>).';
@@ -385,8 +385,8 @@ class _SyncSetupDialogState extends ConsumerState<SyncSetupDialog> {
           return 'Fill in the bucket and the access key with its secret.';
         }
     }
-    if (passphraseStrength(_passphrase.text) == PassphraseStrength.tooShort) return 'The passphrase needs at least 10 characters.';
-    if (!_saved) return 'Confirm that you wrote the passphrase down.';
+    if (passphraseStrength(_passphrase.text) == PassphraseStrength.tooShort) return 'عبارت عبور باید حداقل ۱۰ کاراکتر داشته باشد.';
+    if (!_saved) return 'تأیید کنید عبارت عبور را یادداشت کرده‌اید.';
     return null;
   }
 
@@ -519,13 +519,13 @@ class _SyncSetupDialogState extends ConsumerState<SyncSetupDialog> {
     final go = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('Create a new sync file?'),
+        title: const Text('فایل همگام‌سازی جدید ساخته شود؟'),
         content: const Text(
             'Only do this on your first device. If NEFORUM.neforumsync is already in that place, cancel and use Choose the sync file instead. '
             'If the picker asks whether to replace a file, do not replace it.'),
         actions: [
-          TextButton(onPressed: () => Navigator.of(c).pop(false), child: const Text('Cancel')),
-          FilledButton(onPressed: () => Navigator.of(c).pop(true), child: const Text('Create it')),
+          TextButton(onPressed: () => Navigator.of(c).pop(false), child: const Text('انصراف')),
+          FilledButton(onPressed: () => Navigator.of(c).pop(true), child: const Text('ایجاد فایل')),
         ],
       ),
     );
@@ -556,7 +556,7 @@ class _SyncSetupDialogState extends ConsumerState<SyncSetupDialog> {
     final nf = context.nf;
     final p = _provider;
     return AlertDialog(
-      title: Text(p == null ? (_only != null ? 'Where is your sync file?' : 'Where should the sync file go?') : 'Sync with ${p.name}'),
+      title: Text(p == null ? (_only != null ? 'فایل همگام‌سازی کجاست؟' : 'فایل همگام‌سازی کجا ذخیره شود؟') : 'همگام‌سازی با ${p.name}'),
       content: SizedBox(
         width: 560,
         child: SingleChildScrollView(
@@ -587,7 +587,7 @@ class _SyncSetupDialogState extends ConsumerState<SyncSetupDialog> {
                     }),
             child: const Text('Back'),
           ),
-        TextButton(onPressed: _busy ? null : () => Navigator.of(context).pop(), child: const Text('Cancel')),
+        TextButton(onPressed: _busy ? null : () => Navigator.of(context).pop(), child: const Text('انصراف')),
         if (p != null) FilledButton(onPressed: _busy ? null : _connect, child: Text(_busy ? 'Connecting…' : 'Turn on sync')),
       ],
     );
