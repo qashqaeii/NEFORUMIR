@@ -31,18 +31,18 @@ Future<void> showTrackDetailsEditor(BuildContext context, {required String media
 
 /// One editable text detail of a track.
 enum TrackDetail {
-  title('Title'),
-  artist('Artist'),
-  album('Album'),
-  albumArtist('Album artist'),
-  year('Year'),
-  genre('Genre'),
-  trackNumber('Track'),
-  trackTotal('Total tracks'),
-  discNumber('Disc'),
-  composer('Composer'),
-  comment('Comment'),
-  lyrics('Lyrics');
+  title('عنوان'),
+  artist('هنرمند'),
+  album('آلبوم'),
+  albumArtist('هنرمند آلبوم'),
+  year('سال'),
+  genre('سبک'),
+  trackNumber('شماره قطعه'),
+  trackTotal('تعداد قطعه‌ها'),
+  discNumber('شماره دیسک'),
+  composer('آهنگساز'),
+  comment('توضیحات'),
+  lyrics('متن ترانه');
 
   const TrackDetail(this.label);
   final String label;
@@ -189,7 +189,7 @@ class _TrackDetailsEditorState extends ConsumerState<TrackDetailsEditor> {
 
   Future<void> _pickCover() async {
     try {
-      final files = await FilePicker.pickFiles(dialogTitle: 'Choose a cover picture', type: FileType.custom, allowedExtensions: const ['jpg', 'jpeg', 'png']);
+      final files = await FilePicker.pickFiles(dialogTitle: 'انتخاب تصویر کاور', type: FileType.custom, allowedExtensions: const ['jpg', 'jpeg', 'png']);
       final f = files.firstOrNull;
       if (f == null) return;
       final bytes = await f.readAsBytes();
@@ -247,12 +247,12 @@ class _TrackDetailsEditorState extends ConsumerState<TrackDetailsEditor> {
           keyboardType: d.isNumber ? TextInputType.number : (maxLines > 1 ? TextInputType.multiline : TextInputType.text),
           decoration: InputDecoration(
             labelText: d.label,
-            helperText: fromFile ? 'From the file' : (edited && own.isNotEmpty ? 'Edited · the file says "$own"' : null),
+            helperText: fromFile ? 'از فایل اصلی' : (edited && own.isNotEmpty ? 'ویرایش‌شده · مقدار اصلی: «$own»' : null),
             helperMaxLines: 1,
             helperStyle: context.text.bodySmall?.copyWith(color: fromFile ? nf.textFaint : nf.accent),
             suffixIcon: edited && own.isNotEmpty
                 ? IconButton(
-                    tooltip: 'Back to the file\'s ${d.label.toLowerCase()}',
+                    tooltip: 'بازگرداندن ${d.label} اصلی فایل',
                     icon: const Icon(Icons.undo_rounded, size: 18),
                     onPressed: () => setState(() => c.text = own),
                   )
@@ -287,9 +287,9 @@ class _TrackDetailsEditorState extends ConsumerState<TrackDetailsEditor> {
           Text('کاور', style: context.text.titleSmall),
           Text(
             switch (_cover) {
-              _CoverChoice.file => _file.hasCover ? 'From the file' : 'The file has no cover',
-              _CoverChoice.picked => 'Your picture',
-              _CoverChoice.removed => 'No cover',
+              _CoverChoice.file => _file.hasCover ? 'از فایل اصلی' : 'فایل کاور ندارد',
+              _CoverChoice.picked => 'تصویر شما',
+              _CoverChoice.removed => 'بدون کاور',
             },
             style: context.text.bodySmall?.copyWith(color: nf.textMuted),
           ),
@@ -325,9 +325,8 @@ class _TrackDetailsEditorState extends ConsumerState<TrackDetailsEditor> {
         padding: const EdgeInsets.symmetric(horizontal: Space.xxl),
         child: Text(
           hasFileTags
-              ? 'Read from the file\'s tags. What you change here goes to every network and into the copies NEFORUM makes; '
-                  'your file stays as it is.'
-              : 'This file has no tags. What you fill in goes to every network and into the copies NEFORUM makes.',
+              ? 'اطلاعات از برچسب‌های فایل خوانده شده است. تغییرات به شبکه‌ها و نسخه‌های تولیدشده منتقل می‌شوند؛ فایل اصلی بدون تغییر باقی می‌ماند.'
+              : 'این فایل برچسب ندارد؛ اطلاعات واردشده به شبکه‌ها و نسخه‌های تولیدشده ارسال می‌شود.',
           style: context.text.bodySmall,
         ),
       ),
@@ -353,7 +352,7 @@ class _TrackDetailsEditorState extends ConsumerState<TrackDetailsEditor> {
             field(TrackDetail.comment, maxLines: 4),
             field(TrackDetail.lyrics, maxLines: 8),
             const SizedBox(height: Space.sm),
-            const SectionHeader('Post text from the details'),
+            const SectionHeader('ساخت متن پست از اطلاعات صوت'),
             const SizedBox(height: Space.xs),
             TextField(
               key: const ValueKey('track-template'),
@@ -362,7 +361,7 @@ class _TrackDetailsEditorState extends ConsumerState<TrackDetailsEditor> {
               style: monoStyle(context, size: 13),
               decoration: InputDecoration(
                 labelText: 'الگو',
-                helperText: 'Tokens: ${audioTextTokens.map((t) => '{$t}').join(' ')}. Missing details drop out.',
+                helperText: 'متغیرها: ${audioTextTokens.map((t) => '{$t}').join(' ')}. اطلاعات خالی حذف می‌شوند.',
                 helperMaxLines: 2,
                 suffixIcon: _template.text != kDefaultAudioTextTemplate
                     ? IconButton(
@@ -407,7 +406,7 @@ class _TextPreview extends StatelessWidget {
       padding: const EdgeInsets.all(Space.md),
       decoration: BoxDecoration(color: nf.surfaceSunken, borderRadius: Radii.rSm, border: Border.all(color: nf.border)),
       child: Text(
-        text.isEmpty ? 'Fill in a title or an artist to see the text' : text,
+        text.isEmpty ? 'برای پیش‌نمایش متن، عنوان یا هنرمند را وارد کنید' : text,
         key: const ValueKey('track-preview'),
         style: context.text.bodyMedium?.copyWith(color: text.isEmpty ? nf.textFaint : nf.text),
       ),
@@ -439,7 +438,7 @@ class TrackDetailsRow extends ConsumerWidget {
         ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 360),
           child: Text(
-            name ?? 'No track details',
+            name ?? 'بدون اطلاعات صوت',
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: context.text.labelMedium?.copyWith(color: name == null ? nf.textFaint : nf.text),

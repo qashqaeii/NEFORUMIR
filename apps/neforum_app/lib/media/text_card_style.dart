@@ -10,13 +10,13 @@ import 'text_card_background.dart' show TextCardBackground, TextCardTextColor, T
 /// full-screen 9:16 frame) gets its own frame with the card inside it, never
 /// a card cut to fit ([textCardFrameSize]).
 enum TextCardShape {
-  automatic("Network's own", null),
-  square('Square 1:1', Size(1080, 1080)),
-  landscape('Landscape 16:9', Size(1920, 1080)),
+  automatic('قالب اختصاصی شبکه', null),
+  square('مربع ۱:۱', Size(1080, 1080)),
+  landscape('افقی ۱۶:۹', Size(1920, 1080)),
 
   /// The widest shape Instagram, Facebook and LinkedIn show without cutting
   /// it.
-  wide('Landscape 1.91:1', Size(1910, 1000));
+  wide('افقی ۱٫۹۱:۱', Size(1910, 1000));
 
   const TextCardShape(this.label, this.size);
   final String label;
@@ -53,7 +53,7 @@ enum TextCardLayout {
 enum TextCardHandlePosition {
   /// As cards had it before 1.3.5: at the bottom right beside the NEFORUM
   /// signature, at the bottom left on a plain card.
-  automatic('Automatic'),
+  automatic('خودکار'),
   bottomLeft('پایین چپ'),
   bottomCenter('پایین وسط'),
   bottomRight('پایین راست'),

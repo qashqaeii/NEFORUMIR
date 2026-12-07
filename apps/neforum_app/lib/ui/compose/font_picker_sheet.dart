@@ -47,7 +47,7 @@ Future<CaptionStyle?> showFontPickerSheet(BuildContext context, {required Captio
 /// null when nothing was chosen. [platformId] is the network whose own font
 /// [TextCardFont.platform] stands for.
 Future<FontChoice?> showFontChoiceSheet(BuildContext context,
-    {required FontChoice current, required String platformId, String title = 'Caption font'}) {
+    {required FontChoice current, required String platformId, String title = 'فونت کپشن'}) {
   final sheet = FontPickerSheet(current: current, platformId: platformId, title: title);
   if (context.isCompact) {
     return showModalBottomSheet<FontChoice>(
@@ -112,18 +112,18 @@ class _CatalogStatus extends _Entry {
 
 /// Scripts the Download section can be narrowed to: (subset, words).
 const List<(String, String)> _scripts = [
-  ('latin', 'Latin'),
-  ('cyrillic', 'Cyrillic'),
-  ('greek', 'Greek'),
-  ('arabic', 'Arabic'),
-  ('hebrew', 'Hebrew'),
-  ('devanagari', 'Devanagari'),
-  ('thai', 'Thai'),
-  ('vietnamese', 'Vietnamese'),
-  ('japanese', 'Japanese'),
-  ('korean', 'Korean'),
-  ('chinese-simplified', 'Chinese (simplified)'),
-  ('chinese-traditional', 'Chinese (traditional)'),
+  ('latin', 'لاتین'),
+  ('cyrillic', 'سیریلیک'),
+  ('greek', 'یونانی'),
+  ('arabic', 'عربی و فارسی'),
+  ('hebrew', 'عبری'),
+  ('devanagari', 'دوناگری'),
+  ('thai', 'تایلندی'),
+  ('vietnamese', 'ویتنامی'),
+  ('japanese', 'ژاپنی'),
+  ('korean', 'کره‌ای'),
+  ('chinese-simplified', 'چینی ساده‌شده'),
+  ('chinese-traditional', 'چینی سنتی'),
 ];
 
 /// Kinds the Download section can be narrowed to.
@@ -133,7 +133,7 @@ const List<String> _categories = ['sans-serif', 'serif', 'display', 'handwriting
 const Duration _previewDelay = Duration(milliseconds: 300);
 
 class FontPickerSheet extends ConsumerStatefulWidget {
-  const FontPickerSheet({super.key, required this.current, required this.platformId, this.title = 'Caption font'});
+  const FontPickerSheet({super.key, required this.current, required this.platformId, this.title = 'فونت کپشن'});
   final FontChoice current;
   final String platformId;
   final String title;
@@ -186,8 +186,8 @@ class _FontPickerSheetState extends ConsumerState<FontPickerSheet> {
   }
 
   String _builtInLabel(TextCardFont f) => switch (f) {
-        TextCardFont.original => 'Inter',
-        TextCardFont.platform => "Each network's own",
+        TextCardFont.original => 'Vazirmatn',
+        TextCardFont.platform => 'فونت اختصاصی شبکه',
         _ => f.label,
       };
 
@@ -197,7 +197,7 @@ class _FontPickerSheetState extends ConsumerState<FontPickerSheet> {
     try {
       // Phones do not know font types by extension: any file, checked below.
       final files = await FilePicker.pickFiles(
-        dialogTitle: 'Import a font file',
+        dialogTitle: 'وارد کردن فایل فونت',
         type: Env.isMobile ? FileType.any : FileType.custom,
         allowedExtensions: Env.isMobile ? null : const ['ttf', 'otf', 'ttc', 'otc'],
       );
@@ -232,14 +232,14 @@ class _FontPickerSheetState extends ConsumerState<FontPickerSheet> {
     final downloadedIds = {for (final f in downloadedFonts) f.id};
 
     final builtIn = [for (final f in TextCardFont.values) if (matches(_builtInLabel(f))) _BuiltIn(f)];
-    final own = [for (final i in imported) if (matches(i.font.family)) _Custom(i.font, detail: 'Imported')];
+    final own = [for (final i in imported) if (matches(i.font.family)) _Custom(i.font, detail: 'واردشده')];
     final fetched = [for (final f in downloadedFonts) if (matches(f.family)) _Downloaded(f)];
     final onDevice = [
       for (final e in catalog.families.entries)
         if (matches(e.key))
           _Custom(
             CaptionFont(family: e.key, path: e.value.first.path),
-            detail: e.value.length == 1 ? '1 style' : '${e.value.length} styles',
+            detail: e.value.length == 1 ? '۱ استایل' : '${e.value.length} استایل',
           ),
     ];
     final offered = !allowed
@@ -253,14 +253,14 @@ class _FontPickerSheetState extends ConsumerState<FontPickerSheet> {
     final currentSource = current?.source;
     final currentMissing = current != null && currentSource != null && canDownload && !downloadedIds.contains(currentSource.id) && ref.watch(captionFontReadyProvider(current)).value == false;
     final entries = <_Entry>[
-      if (currentMissing) ...[const _Header('Not on this device'), _Missing(current)],
+      if (currentMissing) ...[const _Header('در دستگاه موجود نیست'), _Missing(current)],
       if (!_onlyDownloads) ...[
-        if (builtIn.isNotEmpty) ...[const _Header('Built in'), ...builtIn],
-        if (own.isNotEmpty) ...[const _Header('Imported'), ...own],
-        if (fetched.isNotEmpty) ...[const _Header('Downloaded'), ...fetched],
-        if (onDevice.isNotEmpty) ...[const _Header('On this device'), ...onDevice],
+        if (builtIn.isNotEmpty) ...[const _Header('فونت‌های داخلی'), ...builtIn],
+        if (own.isNotEmpty) ...[const _Header('واردشده'), ...own],
+        if (fetched.isNotEmpty) ...[const _Header('دانلودشده'), ...fetched],
+        if (onDevice.isNotEmpty) ...[const _Header('روی دستگاه'), ...onDevice],
       ],
-      if (allowed) ...[const _Header('Download'), const _CatalogStatus(), ...offered],
+      if (allowed) ...[const _Header('دانلود'), const _CatalogStatus(), ...offered],
     ];
 
     bool selected(_Entry e) => switch (e) {
@@ -278,8 +278,8 @@ class _FontPickerSheetState extends ConsumerState<FontPickerSheet> {
           const SizedBox(height: 2),
           Text(
             Env.isDesktop
-                ? 'The built-in fonts, the fonts installed on this computer, or a font file you import${canDownload ? ' or download' : ''}.'
-                : 'The built-in fonts, or a font file you import (.ttf or .otf)${canDownload ? ' or download' : ''}.',
+                ? 'فونت‌های داخلی، نصب‌شده یا فایل فونت واردشده${canDownload ? ' یا دانلودشده' : ''}.'
+                : 'فونت‌های داخلی یا فایل فونت واردشده (TTF یا OTF)${canDownload ? ' یا دانلودشده' : ''}.',
             style: context.text.bodySmall,
           ),
         ]),
@@ -347,7 +347,7 @@ class _FontPickerSheetState extends ConsumerState<FontPickerSheet> {
                     final _BuiltIn e => _FontRow(
                         label: _builtInLabel(e.font),
                         style: _builtInStyle(e.font.resolve(widget.platformId)),
-                        detail: e.font == TextCardFont.platform ? 'TikTok Sans on TikTok, Instagram Sans on Instagram' : null,
+                        detail: e.font == TextCardFont.platform ? 'فونت اختصاصی تیک‌تاک و اینستاگرام' : null,
                         selected: selected(e),
                         onTap: () => Navigator.pop(context, FontChoice(e.font)),
                       ),
@@ -388,7 +388,7 @@ class _FontPickerSheetState extends ConsumerState<FontPickerSheet> {
       Divider(height: 1, color: nf.border),
       Padding(
         padding: const EdgeInsets.fromLTRB(Space.xxl, Space.md, Space.xxl, Space.lg),
-        child: Align(alignment: Alignment.centerRight, child: TextButton(onPressed: () => Navigator.pop(context), child: const Text('انصراف'))),
+        child: Align(alignment: AlignmentDirectional.centerEnd, child: TextButton(onPressed: () => Navigator.pop(context), child: const Text('انصراف'))),
       ),
     ]);
   }
@@ -415,7 +415,7 @@ class _CustomFontRow extends ConsumerWidget {
     return _FontRow(
       label: font.family,
       style: loaded ? TextStyle(fontFamily: font.alias, fontFamilyFallback: [...captionFontSubsetAliases(font), Fonts.body]) : const TextStyle(fontFamily: Fonts.body),
-      detail: ready.hasValue && !loaded ? '$detail · cannot be read' : detail,
+      detail: ready.hasValue && !loaded ? '$detail · قابل خواندن نیست' : detail,
       selected: selected,
       onTap: onTap,
       trailing: trailing,
@@ -511,8 +511,8 @@ class _CatalogFontRowState extends ConsumerState<_CatalogFontRow> {
       style: alias == null ? const TextStyle(fontFamily: Fonts.body) : TextStyle(fontFamily: alias, fontFamilyFallback: const [Fonts.body]),
       detail: progress == null
           ? '${fontLicenseLabel(e.license)} · ${fontCategoryLabel(e.category)}'
-          : (progress.filesTotal == 0 ? 'Starting…' : 'Downloading ${progress.filesDone} of ${progress.filesTotal} files'),
-      semanticsLabel: 'Download ${e.family}, ${fontLicenseLabel(e.license)}, ${fontCategoryLabel(e.category)}',
+          : (progress.filesTotal == 0 ? 'در حال شروع…' : 'دانلود ${progress.filesDone} از ${progress.filesTotal} فایل'),
+      semanticsLabel: 'دانلود ${e.family}، ${fontLicenseLabel(e.license)}، ${fontCategoryLabel(e.category)}',
       selected: false,
       onTap: progress == null ? widget.onTap : () {},
       trailing: progress == null
@@ -543,7 +543,7 @@ class _MissingFontRow extends ConsumerWidget {
       key: const Key('font-picker-missing'),
       label: font.family,
       style: const TextStyle(fontFamily: Fonts.body),
-      detail: busy ? 'Downloading…' : fontDownloadLabel(font),
+      detail: busy ? 'در حال دانلود…' : fontDownloadLabel(font),
       selected: false,
       onTap: busy ? () {} : onTap,
       trailing: const Padding(padding: EdgeInsets.all(Space.md), child: Icon(Icons.download_rounded, size: 20)),

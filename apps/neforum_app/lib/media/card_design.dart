@@ -31,13 +31,13 @@ enum CardKind {
 
 /// What fills the card behind everything else.
 enum CardFillKind {
-  solid('Colour'),
+  solid('رنگ'),
   linear('گرادیان خطی'),
   radial('گرادیان شعاعی'),
 
   /// The card's photo: a text card's background photo, an audio card's
   /// cover art.
-  image('Photo');
+  image('تصویر');
 
   const CardFillKind(this.label);
   final String label;
@@ -45,10 +45,10 @@ enum CardFillKind {
 
 /// A repeating pattern laid over the fill.
 enum CardPattern {
-  none('None'),
-  stripes('Stripes'),
-  dots('Dots'),
-  grid('Grid');
+  none('هیچ‌کدام'),
+  stripes('راه‌راه'),
+  dots('نقطه‌ای'),
+  grid('شبکه‌ای');
 
   const CardPattern(this.label);
   final String label;
@@ -56,9 +56,9 @@ enum CardPattern {
 
 /// The outline of the cover art (or photo) layer.
 enum CardCoverShape {
-  square('Square'),
-  rounded('Rounded'),
-  circle('Circle'),
+  square('مربع'),
+  rounded('گرد'),
+  circle('دایره'),
 
   /// A black record with the cover as its label and a hole in the middle.
   vinyl('صفحه گرامافون');
@@ -69,10 +69,10 @@ enum CardCoverShape {
 
 /// How the sound's levels are drawn.
 enum CardWaveformStyle {
-  bars('Bars'),
-  line('Line'),
-  mirrored('Mirrored'),
-  dots('Dots');
+  bars('میله‌ای'),
+  line('خطی'),
+  mirrored('قرینه'),
+  dots('نقطه‌ای');
 
   const CardWaveformStyle(this.label);
   final String label;
@@ -84,14 +84,14 @@ enum CardBlockRole {
   postText('متن پست'),
 
   /// The account's @handle.
-  handle('@handle'),
+  handle('شناسه حساب'),
 
   /// The NEFORUM mark and wordmark.
   signature('امضای نشرینو'),
 
   /// An audio card's track title.
-  title('Title'),
-  artist('Artist'),
+  title('عنوان'),
+  artist('هنرمند'),
 
   /// "Album · 2024".
   albumYear('آلبوم و سال'),
@@ -111,13 +111,13 @@ enum CardBlockRole {
 /// A point on the frame's 3 x 3 grid: an element's same point goes there.
 enum CardAnchor {
   topLeft('بالا چپ'),
-  topCenter('Top'),
+  topCenter('بالا'),
   topRight('بالا راست'),
-  centerLeft('Left'),
-  center('Middle'),
-  centerRight('Right'),
+  centerLeft('چپ'),
+  center('وسط'),
+  centerRight('راست'),
   bottomLeft('پایین چپ'),
-  bottomCenter('Bottom'),
+  bottomCenter('پایین'),
   bottomRight('پایین راست');
 
   const CardAnchor(this.label);

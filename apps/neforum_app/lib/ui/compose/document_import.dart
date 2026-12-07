@@ -27,7 +27,7 @@ Future<void> pickDocumentForThread(BuildContext context, WidgetRef ref) async {
   final List<PlatformFile> files;
   try {
     files = await FilePicker.pickFiles(
-      dialogTitle: 'Make a thread from a document',
+      dialogTitle: 'ساخت رشته پست از سند',
       type: FileType.custom,
       allowedExtensions: DocumentFormat.allExtensions,
     );
@@ -64,9 +64,8 @@ Future<void> importDocumentAsThread(BuildContext context, WidgetRef ref, {requir
     final ok = await confirmDialog(
       context,
       title: 'پست در حال نگارش جایگزین شود؟',
-      message: 'The ${thread.parts.length} parts of $name take the place of the words and attachments in the composer. '
-          'Your networks and schedule stay.',
-      confirmLabel: 'Replace',
+      message: '${thread.parts.length} بخش سند $name جایگزین متن و پیوست‌های فعلی می‌شود. شبکه‌ها و زمان‌بندی حفظ می‌شوند.',
+      confirmLabel: 'جایگزینی',
     );
     if (!ok || !context.mounted) return;
   }
@@ -100,8 +99,8 @@ Future<void> importDocumentAsThread(BuildContext context, WidgetRef ref, {requir
     showToast(
       context,
       failed == 0
-          ? 'Thread of ${thread.parts.length} parts ready to check'
-          : 'Thread of ${thread.parts.length} parts ready; $failed picture${failed == 1 ? '' : 's'} could not be attached',
+          ? 'رشته ${thread.parts.length} بخشی آماده بررسی است'
+          : 'رشته ${thread.parts.length} بخشی آماده است؛ پیوست $failed تصویر ناموفق بود',
       icon: Icons.check_circle_outline_rounded,
     );
   }
@@ -187,7 +186,7 @@ class _DocumentImportDialogState extends State<DocumentImportDialog> {
     } on DocumentReadException catch (e) {
       if (mounted) setState(() => _error = e.message);
     } on Object catch (e) {
-      if (mounted) setState(() => _error = 'NEFORUM could not read ${widget.name}: $e');
+      if (mounted) setState(() => _error = 'خواندن ${widget.name} ناموفق بود: $e');
     }
   }
 
@@ -210,7 +209,7 @@ class _DocumentImportDialogState extends State<DocumentImportDialog> {
       body = Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Text(
           thread.parts.isEmpty
-              ? 'Nothing to make a thread from.'
+              ? 'محتوایی برای ساخت رشته پست وجود ندارد.'
               : '${thread.parts.length} part${thread.parts.length == 1 ? '' : 's'} · ${thread.imageCount} picture${thread.imageCount == 1 ? '' : 's'}'
                   '${document.pageCount == null ? '' : ' · ${document.pageCount} page${document.pageCount == 1 ? '' : 's'}'}',
           style: context.text.titleSmall,
