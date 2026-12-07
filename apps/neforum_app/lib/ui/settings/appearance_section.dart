@@ -28,13 +28,13 @@ class AppearanceSettingsSection extends ConsumerWidget {
     Icon? icon(IconData data) => icons ? Icon(data, size: 18) : null;
     return SettingsSection(title: 'Appearance', icon: Icons.palette_outlined, children: [
       SettingRow(
-        title: 'Theme',
+        title: 'پوسته',
         stackOnCompact: true,
         trailing: SegmentedButton<ThemeMode>(
           segments: [
-            ButtonSegment(value: ThemeMode.system, label: const Text('System'), icon: icon(Icons.brightness_auto_outlined)),
-            ButtonSegment(value: ThemeMode.light, label: const Text('Light'), icon: icon(Icons.light_mode_outlined)),
-            ButtonSegment(value: ThemeMode.dark, label: const Text('Dark'), icon: icon(Icons.dark_mode_outlined)),
+            ButtonSegment(value: ThemeMode.system, label: const Text('سیستم'), icon: icon(Icons.brightness_auto_outlined)),
+            ButtonSegment(value: ThemeMode.light, label: const Text('روشن'), icon: icon(Icons.light_mode_outlined)),
+            ButtonSegment(value: ThemeMode.dark, label: const Text('تیره'), icon: icon(Icons.dark_mode_outlined)),
           ],
           selected: {s.themeMode},
           onSelectionChanged: (v) => n.update((x) => x.copyWith(themeMode: v.first)),
@@ -42,7 +42,7 @@ class AppearanceSettingsSection extends ConsumerWidget {
         ),
       ),
       SettingRow(
-        title: 'Accent color',
+        title: 'رنگ اصلی',
         description: 'Used for highlights and the main button.',
         stackOnCompact: true,
         trailing: Wrap(spacing: Space.sm, runSpacing: Space.sm, crossAxisAlignment: WrapCrossAlignment.center, children: [
@@ -72,13 +72,13 @@ class AppearanceSettingsSection extends ConsumerWidget {
         ]),
       ),
       SettingChoice<NavigationChromeStyle>(
-        title: 'Navigation bar',
+        title: 'نوار پیمایش',
         description: 'The sidebar, the rail beside the page and the tab bar on phones.',
         value: s.navigationChrome,
         options: const [
           (NavigationChromeStyle.brand, 'NEFORUM purple', 'Deep purple in both themes.'),
           (NavigationChromeStyle.theme, 'Match the theme', 'Light in the light theme, dark in the dark theme.'),
-          (NavigationChromeStyle.accent, 'Your accent color', 'The accent color chosen above.'),
+          (NavigationChromeStyle.accent, 'رنگ اصلی شما', 'The accent color chosen above.'),
           (NavigationChromeStyle.custom, 'Your own color', 'Any color, picked on the color wheel. Labels stay readable.'),
           (NavigationChromeStyle.transparent, 'See-through', 'Your background picture, or the page, shows through. Labels stay readable.'),
         ],
@@ -95,13 +95,13 @@ class AppearanceSettingsSection extends ConsumerWidget {
       if (s.navigationChrome == NavigationChromeStyle.custom) const _CustomNavigationColor(),
       if (s.navigationChrome == NavigationChromeStyle.transparent) const _SeeThroughNavigation(),
       SettingRow(
-        title: 'Corners',
+        title: 'گوشه‌ها',
         description: 'Square makes every corner sharp: cards, buttons, menus and pictures.',
         stackOnCompact: true,
         trailing: SegmentedButton<CornerStyle>(
           segments: [
-            ButtonSegment(value: CornerStyle.rounded, label: const Text('Rounded'), icon: icon(Icons.rounded_corner_rounded)),
-            ButtonSegment(value: CornerStyle.square, label: const Text('Square'), icon: icon(Icons.crop_square_rounded)),
+            ButtonSegment(value: CornerStyle.rounded, label: const Text('گرد'), icon: icon(Icons.rounded_corner_rounded)),
+            ButtonSegment(value: CornerStyle.square, label: const Text('مربع'), icon: icon(Icons.crop_square_rounded)),
           ],
           selected: {s.cornerStyle},
           onSelectionChanged: (v) => n.update((x) => x.copyWith(cornerStyle: v.first)),
@@ -109,13 +109,13 @@ class AppearanceSettingsSection extends ConsumerWidget {
         ),
       ),
       SettingRow(
-        title: 'Density',
+        title: 'تراکم',
         description: 'Compact puts less space around things, so more fits on the screen.',
         stackOnCompact: true,
         trailing: SegmentedButton<InterfaceDensity>(
           segments: const [
-            ButtonSegment(value: InterfaceDensity.comfortable, label: Text('Comfortable')),
-            ButtonSegment(value: InterfaceDensity.compact, label: Text('Compact')),
+            ButtonSegment(value: InterfaceDensity.comfortable, label: Text('راحت')),
+            ButtonSegment(value: InterfaceDensity.compact, label: Text('فشرده')),
           ],
           selected: {s.interfaceDensity},
           onSelectionChanged: (v) => n.update((x) => x.copyWith(interfaceDensity: v.first)),
@@ -124,7 +124,7 @@ class AppearanceSettingsSection extends ConsumerWidget {
       ),
       SettingSwitch(
         key: const Key('seamless-surfaces'),
-        title: 'Seamless',
+        title: 'یکپارچه',
         description: 'No lines around cards, panels, menus and dialogs. Text fields, buttons and selected items keep theirs.',
         value: s.seamlessSurfaces,
         onChanged: (v) => n.update((x) => x.copyWith(seamlessSurfaces: v)),
@@ -132,7 +132,7 @@ class AppearanceSettingsSection extends ConsumerWidget {
       const _Background(),
       if (Env.isMobile) const _TextSize(),
       SettingSwitch(
-        title: 'Compact previews',
+        title: 'پیش‌نمایش فشرده',
         description: 'Smaller preview cards in the composer, so more of them fit on the screen.',
         value: s.compactPreviews,
         onChanged: (v) => n.update((x) => x.copyWith(compactPreviews: v)),
@@ -153,7 +153,7 @@ class _CustomColorButton extends StatelessWidget {
   Widget build(BuildContext context) => OutlinedButton.icon(
         onPressed: onPressed,
         icon: const _WheelMark(),
-        label: const Text('Custom color…'),
+        label: const Text('رنگ سفارشی…'),
       );
 }
 
@@ -245,7 +245,7 @@ class CustomAccentDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ColorChoiceDialog(
-        title: 'Your accent color',
+        title: 'رنگ اصلی شما',
         description: 'Pick a color on the wheel or below it, or type its hex code. NEFORUM adjusts it where needed so text stays readable.',
         initial: initial,
         preview: (context, color) {
@@ -468,8 +468,8 @@ class _ColorChoiceDialogState extends State<ColorChoiceDialog> {
       actions: [
         if (resetLabel != null)
           TextButton(key: const Key('color-choice-reset'), onPressed: () => Navigator.pop(context, ColorChoiceDialog.reset), child: Text(resetLabel)),
-        TextButton(onPressed: () => Navigator.pop(context), style: TextButton.styleFrom(foregroundColor: nf.textMuted), child: const Text('Cancel')),
-        FilledButton(onPressed: color == null ? null : () => Navigator.pop(context, color), child: const Text('Use this color')),
+        TextButton(onPressed: () => Navigator.pop(context), style: TextButton.styleFrom(foregroundColor: nf.textMuted), child: const Text('انصراف')),
+        FilledButton(onPressed: color == null ? null : () => Navigator.pop(context, color), child: const Text('استفاده از این رنگ')),
       ],
     );
   }
@@ -694,7 +694,7 @@ class _BackgroundState extends ConsumerState<_Background> {
         );
 
     return SettingRow(
-      title: 'Background',
+      title: 'پس‌زمینه',
       description: supported
           ? 'A picture of your own behind the pages, on this device only. NEFORUM dims it as much as text needs to stay readable.'
           : 'A picture behind the pages needs the installed app.',
@@ -702,8 +702,8 @@ class _BackgroundState extends ConsumerState<_Background> {
       enabled: supported,
       trailing: SegmentedButton<bool>(
         segments: const [
-          ButtonSegment(value: false, label: Text('None')),
-          ButtonSegment(value: true, label: Text('Image')),
+          ButtonSegment(value: false, label: Text('هیچ‌کدام')),
+          ButtonSegment(value: true, label: Text('تصویر')),
         ],
         selected: {path != null},
         onSelectionChanged: !supported || _busy ? null : (v) => v.first ? _choose() : _remove(),
@@ -725,9 +725,9 @@ class _BackgroundState extends ConsumerState<_Background> {
                 OutlinedButton.icon(
                   onPressed: _busy ? null : _choose,
                   icon: const Icon(Icons.image_outlined, size: 18),
-                  label: const Text('Choose another'),
+                  label: const Text('انتخاب تصویر دیگر'),
                 ),
-                TextButton(onPressed: _busy ? null : _remove, child: const Text('Remove')),
+                TextButton(onPressed: _busy ? null : _remove, child: const Text('حذف')),
               ]),
               const SizedBox(height: Space.md),
               slider(
@@ -769,7 +769,7 @@ class _TextSize extends ConsumerWidget {
     final scale = ref.watch(settingsProvider.select((s) => s.mobileTextScale));
     final n = ref.read(settingsProvider.notifier);
     return SettingRow(
-      title: 'Text size',
+      title: 'اندازه متن',
       description: 'Makes text bigger or smaller in NEFORUM, on top of the text size set on this device.',
       below: Row(children: [
         Expanded(
@@ -785,7 +785,7 @@ class _TextSize extends ConsumerWidget {
           ),
         ),
         SizedBox(width: 52, child: Text(zoomLabel(scale), textAlign: TextAlign.center, style: context.text.titleSmall)),
-        TextButton(onPressed: scale == 1 ? null : () => n.update((x) => x.copyWith(mobileTextScale: 1)), child: const Text('Reset')),
+        TextButton(onPressed: scale == 1 ? null : () => n.update((x) => x.copyWith(mobileTextScale: 1)), child: const Text('بازنشانی')),
       ]),
     );
   }
@@ -801,24 +801,24 @@ class _Zoom extends ConsumerWidget {
     final n = ref.read(settingsProvider.notifier);
     final key = Env.isMacOS ? '⌘' : 'Ctrl';
     return SettingRow(
-      title: 'Zoom',
+      title: 'بزرگ‌نمایی',
       description: 'Makes everything bigger or smaller on this computer. Shortcuts: $key + to zoom in, $key − to zoom out, '
           '$key 0 for 100%, or hold $key and turn the mouse wheel.',
       stackOnCompact: true,
       trailing: Row(mainAxisSize: MainAxisSize.min, children: [
         IconButton(
-          tooltip: 'Zoom out',
+          tooltip: 'کوچک‌نمایی',
           onPressed: zoom > kZoomLevels.first ? () => n.update((x) => x.copyWith(uiZoom: zoomOut(x.uiZoom))) : null,
           icon: const Icon(Icons.remove_rounded),
         ),
         SizedBox(width: 56, child: Text(zoomLabel(zoom), textAlign: TextAlign.center, style: context.text.titleSmall)),
         IconButton(
-          tooltip: 'Zoom in',
+          tooltip: 'بزرگ‌نمایی',
           onPressed: zoom < kZoomLevels.last ? () => n.update((x) => x.copyWith(uiZoom: zoomIn(x.uiZoom))) : null,
           icon: const Icon(Icons.add_rounded),
         ),
         const SizedBox(width: Space.sm),
-        TextButton(onPressed: zoom == 1 ? null : () => n.update((x) => x.copyWith(uiZoom: 1)), child: const Text('Reset')),
+        TextButton(onPressed: zoom == 1 ? null : () => n.update((x) => x.copyWith(uiZoom: 1)), child: const Text('بازنشانی')),
       ]),
     );
   }
