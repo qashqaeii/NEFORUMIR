@@ -68,12 +68,12 @@ class PostDetailScreen extends ConsumerWidget {
     final summary = scheduleSummary(post, networkOf: networkOf, format: format);
     final timeLine = switch (post.status) {
       PostStatus.scheduled when summary != null => summary,
-      PostStatus.scheduled when post.scheduledAt != null => 'Scheduled for ${format.scheduled(post.scheduledAt!)}',
-      PostStatus.draft => 'Draft · edited ${format.moment(post.updatedAt)}',
-      PostStatus.publishing => 'Started ${format.moment(post.updatedAt)}',
-      PostStatus.failed => 'Last tried ${format.moment(post.updatedAt)}',
-      PostStatus.cancelled => 'Cancelled ${format.moment(post.updatedAt)}',
-      _ => 'Posted ${format.moment(post.updatedAt)}',
+      PostStatus.scheduled when post.scheduledAt != null => 'زمان انتشار: ${format.scheduled(post.scheduledAt!)}',
+      PostStatus.draft => 'پیش‌نویس · ویرایش ${format.moment(post.updatedAt)}',
+      PostStatus.publishing => 'شروع ${format.moment(post.updatedAt)}',
+      PostStatus.failed => 'آخرین تلاش ${format.moment(post.updatedAt)}',
+      PostStatus.cancelled => 'لغوشده ${format.moment(post.updatedAt)}',
+      _ => 'منتشرشده ${format.moment(post.updatedAt)}',
     };
     final publishing = ref.watch(activePublishingProvider)[post.id];
     final style = context.text.bodyLarge!.copyWith(height: 1.55);
@@ -188,8 +188,8 @@ class PostDetailScreen extends ConsumerWidget {
 /// of a story ([placement] story, after the first) or the story next to the
 /// feed post (Post + Story).
 String copiesLabel(PostPlacement placement, int additional) => placement == PostPlacement.story
-    ? 'Posted as a story of ${additional + 1} frames'
-    : 'Posted with a story of $additional ${additional == 1 ? 'frame' : 'frames'}';
+    ? 'انتشار به‌صورت استوری ${additional + 1} قابی'
+    : 'انتشار همراه استوری $additional قابی';
 
 /// What of a target that broke off is live: "2 of the thread's parts are",
 /// "The first 3 posts are".
@@ -251,10 +251,10 @@ class _TargetRowState extends ConsumerState<_TargetRow> {
     final due = widget.post.dueAtFor(t);
     final (String? timeLabel, DateTime? timeAt) = switch (t.status) {
       // Its own time when the post has a different time per network.
-      TargetStatus.pending when widget.post.status == PostStatus.scheduled && due != null && t.attempts == 0 => ('Goes out', due),
-      TargetStatus.published => ('Posted', t.result?.publishedAt ?? t.lastAttemptAt),
-      TargetStatus.handedOff => ('Handed off', t.lastAttemptAt),
-      TargetStatus.failed || TargetStatus.cancelled => ('Last tried', t.lastAttemptAt),
+      TargetStatus.pending when widget.post.status == PostStatus.scheduled && due != null && t.attempts == 0 => ('زمان انتشار', due),
+      TargetStatus.published => ('منتشرشده', t.result?.publishedAt ?? t.lastAttemptAt),
+      TargetStatus.handedOff => ('انتشار دستی', t.lastAttemptAt),
+      TargetStatus.failed || TargetStatus.cancelled => ('آخرین تلاش', t.lastAttemptAt),
       _ => (null, null),
     };
     final busyElsewhere = ref.watch(activePublishingProvider).containsKey(widget.post.id);

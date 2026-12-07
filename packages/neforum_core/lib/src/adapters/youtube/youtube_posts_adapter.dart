@@ -49,23 +49,21 @@ class YouTubePostsAdapter extends HandoffOnlyAdapter {
   static const PlatformDescriptor _descriptor = PlatformDescriptor(
     id: 'youtube_posts',
     options: youTubePostsOptions,
-    name: 'YouTube Posts',
-    shortName: 'YT Posts',
+    name: 'پست‌های یوتیوب',
+    shortName: 'پست یوتیوب',
     iconKey: 'youtube',
     homepage: 'https://www.youtube.com/',
     tiers: {PlatformTier.handoff},
     defaultTier: PlatformTier.handoff,
     text: TextRules(
       counting: CountingRule.utf16,
-      notes: 'YouTube publishes no length limit for posts; viewers see about the first 280 characters before '
-          '"Read more". For a poll or quiz the text is the question.',
+      notes: 'یوتیوب سقف طول پست را اعلام نکرده است؛ حدود ۲۸۰ کاراکتر اول پیش از «بیشتر بخوانید» نمایش داده می‌شود. متن نظرسنجی یا آزمون همان سؤال است.',
     ),
     media: MediaRules(
       maxImages: maxImages,
       imageMaxBytes: imageMaxBytes,
       imageMimeTypes: {'image/jpeg', 'image/png', 'image/gif', 'image/webp'},
-      notes: 'Up to 10 images or GIFs, JPG/PNG/GIF/WEBP, 16 MB each; square (1:1) shows best in the feed. '
-          'A post cannot upload a video: paste a YouTube video link instead.',
+      notes: 'حداکثر ۱۰ تصویر یا GIF با فرمت JPG/PNG/GIF/WEBP و حجم ۱۶ مگابایت برای هر فایل؛ تصویر مربع در فید مناسب‌تر است. به‌جای بارگذاری ویدیو، لینک ویدیوی یوتیوب را وارد کنید.',
     ),
     accountRequirements: 'هر کانالی که امکانات پیشرفته آن در YouTube Studio > Settings > Channel > Feature eligibility فعال باشد و مخصوص کودکان نباشد. حداقل تعداد مشترک ندارد. نشرینو وارد حساب نمی‌شود؛ انتشار در خود یوتیوب انجام می‌شود.',
     apiCostSummary: 'رایگان؛ API یوتیوب ویدیو بارگذاری می‌کند اما پست متنی نمی‌سازد. نشرینو متن را کپی و یوتیوب را باز می‌کند؛ گزینه Create > Create post را انتخاب کنید. برای ویدیو، حساب یوتیوب ویدیو را متصل کنید.',
@@ -82,7 +80,7 @@ class YouTubePostsAdapter extends HandoffOnlyAdapter {
       quizExplanationMaxLength: 500,
       imagePolls: true,
       imageOptionMaxLength: 36,
-      notes: 'Text polls, image polls (2 to 4 images with captions) and quizzes with one correct answer.',
+      notes: 'نظرسنجی متنی، نظرسنجی تصویری (۲ تا ۴ تصویر همراه کپشن) و آزمون با یک پاسخ صحیح.',
     ),
   );
 
@@ -93,19 +91,15 @@ class YouTubePostsAdapter extends HandoffOnlyAdapter {
   PlatformDescriptor get descriptor => _descriptor;
 
   @override
-  String get defaultDisplayName => 'YouTube Posts';
+  String get defaultDisplayName => 'پست‌های یوتیوب';
 
   @override
   String get connectIntro => '''
-**YouTube Posts work by hand-off.** These are the text and image posts on your channel's **Posts** tab (once called
-the Community tab), not videos or Shorts. For videos, connect **YouTube** instead.
+**پست‌های یوتیوب از طریق انتشار دستی منتشر می‌شوند.** این بخش مخصوص پست‌های متنی و تصویری تب پست‌های کانال است، نه ویدیو یا شورت. برای ویدیو، حساب ویدیوهای یوتیوب را متصل کنید.
 
-YouTube's API can upload videos but has no way to create posts, and the tools that fake it drive YouTube's website with
-your login cookies, which YouTube's terms forbid. So when you publish, NEFORUM copies your text and opens YouTube. Choose
-**Create** > **Create post** (on a phone: the **+** button, then **Post**), paste, add your images and select **Post**.
+API یوتیوب امکان ساخت پست متنی ندارد. نشرینو متن را کپی و یوتیوب را باز می‌کند. گزینه **ایجاد ← ایجاد پست** (در گوشی + و سپس پست) را انتخاب کنید، متن را جای‌گذاری، تصاویر را اضافه و انتشار را تأیید کنید.
 
-Your channel needs advanced features turned on (YouTube Studio > **Settings** > **Channel** > **Feature eligibility**)
-and must not be set as Made for Kids. There is no subscriber minimum.''';
+امکانات پیشرفته کانال باید در YouTube Studio > Settings > Channel > Feature eligibility فعال باشد و کانال مخصوص کودکان نباشد. حداقل تعداد مشترک لازم نیست.''';
 
   @override
   List<ConnectSpec> get connectSpecs => [
@@ -117,15 +111,14 @@ and must not be set as Made for Kids. There is no subscriber minimum.''';
           fields: [
             const ConnectField(
               key: 'channel',
-              label: 'Your channel',
+              label: 'کانال شما',
               required: false,
-              help: 'Recommended. Your handle (@name) or channel link: NEFORUM then opens your channel\'s **Posts** tab, '
-                  'where the post box is, instead of YouTube\'s home page.',
+              help: 'پیشنهادی: شناسه کانال (@name) یا لینک آن را وارد کنید تا نشرینو مستقیماً تب پست‌های کانال را باز کند.',
               placeholder: '@yourchannel',
             ),
             ConnectField(
               key: 'label',
-              label: 'Label',
+              label: 'نام نمایشی',
               required: false,
               help: labelHelp,
               placeholder: defaultDisplayName,
@@ -144,19 +137,19 @@ and must not be set as Made for Kids. There is no subscriber minimum.''';
       final uri = Uri.tryParse(s.startsWith('http') ? s : 'https://$s');
       final host = uri?.host.toLowerCase() ?? '';
       if (uri == null || !(host == 'youtube.com' || host.endsWith('.youtube.com'))) {
-        throw const ConnectException('That is not a youtube.com channel link', field: 'channel');
+        throw const ConnectException('این آدرس لینک کانال یوتیوب نیست', field: 'channel');
       }
       final seg = uri.pathSegments.where((x) => x.isNotEmpty).toList();
       if (seg.length >= 2 && seg.first == 'channel' && _channelId.hasMatch(seg[1])) return 'channel/${seg[1]}';
       if (seg.isEmpty || !seg.first.startsWith('@')) {
-        throw const ConnectException('Use your channel link (youtube.com/@name) or just @name', field: 'channel');
+        throw const ConnectException('لینک کانال (youtube.com/@name) یا شناسه @name را وارد کنید', field: 'channel');
       }
       s = Uri.decodeComponent(seg.first);
     }
     if (_channelId.hasMatch(s)) return 'channel/$s';
     if (!s.startsWith('@')) s = '@$s';
     if (!_handle.hasMatch(s)) {
-      throw const ConnectException('A YouTube handle is @ plus 3 to 30 letters, numbers, dots, dashes or underscores',
+      throw const ConnectException('شناسه یوتیوب با @ شروع می‌شود و شامل ۳ تا ۳۰ حرف، عدد، نقطه، خط تیره یا زیرخط است',
           field: 'channel');
     }
     return s;
@@ -165,12 +158,12 @@ and must not be set as Made for Kids. There is no subscriber minimum.''';
   @override
   Future<ConnectResult> connect(PlatformTier tier, Map<String, String> input, AdapterContext ctx) async {
     if (tier != PlatformTier.handoff) {
-      throw ConnectException('${descriptor.name} only supports the "${PlatformTier.handoff.label}" tier in NEFORUM');
+      throw ConnectException('${descriptor.name} در نشرینو فقط از انتشار دستی پشتیبانی می‌کند');
     }
     final channel = parseChannel(input['channel'] ?? '');
     final label = (input['label'] ?? '').trim();
     if (label.length > HandoffOnlyAdapter.maxLabelLength) {
-      throw const ConnectException('Please keep the label under ${HandoffOnlyAdapter.maxLabelLength} characters', field: 'label');
+      throw const ConnectException('نام نمایشی باید کمتر از ${HandoffOnlyAdapter.maxLabelLength} کاراکتر باشد', field: 'label');
     }
     final handle = channel != null && channel.startsWith('@') ? channel : null;
     return ConnectResult(
@@ -197,14 +190,14 @@ and must not be set as Made for Kids. There is no subscriber minimum.''';
     if (poll != null && !poll.imageOptions && variant.media.isNotEmpty) {
       issues.add(const ValidationIssue.warning(
         'youtube_posts.poll_images',
-        'A YouTube poll or quiz cannot carry images, so the images are left out here (an image poll uses them as answers)',
+        'نظرسنجی متنی یا آزمون یوتیوب تصویر نمی‌پذیرد؛ تصاویر ارسال نمی‌شوند (در نظرسنجی تصویری، تصاویر پاسخ‌ها هستند)',
         field: 'media',
       ));
     }
     if (handoffFullText(variant).length > previewLength) {
       issues.add(const ValidationIssue.info(
         'youtube_posts.read_more',
-        'YouTube shows about the first $previewLength characters; the rest is behind "Read more"',
+        'یوتیوب حدود $previewLength کاراکتر اول را نمایش می‌دهد؛ بقیه در بخش «بیشتر بخوانید» قرار می‌گیرد',
         field: 'text',
       ));
     }
@@ -228,48 +221,41 @@ and must not be set as Made for Kids. There is no subscriber minimum.''';
     // its answers.
     final media = poll == null || poll.imageOptions ? variant.media : const <MediaAttachment>[];
     final images = media.length;
-    final it = images == 1 ? 'it' : 'them';
-    final saveHint = 'On a computer copy each with its button in NEFORUM and press Ctrl+V (⌘V on a Mac) if the post box '
-        'takes pasted images, or use **Save media to Downloads** and drag $it in; on a phone use **Share with media** to '
-        'save $it to your photos first.';
+    final saveHint = 'در رایانه هر تصویر را کپی و در صورت پشتیبانی با Ctrl+V (در مک ⌘V) جای‌گذاری کنید؛ یا رسانه را در دانلودها ذخیره و به فرم منتقل کنید. در گوشی از اشتراک‌گذاری همراه رسانه برای ذخیره تصاویر استفاده کنید.';
     final postsTab = postsTabUrl(account);
 
     final steps = <String>[
       if (postsTab != null)
-        'NEFORUM opens your channel\'s **Posts** tab: click the post box at the top (or **Create** > **Create post**). In '
-            'the YouTube app tap **+** (Create), then **Post**.'
+        'نشرینو تب **پست‌های** کانال شما را باز می‌کند؛ کادر پست بالای صفحه یا ایجاد ← ایجاد پست را انتخاب کنید. در برنامه یوتیوب دکمه + و سپس پست را بزنید.'
       else
-        'On youtube.com select **Create** > **Create post** at the top of the page. In the YouTube app tap **+** '
-            '(Create), then **Post**. (Add your channel to this account in NEFORUM and it opens your Posts tab '
-            'directly.)',
+        'در youtube.com گزینه **ایجاد ← ایجاد پست** را بزنید. در برنامه یوتیوب دکمه + و سپس پست را انتخاب کنید. اگر کانال خود را در نشرینو ثبت کنید، تب پست‌ها مستقیماً باز می‌شود.',
       if (text.isNotEmpty)
         poll == null
-            ? 'Press Ctrl+V (⌘V on a Mac) to paste your text: it is on the clipboard.'
-            : 'Press Ctrl+V (⌘V on a Mac) to paste your question: it is on the clipboard.',
+            ? 'متن در کلیپ‌بورد است؛ با Ctrl+V (در مک ⌘V) آن را جای‌گذاری کنید.'
+            : 'سؤال در کلیپ‌بورد است؛ با Ctrl+V (در مک ⌘V) آن را جای‌گذاری کنید.',
       if (poll == null && images > 0)
-        'Choose the image option and add your ${images == 1 ? 'image' : '$images images'}. $saveHint',
+        'گزینه تصویر را انتخاب و $images تصویر را اضافه کنید. $saveHint',
       if (poll != null && poll.imageOptions)
-        'Choose the **poll** option and switch to an **image poll**. Add the $images images in order and give each '
-            'the caption below. $saveHint',
+        'گزینه **نظرسنجی تصویری** را انتخاب کنید. $images تصویر را به‌ترتیب اضافه و کپشن‌های زیر را وارد کنید. $saveHint',
       if (poll != null && !poll.imageOptions && !poll.isQuiz)
-        'Choose the **poll** option and add the ${answers.length} answers below (each has a copy button).',
+        'گزینه **نظرسنجی** را انتخاب و ${answers.length} پاسخ زیر را اضافه کنید؛ هر پاسخ دکمه کپی دارد.',
       if (poll != null && poll.isQuiz) ...[
-        'Choose the **quiz** option and add the ${answers.length} answers below (each has a copy button).',
-        if (_correct(poll) != null) 'Mark answer ${_correct(poll)! + 1} as correct: "${answers[_correct(poll)!]}".',
-        if ((poll.explanation ?? '').trim().isNotEmpty) 'Paste the explanation below.',
+        'گزینه **آزمون** را انتخاب و ${answers.length} پاسخ زیر را اضافه کنید؛ هر پاسخ دکمه کپی دارد.',
+        if (_correct(poll) != null) 'پاسخ ${_correct(poll)! + 1} را صحیح مشخص کنید: «${answers[_correct(poll)!]}».',
+        if ((poll.explanation ?? '').trim().isNotEmpty) 'توضیحات زیر را جای‌گذاری کنید.',
       ],
-      'Select **Post** (or the arrow next to it to schedule).',
+      'دکمه **انتشار** را بزنید (یا برای زمان‌بندی، فلش کنار آن را انتخاب کنید).',
     ];
 
     final snippets = <HandoffSnippet>[
       if (poll != null)
         for (var i = 0; i < answers.length; i++)
           HandoffSnippet(
-            poll.imageOptions ? 'Image ${i + 1} caption' : 'Answer ${i + 1}${poll.isQuiz && _correct(poll) == i ? ' (correct)' : ''}',
+            poll.imageOptions ? 'کپشن تصویر ${i + 1}' : 'پاسخ ${i + 1}${poll.isQuiz && _correct(poll) == i ? ' (صحیح)' : ''}',
             answers[i],
           ),
       if (poll != null && poll.isQuiz && (poll.explanation ?? '').trim().isNotEmpty)
-        HandoffSnippet('Explanation', poll.explanation!.trim()),
+        HandoffSnippet('توضیحات', poll.explanation!.trim()),
     ];
 
     return HandoffPlan(
@@ -282,9 +268,7 @@ and must not be set as Made for Kids. There is no subscriber minimum.''';
       desktopUrl: postsTab ?? desktopUrl,
       instructions: [for (var i = 0; i < steps.length; i++) '${i + 1}. ${steps[i]}'].join('\n'),
       snippets: snippets,
-      mediaNote: 'YouTube has no link that opens a prefilled post, so your ${poll == null ? 'text is' : 'question is'} on the '
-          'clipboard${images > 0 ? ' and you add the images in its post editor' : ''}'
-          '${answers.isNotEmpty ? '; copy the ${poll!.imageOptions ? 'captions' : 'answers'} one by one below' : ''}.',
+      mediaNote: 'یوتیوب لینک باز کردن پست آماده ندارد؛ ${poll == null ? 'متن' : 'سؤال'} در کلیپ‌بورد است${images > 0 ? ' و تصاویر را در ویرایشگر اضافه کنید' : ''}${answers.isNotEmpty ? '؛ ${poll!.imageOptions ? 'کپشن‌ها' : 'پاسخ‌ها'} را از پایین یکی‌یکی کپی کنید' : ''}.',
       // On a computer the NEFORUM browser extension opens the post box on
       // this page and fills it in: text, images, poll or quiz answers.
       composerUrl: Uri.parse(postsTab ?? desktopUrl),
@@ -297,23 +281,22 @@ and must not be set as Made for Kids. There is no subscriber minimum.''';
     final kind = poll == null
         ? null
         : poll.imageOptions
-            ? 'image poll'
+            ? 'نظرسنجی تصویری'
             : poll.isQuiz
-                ? 'quiz'
-                : 'poll';
+                ? 'آزمون'
+                : 'نظرسنجی';
     final filled = [
-      if (poll == null) 'your text' else 'your question',
-      if (poll == null && images > 0) images == 1 ? 'your image' : 'your $images images',
-      if (kind != null) 'the $kind with its $answers ${poll!.imageOptions ? 'images and captions' : 'answers'}',
-      if (poll != null && poll.isQuiz && _correct(poll) != null) 'the correct answer',
-      if (poll != null && poll.isQuiz && (poll.explanation ?? '').trim().isNotEmpty) 'the explanation',
+      if (poll == null) 'متن شما' else 'سؤال شما',
+      if (poll == null && images > 0) images == 1 ? 'تصویر شما' : '$images تصویر شما',
+      if (kind != null) '$kind همراه $answers ${poll!.imageOptions ? 'تصویر و کپشن' : 'پاسخ'}',
+      if (poll != null && poll.isQuiz && _correct(poll) != null) 'پاسخ صحیح',
+      if (poll != null && poll.isQuiz && (poll.explanation ?? '').trim().isNotEmpty) 'توضیحات',
     ];
-    final list = filled.length < 2 ? filled.join() : '${filled.sublist(0, filled.length - 1).join(', ')} and ${filled.last}';
+    final list = filled.length < 2 ? filled.join() : '${filled.sublist(0, filled.length - 1).join(', ')} و ${filled.last}';
     final steps = [
-      '${postsTab ? 'Your channel\'s **Posts** tab opens' : 'youtube.com opens'} (sign in if asked), and the NEFORUM browser '
-          'extension opens the post box and adds $list.',
-      'If something is missing, use the **Insert** buttons in the NEFORUM panel or the copy buttons below.',
-      'Check the post, then select **Post** (or the arrow next to it to schedule).',
+      '${postsTab ? 'تب پست‌های کانال شما' : 'youtube.com'} باز می‌شود؛ در صورت نیاز وارد شوید. افزونه نشرینو کادر پست را باز و $list را اضافه می‌کند.',
+      'اگر موردی ناقص است، از دکمه‌های **درج** پنل نشرینو یا دکمه‌های کپی زیر استفاده کنید.',
+      'پست را بررسی و **انتشار** را بزنید (یا برای زمان‌بندی، فلش کنار آن را انتخاب کنید).',
     ];
     return [for (var i = 0; i < steps.length; i++) '${i + 1}. ${steps[i]}'].join('\n');
   }

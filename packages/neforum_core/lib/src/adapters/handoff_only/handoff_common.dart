@@ -28,9 +28,7 @@ abstract class HandoffOnlyAdapter extends PlatformAdapter {
   String get defaultDisplayName => '${descriptor.name} (انتشار دستی)';
 
   /// Help text under the label field.
-  String get labelHelp =>
-      'Optional. A name for this account in NEFORUM, e.g. your username. NEFORUM never signs in to '
-      '${descriptor.name}; you post from its own app or website.';
+  String get labelHelp => 'اختیاری؛ نامی برای نمایش حساب در نشرینو، مانند نام کاربری. نشرینو وارد ${descriptor.name} نمی‌شود و انتشار از برنامه یا وب‌سایت مقصد انجام می‌شود.'; you post from its own app or website.';
 
   /// Longest label accepted.
   static const int maxLabelLength = 80;
