@@ -165,7 +165,7 @@ class _AddAccountScreenState extends ConsumerState<AddAccountScreen> {
         Text(title, style: context.isCompact ? context.text.headlineMedium : context.text.headlineLarge),
         if (step == _Step.platform) ...[
           const SizedBox(height: Space.xs),
-          Text('Every platform works: automatically through an API, or through hand-off when the API is closed to normal accounts.', style: context.text.bodyMedium?.copyWith(color: nf.textMuted)),
+          Text('بسته به امکانات شبکه، انتشار از طریق API یا با تأیید دستی شما انجام می‌شود.', style: context.text.bodyMedium?.copyWith(color: nf.textMuted)),
         ],
         const SizedBox(height: Space.xl),
       ],

@@ -177,7 +177,7 @@ class _CustomizeSheetState extends ConsumerState<CustomizeSheet> {
   /// Which options "Keep these" saves: up to three by name, then a count.
   String _rememberSummary() {
     final names = _rememberable.map((opt) => faLabel(opt.label)).toList();
-    final shown = names.length <= 3 ? names.join(', ') : '${names.take(3).join(', ')} and ${names.length - 3} more';
+    final shown = names.length <= 3 ? names.join(', ') : '${names.take(3).join('، ')} و ${names.length - 3} مورد دیگر';
     return 'تنظیمات $shown برای پست‌های جدید این حساب ذخیره می‌شوند و در هر پست قابل تغییر هستند.';
   }
 
@@ -236,7 +236,7 @@ class _CustomizeSheetState extends ConsumerState<CustomizeSheet> {
           padding: const EdgeInsets.fromLTRB(Space.xxl, 0, Space.xxl, Space.lg),
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             Text(
-              'Changes here apply only to ${d.name}. Everything else keeps using the main post.',
+              'تغییرات فقط برای ${d.name} اعمال می‌شوند؛ سایر شبکه‌ها از پست اصلی استفاده می‌کنند.',
               style: context.text.bodySmall,
             ),
             const SizedBox(height: Space.lg),
@@ -384,7 +384,7 @@ class _CustomizeSheetState extends ConsumerState<CustomizeSheet> {
 
   Future<void> _pickThumbnail() async {
     try {
-      final files = await FilePicker.pickFiles(dialogTitle: 'Choose the video\'s thumbnail', type: FileType.custom, allowedExtensions: const ['jpg', 'jpeg', 'png']);
+      final files = await FilePicker.pickFiles(dialogTitle: 'انتخاب تصویر بندانگشتی ویدیو', type: FileType.custom, allowedExtensions: const ['jpg', 'jpeg', 'png']);
       final f = files.firstOrNull;
       if (f == null) return;
       final bytes = await f.readAsBytes();
@@ -411,8 +411,7 @@ class _CustomizeSheetState extends ConsumerState<CustomizeSheet> {
         Text('تصویر بندانگشتی', style: context.text.titleSmall),
         const SizedBox(height: Space.xs),
         Text(
-          'Your own picture for the video, instead of a frame YouTube picks: JPEG or PNG, 1280 x 720 and under 2 MB '
-          'is what YouTube asks for. It needs a verified channel; if YouTube refuses it, the video still goes and NEFORUM says why.',
+          'تصویر اختصاصی ویدیو با فرمت JPEG یا PNG، ابعاد ۱۲۸۰ × ۷۲۰ و حجم کمتر از ۲ مگابایت. کانال باید تأیید شده باشد؛ اگر یوتیوب تصویر را رد کند، ویدیو همچنان ارسال می‌شود و دلیل رد نمایش داده خواهد شد.',
           style: context.text.bodySmall,
         ),
         const SizedBox(height: Space.sm),
@@ -456,7 +455,7 @@ class _CustomizeSheetState extends ConsumerState<CustomizeSheet> {
             child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Icon(Icons.info_outline_rounded, size: 14, color: nf.textMuted),
               const SizedBox(width: Space.xs),
-              Expanded(child: Text(opt.gate!, style: context.text.bodySmall?.copyWith(color: nf.textMuted))),
+              Expanded(child: Text(faLabel(opt.gate!), style: context.text.bodySmall?.copyWith(color: nf.textMuted))),
             ]),
           ),
       ]),

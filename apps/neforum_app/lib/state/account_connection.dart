@@ -64,16 +64,16 @@ KeysTravel keysTravelFor({required bool settingsSyncOn, required CloudSyncPhase 
 /// The short status for [t], as the Connection section's pill shows it.
 String keysTravelLabel(KeysTravel t) => switch (t) {
       KeysTravel.synced => 'Synced',
-      KeysTravel.syncNotWorking => 'Sync is not working',
-      KeysTravel.thisDeviceOnly => 'Only on this device',
+      KeysTravel.syncNotWorking => 'همگام‌سازی کار نمی‌کند',
+      KeysTravel.thisDeviceOnly => 'فقط روی این دستگاه',
     };
 
 /// One sentence under [keysTravelLabel] saying what it means.
 String keysTravelExplanation(KeysTravel t) => switch (t) {
-      KeysTravel.synced => 'Sync keeps these keys the same on your other devices.',
-      KeysTravel.syncNotWorking => 'Sync is set up, but its last run failed: see Settings > Sync.',
+      KeysTravel.synced => 'همگام‌سازی کلیدها را در دستگاه‌های دیگر یکسان نگه می‌دارد.',
+      KeysTravel.syncNotWorking => 'همگام‌سازی تنظیم شده اما آخرین اجرا ناموفق بود؛ تنظیمات همگام‌سازی را بررسی کنید.',
       KeysTravel.thisDeviceOnly =>
-        'To have them on another device, turn on Settings > Sync, or use Settings > Data & privacy > Move to another device.',
+        'برای انتقال کلیدها به دستگاه دیگر، همگام‌سازی یا انتقال دستگاه را از تنظیمات فعال کنید.',
     };
 
 /// Everything the Connection section shows for one account. Holds no secret
@@ -143,10 +143,10 @@ class AccountConnection {
 
 /// How an account on [tier] posts to [network], in plain words.
 String connectionMethodText(PlatformTier tier, String network) => switch (tier) {
-      PlatformTier.openApi => 'Automatically, through the open $network API',
-      PlatformTier.byokApi => 'Automatically, through the official $network API and your own developer app',
-      PlatformTier.handoff => 'Hand-off: NEFORUM prepares the post and opens $network, you tap Post',
-      PlatformTier.webSession => 'Through the $network website you are signed into (experimental)',
+      PlatformTier.openApi => 'خودکار، از طریق API باز $network',
+      PlatformTier.byokApi => 'خودکار، از طریق API رسمی $network و برنامه توسعه‌دهنده شما',
+      PlatformTier.handoff => 'انتشار دستی: نشرینو پست را آماده و $network را باز می‌کند؛ شما انتشار را تأیید می‌کنید.',
+      PlatformTier.webSession => 'از طریق نشست فعال وب‌سایت $network (آزمایشی)',
     };
 
 /// Whether [account]'s way of connecting leaves keys behind, read from the
@@ -166,19 +166,19 @@ bool connectionStoresKeys(ConnectedAccount account, PlatformAdapter? adapter) {
 /// Why a way of connecting that stores no keys needs none, by platform; the
 /// fallback covers any other.
 const Map<String, String> _noKeysReasons = {
-  'odysee': 'it posts through the LBRY app on this device',
+  'odysee': 'انتشار از طریق برنامه LBRY روی دستگاه',
 };
 
 String _noKeysReason(ConnectedAccount account) => account.tier == PlatformTier.handoff
-    ? 'hand-off opens the app or website, where you are signed in'
-    : _noKeysReasons[account.platformId] ?? 'this way of posting uses no keys';
+    ? 'انتشار دستی برنامه یا وب‌سایت دارای نشست فعال را باز می‌کند'
+    : _noKeysReasons[account.platformId] ?? 'این روش انتشار به کلید نیاز ندارد';
 
 /// "Keys on this device" when the list is empty, as the section says it.
 String noStoredKeysText(AccountConnection c) {
-  if (c.keysUnreadable) return "Could not read this account's keys on this device.";
-  if (c.demo) return 'None: this is a demo account.';
-  if (c.keysMissing) return 'None stored on this device. Reconnect the account here, or bring its keys over with Sync or Move to another device.';
-  return 'None needed: ${c.noKeysReason ?? 'this way of posting uses no keys'}.';
+  if (c.keysUnreadable) return 'خواندن کلیدهای این حساب روی دستگاه ناموفق بود.';
+  if (c.demo) return 'بدون کلید؛ حساب آزمایشی است.';
+  if (c.keysMissing) return 'کلیدی روی دستگاه ذخیره نشده است؛ دوباره متصل شوید یا کلیدها را با همگام‌سازی یا انتقال دستگاه وارد کنید.';
+  return 'نیازی نیست: ${c.noKeysReason ?? 'این روش انتشار به کلید نیاز ندارد'}.';
 }
 
 // ---------------------------------------------------------------------------
@@ -215,26 +215,26 @@ const Set<String> kSecretBookkeepingKeys = {
 /// only choose a label here: if one were renamed, the key would still be
 /// listed, under its connect form label or its name in words.
 const Map<String, String> kSecretKeyLabels = {
-  OAuthTokens.keyAccessToken: 'Access token',
+  OAuthTokens.keyAccessToken: 'توکن دسترسی',
   // Accounts connected before 1.0 kept the token as `jwt` (Lemmy) or
   // `token` (Misskey); core still reads both.
-  'jwt': 'Access token',
-  'token': 'Access token',
-  OAuthTokens.keyRefreshToken: 'Refresh token',
-  OAuth1Credentials.keyConsumerKey: 'Consumer key (API key)',
-  OAuth1Credentials.keyConsumerSecret: 'Consumer secret (API key secret)',
-  OAuth1Credentials.keyToken: 'OAuth 1.0a access token',
-  OAuth1Credentials.keyTokenSecret: 'OAuth 1.0a access token secret',
-  'client_id': 'Client ID', // Mastodon's registered app.
-  StoredSecretKeys.clientSecret: 'Client secret',
-  StoredSecretKeys.appSecret: 'App secret',
-  StoredSecretKeys.consumerSecret: 'Consumer secret',
-  StoredSecretKeys.appPassword: 'App password',
-  'admin_api_key': 'Admin API key', // Ghost.
-  'bot_token': 'Bot token', // Telegram.
-  'webhook_url': 'Webhook URL', // Discord.
-  StoredSecretKeys.userAccessToken: 'User access token',
-  StoredSecretKeys.privateKey: 'Private key',
+  'jwt': 'توکن دسترسی',
+  'token': 'توکن دسترسی',
+  OAuthTokens.keyRefreshToken: 'توکن تمدید',
+  OAuth1Credentials.keyConsumerKey: 'کلید API مصرف‌کننده',
+  OAuth1Credentials.keyConsumerSecret: 'رمز کلید API مصرف‌کننده',
+  OAuth1Credentials.keyToken: 'توکن دسترسی OAuth 1.0a',
+  OAuth1Credentials.keyTokenSecret: 'رمز توکن OAuth 1.0a',
+  'client_id': 'شناسه کلاینت', // Mastodon's registered app.
+  StoredSecretKeys.clientSecret: 'رمز کلاینت',
+  StoredSecretKeys.appSecret: 'رمز برنامه',
+  StoredSecretKeys.consumerSecret: 'رمز مصرف‌کننده',
+  StoredSecretKeys.appPassword: 'رمز اختصاصی برنامه',
+  'admin_api_key': 'کلید API مدیر', // Ghost.
+  'bot_token': 'توکن ربات', // Telegram.
+  'webhook_url': 'آدرس وب‌هوک', // Discord.
+  StoredSecretKeys.userAccessToken: 'توکن دسترسی کاربر',
+  StoredSecretKeys.privateKey: 'کلید خصوصی',
   'password': 'Password',
   StoredSecretKeys.sessionId: 'Session',
 };
@@ -251,12 +251,12 @@ const Map<String, Set<String>> _publicAddressPrefixes = {
 
 /// What a detail shows instead of a value [SecretGuard] withholds, so the
 /// row stays (and two devices can see it is there) without the value.
-const String kWithheldValue = 'Not shown: it shares characters with a stored key';
+const String kWithheldValue = 'پنهان شده؛ بخشی از آن با کلید ذخیره‌شده مشترک است';
 
 /// What a detail shows when its value is one of the stored keys itself (a
 /// Tumblr account connected with OAuth 1.0a keeps its consumer key in its
 /// config and with its keys).
-const String kStoredKeyValue = 'Not shown: it is one of the stored keys';
+const String kStoredKeyValue = 'پنهان شده؛ یکی از کلیدهای ذخیره‌شده است';
 
 /// Withholds any text that shares [run] (4) or more characters in a row with
 /// a stored key, so no part of a secret, not even its last 4 characters, can
@@ -461,35 +461,35 @@ const Map<String, String> _softwareNames = {
 /// The redirect address is filtered apart (see [_registersRedirect]), and
 /// Matrix's room is one row built from its three keys ([_matrixRoom]).
 const Map<String, _ConfigLabel> _configLabels = {
-  'pds': _ConfigLabel('PDS (data server)', _Group.place),
-  'software': _ConfigLabel('Server software', _Group.place, values: _softwareNames),
-  'base': _ConfigLabel('Forem community', _Group.place, only: {'devto'}),
-  'micropubEndpoint': _ConfigLabel('Micropub endpoint', _Group.place),
-  'mediaEndpoint': _ConfigLabel('Media endpoint', _Group.place),
-  'siteName': _ConfigLabel('Site name', _Group.place),
-  'siteTitle': _ConfigLabel('Site name', _Group.place),
-  'clientId': _ConfigLabel('Client ID', _Group.app),
-  'clientKey': _ConfigLabel('Client key', _Group.app),
-  'appId': _ConfigLabel('App ID', _Group.app),
-  'redirectUri': _ConfigLabel('Redirect URI', _Group.app),
+  'pds': _ConfigLabel('PDS (سرور داده)', _Group.place),
+  'software': _ConfigLabel('نرم‌افزار سرور', _Group.place, values: _softwareNames),
+  'base': _ConfigLabel('انجمن Forem', _Group.place, only: {'devto'}),
+  'micropubEndpoint': _ConfigLabel('نقطه اتصال Micropub', _Group.place),
+  'mediaEndpoint': _ConfigLabel('نقطه اتصال رسانه', _Group.place),
+  'siteName': _ConfigLabel('نام سایت', _Group.place),
+  'siteTitle': _ConfigLabel('نام سایت', _Group.place),
+  'clientId': _ConfigLabel('شناسه کلاینت', _Group.app),
+  'clientKey': _ConfigLabel('کلید کلاینت', _Group.app),
+  'appId': _ConfigLabel('شناسه برنامه', _Group.app),
+  'redirectUri': _ConfigLabel('آدرس بازگشت', _Group.app),
   'page_name': _ConfigLabel('Page', _Group.target),
   'boardName': _ConfigLabel('Board', _Group.target),
   'blogName': _ConfigLabel('Blog', _Group.target),
-  'blogUrl': _ConfigLabel('Blog address', _Group.target),
+  'blogUrl': _ConfigLabel('آدرس وبلاگ', _Group.target),
   'collectionTitle': _ConfigLabel('Blog', _Group.target),
-  'collectionUrl': _ConfigLabel('Blog address', _Group.target),
+  'collectionUrl': _ConfigLabel('آدرس وبلاگ', _Group.target),
   'publicationTitle': _ConfigLabel('Blog', _Group.target),
-  'publicationUrl': _ConfigLabel('Blog address', _Group.target),
-  'alias': _ConfigLabel('Blog alias', _Group.target, only: {'writefreely'}),
+  'publicationUrl': _ConfigLabel('آدرس وبلاگ', _Group.target),
+  'alias': _ConfigLabel('نام مستعار وبلاگ', _Group.target, only: {'writefreely'}),
   'channelName': _ConfigLabel('Channel', _Group.target),
-  'channelId': _ConfigLabel('Channel ID', _Group.target, only: {'youtube', 'odysee'}),
-  'defaultSubreddit': _ConfigLabel('Default subreddit', _Group.target),
-  'chatTitle': _ConfigLabel('Channel or group', _Group.target),
+  'channelId': _ConfigLabel('شناسه کانال', _Group.target, only: {'youtube', 'odysee'}),
+  'defaultSubreddit': _ConfigLabel('ساب‌ردیت پیش‌فرض', _Group.target),
+  'chatTitle': _ConfigLabel('کانال یا گروه', _Group.target),
   'webhookName': _ConfigLabel('Webhook', _Group.target),
   'botUsername': _ConfigLabel('Bot', _Group.identity),
-  'npub': _ConfigLabel('Public key (npub)', _Group.identity),
-  'did': _ConfigLabel('Account ID (DID)', _Group.identity),
-  'anonymous': _ConfigLabel('Posts anonymously', _Group.option, only: {'writefreely'}),
+  'npub': _ConfigLabel('کلید عمومی (npub)', _Group.identity),
+  'did': _ConfigLabel('شناسه حساب (DID)', _Group.identity),
+  'anonymous': _ConfigLabel('انتشار ناشناس', _Group.option, only: {'writefreely'}),
 };
 
 /// Config keys holding the address the platform sends the browser back to.
@@ -506,11 +506,11 @@ const Set<String> _registersRedirect = {'x', 'tumblr', 'threads', 'instagram', '
 const Map<String, String> _choiceLabels = {
   'markdown': 'Markdown',
   'html': 'HTML',
-  'plain': 'Plain text',
+  'plain': 'متن ساده',
   'publish': 'Published',
   'published': 'Published',
   'draft': 'Draft',
-  'pending': 'Pending review',
+  'pending': 'در انتظار بررسی',
   'trial': 'Trial',
   'standard': 'Standard',
 };
@@ -523,15 +523,15 @@ String connectionChoiceLabel(String value) => _choiceLabels[value.trim().toLower
 /// words. A value not listed here is an internal code and is left out.
 const Set<String> _signInMethodKeys = {'authMode', 'authMethod', 'tokenSource', 'token_source'};
 const Map<String, String> _signInMethods = {
-  'oauth2': 'Browser sign-in (OAuth 2.0)',
+  'oauth2': 'ورود مرورگر (OAuth 2.0)',
   'oauth1': 'OAuth 1.0a keys',
-  'oauth': 'Browser sign-in',
-  'dashboard': 'Access token pasted from the developer dashboard',
-  'pasted': 'Access token pasted from the developer dashboard',
-  'token': 'Access token',
+  'oauth': 'ورود از مرورگر',
+  'dashboard': 'توکن دسترسی واردشده از پنل توسعه‌دهنده',
+  'pasted': 'توکن دسترسی واردشده از پنل توسعه‌دهنده',
+  'token': 'توکن دسترسی',
   'password': 'Password',
-  'miauth': 'Browser sign-in (MiAuth)',
-  'indieauth': 'Browser sign-in (IndieAuth)',
+  'miauth': 'ورود مرورگر (MiAuth)',
+  'indieauth': 'ورود مرورگر (IndieAuth)',
 };
 
 /// The group a connect form field's value belongs to, from what the field
@@ -675,29 +675,29 @@ String signInText(SignInLifetime e, String Function(DateTime) when) {
   if (e.expiresAt == null) {
     final days = e.disuseWindow?.inDays;
     return switch (e.state) {
-      SignInState.renews when e.usesCredential => 'Renews automatically while the app password is valid.',
-      SignInState.renews => days == null ? 'Renews when NEFORUM posts. No end date is known.$note' : 'Renews when NEFORUM posts. It ends if nothing renews it for about $days days.$note',
-      _ when e.renewsItself && days != null => 'Ends within $days days of its last renewal. The date shows after NEFORUM first renews it.$note',
+      SignInState.renews when e.usesCredential => 'تا زمانی که رمز برنامه معتبر باشد خودکار تمدید می‌شود.',
+      SignInState.renews => days == null ? 'هنگام انتشار تمدید می‌شود؛ تاریخ پایان مشخص نیست.$note' : 'هنگام انتشار تمدید می‌شود؛ بدون تمدید حدود $days روز اعتبار دارد.$note',
+      _ when e.renewsItself && days != null => 'تا $days روز پس از آخرین تمدید اعتبار دارد؛ تاریخ پس از اولین تمدید مشخص می‌شود.$note',
       _ => switch (e.limit) {
             // The policy's own sentence says what can end it, where that is
             // not simply a revocation. A Nostr key has none at all.
-            SignInLimit.none => e.note == null ? 'No end date. Ends only if revoked.' : 'No end date.$note',
-            SignInLimit.idleUnknown => 'Ends after idle time.$note',
-            SignInLimit.date => 'No date is known yet.$note',
-            SignInLimit.undocumented => 'No published end date.$note',
+            SignInLimit.none => e.note == null ? 'بدون تاریخ پایان؛ فقط در صورت لغو مجوز پایان می‌یابد.' : 'بدون تاریخ پایان.$note',
+            SignInLimit.idleUnknown => 'پس از مدتی عدم استفاده پایان می‌یابد.$note',
+            SignInLimit.date => 'تاریخ هنوز مشخص نیست.$note',
+            SignInLimit.undocumented => 'تاریخ پایان اعلام نشده.$note',
           },
     };
   }
-  final latest = e.earlyRevocationPossible ? ' at the latest' : '';
-  final on = e.about ? 'about' : 'on';
+  final latest = e.earlyRevocationPossible ? ' حداکثر' : '';
+  final on = e.about ? 'حدود' : 'در';
   final at = '$on ${when(e.expiresAt!)}$latest';
   return switch (e.state) {
-    SignInState.renewsUntil when e.about => 'Renews when NEFORUM posts. Unused, it ends $at.$note',
-    SignInState.renewsUntil => 'Renews when NEFORUM posts, until ${when(e.expiresAt!)}$latest, then needs reconnecting.$note',
-    SignInState.renewsWhenUsed => 'Renews when NEFORUM posts with it. Unused, it ends $at.$note',
-    SignInState.ended when e.about => 'It probably ended about ${when(e.expiresAt!)}. If a post is refused, reconnect it.$note',
-    SignInState.ended => 'Ended on ${when(e.expiresAt!)}. Needs reconnecting.$note',
-    _ => 'Ends $at, then needs reconnecting.$note',
+    SignInState.renewsUntil when e.about => 'هنگام انتشار تمدید می‌شود؛ بدون استفاده $at پایان می‌یابد.$note',
+    SignInState.renewsUntil => 'هنگام انتشار تا ${when(e.expiresAt!)}$latest تمدید می‌شود؛ سپس اتصال مجدد لازم است.$note',
+    SignInState.renewsWhenUsed => 'هنگام انتشار تمدید می‌شود؛ بدون استفاده $at پایان می‌یابد.$note',
+    SignInState.ended when e.about => 'احتمالاً حدود ${when(e.expiresAt!)} پایان یافته؛ در صورت رد انتشار دوباره متصل شوید.$note',
+    SignInState.ended => 'در ${when(e.expiresAt!)} پایان یافته؛ اتصال مجدد لازم است.$note',
+    _ => '$at پایان می‌یابد؛ سپس اتصال مجدد لازم است.$note',
   };
 }
 
@@ -759,10 +759,10 @@ String connectionAccountName(ConnectedAccount account) {
 
 /// "Keys on this device" in one line, for the copied text.
 String storedKeysLine(AccountConnection c, KeysTravel travel) {
-  if (c.keysUnreadable) return 'Could not be read on this device';
+  if (c.keysUnreadable) return 'روی این دستگاه قابل خواندن نیست';
   if (c.storedKeys.isNotEmpty) return '${c.storedKeys.join(', ')} (${keysTravelLabel(travel)})';
-  if (c.demo) return 'None (demo account)';
-  return c.keysMissing ? 'None stored on this device' : 'None needed';
+  if (c.demo) return 'بدون کلید (حساب آزمایشی)';
+  return c.keysMissing ? 'کلیدی روی دستگاه ذخیره نشده' : 'نیازی نیست';
 }
 
 String _two(int n) => n.toString().padLeft(2, '0');
@@ -790,10 +790,10 @@ String connectionCopyMoment(DateTime t) {
 String connectionSetupText(ConnectedAccount account, AccountConnection c, {required KeysTravel travel}) {
   return [
     '${c.network}: ${connectionAccountName(account)}',
-    'How it posts: ${c.method}',
+    'روش انتشار: ${c.method}',
     for (final d in c.details) '${d.label}: ${d.value.replaceAll('\n', ', ')}',
     if (c.signIn != null) 'Sign-in: ${signInText(c.signIn!, connectionCopyMoment)}',
-    'Keys on this device: ${storedKeysLine(c, travel)}',
+    'کلیدهای دستگاه: ${storedKeysLine(c, travel)}',
     'Connected: ${connectionCopyDate(c.connectedAt)}',
   ].join('\n');
 }
@@ -805,7 +805,7 @@ String connectionSetupText(ConnectedAccount account, AccountConnection c, {requi
 /// Its date is the device's own day ([connectionLocalDate]), the day the user
 /// copied it: unlike the account blocks it names this device anyway, so it
 /// need not match another device's.
-String connectionCopyHeader(String deviceLabel, DateTime now) => 'Setup copied from $deviceLabel on ${connectionLocalDate(now)}';
+String connectionCopyHeader(String deviceLabel, DateTime now) => 'تنظیمات کپی‌شده از $deviceLabel در ${connectionLocalDate(now)}';
 
 /// "2026-11-01": [t]'s day on this device's clock.
 String connectionLocalDate(DateTime t) {

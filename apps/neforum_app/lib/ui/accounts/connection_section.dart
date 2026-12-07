@@ -14,7 +14,7 @@ import '../activity/time_format.dart';
 
 /// "24 Oct 2026, 14:05" on the user's 12- or 24-hour clock: how the
 /// Connection section (and the setup it copies) writes a moment.
-String connectionWhen(DateTime t, TimeFormatting f) => '${DateFormat('d MMM y').format(t.toLocal())}, ${f.clock(t)}';
+String connectionWhen(DateTime t, TimeFormatting f) => '${f.date(t)}، ${f.clock(t)}';
 
 /// [KeysTravel] on this device right now, from the sync settings and the
 /// last sync run.
@@ -51,7 +51,7 @@ class AccountConnectionSection extends StatefulWidget {
 /// What a screen reader says for the section's header: which account's
 /// connection it opens, since every card has one.
 String connectionSemanticsLabel(ConnectedAccount account, String network) =>
-    'Connection for ${account.handle ?? account.displayName} on $network';
+    'اتصال ${account.handle ?? account.displayName} در $network';
 
 class _AccountConnectionSectionState extends State<AccountConnectionSection> {
   bool _open = AccountConnectionSection.debugStartOpen;
@@ -278,7 +278,7 @@ class _Keys extends StatelessWidget {
       if (c.keysRotate && travel != KeysTravel.synced) ...[
         const SizedBox(height: Space.xs),
         Text(
-          '${c.network} can stay connected on only one device without Sync: the first device to renew the sign-in ends the other\'s.',
+          'بدون همگام‌سازی، ${c.network} فقط روی یک دستگاه متصل می‌ماند؛ تمدید ورود در یک دستگاه اتصال دستگاه دیگر را پایان می‌دهد.',
           style: style?.copyWith(color: nf.warning),
         ),
       ],

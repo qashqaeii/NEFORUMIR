@@ -57,7 +57,7 @@ class AccountCard extends ConsumerWidget {
                 Wrap(spacing: Space.sm, runSpacing: Space.xs, crossAxisAlignment: WrapCrossAlignment.center, children: [
                   Text(d?.name ?? a.platformId, maxLines: 1, overflow: TextOverflow.ellipsis, style: context.text.labelMedium?.copyWith(color: nf.textMuted)),
                   TierBadge(a.tier),
-                  if (!a.enabled) const StatusPill('Off', dense: true),
+                  if (!a.enabled) const StatusPill('خاموش', dense: true),
                 ]),
               ]),
             ),
@@ -211,15 +211,15 @@ class _PlanRowState extends ConsumerState<_PlanRow> {
       final secrets = await s.secrets.read(a.id) ?? const <String, String>{};
       final tier = await adapter.readSubscriptionTier(a, secrets, s.connectContext());
       if (tier == null) {
-        words = '$network did not say which plan this account has. Nothing changed.';
+        words = '$network نوع اشتراک حساب را اعلام نکرد؛ تغییری اعمال نشد.';
         icon = Icons.info_outline_rounded;
       } else {
         final now = DateTime.now();
         await s.accounts.upsert(adapter.withSubscriptionTier(a, tier.id, source: SubscriptionSource.detected, at: now));
-        words = '$network says this account has ${tier.label}.';
+        words = 'اشتراک اعلام‌شده توسط $network: ${tier.label}.';
       }
     } on AdapterException catch (e) {
-      words = 'Could not ask $network: ${e.error.message}';
+      words = 'بررسی $network ناموفق بود: ${e.error.message}';
       icon = Icons.error_outline_rounded;
     } finally {
       if (mounted) setState(() => _asking = false);
@@ -271,7 +271,7 @@ class _PlanRowState extends ConsumerState<_PlanRow> {
                 const PopupMenuDivider(),
                 PopupMenuItem(
                   value: _ask,
-                  child: Text('Ask ${plans.detectedBy ?? adapter.descriptor.name} again (one profile read)'),
+                  child: Text('بررسی مجدد از ${plans.detectedBy ?? adapter.descriptor.name} (یک درخواست پروفایل)'),
                 ),
               ],
             ],
@@ -384,7 +384,7 @@ Future<void> disconnectAccount(BuildContext context, WidgetRef ref, ConnectedAcc
   if (ref.read(composerProvider).selected.contains(a.id)) ref.read(composerProvider.notifier).toggleAccount(a.id);
   if (!context.mounted) return;
   if (stillHeld > 0) {
-    showToast(context, '$name disconnected. $stillHeld scheduled ${stillHeld == 1 ? 'post is' : 'posts are'} still held there; delete ${stillHeld == 1 ? 'it' : 'them'} on $name.', icon: Icons.warning_amber_rounded);
+    showToast(context, 'اتصال $name قطع شد؛ $stillHeld پست زمان‌بندی‌شده هنوز در مقصد باقی مانده‌اند؛ آن‌ها را در $name حذف کنید.', icon: Icons.warning_amber_rounded);
   } else {
     showToast(context, 'اتصال $name قطع شد', icon: Icons.check_rounded);
   }
