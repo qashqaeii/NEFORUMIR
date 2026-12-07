@@ -1,0 +1,88 @@
+name: Android APK
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/neforum_app/**'
+      - 'packages/**'
+      - 'extensions/**'
+      - 'docs/**'
+      - '.github/workflows/android-apk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: apps/neforum_app
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.6'
+          channel: stable
+          cache: true
+      - uses: actions/cache@v4
+        with:
+          path: apps/neforum_app/.dart_tool/hooks_runner/shared/pdfium_dart
+          key: pdfium-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('apps/neforum_app/pubspec.lock') }}
+      - name: Install native build dependencies
+        run: sudo apt-get update && sudo apt-get install -y pkg-config libgtk-3-dev libx11-dev libxi-dev
+      - name: Resolve dependencies and sync docs
+        run: |
+          flutter pub get
+          dart run tool/sync_docs.dart
+      - name: Prefetch PDFium and Gradle
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash tool/prefetch_pdfium.sh android-arm android-arm64 android-x64 linux-x64 || echo "::warning::PDFium prefetch failed; build will retry"
+          bash tool/prefetch_gradle.sh || echo "::warning::Gradle prefetch failed; wrapper will retry"
+      - name: Configure optional release signing
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -z "$ANDROID_KEYSTORE_BASE64$ANDROID_KEYSTORE_PASSWORD$ANDROID_KEY_ALIAS$ANDROID_KEY_PASSWORD" ]; then
+            echo "::notice::No signing secrets configured; this APK uses a debug signing key for testing only."
+            exit 0
+          fi
+          : "${ANDROID_KEYSTORE_BASE64:?Missing signing secret}" "${ANDROID_KEYSTORE_PASSWORD:?Missing signing secret}" "${ANDROID_KEY_ALIAS:?Missing signing secret}" "${ANDROID_KEY_PASSWORD:?Missing signing secret}"
+          umask 077
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > android/app/neforum-release.jks
+          printf 'storeFile=neforum-release.jks\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' "$ANDROID_KEYSTORE_PASSWORD" "$ANDROID_KEY_ALIAS" "$ANDROID_KEY_PASSWORD" > android/key.properties
+          keytool -list -keystore android/app/neforum-release.jks -storepass "$ANDROID_KEYSTORE_PASSWORD" -alias "$ANDROID_KEY_ALIAS" > /dev/null
+      - name: Build universal release APK
+        run: |
+          flutter build apk --release --dart-define=NEFORUM_MOBILE=true
+          mkdir -p "$GITHUB_WORKSPACE/artifacts"
+          cp build/app/outputs/flutter-apk/app-release.apk "$GITHUB_WORKSPACE/artifacts/NEFORUMIR.apk"
+      - name: Generate checksum
+        run: |
+          cd "$GITHUB_WORKSPACE/artifacts"
+          sha256sum NEFORUMIR.apk > SHA256SUMS.txt
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: NEFORUMIR-Android-APK
+          path: artifacts/
+          if-no-files-found: error
+          retention-days: 30
