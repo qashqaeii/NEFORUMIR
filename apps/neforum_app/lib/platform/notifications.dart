@@ -197,19 +197,19 @@ class NotificationService {
 
   static const _channelScheduled = AndroidNotificationChannel(
     'neforum.scheduled',
-    'Scheduled posts',
+    'پست‌های زمان‌بندی‌شده',
     description: 'Reminders for posts that need you to tap Post',
     importance: Importance.high,
   );
   static const _channelResults = AndroidNotificationChannel(
     'neforum.results',
-    'Publish results',
+    'نتایج انتشار',
     description: 'When a post goes out, or fails',
     importance: Importance.defaultImportance,
   );
   static const _channelSignIns = AndroidNotificationChannel(
     'neforum.signins',
-    'Sign-ins',
+    'وضعیت ورود حساب‌ها',
     description: 'When a sign-in is about to end and needs you',
     importance: Importance.defaultImportance,
   );
@@ -232,23 +232,23 @@ class NotificationService {
       requestSoundPermission: false,
       notificationCategories: [
         DarwinNotificationCategory('neforum.post', actions: [
-          DarwinNotificationAction.plain('open', 'Open', options: {DarwinNotificationActionOption.foreground}),
+          DarwinNotificationAction.plain('open', 'باز کردن', options: {DarwinNotificationActionOption.foreground}),
         ]),
         // Due-post reminder of a text post: "Publish now" runs in the background,
         // in the short time iOS gives, without opening the app.
         DarwinNotificationCategory(kDueCategory, actions: [
-          DarwinNotificationAction.plain(kPublishAction, 'Publish now'),
-          DarwinNotificationAction.plain('open', 'Open NEFORUM', options: {DarwinNotificationActionOption.foreground}),
+          DarwinNotificationAction.plain(kPublishAction, 'انتشار فوری'),
+          DarwinNotificationAction.plain('open', 'باز کردن برنامه', options: {DarwinNotificationActionOption.foreground}),
         ]),
         DarwinNotificationCategory(_categoryPosted, actions: [
-          DarwinNotificationAction.plain(kOpenLinkAction, 'Open', options: {DarwinNotificationActionOption.foreground}),
+          DarwinNotificationAction.plain(kOpenLinkAction, 'باز کردن', options: {DarwinNotificationActionOption.foreground}),
         ]),
         DarwinNotificationCategory(_categoryFailed, actions: [
-          DarwinNotificationAction.plain(kRetryAction, 'Retry', options: {DarwinNotificationActionOption.foreground}),
+          DarwinNotificationAction.plain(kRetryAction, 'تلاش مجدد', options: {DarwinNotificationActionOption.foreground}),
         ]),
         // Due-post reminder of a post with files: "Publish now" opens NEFORUM.
         DarwinNotificationCategory(kDueOpensAppCategory, actions: [
-          DarwinNotificationAction.plain(kPublishAction, 'Publish now', options: {DarwinNotificationActionOption.foreground}),
+          DarwinNotificationAction.plain(kPublishAction, 'انتشار فوری', options: {DarwinNotificationActionOption.foreground}),
         ]),
       ],
     );
@@ -258,7 +258,7 @@ class NotificationService {
       android: const AndroidInitializationSettings(kAndroidNotificationIcon),
       iOS: darwin,
       macOS: darwin,
-      linux: LinuxInitializationSettings(defaultActionName: 'Open NEFORUM', defaultIcon: AssetsLinuxIcon('assets/brand/notify_icon.png')),
+      linux: LinuxInitializationSettings(defaultActionName: 'باز کردن برنامه', defaultIcon: AssetsLinuxIcon('assets/brand/notify_icon.png')),
       windows: WindowsInitializationSettings(
         appName: 'NEFORUM',
         appUserModelId: 'org.neforum.NEFORUM',
@@ -366,8 +366,8 @@ class NotificationService {
         styleInformation: n.isSummary ? InboxStyleInformation(n.lines, contentTitle: n.title) : null,
         visibility: NotificationVisibility.private,
         actions: switch (n.action) {
-          ResultNoticeAction.openLink => const [AndroidNotificationAction(kOpenLinkAction, 'Open', showsUserInterface: true)],
-          ResultNoticeAction.retry => const [AndroidNotificationAction(kRetryAction, 'Retry', showsUserInterface: true)],
+          ResultNoticeAction.openLink => const [AndroidNotificationAction(kOpenLinkAction, 'باز کردن', showsUserInterface: true)],
+          ResultNoticeAction.retry => const [AndroidNotificationAction(kRetryAction, 'تلاش مجدد', showsUserInterface: true)],
           ResultNoticeAction.none => null,
         },
       ),

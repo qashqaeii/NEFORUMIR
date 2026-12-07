@@ -54,9 +54,9 @@ String _shortText(String s) {
 }
 
 String _joinNames(List<String> names) {
-  if (names.isEmpty) return 'your networks';
+  if (names.isEmpty) return 'شبکه‌های شما';
   if (names.length == 1) return names.first;
-  return '${names.sublist(0, names.length - 1).join(', ')} and ${names.last}';
+  return '${names.sublist(0, names.length - 1).join(', ')} و ${names.last}';
 }
 
 /// Whether Retry on a failed network's notification may post again. The
@@ -91,8 +91,8 @@ List<ResultNotice> publishResultNotices(
     return [
       ResultNotice(
         key: 'result:${p.id}',
-        title: 'Not posted',
-        body: 'The accounts for this post are switched off. It stays in Activity.',
+        title: 'منتشر نشد',
+        body: 'حساب‌های این پست غیرفعال هستند. پست در بخش فعالیت‌ها باقی می‌ماند.',
         payload: 'post:${p.id}',
       ),
     ];
@@ -112,8 +112,8 @@ List<ResultNotice> publishResultNotices(
       final note = t.handoffNote;
       children.add(ResultNotice(
         key: 'handoff:${p.id}:$id',
-        title: 'Time to post to $name',
-        body: note == null ? 'Tap to finish in the app.' : _short(note),
+        title: 'زمان انتشار در $name',
+        body: note == null ? 'برای تکمیل انتشار وارد برنامه شوید.' : _short(note),
         payload: 'handoff:${p.id}:$id',
       ));
       continue;
@@ -127,7 +127,7 @@ List<ResultNotice> publishResultNotices(
         final web = linkUri != null && linkUri.hasAuthority && (linkUri.scheme == 'https' || linkUri.scheme == 'http');
         children.add(ResultNotice(
           key: key,
-          title: 'Posted to $name',
+          title: 'در $name منتشر شد',
           body: networks[id]?.accountLabel ?? '',
           payload: web ? postedPayload(postId: discarded ? null : p.id, link: link!) : open,
           action: web ? ResultNoticeAction.openLink : ResultNoticeAction.none,
@@ -137,8 +137,8 @@ List<ResultNotice> publishResultNotices(
         final total = p.parts.length;
         children.add(ResultNotice(
           key: key,
-          title: parts > 0 && total > 1 && parts < total ? '$name: $parts of $total parts posted' : '$name: partly posted',
-          body: t.canResume ? 'Retry posts the rest.' : 'Check it before posting again.',
+          title: parts > 0 && total > 1 && parts < total ? '$name: انتشار $parts از $total بخش' : '$name: انتشار ناقص',
+          body: t.canResume ? 'برای انتشار بخش‌های باقی‌مانده دوباره تلاش کنید.' : 'پیش از انتشار مجدد بررسی کنید.',
           payload: open,
         ));
       case TargetStatus.failed:
@@ -146,7 +146,7 @@ List<ResultNotice> publishResultNotices(
         final unknown = error?.outcomeUnknown == true;
         children.add(ResultNotice(
           key: key,
-          title: unknown ? '$name: check before retrying' : '$name failed',
+          title: unknown ? '$name: پیش از تلاش مجدد بررسی کنید' : 'انتشار در $name ناموفق بود',
           body: _short(error?.message ?? ''),
           payload: unknown ? open : 'retry:${p.id}:$id',
           action: unknown ? ResultNoticeAction.none : ResultNoticeAction.retry,
@@ -155,7 +155,7 @@ List<ResultNotice> publishResultNotices(
         final when = t.result?.scheduledFor;
         children.add(ResultNotice(
           key: key,
-          title: when == null || heldTime == null ? '$name has it scheduled' : '$name has it for ${heldTime(when)}',
+          title: when == null || heldTime == null ? 'در $name زمان‌بندی شد' : 'در $name برای ${heldTime(when)} زمان‌بندی شد',
           body: '',
           payload: open,
         ));
@@ -210,8 +210,8 @@ String _summaryTitle(Post p, {required bool notifyOnPublish, required List<Strin
   // Networks whose own time has not come yet are not part of the result.
   final reached = p.targets.where((t) => t.status != TargetStatus.pending && t.status != TargetStatus.publishing).length;
   final ok = p.targets.where((t) => t.status == TargetStatus.published || t.status == TargetStatus.handedOff).length;
-  if (!notifyOnPublish || (ok == 0 && waitingNames.isNotEmpty)) return 'Time to post to ${_joinNames(waitingNames)}';
-  if (ok == 0) return p.targets.any((t) => t.status == TargetStatus.heldByPlatform) ? 'Scheduled on its networks' : 'Not posted';
+  if (!notifyOnPublish || (ok == 0 && waitingNames.isNotEmpty)) return 'زمان انتشار در ${_joinNames(waitingNames)}';
+  if (ok == 0) return p.targets.any((t) => t.status == TargetStatus.heldByPlatform) ? 'Scheduled on its networks' : 'منتشر نشد';
   return ok == reached ? 'Posted to $ok ${ok == 1 ? 'network' : 'networks'}' : 'Posted to $ok of $reached';
 }
 
@@ -225,7 +225,7 @@ ResultNotice publishInterruptedNotice(Post p, {required String fallbackMessage})
   final failed = p.targets.where((t) => t.status == TargetStatus.failed).toList();
   final maybeLive = failed.any((t) => t.result?.error?.outcomeUnknown ?? false);
   final message = maybeLive ? kMaybeLiveMessage : failed.map((t) => t.result?.error?.message).nonNulls.firstOrNull ?? fallbackMessage;
-  return ResultNotice(key: 'result:${p.id}', title: 'Posting stopped', body: _short(message), payload: 'post:${p.id}');
+  return ResultNotice(key: 'result:${p.id}', title: 'انتشار متوقف شد', body: _short(message), payload: 'post:${p.id}');
 }
 
 /// One post that finished with nobody watching: only network names and
