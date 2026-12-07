@@ -91,8 +91,8 @@ abstract final class Breakpoints {
 
 /// Font families bundled with the app (all SIL Open Font License).
 abstract final class Fonts {
-  static const String display = 'Bricolage';
-  static const String body = 'Inter';
+  static const String display = 'Vazirmatn';
+  static const String body = 'Vazirmatn';
   static const String mono = 'JetBrainsMono';
 }
 
