@@ -40,10 +40,10 @@ class _DesktopSettingsSectionState extends ConsumerState<DesktopSettingsSection>
       SettingSwitch(
         title: 'اجرای برنامه هنگام ورود به سیستم',
         description: !supported
-            ? 'Not available on this system.'
+            ? 'در این سیستم در دسترس نیست.'
             : _trayAvailable
-                ? 'Starts minimized in the tray.'
-                : 'Starts with its window open (this desktop shows no tray icons).',
+                ? 'به‌صورت کوچک‌شده در نوار سیستم اجرا می‌شود.'
+                : 'با پنجره باز اجرا می‌شود؛ این محیط از آیکون نوار سیستم پشتیبانی نمی‌کند.',
         value: _login ?? s.startAtLogin,
         onChanged: !supported
             ? null
@@ -54,15 +54,15 @@ class _DesktopSettingsSectionState extends ConsumerState<DesktopSettingsSection>
                   setState(() => _login = v);
                   await n.update((x) => x.copyWith(startAtLogin: v));
                 } else {
-                  showToast(this.context, 'Could not change the startup setting', icon: Icons.error_outline_rounded);
+                  showToast(this.context, 'تغییر تنظیم اجرای خودکار ناموفق بود', icon: Icons.error_outline_rounded);
                 }
               },
       ),
       SettingSwitch(
         title: 'ادامه اجرا در پس‌زمینه پس از بستن پنجره',
         description: _trayAvailable
-            ? 'Recommended: scheduled posts only go out while NEFORUM runs.'
-            : 'This desktop shows no tray icons, so closing the window quits NEFORUM. On GNOME, the AppIndicator extension adds them.',
+            ? 'پیشنهادی؛ پست‌های زمان‌بندی‌شده هنگام اجرای نشرینو منتشر می‌شوند.'
+            : 'این محیط از آیکون نوار سیستم پشتیبانی نمی‌کند و بستن پنجره برنامه را متوقف می‌کند. در GNOME افزونه AppIndicator قابل استفاده است.',
         value: s.minimizeToTray && _trayAvailable,
         onChanged: _trayAvailable ? (v) => n.update((x) => x.copyWith(minimizeToTray: v)) : null,
       ),

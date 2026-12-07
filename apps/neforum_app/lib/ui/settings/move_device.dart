@@ -34,9 +34,8 @@ class MoveDeviceRows extends ConsumerWidget {
       SettingRow(
         title: 'انتقال به دستگاه دیگر',
         description: available
-            ? 'One encrypted file with your accounts and their keys, media hosts, settings and drafts, locked with a passphrase. '
-                'Carry it to your phone or computer yourself (USB, LocalSend, Nearby Share, AirDrop): no cloud, no server.'
-            : 'Not available in the demo workspace.',
+            ? 'یک فایل رمزگذاری‌شده شامل حساب‌ها، کلیدها، میزبان‌های رسانه، تنظیمات و پیش‌نویس‌ها؛ آن را با USB یا ابزار انتقال محلی به دستگاه دیگر منتقل کنید، بدون سرور یا فضای ابری.'
+            : 'در فضای کاری آزمایشی در دسترس نیست.',
         trailing: Wrap(spacing: Space.sm, runSpacing: Space.sm, children: [
           OutlinedButton.icon(
             onPressed: available ? () => showDialog<void>(context: context, builder: (_) => const ExportBackupDialog()) : null,
@@ -81,7 +80,7 @@ class _MovedCard extends ConsumerWidget {
       }
       await ref.read(settingsProvider.notifier).update((x) => x.copyWith(clearMoved: true));
       if (context.mounted) {
-        showToast(context, remove ? 'Removed $n moved ${n == 1 ? 'account' : 'accounts'} from this device' : 'The accounts are back on here',
+        showToast(context, remove ? 'Removed $n moved ${n == 1 ? 'account' : 'accounts'} from this device' : 'حساب‌ها در این دستگاه دوباره فعال شدند',
             icon: Icons.check_rounded);
       }
     }
@@ -98,7 +97,7 @@ class _MovedCard extends ConsumerWidget {
           ]),
           const SizedBox(height: Space.xs),
           Text(
-            'They are switched off here so nothing posts twice. Once the other device has imported them, remove them here.',
+            'برای جلوگیری از انتشار تکراری، حساب‌ها اینجا غیرفعال شده‌اند؛ پس از درون‌ریزی در دستگاه دیگر، آن‌ها را از این دستگاه حذف کنید.',
             style: context.text.bodySmall?.copyWith(color: nf.textMuted),
           ),
           const SizedBox(height: Space.md),
@@ -172,7 +171,7 @@ class _ExportBackupDialogState extends ConsumerState<ExportBackupDialog> {
         final r = await SharePlus.instance.share(ShareParams(files: [XFile.fromData(bytes, mimeType: 'application/octet-stream', name: name)], fileNameOverrides: [name]));
         done = r.status != ShareResultStatus.dismissed;
       } else {
-        final where = await FilePicker.saveFile(dialogTitle: 'Save the encrypted NEFORUM backup', fileName: name, bytes: bytes);
+        final where = await FilePicker.saveFile(dialogTitle: 'ذخیره نسخه پشتیبان رمزگذاری‌شده نشرینو', fileName: name, bytes: bytes);
         done = where != null;
       }
       if (!done) {
@@ -193,13 +192,13 @@ class _ExportBackupDialogState extends ConsumerState<ExportBackupDialog> {
       Navigator.of(context).pop();
       showToast(
         context,
-        moved > 0 ? 'Backup saved. $moved ${moved == 1 ? 'account is' : 'accounts are'} switched off here until you finish the move.' : 'Encrypted backup saved',
+        moved > 0 ? 'Backup saved. $moved ${moved == 1 ? 'account is' : 'accounts are'} switched off here until you finish the move.' : 'نسخه پشتیبان رمزگذاری‌شده ذخیره شد',
         icon: Icons.lock_rounded,
       );
     } on Object catch (e) {
       if (mounted) {
         setState(() => _busy = false);
-        showToast(context, 'Could not export: $e', icon: Icons.error_outline_rounded);
+        showToast(context, 'دریافت خروجی ناموفق بود: $e', icon: Icons.error_outline_rounded);
       }
     }
   }
@@ -234,8 +233,8 @@ class _ExportBackupDialogState extends ConsumerState<ExportBackupDialog> {
             const SizedBox(height: Space.xs),
             Text(
               _mode == BackupMode.copy
-                  ? 'Both devices keep the accounts.'
-                  : 'After saving, the accounts are switched off here (nothing posts twice) until you confirm the other device has them.',
+                  ? 'حساب‌ها در هر دو دستگاه حفظ می‌شوند.'
+                  : 'پس از ذخیره، حساب‌ها تا تأیید انتقال در این دستگاه غیرفعال می‌شوند تا انتشار تکراری رخ ندهد.',
               style: context.text.bodySmall?.copyWith(color: nf.textMuted),
             ),
             if (_rotating.isNotEmpty && _mode == BackupMode.copy && _accounts) ...[
@@ -246,12 +245,12 @@ class _ExportBackupDialogState extends ConsumerState<ExportBackupDialog> {
             ],
             const SizedBox(height: Space.md),
             Text('موارد قابل انتقال', style: context.text.titleSmall),
-            check('Accounts and their keys', _accounts, (v) => _accounts = v),
-            check('Media hosts and their keys', _hosts, (v) => _hosts = v),
-            check('تنظیمات', _settings, (v) => _settings = v, sub: 'Not the ones that belong to this device (tray, start at sign-in, browser extension).'),
-            check('Drafts and scheduled posts', _posts, (v) => _posts = v,
-                sub: 'Scheduled posts arrive as drafts with their time, so only one device posts them. Photos and videos are not included.'),
-            check('Published post history', _history, (v) => _history = v),
+            check('حساب‌ها و کلیدهای آن‌ها', _accounts, (v) => _accounts = v),
+            check('میزبان‌های رسانه و کلیدها', _hosts, (v) => _hosts = v),
+            check('تنظیمات', _settings, (v) => _settings = v, sub: 'به‌جز تنظیمات مخصوص همین دستگاه مانند نوار سیستم، اجرای خودکار و افزونه مرورگر.'),
+            check('پیش‌نویس‌ها و پست‌های زمان‌بندی‌شده', _posts, (v) => _posts = v,
+                sub: 'پست‌های زمان‌بندی‌شده به‌صورت پیش‌نویس همراه زمان منتقل می‌شوند تا فقط یک دستگاه منتشر کند. تصاویر و ویدیوها منتقل نمی‌شوند.'),
+            check('تاریخچه پست‌های منتشرشده', _history, (v) => _history = v),
             const SizedBox(height: Space.md),
             Text('عبارت عبور', style: context.text.titleSmall),
             const SizedBox(height: Space.xs),
@@ -279,7 +278,7 @@ class _ExportBackupDialogState extends ConsumerState<ExportBackupDialog> {
                 enableSuggestions: false,
                 onChanged: (_) => setState(() {}),
                 decoration: InputDecoration(
-                  labelText: 'Your passphrase',
+                  labelText: 'عبارت عبور شما',
                   helperText: switch (strength) {
                     PassphraseStrength.tooShort => 'حداقل ۱۰ کاراکتر (۱۴ یا بیشتر پیشنهاد می‌شود)',
                     PassphraseStrength.weak => 'ضعیف؛ ۱۴ کاراکتر یا بیشتر امن‌تر است',
@@ -301,8 +300,8 @@ class _ExportBackupDialogState extends ConsumerState<ExportBackupDialog> {
               child: Text(_own ? 'استفاده از عبارت عبور تولیدشده' : 'استفاده از عبارت عبور شخصی'),
             ),
             _note(context, Icons.key_rounded,
-                'Write the passphrase down or keep it in your password manager. Without it the file cannot be opened, by you or anyone: there is no recovery.'),
-            check(_own ? 'I have written my passphrase down' : 'I have written this passphrase down', _saved, (v) => _saved = v),
+                'عبارت عبور را در جای امن یا مدیر رمز عبور نگهداری کنید؛ بدون آن امکان رمزگشایی و بازیابی وجود ندارد.'),
+            check(_own ? 'عبارت عبور خود را یادداشت کرده‌ام' : 'این عبارت عبور را یادداشت کرده‌ام', _saved, (v) => _saved = v),
           ]),
         ),
       ),
@@ -336,16 +335,16 @@ Future<void> importDeviceBackup(BuildContext context, WidgetRef ref) async {
   try {
     // Any type: Android's extension filters are unreliable; the magic bytes
     // decide.
-    files = await FilePicker.pickFiles(dialogTitle: 'Open a NEFORUM backup', type: FileType.any);
+    files = await FilePicker.pickFiles(dialogTitle: 'باز کردن نسخه پشتیبان نشرینو', type: FileType.any);
   } on Object catch (e) {
-    if (context.mounted) showToast(context, 'Could not open the picker: $e', icon: Icons.error_outline_rounded);
+    if (context.mounted) showToast(context, 'باز کردن انتخابگر فایل ناموفق بود: $e', icon: Icons.error_outline_rounded);
     return;
   }
   if (files.isEmpty) return;
   final bytes = await files.first.readAsBytes();
   if (!context.mounted) return;
   if (!looksLikeBackup(bytes)) {
-    showToast(context, 'That is not a NEFORUM backup file', icon: Icons.error_outline_rounded);
+    showToast(context, 'این فایل نسخه پشتیبان معتبر نشرینو نیست', icon: Icons.error_outline_rounded);
     return;
   }
   final payload = await showDialog<BackupPayload>(context: context, builder: (_) => BackupPassphraseDialog(bytes: bytes));
@@ -399,7 +398,7 @@ class _BackupPassphraseDialogState extends State<BackupPassphraseDialog> {
       if (mounted) {
         setState(() {
           _busy = false;
-          _error = 'Could not open the backup: $e';
+          _error = 'باز کردن نسخه پشتیبان ناموفق بود: $e';
         });
       }
     }
@@ -506,7 +505,7 @@ class _ImportPreviewState extends ConsumerState<_ImportPreview> {
             for (final a in report.attention) ...[const SizedBox(height: Space.sm), Text(a)],
             if (p.mode == BackupMode.move) ...[
               const SizedBox(height: Space.sm),
-              const Text('On the other device, open Settings > Data & privacy and choose "Remove them here" to finish the move.'),
+              const Text('برای تکمیل انتقال، در دستگاه دیگر از تنظیمات حریم خصوصی گزینه حذف از این دستگاه را انتخاب کنید.'),
             ],
           ]),
           actions: [FilledButton(onPressed: () => Navigator.of(c).pop(), child: const Text('تأیید'))],
@@ -515,7 +514,7 @@ class _ImportPreviewState extends ConsumerState<_ImportPreview> {
     } on Object catch (e) {
       if (mounted) {
         setState(() => _busy = false);
-        showToast(context, 'Could not import: $e', icon: Icons.error_outline_rounded);
+        showToast(context, 'درون‌ریزی ناموفق بود: $e', icon: Icons.error_outline_rounded);
       }
     }
   }

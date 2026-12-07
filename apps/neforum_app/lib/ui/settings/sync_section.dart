@@ -39,10 +39,8 @@ class SyncSection extends ConsumerWidget {
           SettingRow(
             title: 'همگام‌سازی بین دستگاه‌ها',
             description: available
-                ? 'NEFORUM keeps one encrypted file in a folder your cloud app syncs (OneDrive, Google Drive, Dropbox, iCloud Drive, '
-                    'Syncthing and more), on a WebDAV server (Nextcloud, Koofr, pCloud, a NAS...) or in an S3 bucket. Each device '
-                    'reads and writes it. The storage only ever sees the encrypted file; there is no NEFORUM server.'
-                : 'Not available in the demo workspace.',
+                ? 'نشرینو یک فایل رمزگذاری‌شده در پوشه ابری، سرور WebDAV یا مخزن S3 نگهداری می‌کند. هر دستگاه آن را می‌خواند و به‌روزرسانی می‌کند؛ سرویس ذخیره‌سازی فقط فایل رمزگذاری‌شده را می‌بیند و سرور مرکزی نشرینو وجود ندارد.'
+                : 'در فضای کاری آزمایشی در دسترس نیست.',
             trailing: Wrap(spacing: Space.sm, runSpacing: Space.sm, children: [
               FilledButton.icon(
                 onPressed: available ? () => showDialog<void>(context: context, builder: (_) => const SyncSetupDialog()) : null,
@@ -75,7 +73,7 @@ class _OnRows extends ConsumerWidget {
     final s = ref.read(servicesProvider);
     final where = switch (provider?.kind) {
       SyncBackendKind.folder => settings.syncConfig['folder'] ?? '',
-      SyncBackendKind.googleDrive => 'The NEFORUM Sync folder in your Google Drive',
+      SyncBackendKind.googleDrive => 'پوشه همگام‌سازی در گوگل درایو شما',
       SyncBackendKind.webdav => settings.syncConfig['url'] ?? '',
       SyncBackendKind.s3 => '${settings.syncConfig['bucket'] ?? ''} at ${Uri.tryParse(settings.syncConfig['endpoint'] ?? '')?.host ?? ''}',
       null => '',
@@ -83,8 +81,8 @@ class _OnRows extends ConsumerWidget {
     final last = status.lastSyncAt == null ? null : DateFormat.jm().format(status.lastSyncAt!.toLocal());
     final line = switch (status.phase) {
       CloudSyncPhase.syncing => 'Syncing…',
-      CloudSyncPhase.error => status.message ?? 'Sync failed.',
-      CloudSyncPhase.ok => last == null ? 'On.' : 'Up to date (synced at $last).',
+      CloudSyncPhase.error => status.message ?? 'همگام‌سازی ناموفق بود.',
+      CloudSyncPhase.ok => last == null ? 'فعال' : 'به‌روز (آخرین همگام‌سازی: $last).',
       CloudSyncPhase.off => 'Starting…',
     };
     Future<void> turnOff() async {
@@ -93,7 +91,7 @@ class _OnRows extends ConsumerWidget {
         builder: (c) => AlertDialog(
           title: const Text('همگام‌سازی روی این دستگاه غیرفعال شود؟'),
           content: const Text(
-              'This device keeps everything it has and stops reading and writing the sync file. The file and your other devices are not changed.'),
+              'اطلاعات این دستگاه حفظ می‌شود و خواندن و نوشتن فایل همگام‌سازی متوقف خواهد شد. فایل و سایر دستگاه‌ها تغییر نمی‌کنند.'),
           actions: [
             TextButton(onPressed: () => Navigator.of(c).pop(false), child: const Text('انصراف')),
             FilledButton(onPressed: () => Navigator.of(c).pop(true), child: const Text('غیرفعال کردن')),
@@ -108,14 +106,14 @@ class _OnRows extends ConsumerWidget {
       await s.secrets.delete(kSyncOAuthKey);
       await s.storage.writeJson('sync-state.json', const <String, dynamic>{});
       await ref.read(settingsProvider.notifier).update((x) => x.copyWith(clearSync: true));
-      if (context.mounted) showToast(context, 'Sync is off on this device', icon: Icons.sync_disabled_rounded);
+      if (context.mounted) showToast(context, 'همگام‌سازی این دستگاه غیرفعال شد', icon: Icons.sync_disabled_rounded);
     }
 
     final others = status.devices.entries.where((e) => e.key != status.deviceId).toList()
       ..sort((a, b) => b.value.seenAt.compareTo(a.value.seenAt));
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       SettingRow(
-        title: 'Syncing with ${provider?.name ?? 'your storage'}',
+        title: 'همگام‌سازی با ${provider?.name ?? 'فضای ذخیره‌سازی شما'}',
         description: '$line${where.isEmpty ? '' : '\n$where'}',
         trailing: Wrap(spacing: Space.sm, runSpacing: Space.sm, children: [
           OutlinedButton.icon(
@@ -324,9 +322,9 @@ class _SyncSetupDialogState extends ConsumerState<SyncSetupDialog> {
           _error = null;
         });
       } on PlatformException catch (e) {
-        if (mounted) setState(() => _error = e.message ?? 'Could not open the file picker.');
+        if (mounted) setState(() => _error = e.message ?? 'باز کردن انتخابگر فایل ناموفق بود.');
       } on MissingPluginException {
-        if (mounted) setState(() => _error = 'NEFORUM cannot open the file picker on this device. Use WebDAV or S3-compatible storage instead.');
+        if (mounted) setState(() => _error = 'انتخابگر فایل در این دستگاه در دسترس نیست؛ از WebDAV یا فضای سازگار با S3 استفاده کنید.');
       }
       return;
     }
@@ -369,20 +367,20 @@ class _SyncSetupDialogState extends ConsumerState<SyncSetupDialog> {
     final c = _config;
     switch (p.kind) {
       case SyncBackendKind.folder:
-        if (c['folder'] == null || (Env.isMobile && c['bookmark'] == null)) return Env.isMobile ? 'Choose a folder or the sync file.' : 'Choose the folder.';
+        if (c['folder'] == null || (Env.isMobile && c['bookmark'] == null)) return Env.isMobile ? 'پوشه یا فایل همگام‌سازی را انتخاب کنید.' : 'پوشه را انتخاب کنید.';
       case SyncBackendKind.googleDrive:
         final id = c['clientId'] ?? '';
-        if (id.isEmpty || _c('clientSecret').text.trim().isEmpty) return 'Paste the Client ID and Client secret of your Google Cloud "Desktop app" client.';
-        if (!id.endsWith('.apps.googleusercontent.com')) return 'That does not look like a Google Client ID (it ends in .apps.googleusercontent.com).';
+        if (id.isEmpty || _c('clientSecret').text.trim().isEmpty) return 'شناسه و رمز کلاینت نوع Desktop app گوگل کلاد را وارد کنید.';
+        if (!id.endsWith('.apps.googleusercontent.com')) return 'شناسه کلاینت گوگل معتبر نیست؛ باید به .apps.googleusercontent.com ختم شود.';
       case SyncBackendKind.webdav:
         final u = Uri.tryParse(c['url'] ?? '');
-        if (u == null || !u.hasScheme || u.host.isEmpty || (c['url'] ?? '').contains('<')) return 'Fill in the WebDAV address (replace the <parts>).';
+        if (u == null || !u.hasScheme || u.host.isEmpty || (c['url'] ?? '').contains('<')) return 'آدرس کامل WebDAV را وارد کنید.';
         if ((c['username'] ?? '').isEmpty || _c('password').text.isEmpty) return 'نام کاربری و رمز عبور را وارد کنید.';
       case SyncBackendKind.s3:
         final u = Uri.tryParse(c['endpoint'] ?? '');
-        if (u == null || !u.hasScheme || u.host.isEmpty || (c['endpoint'] ?? '').contains('<')) return 'Fill in the endpoint (replace the <parts>).';
+        if (u == null || !u.hasScheme || u.host.isEmpty || (c['endpoint'] ?? '').contains('<')) return 'آدرس کامل نقطه اتصال را وارد کنید.';
         if ((c['bucket'] ?? '').isEmpty || (c['accessKeyId'] ?? '').isEmpty || _c('secretAccessKey').text.trim().isEmpty) {
-          return 'Fill in the bucket and the access key with its secret.';
+          return 'نام مخزن، کلید دسترسی و رمز آن را وارد کنید.';
         }
     }
     if (passphraseStrength(_passphrase.text) == PassphraseStrength.tooShort) return 'عبارت عبور باید حداقل ۱۰ کاراکتر داشته باشد.';
@@ -399,7 +397,7 @@ class _SyncSetupDialogState extends ConsumerState<SyncSetupDialog> {
     setState(() {
       _busy = true;
       _error = null;
-      _progress = 'Checking the storage…';
+      _progress = 'در حال بررسی فضای ذخیره‌سازی…';
     });
     final s = ref.read(servicesProvider);
     final p = _provider!;
@@ -416,18 +414,18 @@ class _SyncSetupDialogState extends ConsumerState<SyncSetupDialog> {
       if (p.kind == SyncBackendKind.googleDrive) {
         oauth = reused ? _oauth : null;
         if (oauth == null) {
-          setState(() => _progress = 'Signing in with Google in your browser…');
+          setState(() => _progress = 'در حال ورود به گوگل در مرورگر…');
           oauth = await _signInWithGoogle(config['clientId']!, secrets['clientSecret']!);
           _oauth = oauth;
           _oauthClientId = config['clientId'];
-          if (mounted) setState(() => _progress = 'Checking Google Drive…');
+          if (mounted) setState(() => _progress = 'در حال بررسی گوگل درایو…');
         }
       }
       final trial = ref.read(settingsProvider).copyWith(syncProviderId: p.id, syncConfig: config);
       final backend = buildSyncBackend(trial, secrets, s.http, oauth: oauth, saveOAuth: (m) async => _oauth = oauth = m);
-      if (backend == null) throw const SyncBackendException('Some details are missing.');
+      if (backend == null) throw const SyncBackendException('برخی اطلاعات لازم وارد نشده‌اند.');
       await backend.check();
-      setState(() => _progress = 'Looking for a sync file…');
+      setState(() => _progress = 'در حال یافتن فایل همگام‌سازی…');
       final blob = await backend.read();
       final before = ref.read(settingsProvider);
       final changedStorage = syncStorageIdentity(before.syncProviderId, before.syncConfig, filesApp: Env.isMobile) !=
@@ -437,7 +435,7 @@ class _SyncSetupDialogState extends ConsumerState<SyncSetupDialog> {
         // or every sync after this one would fail. A new one with two ways
         // to read the passphrase: find the one that opens it. What opens
         // the file is what this device keeps.
-        setState(() => _progress = 'Unlocking the sync file: this takes a moment on purpose…');
+        setState(() => _progress = 'در حال رمزگشایی فایل همگام‌سازی…');
         final (used, _) = await openWithPassphraseAttempts(attempts, (p) => openSyncFileOffThread(p, blob.bytes));
         secrets = {...secrets, 'passphrase': used};
       }
@@ -447,7 +445,7 @@ class _SyncSetupDialogState extends ConsumerState<SyncSetupDialog> {
       // what the first sync then uses.
       SyncSeed? seed;
       if (blob != null && changedStorage) {
-        setState(() => _progress = 'Unlocking the sync file: this takes a moment on purpose…');
+        setState(() => _progress = 'در حال رمزگشایی فایل همگام‌سازی…');
         final planner = await s.cloudSync.joinPlanner(backend, secrets['passphrase']!);
         try {
           SyncSeed? chosen;
@@ -472,7 +470,7 @@ class _SyncSetupDialogState extends ConsumerState<SyncSetupDialog> {
               break;
             }
             chosen = preview.seed == SyncSeed.thisDevice ? SyncSeed.file : SyncSeed.thisDevice;
-            if (mounted) setState(() => _progress = 'Working out what changes…');
+            if (mounted) setState(() => _progress = 'در حال بررسی تغییرات…');
           }
         } finally {
           planner.dispose();
@@ -496,7 +494,7 @@ class _SyncSetupDialogState extends ConsumerState<SyncSetupDialog> {
       await ref.read(settingsProvider.notifier).update((x) => x.copyWith(syncProviderId: p.id, syncConfig: stored));
       if (!mounted) return;
       Navigator.of(context).pop();
-      showToast(context, blob == null ? 'Sync is on: the sync file was created' : 'Sync is on: this device joined the sync file', icon: Icons.sync_rounded);
+      showToast(context, blob == null ? 'همگام‌سازی فعال شد؛ فایل ایجاد شد' : 'همگام‌سازی فعال شد؛ دستگاه متصل شد', icon: Icons.sync_rounded);
     } on Object catch (e) {
       final dead = (e is SyncBackendException && !e.temporary) || e is OAuthException;
       if (mounted) {
@@ -538,15 +536,15 @@ class _SyncSetupDialogState extends ConsumerState<SyncSetupDialog> {
   Future<Map<String, String>> _signInWithGoogle(String clientId, String clientSecret) async {
     final s = ref.read(servicesProvider);
     final redirect = s.broker.chooseRedirectUri(loopbackOk: true, customSchemeOk: false);
-    if (redirect.scheme != 'http') throw const SyncBackendException('Google sign-in is not available on this device.');
+    if (redirect.scheme != 'http') throw const SyncBackendException('ورود گوگل در این دستگاه در دسترس نیست.');
     final client = OAuthTokenSource.googleDriveClient(clientId: clientId, clientSecret: clientSecret);
     final tokens = await client.authorize(s.http, s.broker, redirectUri: redirect);
     if (tokens.refreshToken == null || tokens.refreshToken!.isEmpty) {
-      throw const SyncBackendException('Google did not give NEFORUM a lasting sign-in. Try again.');
+      throw const SyncBackendException('گوگل مجوز ورود پایدار ارائه نکرد؛ دوباره تلاش کنید.');
     }
     final granted = tokens.scope;
     if (granted != null && !granted.split(' ').contains(googleDriveScope)) {
-      throw const SyncBackendException('The Google Drive permission was not granted. Sign in again and allow NEFORUM to see the files it makes.');
+      throw const SyncBackendException('مجوز گوگل درایو صادر نشد؛ دوباره وارد شوید و دسترسی به فایل‌های ایجادشده توسط برنامه را تأیید کنید.');
     }
     return tokens.toSecrets();
   }
@@ -585,10 +583,10 @@ class _SyncSetupDialogState extends ConsumerState<SyncSetupDialog> {
                       // A list of one is no choice: back to every kind.
                       if (_only != null && _available(_only!).length < 2) _only = null;
                     }),
-            child: const Text('Back'),
+            child: const Text('بازگشت'),
           ),
         TextButton(onPressed: _busy ? null : () => Navigator.of(context).pop(), child: const Text('انصراف')),
-        if (p != null) FilledButton(onPressed: _busy ? null : _connect, child: Text(_busy ? 'Connecting…' : 'Turn on sync')),
+        if (p != null) FilledButton(onPressed: _busy ? null : _connect, child: Text(_busy ? 'در حال اتصال…' : 'فعال‌سازی همگام‌سازی')),
       ],
     );
   }
@@ -607,34 +605,34 @@ class _SyncSetupDialogState extends ConsumerState<SyncSetupDialog> {
     final only = _only;
     if (only != null) {
       return [
-        Text('Pick the storage your other devices use.', style: context.text.bodyMedium),
+        Text('فضای ذخیره‌سازی دستگاه‌های دیگر را انتخاب کنید.', style: context.text.bodyMedium),
         switch (only) {
-          SyncBackendKind.googleDrive => group('Google Drive, directly', 'NEFORUM signs in to Google Drive itself with your own Google Cloud key.', only),
+          SyncBackendKind.googleDrive => group('اتصال مستقیم به گوگل درایو', 'اتصال مستقیم با کلید گوگل کلاد شما.', only),
           SyncBackendKind.folder => group(
-              Env.isIOS ? 'iCloud Drive or a cloud app' : (Env.isAndroid ? 'A cloud app or a synced folder' : 'A cloud app on this computer'),
-              Env.isMobile ? 'Then pick the sync file, or its folder, in the Files app.' : 'Then choose the folder it syncs, where the sync file is.',
+              Env.isIOS ? 'آی‌کلاد یا فضای ابری' : (Env.isAndroid ? 'فضای ابری یا پوشه همگام‌شده' : 'برنامه ابری این رایانه'),
+              Env.isMobile ? 'فایل یا پوشه همگام‌سازی را در برنامه فایل‌ها انتخاب کنید.' : 'پوشه حاوی فایل همگام‌سازی را انتخاب کنید.',
               only),
-          SyncBackendKind.webdav => group('WebDAV', 'NEFORUM reaches the server itself.', only),
-          SyncBackendKind.s3 => group('S3-compatible storage', 'NEFORUM reaches the bucket itself.', only),
+          SyncBackendKind.webdav => group('WebDAV', 'اتصال مستقیم نشرینو به سرور.', only),
+          SyncBackendKind.s3 => group('فضای سازگار با S3', 'اتصال مستقیم به مخزن.', only),
         },
         const SizedBox(height: Space.sm),
-        TextButton(onPressed: () => setState(() => _only = null), child: const Text('Other storage')),
+        TextButton(onPressed: () => setState(() => _only = null), child: const Text('سایر فضاهای ذخیره‌سازی')),
       ];
     }
     return [
-      Text('Pick the storage you already use. Use the same one on every device.', style: context.text.bodyMedium),
-      group('Google Drive, directly', 'NEFORUM signs in to Google Drive itself with your own Google Cloud key. Works on every device: use it on all of them.',
+      Text('فضای ذخیره‌سازی فعلی خود را انتخاب کنید؛ در همه دستگاه‌ها از همان استفاده کنید.', style: context.text.bodyMedium),
+      group('اتصال مستقیم به گوگل درایو', 'با کلید اختصاصی گوگل کلاد در تمام دستگاه‌ها متصل شوید.',
           SyncBackendKind.googleDrive),
       if (Env.isDesktop)
-        group('A cloud app on this computer', 'NEFORUM writes the file into a folder; your cloud app does the syncing.', SyncBackendKind.folder),
+        group('برنامه ابری این رایانه', 'نشرینو فایل را در پوشه می‌نویسد و برنامه ابری آن را همگام می‌کند.', SyncBackendKind.folder),
       if (Env.isIOS)
-        group('iCloud Drive or a cloud app', 'Pick a folder, or the sync file, in the Files app; iCloud Drive or the cloud app does the syncing.',
+        group('آی‌کلاد یا فضای ابری', 'فایل یا پوشه را انتخاب کنید؛ آی‌کلاد یا برنامه ابری همگام‌سازی را انجام می‌دهد.',
             SyncBackendKind.folder),
       if (Env.isAndroid)
-        group('A cloud app or a synced folder', 'Pick the sync file in a cloud app, or a folder on this phone that a sync app keeps in step.',
+        group('فضای ابری یا پوشه همگام‌شده', 'فایل همگام‌سازی یا پوشه مشترک گوشی را انتخاب کنید.',
             SyncBackendKind.folder),
-      group('WebDAV', 'NEFORUM reaches the server itself. Works on phones too.', SyncBackendKind.webdav),
-      group('S3-compatible storage', 'NEFORUM reaches the bucket itself. Works on phones too.', SyncBackendKind.s3),
+      group('WebDAV', 'اتصال مستقیم به سرور، با پشتیبانی از گوشی.', SyncBackendKind.webdav),
+      group('فضای سازگار با S3', 'اتصال مستقیم به مخزن، با پشتیبانی از گوشی.', SyncBackendKind.s3),
     ];
   }
 
@@ -657,7 +655,7 @@ class _SyncSetupDialogState extends ConsumerState<SyncSetupDialog> {
         NfWell(
           padding: const EdgeInsets.all(Space.md),
           child: Text(
-            _folder == null ? 'Nothing chosen yet' : (_isFile ? 'Sync file: $_folder' : 'Folder: $_folder'),
+            _folder == null ? 'هنوز انتخاب نشده' : (_isFile ? 'فایل همگام‌سازی: $_folder' : 'پوشه: $_folder'),
             style: monoStyle(context, size: 12, color: _folder == null ? nf.textMuted : nf.text),
           ),
         ),
@@ -666,17 +664,17 @@ class _SyncSetupDialogState extends ConsumerState<SyncSetupDialog> {
           OutlinedButton.icon(
             onPressed: _busy ? null : () => _chooseFolder(PickMode.folder),
             icon: const Icon(Icons.folder_open_rounded, size: 18),
-            label: const Text('Choose folder…'),
+            label: const Text('انتخاب پوشه…'),
           ),
           OutlinedButton.icon(
             onPressed: _busy ? null : () => _chooseFolder(PickMode.file),
             icon: const Icon(Icons.insert_drive_file_outlined, size: 18),
-            label: const Text('Choose the sync file…'),
+            label: const Text('انتخاب فایل همگام‌سازی…'),
           ),
           OutlinedButton.icon(
             onPressed: _busy ? null : _confirmCreate,
             icon: const Icon(Icons.note_add_outlined, size: 18),
-            label: const Text('Create the sync file…'),
+            label: const Text('ایجاد فایل همگام‌سازی…'),
           ),
         ]),
         const SizedBox(height: Space.xs),
@@ -690,17 +688,17 @@ class _SyncSetupDialogState extends ConsumerState<SyncSetupDialog> {
         NfWell(
           padding: const EdgeInsets.fromLTRB(Space.md, Space.xs, Space.xs, Space.xs),
           child: Row(children: [
-            Expanded(child: Text(_folder ?? 'No folder chosen', style: monoStyle(context, size: 12, color: _folder == null ? nf.textMuted : nf.text))),
-            TextButton(onPressed: _busy ? null : _chooseFolder, child: const Text('Choose folder…')),
+            Expanded(child: Text(_folder ?? 'پوشه انتخاب نشده', style: monoStyle(context, size: 12, color: _folder == null ? nf.textMuted : nf.text))),
+            TextButton(onPressed: _busy ? null : _chooseFolder, child: const Text('انتخاب پوشه…')),
           ]),
         ),
       if (p.kind == SyncBackendKind.googleDrive) ...[
-        field('clientId', 'Client ID', hint: 'From your Google Cloud project: Clients > a "Desktop app" client. The same on every device.'),
-        field('clientSecret', 'Client secret', secret: true),
+        field('clientId', 'شناسه کلاینت', hint: 'از بخش Clients پروژه گوگل کلاد، کلاینت نوع Desktop app را انتخاب کنید؛ در همه دستگاه‌ها یکسان باشد.'),
+        field('clientSecret', 'رمز کلاینت', secret: true),
         Text(
           _oauth != null && _oauthClientId == _c('clientId').text.trim()
-              ? 'This device is signed in to Google Drive.'
-              : 'When you tap Turn on sync, Google asks you to sign in and to let NEFORUM see the files it makes.',
+              ? 'این دستگاه به گوگل درایو متصل است.'
+              : 'با فعال‌سازی همگام‌سازی، گوگل درخواست ورود و مجوز دسترسی به فایل‌های ایجادشده را نمایش می‌دهد.',
           style: context.text.bodySmall?.copyWith(color: nf.textMuted),
         ),
         if (_oauth != null && _oauthClientId == _c('clientId').text.trim())
@@ -711,29 +709,29 @@ class _SyncSetupDialogState extends ConsumerState<SyncSetupDialog> {
                       _oauth = null;
                       _oauthClientId = null;
                     }),
-            child: const Text('Sign in again or use another Google account'),
+            child: const Text('ورود مجدد یا استفاده از حساب گوگل دیگر'),
           ),
         TextButton.icon(
           onPressed: () => showGuideSheet(context, 'sync', asset: 'sync.md'),
           icon: const Icon(Icons.help_outline_rounded, size: 18),
-          label: const Text('How to make the Client ID'),
+          label: const Text('راهنمای ساخت شناسه کلاینت'),
         ),
       ],
       if (p.kind == SyncBackendKind.webdav) ...[
-        field('url', 'WebDAV folder address', hint: 'The file NEFORUM.neforumsync goes in this folder; it is created if missing.'),
+        field('url', 'آدرس پوشه WebDAV', hint: 'فایل NEFORUM.neforumsync در این پوشه قرار می‌گیرد و در صورت نبودن ایجاد می‌شود.'),
         field('username', 'Username'),
-        field('password', 'App password', secret: true, hint: 'An app password where the service offers one, not your main password.'),
+        field('password', 'رمز اختصاصی برنامه', secret: true, hint: 'در صورت پشتیبانی سرویس، از رمز اختصاصی برنامه استفاده کنید، نه رمز اصلی.'),
       ],
       if (p.kind == SyncBackendKind.s3) ...[
         field('endpoint', 'Endpoint'),
-        field('region', 'Region', optional: true, hint: 'Leave empty to guess from the endpoint.'),
-        field('bucket', 'Bucket', hint: 'A private bucket: the file never needs to be public.'),
-        field('folder', 'Folder in the bucket', optional: true),
-        field('accessKeyId', 'Access key ID'),
-        field('secretAccessKey', 'Secret access key', secret: true),
+        field('region', 'منطقه', optional: true, hint: 'برای تشخیص خودکار از آدرس اتصال، خالی بگذارید.'),
+        field('bucket', 'مخزن', hint: 'مخزن خصوصی؛ فایل نیازی به دسترسی عمومی ندارد.'),
+        field('folder', 'پوشه داخل مخزن', optional: true),
+        field('accessKeyId', 'شناسه کلید دسترسی'),
+        field('secretAccessKey', 'رمز کلید دسترسی', secret: true),
       ],
       const SizedBox(height: Space.md),
-      Text('Sync passphrase', style: context.text.titleSmall),
+      Text('عبارت عبور همگام‌سازی', style: context.text.titleSmall),
       const SizedBox(height: Space.xs),
       TextField(
         controller: _passphrase,
@@ -749,7 +747,7 @@ class _SyncSetupDialogState extends ConsumerState<SyncSetupDialog> {
         onChanged: (_) => setState(() {}),
         decoration: InputDecoration(
           labelText: 'Passphrase',
-          helperText: 'The same on every device. First device: choose one (or generate it). Next devices: type it in.',
+          helperText: 'در همه دستگاه‌ها یکسان باشد. در دستگاه اول آن را انتخاب یا تولید کنید و در دستگاه‌های بعدی همان را وارد کنید.',
           helperMaxLines: 3,
           suffixIcon: Row(mainAxisSize: MainAxisSize.min, children: [
             IconButton(
@@ -786,8 +784,8 @@ class _SyncSetupDialogState extends ConsumerState<SyncSetupDialog> {
         controlAffinity: ListTileControlAffinity.leading,
         value: _saved,
         onChanged: _busy ? null : (v) => setState(() => _saved = v ?? false),
-        title: const Text('I have written the passphrase down'),
-        subtitle: Text('Without it the sync file cannot be opened, by you or anyone: there is no recovery.',
+        title: const Text('عبارت عبور را یادداشت کرده‌ام'),
+        subtitle: Text('بدون عبارت عبور، فایل قابل رمزگشایی نیست و راه بازیابی وجود ندارد.',
             style: context.text.bodySmall?.copyWith(color: nf.textMuted)),
       ),
     ];
