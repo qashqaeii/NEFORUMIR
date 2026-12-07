@@ -53,14 +53,14 @@ const _artGroup = 'هنر و نمونه‌کار';
 /// Sections of the gallery, in order. [_artGroup] lists no ids: every art
 /// site goes there.
 const _groups = <String, List<String>>{
-  'Open networks': ['mastodon', 'bluesky', 'misskey', 'nostr', 'lemmy', 'matrix'],
-  'Big platforms': ['x', 'threads', 'facebook', 'linkedin', 'reddit', 'tumblr', 'parler'],
-  'Photo & video': ['instagram', 'tiktok', 'youtube_posts', 'pinterest', 'snapchat'],
-  'Video sites': ['youtube', 'rumble', 'odysee', 'bitchute'],
+  'شبکه‌های باز': ['mastodon', 'bluesky', 'misskey', 'nostr', 'lemmy', 'matrix'],
+  'شبکه‌های بزرگ': ['x', 'threads', 'facebook', 'linkedin', 'reddit', 'tumblr', 'parler'],
+  'تصویر و ویدیو': ['instagram', 'tiktok', 'youtube_posts', 'pinterest', 'snapchat'],
+  'سرویس‌های ویدیو': ['youtube', 'rumble', 'odysee', 'bitchute'],
   _artGroup: [],
-  'Messaging': ['telegram', 'discord', 'whatsapp'],
-  'Blogs & newsletters': ['wordpress', 'ghost', 'emdash', 'writefreely', 'micropub', 'devto', 'hashnode', 'substack', 'locals'],
-  'Business': ['google_business'],
+  'پیام‌رسان‌ها': ['telegram', 'discord', 'whatsapp'],
+  'وبلاگ‌ها و خبرنامه‌ها': ['wordpress', 'ghost', 'emdash', 'writefreely', 'micropub', 'devto', 'hashnode', 'substack', 'locals'],
+  'کسب‌وکار': ['google_business'],
 };
 
 /// Step 1: searchable, filterable gallery of platforms.
@@ -104,7 +104,7 @@ class _PlatformPickerState extends ConsumerState<PlatformPicker> {
     final listed = {for (final g in _groups.values) ...g, for (final d in art) d.id};
     final groups = <String, List<PlatformDescriptor>>{
       for (final e in _groups.entries) e.key: e.key == _artGroup ? art : [for (final id in e.value) ?registry.descriptor(id)],
-      'Other': [for (final d in all) if (!listed.contains(d.id)) d],
+      'سایر شبکه‌ها': [for (final d in all) if (!listed.contains(d.id)) d],
     };
 
     final sections = <Widget>[];
@@ -114,7 +114,7 @@ class _PlatformPickerState extends ConsumerState<PlatformPicker> {
       sections
         ..add(Padding(
           padding: const EdgeInsets.only(top: Space.xl, bottom: Space.md),
-          child: Text(e.key.toUpperCase(), style: context.text.labelSmall?.copyWith(color: nf.textFaint, letterSpacing: 1.4)),
+          child: Text(e.key, style: context.text.labelSmall?.copyWith(color: nf.textFaint, letterSpacing: 0)),
         ))
         ..add(ResponsiveGrid(
           minItemWidth: 230,

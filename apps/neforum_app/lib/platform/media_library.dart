@@ -142,8 +142,10 @@ class MediaLibrary {
 }
 
 String formatBytes(int bytes) {
-  if (bytes < 1024) return '$bytes B';
-  if (bytes < 1024 * 1024) return '${(bytes / 1024).toStringAsFixed(0)} KB';
-  if (bytes < 1024 * 1024 * 1024) return '${(bytes / (1024 * 1024)).toStringAsFixed(1)} MB';
-  return '${(bytes / (1024 * 1024 * 1024)).toStringAsFixed(2)} GB';
+  if (bytes < 1024) return '${_faSize(bytes)} بایت';
+  if (bytes < 1024 * 1024) return '${_faSize((bytes / 1024).toStringAsFixed(0))} کیلوبایت';
+  if (bytes < 1024 * 1024 * 1024) return '${_faSize((bytes / (1024 * 1024)).toStringAsFixed(1))} مگابایت';
+  return '${_faSize((bytes / (1024 * 1024 * 1024)).toStringAsFixed(2))} گیگابایت';
 }
+
+String _faSize(Object value) => value.toString().replaceAllMapped(RegExp(r'[0-9]'), (m) => '۰۱۲۳۴۵۶۷۸۹'[int.parse(m[0]!)]).replaceAll('.', '٫');

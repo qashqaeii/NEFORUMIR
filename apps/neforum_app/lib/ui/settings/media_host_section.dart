@@ -255,7 +255,7 @@ class _HostEditorState extends ConsumerState<_HostEditor> {
               padding: const EdgeInsets.all(Space.md),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 // Clear of the check on the chosen card.
-                Padding(padding: const EdgeInsets.only(right: Space.lg), child: Text(o.name, style: context.text.labelLarge)),
+                Padding(padding: const EdgeInsetsDirectional.only(end: Space.lg), child: Text(o.name, style: context.text.labelLarge)),
                 const SizedBox(height: Space.xs),
                 Wrap(spacing: Space.xs, runSpacing: Space.xs, children: [
                   if (o.temporary) const StatusPill('لینک موقت', tone: Tone.info, dense: true),
@@ -264,7 +264,7 @@ class _HostEditorState extends ConsumerState<_HostEditor> {
                   if (o.maxBytes != null) StatusPill('حداکثر ${formatBytes(o.maxBytes!)}', dense: true),
                 ]),
                 const SizedBox(height: Space.xs + 2),
-                Text(o.description, maxLines: 3, overflow: TextOverflow.ellipsis, style: context.text.bodySmall?.copyWith(fontSize: 11.5)),
+                Text(o.description, style: context.text.bodySmall?.copyWith(fontSize: 11.5)),
               ]),
             ),
         ]),

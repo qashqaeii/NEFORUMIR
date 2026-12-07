@@ -85,7 +85,7 @@ class GuideSheet extends ConsumerWidget {
 
 /// Whether a `##` heading names a numbered procedure: "Steps", or a heading
 /// that starts with it ("Steps: Hand-off without keys").
-bool isGuideProcedureHeading(String heading) => RegExp(r'^steps\b', caseSensitive: false).hasMatch(heading.trim());
+bool isGuideProcedureHeading(String heading) => RegExp(r'^(steps\b|مراحل)', caseSensitive: false).hasMatch(heading.trim());
 
 /// One part of a guide, cut at its `##` headings.
 @immutable

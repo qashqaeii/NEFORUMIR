@@ -646,17 +646,17 @@ class InstagramAdapter extends PlatformAdapter {
 }
 
 const String _handoffIntro = '''
-**Hand-off works with every Instagram account, personal ones included.**
+**انتشار دستی با تمام حساب‌های اینستاگرام، از جمله حساب شخصی، کار می‌کند.**
 
-When you post, NEFORUM copies your caption to the clipboard and hands the photo or video to the Instagram app (or opens instagram.com on a computer). You paste the caption and tap **Share** yourself. Nothing to set up.''';
+هنگام انتشار، نشرینو کپشن را در کلیپ‌بورد کپی و تصویر یا ویدیو را به برنامه اینستاگرام منتقل می‌کند (در رایانه instagram.com باز می‌شود). کپشن را جای‌گذاری و دکمه **اشتراک‌گذاری (Share)** را بزنید. نیازی به تنظیمات اضافی نیست.''';
 
 const String _apiIntro = '''
-**Automatic posting needs a professional Instagram account (Business or Creator), your own free Meta app and a media host.** Personal accounts cannot use the API: use Hand-off, or switch for free in Instagram (**Settings > Account type and tools > Switch to professional account**). No Facebook Page and no App Review needed.
+**انتشار خودکار به حساب حرفه‌ای اینستاگرام (Business یا Creator)، برنامه رایگان متا و میزبان رسانه نیاز دارد.** حساب شخصی از API پشتیبانی نمی‌کند؛ انتشار دستی را انتخاب کنید یا در تنظیمات اینستاگرام حساب را رایگان به حرفه‌ای تبدیل کنید. نیازی به صفحه فیسبوک یا بررسی برنامه نیست.
 
-1. Open <https://developers.facebook.com/apps/creation/> and create an app with the use case **Manage messaging & content on Instagram** (if asked for an app type, pick **Business**). No business portfolio? Pick **I don't want to connect a business portfolio yet**.
-2. **Use cases > Customize > Permissions and features**: click **+ Add** next to both `instagram_business_basic` and `instagram_business_content_publish` (neither is on by default). The list cuts the names off; each row's description shows the full name.
-3. **App roles > Roles > Add People > Instagram Tester**, enter your Instagram username, then accept the invite in Instagram: **Settings > Apps and websites > Tester invites**. Tokens can't be made without this.
-4. Open **API setup with Instagram login** (left menu). Your account now shows under **Generate access tokens**: click **Generate token**, log in in the pop-up, copy the token and paste it into the first field below. It lasts 60 days and NEFORUM renews it when it posts.
-5. Pick a **media host** in NEFORUM **Settings > Media hosting**, even for text-only posts (they go out as a text card image). **Litterbox** needs no setup and is fine to start; for regular posting a bucket you own (Backblaze B2, Cloudflare R2, Amazon S3) is more reliable. The **Guide** button there explains each host.
+1. در <https://developers.facebook.com/apps/creation/> برنامه بسازید و کاربرد **Manage messaging & content on Instagram** را انتخاب کنید. اگر نوع برنامه پرسیده شد، Business را انتخاب کنید. اتصال سبد تجاری در این مرحله الزامی نیست.
+2. از Use cases > Customize > Permissions and features مجوزهای `instagram_business_basic` و `instagram_business_content_publish` را اضافه کنید. نام کامل مجوز در توضیحات هر ردیف آمده است.
+3. از App roles > Roles > Add People > Instagram Tester نام کاربری را اضافه و دعوت را در تنظیمات اینستاگرام، Apps and websites > Tester invites تأیید کنید.
+4. در API setup with Instagram login، بخش Generate access tokens، گزینه Generate token کنار حساب را بزنید، وارد شوید و توکن را در اولین فیلد وارد کنید. اعتبار آن ۶۰ روز است و نشرینو هنگام انتشار آن را تمدید می‌کند.
+5. از تنظیمات نشرینو، **میزبانی رسانه** را انتخاب کنید؛ حتی پست متنی به‌صورت تصویر کارت متنی ارسال می‌شود. Litterbox برای شروع نیاز به تنظیم ندارد؛ برای انتشار منظم، مخزن اختصاصی B2، R2 یا S3 قابل‌اعتمادتر است.
 
-**Browser sign-in instead of a token:** copy the **Instagram app ID** and **Instagram app secret** from the top of the same page (the `-IG` app Meta made for you, not the Meta App ID), add `https://localhost:52771/callback` under **Set up Instagram business login > Business login settings > OAuth redirect URIs**, press **Sign in**, then paste the whole address of the page that fails to load.''';
+**ورود مرورگر به‌جای توکن:** شناسه و رمز برنامه اینستاگرام را از بالای همان صفحه (برنامه `-IG`، نه Meta App ID) کپی کنید. آدرس `https://localhost:52771/callback` را در Set up Instagram business login > Business login settings > OAuth redirect URIs ثبت کنید، ورود را بزنید و آدرس کامل صفحه‌ای که بارگذاری نمی‌شود را در نشرینو جای‌گذاری کنید.''';

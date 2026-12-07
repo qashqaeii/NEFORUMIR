@@ -68,7 +68,7 @@ class _TierPickerState extends State<TierPicker> {
                   _Fact(icon: Icons.person_outline_rounded, text: d.accountRequirements),
                   _Fact(icon: Icons.payments_outlined, text: d.apiCostSummary),
                   for (final q in d.defaultQuotas.where((q) => q.appliesToTier == null || q.appliesToTier == t).take(3))
-                    _Fact(icon: Icons.speed_rounded, text: '${q.limit} per ${_window(q.window)}: ${q.note}'),
+                    _Fact(icon: Icons.speed_rounded, text: '${q.limit} در هر ${_window(q.window)}: ${q.note}'),
                 ] else ...[
                   const SizedBox(height: Space.md),
                   const _Fact(icon: Icons.verified_user_outlined, text: 'بدون نیاز به کلید، حساب تجاری یا بررسی؛ با حساب عادی کار می‌کند.'),

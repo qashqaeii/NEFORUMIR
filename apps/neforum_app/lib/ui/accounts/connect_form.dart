@@ -358,7 +358,7 @@ class _ConnectFormState extends ConsumerState<ConnectForm> {
           onChanged: (_) => _edited(f.key),
           validator: validate,
           decoration: InputDecoration(
-            labelText: f.required || f.label.toLowerCase().contains('optional') ? faLabel(f.label) : '${faLabel(f.label)} (اختیاری)',
+            labelText: f.required || (f.label.toLowerCase().contains('optional') || f.label.contains('اختیاری')) ? faLabel(f.label) : '${faLabel(f.label)} (اختیاری)',
             hintText: f.placeholder,
             errorText: _fieldErrors[f.key],
             // Token errors explain which step to redo; don't cut them off.
