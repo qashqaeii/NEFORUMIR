@@ -251,7 +251,7 @@ class PublishRunKeeper {
     run.summary ??= summary;
     if (--run.holds > 0) return;
     final figures = finalProgress ?? run.progress;
-    final text = run.summary ?? (figures == null ? 'Posting stopped' : publishRunSummary(figures));
+    final text = run.summary ?? (figures == null ? 'انتشار متوقف شد' : publishRunSummary(figures));
     if (_runs.length == 1 && (_hidden || windowState != PublishWindowPresence.open)) {
       try {
         await beforeReleaseHidden?.call().timeout(const Duration(seconds: 30));
@@ -321,7 +321,7 @@ class KeptPublishHost implements PublishHost {
 }
 
 /// Words for a keep-alive Android refused. They say what to do and promise nothing.
-const String kPublishKeepAliveRefused = 'Android would not let this post go on in the background. Keep NEFORUM open until it finishes.';
+const String kPublishKeepAliveRefused = 'اندروید اجازه ادامه انتشار در پس‌زمینه را نداد؛ تا پایان انتشار، نشرینو را باز نگه دارید.';
 
 /// Counts the refused keep-alives; the app shell shows [kPublishKeepAliveRefused].
 class PublishKeepAliveRefused extends Notifier<int> {

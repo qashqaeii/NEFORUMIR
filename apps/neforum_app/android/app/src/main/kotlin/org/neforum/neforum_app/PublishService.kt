@@ -33,8 +33,8 @@ class PublishService : Service() {
         super.onCreate()
         instance = this
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val channel = NotificationChannel(CHANNEL_ID, "Posting now", NotificationManager.IMPORTANCE_LOW).apply {
-                description = "Progress of a post going out"
+            val channel = NotificationChannel(CHANNEL_ID, "در حال انتشار", NotificationManager.IMPORTANCE_LOW).apply {
+                description = "پیشرفت انتشار پست"
                 setShowBadge(false)
             }
             getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
@@ -157,7 +157,7 @@ class PublishService : Service() {
 /** The run's notification. Every word comes from Dart's snapshot, none is the post's text. */
 private fun buildPublishNotification(context: Context): Notification {
     val snapshot = PublishHost.snapshot()
-    val headline = snapshot?.get("headline") as? String ?: "Getting your post ready"
+    val headline = snapshot?.get("headline") as? String ?: "در حال آماده‌سازی پست"
     val detail = snapshot?.get("detail") as? String
     val permille = (snapshot?.get("postPermille") as? Number)?.toInt()
     val builder = NotificationCompat.Builder(context, PublishService.CHANNEL_ID)
@@ -173,7 +173,7 @@ private fun buildPublishNotification(context: Context): Notification {
         .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
         .setContentIntent(openIntent(context))
         .setDeleteIntent(serviceIntent(context, PublishService.ACTION_DISMISSED, 2))
-        .addAction(0, "Cancel", serviceIntent(context, PublishService.ACTION_CANCEL, 1))
+        .addAction(0, "لغو", serviceIntent(context, PublishService.ACTION_CANCEL, 1))
     if (Build.VERSION.SDK_INT >= 36) {
         builder.setStyle(progressStyle(snapshot, permille))
         builder.setRequestPromotedOngoing(true)

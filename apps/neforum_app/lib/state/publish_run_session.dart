@@ -294,7 +294,7 @@ class PublishRunSession {
     // The last picture first, so a surface that stays a while (iOS's Live Activity,
     // Android's notification while a hidden app saves) shows how it ended.
     if (error == null && _progress != null) unawaited(_host.update(_snapshot(_state)));
-    final summary = error != null || _progress == null ? 'Posting stopped' : (_state.resultSummary ?? 'Posting stopped');
+    final summary = error != null || _progress == null ? 'انتشار متوقف شد' : (_state.resultSummary ?? 'انتشار متوقف شد');
     await _host.end(postId: postId, summary: summary);
     await _events.cancel();
     // Fields only: toString is minified in profile builds.
@@ -318,7 +318,7 @@ class PublishRunSession {
     _stopTimers();
     pause.resume();
     unawaited(_events.cancel());
-    if (holding) unawaited(_host.end(postId: postId, summary: 'Posting stopped'));
+    if (holding) unawaited(_host.end(postId: postId, summary: 'انتشار متوقف شد'));
   }
 }
 

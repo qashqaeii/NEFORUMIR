@@ -198,19 +198,19 @@ class NotificationService {
   static const _channelScheduled = AndroidNotificationChannel(
     'neforum.scheduled',
     'پست‌های زمان‌بندی‌شده',
-    description: 'Reminders for posts that need you to tap Post',
+    description: 'یادآوری پست‌های نیازمند تأیید انتشار',
     importance: Importance.high,
   );
   static const _channelResults = AndroidNotificationChannel(
     'neforum.results',
     'نتایج انتشار',
-    description: 'When a post goes out, or fails',
+    description: 'اطلاع‌رسانی موفقیت یا شکست انتشار',
     importance: Importance.defaultImportance,
   );
   static const _channelSignIns = AndroidNotificationChannel(
     'neforum.signins',
     'وضعیت ورود حساب‌ها',
-    description: 'When a sign-in is about to end and needs you',
+    description: 'هشدار پایان اعتبار ورود و نیاز به اقدام',
     importance: Importance.defaultImportance,
   );
 
@@ -260,7 +260,7 @@ class NotificationService {
       macOS: darwin,
       linux: LinuxInitializationSettings(defaultActionName: 'باز کردن برنامه', defaultIcon: AssetsLinuxIcon('assets/brand/notify_icon.png')),
       windows: WindowsInitializationSettings(
-        appName: 'NEFORUM',
+        appName: 'نشرینو',
         appUserModelId: 'org.neforum.NEFORUM',
         guid: '6f2b9c8e-4a51-4d7e-9b3c-1e0a7d5f2c94',
         // Registered as the app's notification icon (IconUri); without it
