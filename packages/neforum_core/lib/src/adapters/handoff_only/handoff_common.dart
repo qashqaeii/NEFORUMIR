@@ -28,7 +28,7 @@ abstract class HandoffOnlyAdapter extends PlatformAdapter {
   String get defaultDisplayName => '${descriptor.name} (انتشار دستی)';
 
   /// Help text under the label field.
-  String get labelHelp => 'اختیاری؛ نامی برای نمایش حساب در نشرینو، مانند نام کاربری. نشرینو وارد ${descriptor.name} نمی‌شود و انتشار از برنامه یا وب‌سایت مقصد انجام می‌شود.'; you post from its own app or website.';
+  String get labelHelp => 'اختیاری؛ نامی برای نمایش حساب در نشرینو، مانند نام کاربری. نشرینو وارد ${descriptor.name} نمی‌شود و انتشار از برنامه یا وب‌سایت مقصد انجام می‌شود.';
 
   /// Longest label accepted.
   static const int maxLabelLength = 80;
@@ -55,7 +55,7 @@ abstract class HandoffOnlyAdapter extends PlatformAdapter {
   @override
   Future<ConnectResult> connect(PlatformTier tier, Map<String, String> input, AdapterContext ctx) async {
     if (tier != PlatformTier.handoff) {
-      throw ConnectException('${descriptor.name} only supports the "${PlatformTier.handoff.label}" tier in NEFORUM');
+      throw ConnectException('${descriptor.name} در نشرینو فقط از انتشار دستی پشتیبانی می‌کند');
     }
     final label = (input['label'] ?? '').trim();
     if (label.length > maxLabelLength) {
@@ -78,8 +78,8 @@ abstract class HandoffOnlyAdapter extends PlatformAdapter {
       PostVariant variant, ConnectedAccount account, Map<String, String> secrets, AdapterContext ctx) async {
     ctx.log.warn('publish() called for hand-off-only platform $id; returning unsupported');
     return PublishResult.failure(PublishError.unsupported(
-      '${descriptor.name} has no posting API that NEFORUM can use. Use the hand-off instead: '
-      'NEFORUM copies your text and opens ${descriptor.name} so you can post it yourself.',
+      '${descriptor.name} رابط انتشار قابل استفاده در نشرینو ندارد. از انتشار دستی استفاده کنید: '
+      'نشرینو متن را کپی و ${descriptor.name} را باز می‌کند تا خودتان منتشر کنید.',
     ));
   }
 }

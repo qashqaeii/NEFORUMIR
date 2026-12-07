@@ -6,6 +6,11 @@ import 'package:neforum_app/ui/activity/persian_date.dart';
 import 'package:neforum_app/ui/activity/persian_calendar.dart';
 
 void main() {
+  test('Relative time distinguishes today and yesterday across midnight', () {
+    final now = DateTime(2026, 12, 7, 14);
+    expect(relativeTime(DateTime(2026, 12, 7, 8), now: now), '۶ ساعت پیش');
+    expect(relativeTime(DateTime(2026, 12, 6, 23), now: now, use24Hour: true), 'دیروز، ۲۳:۰۰');
+  });
   test('Persian clocks work without locale initialization', () {
     final at = DateTime(2026, 12, 7, 14, 5);
     expect(const TimeFormatting(use24Hour: true).clock(at), '۱۴:۰۵');

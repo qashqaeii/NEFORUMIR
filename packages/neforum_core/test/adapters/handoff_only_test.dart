@@ -65,6 +65,7 @@ void main() {
           expect(spec.fields.map((f) => f.key), ['label', ...?_extraFields[a.id]]);
           final f = spec.fields.first;
           expect(f.kind, FieldKind.text);
+          expect(f.help, contains('نشرینو'));
           for (final field in spec.fields) {
             expect(field.required, isFalse, reason: field.key);
             expect(field.secret, isFalse, reason: field.key);
@@ -88,7 +89,7 @@ void main() {
 
         test('connect() without a label uses the default name', () async {
           final r = await a.connect(PlatformTier.handoff, const {}, _noHttp([]));
-          expect(r.account.displayName, '${a.descriptor.name} (hand-off)');
+          expect(r.account.displayName, a.defaultDisplayName);
           expect(r.account.config, isEmpty);
         });
 
@@ -109,6 +110,7 @@ void main() {
           expect(r.isFailure, isTrue);
           expect(r.error!.kind, PublishErrorKind.unsupported);
           expect(r.error!.message, contains(a.descriptor.name));
+          expect(r.error!.message, contains('انتشار دستی'));
         });
 
         test('refreshSecrets() has nothing to refresh', () async {

@@ -56,6 +56,11 @@ jobs:
           bash tool/prefetch_gradle.sh || echo "::warning::Gradle prefetch failed; wrapper will retry"
       - name: Persian localization regression tests
         run: flutter test test/persian_localization_test.dart
+      - name: Core handoff regression tests
+        working-directory: packages/neforum_core
+        run: |
+          dart pub get
+          dart test test/adapters/handoff_only_test.dart
       - name: Configure optional release signing
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}

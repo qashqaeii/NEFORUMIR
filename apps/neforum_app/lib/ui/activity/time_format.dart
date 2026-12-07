@@ -21,9 +21,9 @@ String relativeTime(DateTime t, {DateTime? now, bool use24Hour = false}) {
   if (d.isNegative) return inFuture(t, now: n, use24Hour: use24Hour);
   if (d.inSeconds < 60) return 'همین حالا';
   if (d.inMinutes < 60) return '${persianDigits(d.inMinutes)} دقیقه پیش';
-  if (d.inHours < 24 && n.day == t.day) return '${persianDigits(d.inHours)} ساعت پیش';
+  if (n.year == t.year && n.month == t.month && n.day == t.day) return '${persianDigits(d.inHours)} ساعت پیش';
   final yesterday = DateTime(n.year, n.month, n.day - 1);
-  if (!t.isBefore(yesterday)) return 'دیروز، ${_faClock(t, use24Hour)}';
+  if (t.isBefore(dayOf(n)) && !t.isBefore(yesterday)) return 'دیروز، ${_faClock(t, use24Hour)}';
   if (n.difference(t).inDays < 7) return '${persianWeekday(t)}، ${_faClock(t, use24Hour)}';
   if (localJalali(t).year == localJalali(n).year) return persianDate(t, year: false);
   return persianDate(t);
