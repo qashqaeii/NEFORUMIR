@@ -53,7 +53,7 @@ Future<MediaPick?> pickMediaFromPlatform(BuildContext context, MediaLibrary libr
     }
   } else {
     final files = await FilePicker.pickFiles(
-      dialogTitle: sound ? 'Attach a sound file' : 'Attach photos, videos or sound',
+      dialogTitle: sound ? 'پیوست فایل صوتی' : 'پیوست تصویر، ویدیو یا صدا',
       type: FileType.custom,
       allowedExtensions: sound ? MediaLibrary.audioExtensions : MediaLibrary.supportedExtensions,
     );
@@ -82,7 +82,7 @@ Future<void> pickAndAttachMedia(BuildContext context, WidgetRef ref, {int part =
   if (pick == null) return;
   notifier.addMedia(pick.added, part: part);
   if (pick.rejected.isNotEmpty && context.mounted) {
-    showToast(context, '${pick.rejected.length} file(s) skipped: only images, videos and sound files can be attached', icon: Icons.info_outline_rounded);
+    showToast(context, '${pick.rejected.length} فایل نادیده گرفته شد؛ فقط تصویر، ویدیو و صدا قابل پیوست هستند', icon: Icons.info_outline_rounded);
   }
 }
 
@@ -126,7 +126,7 @@ Future<void> attachDroppedFiles(BuildContext context, WidgetRef ref, List<XFile>
   }
   ref.read(composerProvider.notifier).addMedia(added, part: part);
   if (rejected > 0 && context.mounted) {
-    showToast(context, '$rejected file(s) skipped: only images, videos and sound files can be attached', icon: Icons.info_outline_rounded);
+    showToast(context, '$rejected فایل نادیده گرفته شد؛ فقط تصویر، ویدیو و صدا قابل پیوست هستند', icon: Icons.info_outline_rounded);
   }
 }
 
@@ -261,7 +261,7 @@ class _MediaItemState extends ConsumerState<_MediaItem> {
             left: 5,
             top: 5,
             child: Tooltip(
-              message: 'Linked to paragraph ${paragraph + 1}: tap to change',
+              message: 'مرتبط با پاراگراف ${paragraph + 1}؛ برای تغییر انتخاب کنید',
               child: MouseRegion(
                 cursor: SystemMouseCursors.click,
                 child: GestureDetector(
@@ -412,7 +412,7 @@ class _TagChip extends StatelessWidget {
               child: Row(mainAxisSize: MainAxisSize.min, children: [
                 Icon(hasTags ? Icons.check_rounded : Icons.add_rounded, size: 11, color: Colors.white),
                 const SizedBox(width: 2),
-                const Text('TAGS', style: TextStyle(fontSize: 10, fontWeight: FontWeight.w800, letterSpacing: 0.5, color: Colors.white)),
+                const Text('برچسب‌ها', style: TextStyle(fontSize: 10, fontWeight: FontWeight.w800, letterSpacing: 0.5, color: Colors.white)),
               ]),
             ),
           ),
@@ -487,10 +487,10 @@ class _AltDialogState extends State<_AltDialog> {
     final wide = !context.isCompact;
     final preview = MediaThumb(widget.media, size: wide ? 260 : 200, aspect: widget.media.aspectRatio?.clamp(0.6, 1.8), fit: BoxFit.contain);
     final form = Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
-      Text('Describe this ${widget.media.isVideo ? 'video' : 'image'}', style: context.text.headlineSmall),
+      Text('توضیح ${widget.media.isVideo ? 'ویدیو' : 'تصویر'}', style: context.text.headlineSmall),
       const SizedBox(height: Space.xs),
       Text(
-        'Alt text helps people who use screen readers. Say what matters: who or what is shown, any text in it, and why it is there.',
+        'متن جایگزین به کاربران صفحه‌خوان کمک می‌کند. موضوع تصویر، نوشته‌های مهم و دلیل استفاده از آن را توضیح دهید.',
         style: context.text.bodySmall,
       ),
       const SizedBox(height: Space.lg),
@@ -506,7 +506,7 @@ class _AltDialogState extends State<_AltDialog> {
           maxLength: _max,
           buildCounter: (_, {required currentLength, required isFocused, maxLength}) => null,
           onChanged: (_) => setState(() {}),
-          decoration: const InputDecoration(hintText: 'e.g. A wooden workbench with a vintage lathe under warm light'),
+          decoration: const InputDecoration(hintText: 'مثلاً: یک میز کار چوبی با دستگاه قدیمی زیر نور گرم'),
         ),
       ),
       const SizedBox(height: Space.xs),

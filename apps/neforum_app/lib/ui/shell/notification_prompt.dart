@@ -22,7 +22,7 @@ String get notificationOsName => Env.isAndroid
         ? 'iOS'
         : Env.isMacOS
             ? 'macOS'
-            : 'This computer';
+            : 'این رایانه';
 
 /// D8: the explanation screen, once, after the first frame of the first launch
 /// of a real workspace. The OS prompt comes only from its Turn on: Not now
@@ -75,8 +75,8 @@ class NotificationExplanation extends StatelessWidget {
         const SizedBox(height: Space.sm),
         Text(
           ios
-              ? 'iOS stops apps you are not using, so at its time a scheduled post needs a notification: tap it and NEFORUM posts. The same notifications tell you how each network went.'
-              : 'A notification tells you how each network went, and when a scheduled post goes out or needs you.',
+              ? 'در iOS، انتشار زمان‌بندی‌شده ممکن است به لمس اعلان نیاز داشته باشد. نتیجه انتشار در هر شبکه نیز با اعلان نمایش داده می‌شود.'
+              : 'اعلان‌ها نتیجه انتشار در هر شبکه و زمان انتشار یا نیاز به اقدام شما را اطلاع می‌دهند.',
           style: context.text.bodyMedium,
         ),
         const SizedBox(height: Space.sm),
@@ -114,7 +114,7 @@ Future<void> turnOnNotifications(BuildContext context, WidgetRef ref) async {
   } else if (view.access == NotificationAccess.askedUnclear || ref.read(notificationAccessProvider).access == NotificationAccess.blocked) {
     // Android may not have shown anything, and cannot say whether it did.
     showToast(context, 'اعلان‌ها هنوز غیرفعال هستند. اگر $notificationOsName اجازه نخواست، آن‌ها را از تنظیمات فعال کنید.',
-        icon: Icons.info_outline_rounded, actionLabel: 'Open settings', onAction: NotificationAccessPlatform.instance.openSettings);
+        icon: Icons.info_outline_rounded, actionLabel: 'باز کردن تنظیمات', onAction: NotificationAccessPlatform.instance.openSettings);
   } else {
     showToast(context, 'انتشار همچنان انجام می‌شود. نتیجه را در بخش فعالیت‌ها ببینید.', icon: Icons.info_outline_rounded);
   }
@@ -155,11 +155,11 @@ class _NotificationHintLineState extends ConsumerState<NotificationHintLine> {
     final String text;
     final String action;
     if (widget.scheduling && Env.isIOS && view.access == NotificationAccess.blocked) {
-      text = 'No reminder will appear at this time.';
-      action = 'Open settings';
+      text = 'در این زمان یادآوری نمایش داده نمی‌شود.';
+      action = 'باز کردن تنظیمات';
     } else if (_shown && view.isOff) {
-      text = widget.scheduling && Env.isIOS ? 'A notification lets you post at this time.' : 'A notification can tell you how this goes.';
-      action = 'Turn on';
+      text = widget.scheduling && Env.isIOS ? 'اعلان امکان انتشار در این زمان را فراهم می‌کند.' : 'اعلان نتیجه انتشار را به شما اطلاع می‌دهد.';
+      action = 'فعال‌سازی';
     } else {
       return const SizedBox.shrink();
     }

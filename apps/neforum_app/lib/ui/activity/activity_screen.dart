@@ -52,9 +52,8 @@ class _ActivityScreenState extends ConsumerState<ActivityScreen> {
     final ok = await confirmDialog(
       context,
       title: 'حذف $n پست ناموفق؟',
-      message: 'Posts that reached no network are deleted. Posts that reached some networks keep them, and the networks that failed '
-          'or were cancelled are marked as skipped. This cannot be undone.',
-      confirmLabel: 'Clear failed',
+      message: 'پست‌هایی که در هیچ شبکه‌ای منتشر نشده‌اند حذف می‌شوند. پست‌های منتشرشده در برخی شبکه‌ها حفظ می‌شوند و مقصدهای ناموفق یا لغوشده به‌عنوان ردشده ثبت خواهند شد. این عملیات برگشت‌پذیر نیست.',
+      confirmLabel: 'پاک کردن موارد ناموفق',
       destructive: true,
     );
     if (!ok || !mounted) return;
@@ -146,9 +145,8 @@ class _ActivityScreenState extends ConsumerState<ActivityScreen> {
         EmptyState(
           title: 'هنوز پستی وجود ندارد',
           body: ref.watch(settingsProvider).publishedPostRetention == PublishedPostRetention.discardOnCompletion
-              ? 'Posts show up here while they go out and while a network still needs you. Once every network has a post, NEFORUM deletes '
-                  'its copy (Settings > Activity and history).'
-              : 'Everything you publish shows up here, with a live link for every network.',
+              ? 'پست‌ها هنگام انتشار یا نیاز به اقدام شما در این بخش نمایش داده می‌شوند. پس از انتشار در همه شبکه‌ها، نسخه محلی مطابق تنظیمات تاریخچه حذف می‌شود.'
+              : 'محتوای منتشرشده همراه لینک هر شبکه در این بخش نمایش داده می‌شود.',
           action: PrimaryAction(label: 'ایجاد اولین پست', icon: Icons.edit_rounded, onPressed: newPost),
         )
       else if (list.isEmpty)

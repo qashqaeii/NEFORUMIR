@@ -130,7 +130,7 @@ class _QueueScreenState extends ConsumerState<QueueScreen> {
   }
 
   static String _howItWorks() {
-    if (Env.isIOS) return "On iPhone you'll get a notification at the scheduled time; tap it to publish.";
+    if (Env.isIOS) return 'در آیفون در زمان مقرر اعلان دریافت می‌کنید؛ برای انتشار آن را لمس کنید.';
     if (Env.isAndroid) return 'پست‌ها در پس‌زمینه و با چند دقیقه اختلاف احتمالی منتشر می‌شوند.';
     if (Env.isDesktop) return 'برنامه را در پس‌زمینه فعال نگه دارید تا پست‌ها منتشر شوند.';
     return 'پست‌های زمان‌بندی‌شده از برنامه نصب‌شده روی دستگاه منتشر می‌شوند.';

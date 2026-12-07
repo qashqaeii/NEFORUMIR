@@ -76,9 +76,9 @@ class _SignInsScreenState extends ConsumerState<SignInsScreen> {
         final (text, icon) = switch (out.error?.kind) {
           null => out.renewed
               ? ('${r.network} sign-in renewed.', Icons.check_rounded)
-              : ('${r.network} had nothing to renew just now. Its sign-in is as it was.', Icons.info_outline_rounded),
-          PublishErrorKind.auth => ('${r.network} refused the renewal. Reconnect it.', Icons.link_off_rounded),
-          PublishErrorKind.network || PublishErrorKind.quota => ('Could not reach ${r.network}. Nothing changed. Try again later.', Icons.cloud_off_rounded),
+              : ('در ${r.network} موردی برای تمدید وجود نداشت؛ اعتبار ورود بدون تغییر است.', Icons.info_outline_rounded),
+          PublishErrorKind.auth => ('${r.network} تمدید را رد کرد؛ دوباره متصل شوید.', Icons.link_off_rounded),
+          PublishErrorKind.network || PublishErrorKind.quota => ('ارتباط با ${r.network} ناموفق بود؛ تغییری ایجاد نشد. بعداً تلاش کنید.', Icons.cloud_off_rounded),
           _ => ('تمدید ورود ${r.network} ناموفق بود. تغییری انجام نشد.', Icons.error_outline_rounded),
         };
         showToast(context, text, icon: icon);
@@ -124,8 +124,8 @@ class _SignInsScreenState extends ConsumerState<SignInsScreen> {
       PageHeader(
         title: 'وضعیت ورود حساب‌ها',
         subtitle: accounts.isEmpty
-            ? 'When each connection ends, and what NEFORUM does about it.'
-            : '${count(SignInGroup.mustReconnect)} need you · ${count(SignInGroup.renewsWhenPosting)} renew when NEFORUM posts · ${count(SignInGroup.noEndDate)} with no end date known',
+            ? 'زمان پایان اعتبار هر اتصال و روش مدیریت آن در نشرینو.'
+            : '${count(SignInGroup.mustReconnect)} نیازمند اقدام · ${count(SignInGroup.renewsWhenPosting)} تمدید هنگام انتشار · ${count(SignInGroup.noEndDate)} بدون تاریخ پایان مشخص',
       ),
       const SizedBox(height: Space.x3),
       if (accounts.isEmpty)
@@ -133,7 +133,7 @@ class _SignInsScreenState extends ConsumerState<SignInsScreen> {
           compact: true,
           icon: Icons.key_off_rounded,
           title: 'هنوز حسابی متصل نشده است',
-          body: 'Each account you connect shows here with its end date.',
+          body: 'حساب‌های متصل همراه تاریخ پایان اعتبار در اینجا نمایش داده می‌شوند.',
           action: TextButton(onPressed: () => context.go('${AppSection.accounts.path}/add'), child: const Text('افزودن حساب')),
         )
       else
@@ -240,9 +240,9 @@ class _SignInRowView extends StatelessWidget {
       Wrap(spacing: Space.xs, runSpacing: Space.xs, children: [
         if (countdown != null)
           StatusPill(countdown, tone: tone, icon: urgency == SignInUrgency.calm ? Icons.event_rounded : (urgency == SignInUrgency.soon ? Icons.schedule_rounded : Icons.link_off_rounded), dense: true),
-        if (s.isHardDeadline) const StatusPill('Announced date', tone: Tone.info, icon: Icons.campaign_outlined, dense: true),
-        if (s.unverified) const StatusPill('Not confirmed', tone: Tone.neutral, icon: Icons.help_outline_rounded, dense: true),
-        if (!a.enabled) const StatusPill('Off', dense: true),
+        if (s.isHardDeadline) const StatusPill('تاریخ اعلام‌شده', tone: Tone.info, icon: Icons.campaign_outlined, dense: true),
+        if (s.unverified) const StatusPill('تأییدنشده', tone: Tone.neutral, icon: Icons.help_outline_rounded, dense: true),
+        if (!a.enabled) const StatusPill('خاموش', dense: true),
       ]),
     ]);
 
@@ -263,7 +263,7 @@ class _SignInRowView extends StatelessWidget {
     // One line of small print: where the date came from, when it last worked, and what is not settled.
     final meta = [
       ?signInSourceWords(row),
-      if (s.lastConfirmedAt != null) 'Last worked ${signInDay(s.lastConfirmedAt!)}.',
+      if (s.lastConfirmedAt != null) 'آخرین اتصال موفق: ${signInDay(s.lastConfirmedAt!)}.',
       if (s.unverified) signInUnverifiedWords(row.network),
     ].join(' ');
     final words = Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -302,10 +302,10 @@ class _SignInRowView extends StatelessWidget {
   static String _noDateTitle(SignInStatus s) {
     if (s.renewsItself) return 'تاریخ پایان اعتبار مشخص نیست';
     return switch (s.limit) {
-      SignInLimit.none => 'No end date',
-      SignInLimit.idleUnknown => 'No date can be known',
-      SignInLimit.date => 'No date known yet',
-      SignInLimit.undocumented => 'No published end date',
+      SignInLimit.none => 'بدون تاریخ پایان',
+      SignInLimit.idleUnknown => 'تاریخ قابل تعیین نیست',
+      SignInLimit.date => 'تاریخ هنوز مشخص نیست',
+      SignInLimit.undocumented => 'تاریخ پایان اعلام نشده',
     };
   }
 }

@@ -74,7 +74,7 @@ class _SeriesPreview extends StatelessWidget {
         Icon(Icons.collections_outlined, size: 16, color: nf.textMuted),
         const SizedBox(width: Space.xs + 2),
         Expanded(
-          child: Text('Then $more more ${more == 1 ? 'post' : 'posts'} on ${platform.name}, one after the other',
+          child: Text('سپس $more پست دیگر به‌ترتیب در ${platform.name} منتشر می‌شود',
               style: context.text.labelMedium),
         ),
       ]),
@@ -163,7 +163,7 @@ class PreviewCard extends ConsumerWidget {
                   TierBadge(p.account.tier),
                   if (customized) ...[
                     const SizedBox(width: Space.xs),
-                    const StatusPill('Customized', tone: Tone.accent, dense: true),
+                    const StatusPill('شخصی‌سازی‌شده', tone: Tone.accent, dense: true),
                   ],
                 ]),
                 Text(p.account.handle ?? p.account.displayName, overflow: TextOverflow.ellipsis, style: context.text.bodySmall?.copyWith(color: nf.textFaint, fontSize: 11.5)),
@@ -353,11 +353,11 @@ class _Visual extends ConsumerWidget {
                   // 1.4.1: what the network takes, said as it is.
                   p.descriptor.media.requiresMedia
                       ? p.descriptor.media.maxImages == 0
-                          ? '${p.descriptor.name} uploads a video: add one'
+                          ? 'برای انتشار در ${p.descriptor.name} ویدیو اضافه کنید'
                           : p.descriptor.media.maxVideos == 0
                               ? '${p.descriptor.name} needs a photo'
-                              : '${p.descriptor.name} needs a photo or video'
-                      : 'Add a photo or video',
+                              : '${p.descriptor.name} به تصویر یا ویدیو نیاز دارد'
+                      : 'افزودن تصویر یا ویدیو',
                   textAlign: TextAlign.center,
                   style: context.text.bodySmall?.copyWith(color: nf.textFaint),
                 ),
@@ -671,7 +671,7 @@ class _TextCardStyleSheet extends ConsumerWidget {
       keyPrefix: 'text-card-style',
       ownHandles: [p.account.handle ?? p.account.displayName],
       // The style is the post's: with other cards, it speaks of all of them.
-      where: others > 0 ? 'every network' : p.descriptor.name,
+      where: others > 0 ? 'همه شبکه‌ها' : p.descriptor.name,
       master: others > 0,
       theme: textCardThemeOf(card) ?? TextCardTheme.dark,
       handleShownNowhere: !textCardShowsHandleOf(card),
@@ -692,7 +692,7 @@ class _TextCardStyleSheet extends ConsumerWidget {
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
                 Text('متن و شناسه حساب', style: context.text.titleMedium),
                 Text(
-                  others > 0 ? 'For the card on every network (${others + 1}), each at its own shape' : 'For the ${p.descriptor.name} card',
+                  others > 0 ? 'برای کارت همه ${others + 1} شبکه، متناسب با قاب هر شبکه' : 'برای کارت ${p.descriptor.name}',
                   style: context.text.bodySmall?.copyWith(color: nf.textFaint),
                 ),
               ]),
@@ -989,15 +989,15 @@ class _TextCardMasterPanelState extends ConsumerState<TextCardMasterPanel> {
     final alignment = textCardAlignmentOf(firstCard);
     final design = textCardDesignOf(firstCard);
     final background = textCardParametersOf(firstCard)?['background'] != null ? TextCardBackground.tryParse(composer.textCardBackground) : null;
-    // "Each network's own" font is a different face per network; a design
+    // 'فونت اختصاصی شبکه' font is a different face per network; a design
     // picks its fonts itself.
     final fontsDiffer = design == null && customFont == null && {for (final (p, _) in cards) font.resolve(p.descriptor.id)}.length > 1;
     String names(Iterable<(TargetPreview, MediaAttachment)> of) => [for (final (p, _) in of) p.descriptor.name].join(', ');
     final differences = [
-      if (branded == null) 'no signature on ${names(cards.where((c) => !textCardBrandedOf(c.$2)))}',
-      if (showsHandle == null) 'no @handle on ${names(cards.where((c) => !textCardShowsHandleOf(c.$2)))}',
-      if (withText == null) 'the card goes alone to ${names(cards.where((c) => !withTextOf(c.$1)))}',
-      if (fontsDiffer) "each network's own font",
+      if (branded == null) 'بدون امضا در ${names(cards.where((c) => !textCardBrandedOf(c.$2)))}',
+      if (showsHandle == null) 'بدون شناسه حساب در ${names(cards.where((c) => !textCardShowsHandleOf(c.$2)))}',
+      if (withText == null) 'فقط کارت در ${names(cards.where((c) => !withTextOf(c.$1)))} منتشر می‌شود',
+      if (fontsDiffer) 'فونت اختصاصی هر شبکه',
     ];
 
     final text = textCardText(_previewPost(ref), first.target);
@@ -1048,8 +1048,8 @@ class _TextCardMasterPanelState extends ConsumerState<TextCardMasterPanel> {
               Text('کارت متنی برای همه شبکه‌ها', style: context.text.titleSmall),
               Text(
                 differences.isEmpty
-                    ? 'The same card on all ${cards.length} networks, each at its own shape'
-                    : 'Changes here go to all ${cards.length} networks; each network\'s own are under its preview',
+                    ? 'کارت یکسان برای ${cards.length} شبکه، متناسب با قاب هر شبکه'
+                    : 'تغییرات اینجا برای همه ${cards.length} شبکه اعمال می‌شود؛ تنظیمات اختصاصی زیر پیش‌نمایش هر شبکه قرار دارد',
                 style: context.text.bodySmall?.copyWith(color: nf.textFaint, fontSize: 11.5),
               ),
             ]),
@@ -1106,7 +1106,7 @@ class _TextCardMasterPanelState extends ConsumerState<TextCardMasterPanel> {
               keyPrefix: 'text-card-master-style',
               master: true,
               ownHandles: ownHandles,
-              where: 'every network',
+              where: 'همه شبکه‌ها',
               theme: theme,
               handleHiddenOn: showsHandle == null ? [for (final (p, m) in cards) if (!textCardShowsHandleOf(m)) p.descriptor.name] : const [],
               handleShownNowhere: showsHandle == false,
@@ -1151,7 +1151,7 @@ class _TextCardMasterPanelState extends ConsumerState<TextCardMasterPanel> {
               Icon(Icons.compare_arrows_rounded, size: 18, color: nf.textMuted),
               const SizedBox(width: Space.sm),
               Expanded(
-                child: Text('Not the same everywhere: ${differences.join('; ')}.', style: context.text.bodySmall?.copyWith(color: nf.textMuted)),
+                child: Text('تفاوت تنظیمات شبکه‌ها: ${differences.join('؛ ')}.', style: context.text.bodySmall?.copyWith(color: nf.textMuted)),
               ),
               const SizedBox(width: Space.sm),
               TextButton(
@@ -1243,8 +1243,8 @@ class _PhotoOptions extends ConsumerWidget {
           selected: captionOn,
           label: 'کپشن روی تصویر',
           tooltip: captionOn
-              ? 'Your caption is written on the first photo; tap to change how, or to turn it off'
-              : 'Write your caption on the first photo, in ${platform.name}\'s own font, or in a block above it',
+              ? 'کپشن روی اولین تصویر درج می‌شود؛ برای تغییر یا غیرفعال‌سازی انتخاب کنید'
+              : 'درج کپشن روی اولین تصویر با فونت ${platform.name} یا در کادر بالای آن',
           leading: const Icon(Icons.subtitles_outlined),
           onTap: () {
             if (!captionOn) {
@@ -1259,7 +1259,7 @@ class _PhotoOptions extends ConsumerWidget {
           context,
           selected: null,
           label: 'کارت متنی روی این تصویر',
-          tooltip: 'Set your words large on a card, with this photo blurred behind them',
+          tooltip: 'نمایش متن بزرگ روی کارت با تصویر محوشده در پس‌زمینه',
           leading: const Icon(Icons.text_fields_rounded),
           onTap: () => ref.read(composerProvider.notifier).setTextCardBackground(TextCardBackground(photo: cardPhoto!).toJson()),
         ),
@@ -1269,8 +1269,8 @@ class _PhotoOptions extends ConsumerWidget {
           selected: fills,
           label: 'پر کردن قاب ${PhotoFit.ratioLabel(frame)}',
           tooltip: fills
-              ? 'Photos are fitted to ${platform.name}\'s whole ${PhotoFit.ratioLabel(frame)} frame (Settings > Photos sets how); tap to leave their shape'
-              : 'Fit photos to ${platform.name}\'s whole ${PhotoFit.ratioLabel(frame)} frame, so nothing is cut off',
+              ? 'تصاویر با قاب ${PhotoFit.ratioLabel(frame)} شبکه ${platform.name} هماهنگ می‌شوند؛ برای حفظ شکل اصلی انتخاب کنید'
+              : 'تطبیق تصاویر با قاب ${PhotoFit.ratioLabel(frame)} شبکه ${platform.name}',
           leading: const Icon(Icons.fit_screen_outlined),
           onTap: () => ref.read(settingsProvider.notifier).update((x) => x.copyWith(
                 fillFramePlatforms: fills ? x.fillFramePlatforms.where((p) => p != id).toList() : {...x.fillFramePlatforms, id}.toList(),
@@ -1296,8 +1296,8 @@ class _VideoCaptionOption extends ConsumerWidget {
       selected: captionOn,
       label: 'کپشن بالای ویدیو',
       tooltip: captionOn
-          ? 'Your caption is in a block above the video, which NEFORUM puts in ${platform.name}\'s 9:16 frame; tap to change it, or to turn it off'
-          : 'Put your caption in a block above the video, in ${platform.name}\'s 9:16 frame',
+          ? 'کپشن در کادر بالای ویدیو با قاب ۹:۱۶ شبکه ${platform.name} قرار می‌گیرد؛ برای تغییر یا غیرفعال‌سازی انتخاب کنید'
+          : 'درج کپشن بالای ویدیو در قاب ۹:۱۶ شبکه ${platform.name}',
       leading: const Icon(Icons.subtitles_outlined),
       onTap: () {
         final composer = ref.read(composerProvider.notifier);
@@ -1432,7 +1432,7 @@ class _CardStylePickerState extends ConsumerState<_CardStylePicker> {
       );
       final stamp = DateFormat('yyyy-MM-dd HHmm').format(DateTime.now());
       final r = await FileExport.save(
-        'Text cards',
+        'کارت‌های متنی',
         [ExportFile('NEFORUM card - ${widget.platform.name} - $stamp.jpg', bytes, mimeType: 'image/jpeg')],
         shareOrigin: origin,
       );
@@ -1476,16 +1476,16 @@ class _CardStylePickerState extends ConsumerState<_CardStylePicker> {
     // The master editor names no network: "Each network's own" there.
     final master = widget.networks != null;
     final ids = widget.networks ?? [widget.platform.id];
-    final where = master ? 'every network' : widget.platform.name;
+    final where = master ? 'همه شبکه‌ها' : widget.platform.name;
     final keyPrefix = master ? 'text-card-master' : 'text-card';
     Widget fontOption(TextCardFont f) => pill(
           selected: widget.customFont == null && f == widget.font,
           label: switch (f) {
             TextCardFont.original => 'Inter',
-            TextCardFont.platform => master ? "Each network's own" : "${widget.platform.name}'s own",
+            TextCardFont.platform => master ? "Each network's own" : 'فونت اختصاصی ${widget.platform.name}',
             _ => f.label,
           },
-          tooltip: f == TextCardFont.original ? "NEFORUM's original font (Inter)" : 'Set the words in ${f.label}',
+          tooltip: f == TextCardFont.original ? 'فونت اصلی (Inter)' : 'تنظیم متن با فونت ${f.label}',
           leading: Text('Aa',
               style: TextStyle(
                   fontFamily: f.resolve(master ? null : widget.platform.id).family,
@@ -1514,7 +1514,7 @@ class _CardStylePickerState extends ConsumerState<_CardStylePicker> {
         key: Key('$keyPrefix-design'),
         selected: designed,
         label: designed ? 'Design: ${cardTemplateLabel(widget.design!)}' : 'طراحی کارت…',
-        tooltip: 'Templates, backgrounds, gradients, patterns, a framed photo and every text block, with any font',
+        tooltip: 'الگوها، پس‌زمینه، گرادیان، بافت، تصویر قاب‌شده و بلوک‌های متن با فونت دلخواه',
         leading: const Icon(Icons.palette_outlined),
         onTap: () => showCardDesignerSheet(context, kind: CardKind.text),
       ),
@@ -1526,7 +1526,7 @@ class _CardStylePickerState extends ConsumerState<_CardStylePicker> {
         key: Key('$keyPrefix-font-more'),
         selected: widget.customFont != null,
         label: widget.customFont?.family ?? 'فونت‌های بیشتر…',
-        tooltip: 'Set the words in a font installed on this device, or in a font file you import',
+        tooltip: 'انتخاب فونت نصب‌شده یا وارد کردن فایل فونت',
         leading: const Icon(Icons.font_download_outlined),
         onTap: () async {
           final choice = await showFontChoiceSheet(context,
@@ -1581,9 +1581,9 @@ class _CardStylePickerState extends ConsumerState<_CardStylePicker> {
         selected: branded == true,
         label: 'امضای NEFORUM',
         tooltip: switch (branded) {
-          true => 'Signature on: tap for a plain card on $where',
-          false => master ? 'Plain cards: tap to add the NEFORUM signature on every network' : 'Plain card: tap to add the NEFORUM signature',
-          null => 'On some networks only: tap to put the NEFORUM signature on every network',
+          true => 'امضا فعال است؛ برای کارت ساده در $where انتخاب کنید',
+          false => master ? 'کارت ساده؛ برای افزودن امضای نشرینو در همه شبکه‌ها انتخاب کنید' : 'کارت ساده؛ برای افزودن امضای نشرینو انتخاب کنید',
+          null => 'امضا فقط در برخی شبکه‌ها فعال است؛ برای فعال‌سازی همه انتخاب کنید',
         },
         leading: Icon(mixedIcon(branded, Icons.verified_rounded, Icons.do_not_disturb_on_outlined)),
         onTap: () {
@@ -1604,10 +1604,10 @@ class _CardStylePickerState extends ConsumerState<_CardStylePicker> {
         label: 'نمایش شناسه حساب',
         tooltip: switch (showsHandle) {
           true => master
-              ? 'Your handle is on every card: tap to leave it off everywhere'
-              : 'Your handle (${widget.byline}) is on the card: tap to leave it off on ${widget.platform.name}',
-          false => master ? 'Tap to put your handle on every card' : 'Tap to put your handle (${widget.byline}) on the card',
-          null => 'On some networks only: tap to put your handle on every card',
+              ? 'شناسه حساب در همه کارت‌ها نمایش داده می‌شود؛ برای پنهان کردن انتخاب کنید'
+              : 'شناسه ${widget.byline} روی کارت است؛ برای پنهان کردن در ${widget.platform.name} انتخاب کنید',
+          false => master ? 'نمایش شناسه حساب روی همه کارت‌ها' : 'نمایش شناسه ${widget.byline} روی کارت',
+          null => 'نمایش شناسه حساب روی کارت همه شبکه‌ها',
         },
         leading: Icon(mixedIcon(showsHandle, Icons.alternate_email_rounded, Icons.alternate_email_rounded)),
         onTap: () {
@@ -1628,9 +1628,9 @@ class _CardStylePickerState extends ConsumerState<_CardStylePicker> {
         selected: withText == true,
         label: 'انتشار متن همراه کارت',
         tooltip: switch (withText) {
-          true => 'Your text goes out with the card on $where: tap to post the card alone (its description keeps your words)',
-          false => 'Only the card goes to $where: tap to post your text with it',
-          null => 'Some networks get the card alone: tap to post your text with the card everywhere',
+          true => 'متن همراه کارت در $where منتشر می‌شود؛ برای ارسال فقط کارت انتخاب کنید',
+          false => 'فقط کارت در $where منتشر می‌شود؛ برای ارسال متن همراه آن انتخاب کنید',
+          null => 'بعضی شبکه‌ها فقط کارت دریافت می‌کنند؛ برای ارسال متن همراه کارت در همه شبکه‌ها انتخاب کنید',
         },
         leading: Icon(mixedIcon(withText, Icons.notes_rounded, Icons.image_outlined)),
         onTap: () {
@@ -1644,7 +1644,7 @@ class _CardStylePickerState extends ConsumerState<_CardStylePicker> {
       pill(
         selected: background != null,
         label: background == null ? 'پس‌زمینه: رنگ' : 'پس‌زمینه: تصویر',
-        tooltip: 'A plain colour, or your words over a photo',
+        tooltip: 'رنگ ساده یا نمایش متن روی تصویر',
         leading: Icon(background == null ? Icons.format_color_fill_rounded : Icons.image_outlined),
         onTap: () => showCardBackgroundSheet(
           context,
@@ -1667,7 +1667,7 @@ class _CardStylePickerState extends ConsumerState<_CardStylePicker> {
           key: Key('$keyPrefix-text-style'),
           selected: !widget.style.isClassic,
           label: 'Text & @handle…',
-          tooltip: 'Your own @handle on the card, its size and corner, and the size, colours, line spacing, place and margins of the words',
+          tooltip: 'تنظیم شناسه حساب، اندازه و موقعیت آن، اندازه و رنگ متن، فاصله خطوط و حاشیه‌ها',
           leading: const Icon(Icons.tune_rounded),
           onTap: () => _showTextCardStyleSheet(context, accountId: widget.accountId!),
         ),
@@ -1675,8 +1675,8 @@ class _CardStylePickerState extends ConsumerState<_CardStylePicker> {
       if (!master) Builder(
         builder: (bc) => pill(
           selected: null,
-          label: _saving ? 'Saving…' : 'Save image',
-          tooltip: 'Save this card as a JPEG (Downloads on a computer, the share sheet on a phone)',
+          label: _saving ? 'در حال ذخیره…' : 'ذخیره تصویر',
+          tooltip: 'ذخیره کارت با فرمت JPEG در دانلودها یا پنجره اشتراک‌گذاری گوشی',
           leading: const Icon(Icons.download_rounded),
           onTap: _saving || widget.text.isEmpty ? null : () => _save(bc),
         ),
@@ -1740,7 +1740,7 @@ class PollPreview extends StatelessWidget {
       body,
       const SizedBox(height: 2),
       Text(
-        poll.isQuiz ? 'Quiz · ${options.length} answers' : '${poll.imageOptions ? 'Image poll' : 'Poll'} · ${options.length} answers',
+        poll.isQuiz ? 'آزمون · ${options.length} پاسخ' : '${poll.imageOptions ? 'نظرسنجی تصویری' : 'نظرسنجی'} · ${options.length} پاسخ',
         style: context.text.bodySmall?.copyWith(color: nf.textFaint),
       ),
       if (poll.isQuiz && (poll.explanation ?? '').trim().isNotEmpty)
@@ -1778,7 +1778,7 @@ class _Forum extends StatelessWidget {
       ]),
       const SizedBox(height: Space.sm),
       Text(
-        (v.title ?? '').isEmpty ? 'Untitled post' : v.title!,
+        (v.title ?? '').isEmpty ? 'پست بدون عنوان' : v.title!,
         style: context.text.titleMedium?.copyWith(fontSize: 16.5, color: (v.title ?? '').isEmpty ? nf.textFaint : nf.text),
       ),
       if (_textCardOf(v.media) case final card?) ...[
@@ -1851,7 +1851,7 @@ class _Blog extends StatelessWidget {
   Widget build(BuildContext context) {
     final nf = context.nf;
     final v = p.variant;
-    final title = (v.title ?? '').isNotEmpty ? v.title! : (v.text.split('\n').firstWhere((l) => l.trim().isNotEmpty, orElse: () => 'Untitled'));
+    final title = (v.title ?? '').isNotEmpty ? v.title! : (v.text.split('\n').firstWhere((l) => l.trim().isNotEmpty, orElse: () => 'بدون عنوان'));
     final words = v.article?.toPlainText() ?? v.text;
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       if (_textCardOf(v.media) case final card?) ...[
@@ -1866,9 +1866,9 @@ class _Blog extends StatelessWidget {
       if ((v.article?.subtitle ?? '').trim().isNotEmpty)
         Text(v.article!.subtitle!.trim(), maxLines: 2, overflow: TextOverflow.ellipsis, style: context.text.titleSmall?.copyWith(color: nf.textMuted)),
       const SizedBox(height: Space.xs),
-      Text('By ${p.account.displayName} · ${_readingTime(words)} min read', style: context.text.bodySmall?.copyWith(color: nf.textFaint)),
+      Text('نویسنده: ${p.account.displayName} · ${_readingTime(words)} دقیقه مطالعه', style: context.text.bodySmall?.copyWith(color: nf.textFaint)),
       const SizedBox(height: Space.sm),
-      Text(words.trim().isEmpty ? 'Start writing…' : words, maxLines: 3, overflow: TextOverflow.ellipsis, style: context.text.bodyMedium?.copyWith(color: nf.textMuted)),
+      Text(words.trim().isEmpty ? 'شروع به نوشتن…' : words, maxLines: 3, overflow: TextOverflow.ellipsis, style: context.text.bodyMedium?.copyWith(color: nf.textMuted)),
       if (v.tags.isNotEmpty) ...[
         const SizedBox(height: Space.sm + 2),
         Wrap(spacing: Space.xs, runSpacing: Space.xs, children: [
@@ -1897,7 +1897,7 @@ class _PostText extends StatelessWidget {
   Widget build(BuildContext context) {
     final nf = context.nf;
     if (text.trim().isEmpty) {
-      return empty ? Text('Your words appear here', style: context.text.bodyMedium?.copyWith(color: nf.textFaint)) : const SizedBox.shrink();
+      return empty ? Text('متن شما اینجا نمایش داده می‌شود', style: context.text.bodyMedium?.copyWith(color: nf.textFaint)) : const SizedBox.shrink();
     }
     final style = context.text.bodyMedium!.copyWith(height: 1.45);
     return RichText(
