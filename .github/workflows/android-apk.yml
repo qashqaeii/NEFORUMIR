@@ -76,15 +76,15 @@ jobs:
         run: |
           flutter build apk --release --dart-define=NEFORUM_MOBILE=true
           mkdir -p "$GITHUB_WORKSPACE/artifacts"
-          cp build/app/outputs/flutter-apk/app-release.apk "$GITHUB_WORKSPACE/artifacts/NEFORUMIR.apk"
+          cp build/app/outputs/flutter-apk/app-release.apk "$GITHUB_WORKSPACE/artifacts/Nashrino.apk"
       - name: Generate checksum
         run: |
           cd "$GITHUB_WORKSPACE/artifacts"
-          sha256sum NEFORUMIR.apk > SHA256SUMS.txt
+          sha256sum Nashrino.apk > SHA256SUMS.txt
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: NEFORUMIR-Android-APK
+          name: Nashrino-Android-APK
           path: artifacts/
           if-no-files-found: error
           retention-days: 30

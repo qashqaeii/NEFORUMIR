@@ -26,7 +26,7 @@ class AboutSettingsSection extends StatelessWidget {
           FutureBuilder<PackageInfo>(
             future: PackageInfo.fromPlatform(),
             builder: (context, snap) => Text(
-              'Version ${snap.data?.version ?? kAppVersion} · ${Env.platformName}',
+              'نسخه ${snap.data?.version ?? kAppVersion} · ${Env.platformName}',
               style: monoStyle(context, size: 12.5),
             ),
           ),
@@ -34,15 +34,15 @@ class AboutSettingsSection extends StatelessWidget {
           Text('نرم‌افزار آزاد و متن‌باز تحت مجوز GNU GPL نسخه ۳.', style: context.text.bodyMedium?.copyWith(color: nf.textMuted)),
           const SizedBox(height: Space.lg),
           Wrap(spacing: Space.sm, runSpacing: Space.sm, children: [
-            OutlinedButton.icon(onPressed: () => open('https://github.com/Neforuss/NEFORUM'), icon: const Icon(Icons.code_rounded, size: 18), label: const Text('کد منبع')),
+            OutlinedButton.icon(onPressed: () => open('https://github.com/qashqaeii/NEFORUMIR'), icon: const Icon(Icons.code_rounded, size: 18), label: const Text('کد منبع')),
             OutlinedButton.icon(onPressed: () => showGuideSheet(context, 'platforms', asset: 'platforms.md'), icon: const Icon(Icons.table_chart_outlined, size: 18), label: const Text('راهنمای شبکه‌ها')),
-            OutlinedButton.icon(onPressed: () => open('https://github.com/Neforuss/NEFORUM/issues'), icon: const Icon(Icons.bug_report_outlined, size: 18), label: const Text('گزارش مشکل')),
+            OutlinedButton.icon(onPressed: () => open('https://github.com/qashqaeii/NEFORUMIR/issues'), icon: const Icon(Icons.bug_report_outlined, size: 18), label: const Text('گزارش مشکل')),
             OutlinedButton.icon(onPressed: () => open(kTermsUrl), icon: const Icon(Icons.gavel_rounded, size: 18), label: const Text('شرایط استفاده')),
             OutlinedButton.icon(onPressed: () => open(kPrivacyUrl), icon: const Icon(Icons.privacy_tip_outlined, size: 18), label: const Text('سیاست حریم خصوصی')),
             // 1.4.3: symbols. The licences of the packages and data NEFORUM ships.
             OutlinedButton.icon(
               key: const Key('about-licenses'),
-              onPressed: () => showLicensePage(context: context, applicationName: 'NEFORUM', applicationVersion: kAppVersion),
+              onPressed: () => showLicensePage(context: context, applicationName: 'نشرینو', applicationVersion: kAppVersion),
               icon: const Icon(Icons.description_outlined, size: 18),
               label: const Text('مجوزها'),
             ),

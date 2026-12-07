@@ -1,7 +1,6 @@
 name: neforum_app
 description: >-
-  NEFORUM: one app, one message, every platform. Free and open-source
-  cross-poster for Android, iOS, macOS, Windows and Linux.
+  Nashrino — Persian social publishing app based on NEFORUM.
 publish_to: 'none'
 version: 1.4.4+31
 

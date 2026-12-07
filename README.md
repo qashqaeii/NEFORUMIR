@@ -1,4 +1,10 @@
-# NEFORUMIR — مدیریت یکپارچه انتشار محتوا
+# نشرینو | Nashrino
+
+<p align="center"><img src="apps/neforum_app/assets/brand/nashrino.svg" width="120" alt="Nashrino" /></p>
+
+**یک محتوا، بی‌نهایت مقصد.**
+
+پلتفرم مدیریت و انتشار محتوا
 
 نسخه در حال توسعه برای بازار ایران، بر پایه پروژه متن‌باز [NEFORUM](https://github.com/Neforuss/NEFORUM).
 

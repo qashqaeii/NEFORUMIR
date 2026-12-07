@@ -102,11 +102,11 @@ abstract final class Fonts {
 /// on light surfaces, where it has no contrast; it always sits on purple,
 /// on dark surfaces, or as a fill behind [ink] text.
 abstract final class Brand {
-  static const Color purple = Color(0xFF7D00FF);
-  static const Color yellow = Color(0xFFFFFF00);
+  static const Color purple = Color(0xFF6540C9);
+  static const Color yellow = Color(0xFF65E4DF);
 
   /// Deep purple of the navigation chrome (sidebar, rail, bottom bar).
-  static const Color night = Color(0xFF16062F);
+  static const Color night = Color(0xFF191139);
 
   /// Near-black with a purple cast: text on yellow.
   static const Color ink = Color(0xFF120424);
@@ -115,14 +115,14 @@ abstract final class Brand {
   static const LinearGradient markGradient = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [Color(0xFF9426FF), purple, Color(0xFF5C00C4)],
+    colors: [Color(0xFF174CA7), purple, Color(0xFF8015B0)],
     stops: [0.0, 0.5, 1.0],
   );
 }
 
 /// The accent hues the user can pick in Settings → Appearance.
 enum AccentChoice {
-  neforum('NEFORUM purple', Brand.purple, Color(0xFF9D4DFF)),
+  neforum('بنفش نشرینو', Brand.purple, Color(0xFF9D4DFF)),
   coral('Coral', Color(0xFFF2542D), Color(0xFFFF7A59)),
   ocean('Ocean', Color(0xFF1677FF), Color(0xFF4C9BFF)),
   jade('Jade', Color(0xFF0F9F6E), Color(0xFF2FD39A)),
@@ -343,7 +343,7 @@ class NfColors extends ThemeExtension<NfColors> {
   static final LinearGradient _yellowAction = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [Brand.yellow, Color.lerp(Brand.yellow, const Color(0xFFFFB800), 0.35)!],
+    colors: [Brand.yellow, Color.lerp(Brand.yellow, const Color(0xFF8BC9FF), 0.35)!],
   );
 
   /// [customAccent] (ARGB) is the user's own color for [AccentChoice.custom].

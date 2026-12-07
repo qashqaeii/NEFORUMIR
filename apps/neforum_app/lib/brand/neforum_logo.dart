@@ -3,7 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../theme/tokens.dart';
-import 'mark_geometry.dart';
+
 
 /// The NEFORUM mark, yellow on the purple tile: a diamond whose top half is
 /// the broadcast sign (a point, an arc over it, the roof as the outer arc)
@@ -105,31 +105,19 @@ class _MarkPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final g = MarkGeometry(size.width, cx: size.width / 2, cy: size.height / 2);
-    final centre = Offset(g.cx, g.cy);
-    final yellow = Paint()..color = Brand.yellow;
-    final diamond = Path()..addPolygon([for (final (x, y) in g.diamond) Offset(x, y)], true);
-    final topHalf = Path()..addRect(Rect.fromLTRB(g.cx - g.r, g.cy - g.r, g.cx + g.r, g.cy));
-    Path circle(double radius) => Path()..addOval(Rect.fromCircle(center: centre, radius: radius));
-
-    // Top half: the roof (outer arc), then the arc over the point.
-    final roof = Path.combine(PathOperation.difference, Path.combine(PathOperation.intersect, diamond, topHalf), circle(g.roofInner));
-    canvas.drawPath(roof, yellow);
-    if (g.arc case (final inner, final outer)) {
-      final band = Path.combine(PathOperation.difference, circle(outer), circle(inner));
-      canvas.drawPath(Path.combine(PathOperation.intersect, band, topHalf), Paint()..color = Brand.yellow.withValues(alpha: _alpha(0)));
-    }
-
-    // Bottom half: bars clipped to the diamond, around the point's window.
     canvas.save();
-    canvas.clipPath(Path.combine(PathOperation.difference, diamond, circle(g.windowRadius)));
-    for (var i = 0; i < g.bars.length; i++) {
-      final (top, bottom) = g.bars[i];
-      canvas.drawRect(Rect.fromLTRB(g.cx - g.r, g.cy + top, g.cx + g.r, g.cy + bottom), Paint()..color = Brand.yellow.withValues(alpha: _alpha(i + 1)));
+    canvas.scale(size.width / 100, size.height / 100);
+    final orbit = Path()..moveTo(38,39)..cubicTo(69,13,91,21,89,43)..cubicTo(86,66,57,83,26,80)..cubicTo(58,77,79,57,80,42)..cubicTo(82,25,60,28,38,39)..close();
+    canvas.drawPath(orbit, Paint()..shader = LinearGradient(colors: [const Color(0xFF00E5E7).withValues(alpha: _alpha(0)), const Color(0xFFE64CDB)]).createShader(const Rect.fromLTWH(20,20,70,65)));
+    final trail = Paint()..strokeWidth = 4..strokeCap = StrokeCap.round;
+    for (final (i, x, y, ex, ey) in [(1,22.0,57.0,31.0,54.0),(2,17.0,65.0,32.0,60.0),(3,26.0,72.0,33.0,69.0)]) {
+      canvas.drawLine(Offset(x,y), Offset(ex,ey), trail..color = const Color(0xFFA78BFA).withValues(alpha: _alpha(i)));
     }
+    final plane = Path()..moveTo(28,47)..lineTo(76,31)..quadraticBezierTo(80,30,78,35)..lineTo(60,67)..quadraticBezierTo(58,70,55,67)..lineTo(48,61)..lineTo(40,72)..quadraticBezierTo(37,74,38,69)..lineTo(40,56)..close();
+    canvas.drawPath(plane, Paint()..color = Colors.white);
+    final fold = Path()..moveTo(40,56)..lineTo(70,37)..lineTo(48,61)..lineTo(40,72)..close();
+    canvas.drawPath(fold, Paint()..color = const Color(0xFFA78BFA));
     canvas.restore();
-
-    canvas.drawCircle(centre, g.pointRadius, yellow);
   }
 
   @override
@@ -164,25 +152,25 @@ class NeforumWordmark extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'NEFORUM',
+                'نشرینو',
                 softWrap: false,
                 overflow: TextOverflow.fade,
                 style: TextStyle(
                   fontFamily: Fonts.display,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w700,
                   fontSize: size * 0.62,
-                  letterSpacing: size * 0.035,
-                  height: 1,
+                  letterSpacing: 0,
+                  height: 1.35,
                   color: onChrome ? nf.onChrome : nf.text,
                 ),
               ),
               if (showTagline) ...[
                 SizedBox(height: size * 0.12),
                 Text(
-                  'One message, every platform',
+                  'یک محتوا، بی‌نهایت مقصد',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: size * 0.34, color: onChrome ? nf.onChromeMuted : nf.textFaint, height: 1, fontWeight: FontWeight.w500),
+                  style: TextStyle(fontSize: size * 0.34, color: onChrome ? nf.onChromeMuted : nf.textFaint, height: 1.35, fontWeight: FontWeight.w500),
                 ),
               ],
             ],

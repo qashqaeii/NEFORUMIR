@@ -89,7 +89,7 @@ class NeforumApp extends ConsumerWidget {
     // Above MaterialApp there is no MediaQuery yet: the platform's own flag.
     final reduceMotion = WidgetsBinding.instance.platformDispatcher.accessibilityFeatures.disableAnimations;
     return MaterialApp.router(
-      title: 'NEFORUMIR',
+      title: 'نشرینو',
       debugShowCheckedModeBanner: false,
       theme: theme(Brightness.light),
       darkTheme: theme(Brightness.dark),
