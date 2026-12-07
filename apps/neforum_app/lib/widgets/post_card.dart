@@ -88,7 +88,7 @@ class PostCard extends ConsumerWidget {
                   if (platforms.isNotEmpty) PlatformStack(platforms, statuses: statuses, size: 20, max: maxIcons),
                   if (actions.isNotEmpty)
                     PopupMenuButton<int>(
-                      tooltip: 'Actions',
+                      tooltip: 'عملیات',
                       icon: Icon(Icons.more_horiz_rounded, color: nf.textMuted, size: 20),
                       position: PopupMenuPosition.under,
                       onSelected: (i) => actions[i].onSelected(),

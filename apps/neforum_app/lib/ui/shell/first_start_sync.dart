@@ -137,7 +137,7 @@ class SyncOffer extends StatelessWidget {
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             Align(alignment: Alignment.centerLeft, child: Icon(Icons.devices_rounded, size: 32, color: nf.accent)),
             const SizedBox(height: Space.md),
-            Text('Do you already use NEFORUM on another device?', style: context.text.headlineSmall),
+            Text('آیا قبلاً از برنامه روی دستگاه دیگری استفاده کرده‌اید؟', style: context.text.headlineSmall),
             const SizedBox(height: Space.sm),
             Text(
               'Join your sync and this device gets the same accounts, keys, posts and settings. Pick where your other devices keep the sync file.',
@@ -152,7 +152,7 @@ class SyncOffer extends StatelessWidget {
             const _Choice(SyncOfferChoice.transferFile, Icons.download_rounded, 'A transfer file',
                 'The encrypted file you exported with Move to another device, without sync.'),
             const SizedBox(height: Space.xs),
-            Text('You can join later in Settings > Sync.', style: context.text.bodySmall?.copyWith(color: nf.textMuted)),
+            Text('بعداً نیز می‌توانید از تنظیمات همگام‌سازی متصل شوید.', style: context.text.bodySmall?.copyWith(color: nf.textMuted)),
           ]),
         ),
       ),
@@ -160,7 +160,7 @@ class SyncOffer extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(Space.xxl, Space.xs, Space.lg, Space.lg),
         child: Align(
           alignment: Alignment.centerRight,
-          child: TextButton(onPressed: () => Navigator.of(context).pop(SyncOfferChoice.newUser), child: const Text("No, I'm new to NEFORUM")),
+          child: TextButton(onPressed: () => Navigator.of(context).pop(SyncOfferChoice.newUser), child: const Text("خیر، اولین بار است از برنامه استفاده می‌کنم")),
         ),
       ),
     ]);

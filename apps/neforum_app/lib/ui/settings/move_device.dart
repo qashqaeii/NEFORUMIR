@@ -32,7 +32,7 @@ class MoveDeviceRows extends ConsumerWidget {
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       if (settings.movedAccountIds.isNotEmpty) _MovedCard(settings: settings),
       SettingRow(
-        title: 'Move to another device',
+        title: 'انتقال به دستگاه دیگر',
         description: available
             ? 'One encrypted file with your accounts and their keys, media hosts, settings and drafts, locked with a passphrase. '
                 'Carry it to your phone or computer yourself (USB, LocalSend, Nearby Share, AirDrop): no cloud, no server.'
@@ -41,14 +41,14 @@ class MoveDeviceRows extends ConsumerWidget {
           OutlinedButton.icon(
             onPressed: available ? () => showDialog<void>(context: context, builder: (_) => const ExportBackupDialog()) : null,
             icon: const Icon(Icons.upload_file_rounded, size: 18),
-            label: const Text('Export…'),
+            label: const Text('دریافت خروجی…'),
           ),
           OutlinedButton.icon(
             onPressed: available ? () => importDeviceBackup(context, ref) : null,
             icon: const Icon(Icons.download_rounded, size: 18),
-            label: const Text('Import…'),
+            label: const Text('درون‌ریزی…'),
           ),
-          TextButton(onPressed: () => showGuideSheet(context, 'backup', asset: 'backup.md'), child: const Text('How it works')),
+          TextButton(onPressed: () => showGuideSheet(context, 'backup', asset: 'backup.md'), child: const Text('راهنمای عملکرد')),
         ]),
         stackOnCompact: true,
       ),
@@ -103,8 +103,8 @@ class _MovedCard extends ConsumerWidget {
           ),
           const SizedBox(height: Space.md),
           Wrap(spacing: Space.sm, runSpacing: Space.sm, children: [
-            FilledButton(onPressed: () => finish(remove: true), child: const Text('Remove them here')),
-            TextButton(onPressed: () => finish(remove: false), child: const Text('Use them here again')),
+            FilledButton(onPressed: () => finish(remove: true), child: const Text('حذف از این دستگاه')),
+            TextButton(onPressed: () => finish(remove: false), child: const Text('استفاده مجدد در این دستگاه')),
           ]),
         ]),
       ),
@@ -218,15 +218,15 @@ class _ExportBackupDialogState extends ConsumerState<ExportBackupDialog> {
           subtitle: sub == null ? null : Text(sub, style: context.text.bodySmall?.copyWith(color: nf.textMuted)),
         );
     return AlertDialog(
-      title: const Text('Move to another device'),
+      title: const Text('انتقال به دستگاه دیگر'),
       content: SizedBox(
         width: 520,
         child: SingleChildScrollView(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
             SegmentedButton<BackupMode>(
               segments: const [
-                ButtonSegment(value: BackupMode.copy, label: Text('Copy'), icon: Icon(Icons.copy_all_rounded)),
-                ButtonSegment(value: BackupMode.move, label: Text('Move'), icon: Icon(Icons.move_up_rounded)),
+                ButtonSegment(value: BackupMode.copy, label: Text('کپی'), icon: Icon(Icons.copy_all_rounded)),
+                ButtonSegment(value: BackupMode.move, label: Text('انتقال'), icon: Icon(Icons.move_up_rounded)),
               ],
               selected: {_mode},
               onSelectionChanged: _busy ? null : (v) => setState(() => _mode = v.first),
@@ -245,15 +245,15 @@ class _ExportBackupDialogState extends ConsumerState<ExportBackupDialog> {
                   'After copying, reconnect ${_rotating.length == 1 ? 'it' : 'them'} on the device that should keep ${_rotating.length == 1 ? 'it' : 'them'}, or choose Move.'),
             ],
             const SizedBox(height: Space.md),
-            Text('Include', style: context.text.titleSmall),
+            Text('موارد قابل انتقال', style: context.text.titleSmall),
             check('Accounts and their keys', _accounts, (v) => _accounts = v),
             check('Media hosts and their keys', _hosts, (v) => _hosts = v),
-            check('Settings', _settings, (v) => _settings = v, sub: 'Not the ones that belong to this device (tray, start at sign-in, browser extension).'),
+            check('تنظیمات', _settings, (v) => _settings = v, sub: 'Not the ones that belong to this device (tray, start at sign-in, browser extension).'),
             check('Drafts and scheduled posts', _posts, (v) => _posts = v,
                 sub: 'Scheduled posts arrive as drafts with their time, so only one device posts them. Photos and videos are not included.'),
             check('Published post history', _history, (v) => _history = v),
             const SizedBox(height: Space.md),
-            Text('Passphrase', style: context.text.titleSmall),
+            Text('عبارت عبور', style: context.text.titleSmall),
             const SizedBox(height: Space.xs),
             if (!_own)
               NfWell(
@@ -261,7 +261,7 @@ class _ExportBackupDialogState extends ConsumerState<ExportBackupDialog> {
                 child: Row(children: [
                   Expanded(child: SelectableText(_generated, style: monoStyle(context, size: 15, color: nf.text))),
                   IconButton(
-                    tooltip: 'Copy',
+                    tooltip: 'کپی',
                     icon: const Icon(Icons.copy_rounded, size: 18),
                     onPressed: () => Clipboard.setData(ClipboardData(text: _generated)),
                   ),
@@ -281,9 +281,9 @@ class _ExportBackupDialogState extends ConsumerState<ExportBackupDialog> {
                 decoration: InputDecoration(
                   labelText: 'Your passphrase',
                   helperText: switch (strength) {
-                    PassphraseStrength.tooShort => 'At least 10 characters (14 or more recommended)',
-                    PassphraseStrength.weak => 'Weak: 14 characters or more is much safer',
-                    PassphraseStrength.ok => 'Good',
+                    PassphraseStrength.tooShort => 'حداقل ۱۰ کاراکتر (۱۴ یا بیشتر پیشنهاد می‌شود)',
+                    PassphraseStrength.weak => 'ضعیف؛ ۱۴ کاراکتر یا بیشتر امن‌تر است',
+                    PassphraseStrength.ok => 'مناسب',
                   },
                   suffixIcon: IconButton(
                     icon: Icon(_hidden ? Icons.visibility_outlined : Icons.visibility_off_outlined),
@@ -298,7 +298,7 @@ class _ExportBackupDialogState extends ConsumerState<ExportBackupDialog> {
               ),
             TextButton(
               onPressed: _busy ? null : () => setState(() => _own = !_own),
-              child: Text(_own ? 'Use a generated passphrase instead' : 'Use my own passphrase'),
+              child: Text(_own ? 'استفاده از عبارت عبور تولیدشده' : 'استفاده از عبارت عبور شخصی'),
             ),
             _note(context, Icons.key_rounded,
                 'Write the passphrase down or keep it in your password manager. Without it the file cannot be opened, by you or anyone: there is no recovery.'),
@@ -307,11 +307,11 @@ class _ExportBackupDialogState extends ConsumerState<ExportBackupDialog> {
         ),
       ),
       actions: [
-        TextButton(onPressed: _busy ? null : () => Navigator.of(context).pop(), child: const Text('Cancel')),
+        TextButton(onPressed: _busy ? null : () => Navigator.of(context).pop(), child: const Text('انصراف')),
         FilledButton.icon(
           onPressed: _ready && !_busy ? _export : null,
           icon: _busy ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(Icons.lock_rounded, size: 18),
-          label: Text(_busy ? 'Encrypting…' : 'Encrypt and save'),
+          label: Text(_busy ? 'در حال رمزگذاری…' : 'رمزگذاری و ذخیره'),
         ),
       ],
     );
@@ -407,7 +407,7 @@ class _BackupPassphraseDialogState extends State<BackupPassphraseDialog> {
 
   @override
   Widget build(BuildContext context) => AlertDialog(
-        title: const Text('Open the backup'),
+        title: const Text('باز کردن نسخه پشتیبان'),
         content: SizedBox(
           width: 420,
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -421,19 +421,19 @@ class _BackupPassphraseDialogState extends State<BackupPassphraseDialog> {
               autocorrect: false,
               enableSuggestions: false,
               onSubmitted: (_) => _busy ? null : _open(),
-              decoration: InputDecoration(labelText: 'Passphrase', errorText: _error),
+              decoration: InputDecoration(labelText: 'عبارت عبور', errorText: _error),
             ),
             if (_busy) ...[
               const SizedBox(height: Space.md),
               const LinearProgressIndicator(),
               const SizedBox(height: Space.xs),
-              Text('Unlocking: this takes a moment on purpose.', style: context.text.bodySmall),
+              Text('در حال رمزگشایی؛ این مرحله عمداً کمی زمان‌بر است.', style: context.text.bodySmall),
             ],
           ]),
         ),
         actions: [
-          TextButton(onPressed: _busy ? null : () => Navigator.of(context).pop(), child: const Text('Cancel')),
-          FilledButton(onPressed: _busy ? null : _open, child: const Text('Open')),
+          TextButton(onPressed: _busy ? null : () => Navigator.of(context).pop(), child: const Text('انصراف')),
+          FilledButton(onPressed: _busy ? null : _open, child: const Text('باز کردن')),
         ],
       );
 }
@@ -496,12 +496,12 @@ class _ImportPreviewState extends ConsumerState<_ImportPreview> {
       await showDialog<void>(
         context: context,
         builder: (c) => AlertDialog(
-          title: const Text('Imported'),
+          title: const Text('درون‌ریزی انجام شد'),
           content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(parts.isEmpty ? 'Nothing new was imported.' : 'Imported ${_join(parts)}.'),
+            Text(parts.isEmpty ? 'مورد جدیدی درون‌ریزی نشد.' : '${_join(parts)} درون‌ریزی شد.'),
             if (report.posts > 0) ...[
               const SizedBox(height: Space.sm),
-              const Text('Posts that were scheduled on the other device are drafts here: schedule them again on the device that should post them.'),
+              const Text('پست‌های زمان‌بندی‌شده دستگاه دیگر در اینجا پیش‌نویس هستند؛ دوباره روی دستگاه مقصد زمان‌بندی کنید.'),
             ],
             for (final a in report.attention) ...[const SizedBox(height: Space.sm), Text(a)],
             if (p.mode == BackupMode.move) ...[
@@ -509,7 +509,7 @@ class _ImportPreviewState extends ConsumerState<_ImportPreview> {
               const Text('On the other device, open Settings > Data & privacy and choose "Remove them here" to finish the move.'),
             ],
           ]),
-          actions: [FilledButton(onPressed: () => Navigator.of(c).pop(), child: const Text('Done'))],
+          actions: [FilledButton(onPressed: () => Navigator.of(c).pop(), child: const Text('تأیید'))],
         ),
       );
     } on Object catch (e) {
@@ -529,17 +529,17 @@ class _ImportPreviewState extends ConsumerState<_ImportPreview> {
     final registry = ref.read(registryProvider);
     final from = [p.device?.label, if (p.exportedAt != null) DateFormat.yMMMd().format(p.exportedAt!.toLocal())].whereType<String>().join(', ');
     return AlertDialog(
-      title: Text(p.mode == BackupMode.move ? 'Import (moved accounts)' : 'Import'),
+      title: Text(p.mode == BackupMode.move ? 'درون‌ریزی حساب‌های منتقل‌شده' : 'درون‌ریزی'),
       content: SizedBox(
         width: 560,
         child: c == null
             ? const SizedBox(height: 80, child: Center(child: CircularProgressIndicator()))
             : SingleChildScrollView(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-                  if (from.isNotEmpty) Text('From $from', style: context.text.bodySmall?.copyWith(color: nf.textMuted)),
+                  if (from.isNotEmpty) Text('از $from', style: context.text.bodySmall?.copyWith(color: nf.textMuted)),
                   const SizedBox(height: Space.sm),
-                  Text('Accounts', style: context.text.titleSmall),
-                  if (c.isEmpty) const Text('No accounts in this backup.'),
+                  Text('حساب‌ها', style: context.text.titleSmall),
+                  if (c.isEmpty) const Text('حسابی در این نسخه پشتیبان وجود ندارد.'),
                   for (final x in c)
                     Row(children: [
                       Checkbox(
@@ -563,8 +563,8 @@ class _ImportPreviewState extends ConsumerState<_ImportPreview> {
                           value: _choices[x.item.account.id],
                           onChanged: _busy ? null : (v) => setState(() => _choices[x.item.account.id] = v!),
                           items: const [
-                            DropdownMenuItem(value: ImportChoice.replace, child: Text('Replace')),
-                            DropdownMenuItem(value: ImportChoice.keep, child: Text('Keep this device\'s')),
+                            DropdownMenuItem(value: ImportChoice.replace, child: Text('جایگزینی')),
+                            DropdownMenuItem(value: ImportChoice.keep, child: Text('حفظ اطلاعات این دستگاه')),
                           ],
                         ),
                     ]),
@@ -585,7 +585,7 @@ class _ImportPreviewState extends ConsumerState<_ImportPreview> {
                       controlAffinity: ListTileControlAffinity.leading,
                       value: _settings,
                       onChanged: _busy ? null : (v) => setState(() => _settings = v ?? false),
-                      title: const Text('Settings'),
+                      title: const Text('تنظیمات'),
                     ),
                   if (p.posts.isNotEmpty)
                     CheckboxListTile(
@@ -601,8 +601,8 @@ class _ImportPreviewState extends ConsumerState<_ImportPreview> {
               ),
       ),
       actions: [
-        TextButton(onPressed: _busy ? null : () => Navigator.of(context).pop(), child: const Text('Cancel')),
-        FilledButton(onPressed: c == null || _busy ? null : _import, child: Text(_busy ? 'Importing…' : 'Import')),
+        TextButton(onPressed: _busy ? null : () => Navigator.of(context).pop(), child: const Text('انصراف')),
+        FilledButton(onPressed: c == null || _busy ? null : _import, child: Text(_busy ? 'در حال درون‌ریزی…' : 'درون‌ریزی')),
       ],
     );
   }
