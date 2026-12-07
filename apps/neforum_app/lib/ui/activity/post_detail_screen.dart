@@ -52,7 +52,7 @@ class PostDetailScreen extends ConsumerWidget {
         const EmptyState(
           icon: Icons.search_off_rounded,
           title: 'این پست دیگر در برنامه وجود ندارد',
-          body: 'It was deleted, by you or because every network has it (Settings > Activity and history).',
+          body: 'پست توسط شما یا طبق تنظیمات نگهداری تاریخچه حذف شده است.',
         ),
       ]);
     }
@@ -125,7 +125,7 @@ class PostDetailScreen extends ConsumerWidget {
           ]),
         ),
         const SizedBox(height: Space.x3),
-        SectionHeader('شبکه‌ها', subtitle: '${post.targets.length} ${post.targets.length == 1 ? 'destination' : 'destinations'}'),
+        SectionHeader('شبکه‌ها', subtitle: '${post.targets.length} مقصد'),
         const SizedBox(height: Space.md),
         NfCard(
           padding: EdgeInsets.zero,
@@ -166,7 +166,7 @@ class PostDetailScreen extends ConsumerWidget {
         clipBehavior: Clip.antiAlias,
         child: Stack(children: [
           InteractiveViewer(child: MediaThumb(m, size: MediaQuery.sizeOf(context).height * 0.7, aspect: m.aspectRatio ?? 1, fit: BoxFit.contain, radius: BorderRadius.zero)),
-          Positioned(right: 8, top: 8, child: IconButton(onPressed: () => Navigator.pop(context), icon: const Icon(Icons.close_rounded, color: Colors.white), tooltip: 'بستن')),
+          PositionedDirectional(end: 8, top: 8, child: IconButton(onPressed: () => Navigator.pop(context), icon: const Icon(Icons.close_rounded, color: Colors.white), tooltip: 'بستن')),
           if ((m.altText ?? '').isNotEmpty)
             Positioned(
               left: 0,
@@ -310,7 +310,7 @@ class _TargetRowState extends ConsumerState<_TargetRow> {
                 // Retry posts only the rest when NEFORUM knows what is live;
                 // otherwise no Retry: it would post the live copies again.
                 if (t.canResume)
-                  Text('${_liveCount(t)} already live on ${d?.name ?? 'the network'}. Retry posts only the rest.', style: context.text.bodySmall)
+                  Text('${_liveCount(t)} بخش در ${d?.name ?? 'شبکه مقصد'} منتشر شده است؛ تلاش مجدد فقط بخش‌های باقی‌مانده را ارسال می‌کند.', style: context.text.bodySmall)
                 else if (t.isPartlyLive)
                   Text('Part of this is already live on ${d?.name ?? 'the network'}, so NEFORUM does not post it again. '
                       'Post what is missing again as a new post.', style: context.text.bodySmall),
@@ -322,15 +322,15 @@ class _TargetRowState extends ConsumerState<_TargetRow> {
                 ),
               ] else if (t.result?.seriesRemoteIds.isNotEmpty ?? false) ...[
                 const SizedBox(height: Space.xs),
-                Text('Posted as ${t.result!.seriesRemoteIds.length + 1} posts, one after the other', style: context.text.bodySmall),
+                Text('در قالب ${t.result!.seriesRemoteIds.length + 1} پست پی‌درپی منتشر شد', style: context.text.bodySmall),
               ] else if (t.result?.threadRemoteIds.isNotEmpty ?? false) ...[
                 const SizedBox(height: Space.xs),
-                Text('Posted as a ${t.result!.threadRemoteIds.length}-part thread', style: context.text.bodySmall),
+                Text('به‌صورت رشته ${t.result!.threadRemoteIds.length} بخشی منتشر شد', style: context.text.bodySmall),
               ] else if (t.result?.additionalRemoteIds.isNotEmpty ?? false) ...[
                 const SizedBox(height: Space.xs),
                 Text(copiesLabel(placementOfExtra(t.overrides.extra), t.result!.additionalRemoteIds.length), style: context.text.bodySmall),
               ],
-              if (t.attempts > 1) Text('${t.attempts} attempts', style: context.text.bodySmall?.copyWith(color: nf.textFaint, fontSize: 11)),
+              if (t.attempts > 1) Text('${t.attempts} تلاش', style: context.text.bodySmall?.copyWith(color: nf.textFaint, fontSize: 11)),
             ]),
           ),
           if (_busy) const Padding(padding: EdgeInsets.all(Space.sm), child: SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))),

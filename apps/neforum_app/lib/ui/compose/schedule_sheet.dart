@@ -2,7 +2,6 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
 import 'package:neforum_core/neforum_core.dart' hide Visibility;
 
 import '../../platform/env.dart';
@@ -699,7 +698,7 @@ class _ScheduleSheetState extends ConsumerState<ScheduleSheet> {
 
   static String _quickPickWhen((String, DateTime) pick) {
     final at = pick.$2;
-    final clock = persianDigits(DateFormat.jm('fa').format(at));
+    final clock = const TimeFormatting().clock(at);
     return switch (pick.$1) {
       'In 1 hour' => clock,
       'This evening' => 'امروز، $clock',
