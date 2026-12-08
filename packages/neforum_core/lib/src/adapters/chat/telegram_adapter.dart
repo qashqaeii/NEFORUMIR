@@ -79,9 +79,7 @@ class TelegramAdapter extends PlatformAdapter {
       supportsMarkdown: true,
       supportsHashtags: true,
       linkInText: true,
-      notes: 'Messages up to 4096 characters, captions on media up to 1024. When a post with media is longer '
-          'than 1024 characters NEFORUM sends the media first and the text as a separate message. '
-          'Basic Markdown (**bold**, *italic*, `code`, [links](https://…)) is converted to Telegram formatting.',
+      notes: 'پیام حداکثر ۴۰۹۶ و کپشن رسانه حداکثر ۱۰۲۴ کاراکتر است. برای متن بلندتر همراه رسانه، ابتدا رسانه و سپس متن جداگانه ارسال می‌شود. قالب‌بندی پایه Markdown به قالب تلگرام تبدیل می‌شود.',
     ),
     media: MediaRules(
       maxImages: telegramMaxAlbum,
@@ -91,9 +89,7 @@ class TelegramAdapter extends PlatformAdapter {
       videoMaxBytes: telegramFileMaxBytes,
       imageMimeTypes: {'image/jpeg', 'image/png', 'image/webp', 'image/gif'},
       videoMimeTypes: {'video/mp4'},
-      notes: 'Up to 10 photos/videos per post (sent as an album). Photos max 10 MB with width + height at most '
-          '10000 px and a side ratio of at most 20; videos (MP4) and GIFs max 50 MB. No alt text. One sound file '
-          'per post (50 MB): MP3 and M4A play in the chat; lossless and other files go as a document, unchanged.',
+      notes: 'حداکثر ۱۰ تصویر یا ویدیو در آلبوم. تصویر تا ۱۰ مگابایت، مجموع عرض و ارتفاع تا ۱۰۰۰۰ پیکسل و نسبت اضلاع تا ۲۰؛ ویدیو MP4 و GIF تا ۵۰ مگابایت. متن جایگزین پشتیبانی نمی‌شود. یک فایل صوتی تا ۵۰ مگابایت؛ MP3 و M4A در گفتگو پخش می‌شوند و سایر قالب‌ها بدون تغییر به‌صورت سند ارسال می‌شوند.',
       maxAudios: 1,
       audioMaxBytes: telegramFileMaxBytes,
       audioMimeTypes: AudioMimeTypes.all,

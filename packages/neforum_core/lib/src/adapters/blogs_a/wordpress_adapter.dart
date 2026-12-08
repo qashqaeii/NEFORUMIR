@@ -73,8 +73,7 @@ class WordPressAdapter extends PlatformAdapter {
       supportsHashtags: true,
       hashtagsAsField: true,
       linkInText: true,
-      notes: 'No length limit. Text is converted to HTML paragraphs (blank line = new paragraph, URLs become links); '
-          'set the "html" option to send your own HTML. Tags go into the WordPress tags field and are created when missing.',
+      notes: 'بدون محدودیت طول متن. متن به پاراگراف‌های HTML تبدیل می‌شود؛ خط خالی پاراگراف جدید و نشانی‌ها پیوند می‌شوند. گزینه html برای ارسال HTML دلخواه است. برچسب‌های ناموجود در وردپرس ایجاد می‌شوند.',
     ),
     media: MediaRules(
       maxImages: 20,
@@ -83,9 +82,7 @@ class WordPressAdapter extends PlatformAdapter {
       imageMimeTypes: _imageTypes,
       videoMimeTypes: _videoTypes,
       supportsAltText: true,
-      notes: 'WordPress itself has no per-post limit (the counts here are NEFORUM\'s). The maximum file size is your '
-          'host\'s PHP upload_max_filesize. The first image becomes the featured image; other files are placed in the post. '
-          'Sound files go to the media library unchanged and play in an audio block.',
+      notes: 'وردپرس محدودیت تعداد رسانه در هر نوشته ندارد؛ سقف‌های اینجا متعلق به نشرینو هستند. حجم فایل تابع upload_max_filesize میزبان است. تصویر اول شاخص و سایر فایل‌ها در نوشته درج می‌شوند. فایل صوتی بدون تغییر در کتابخانه رسانه و بلوک صوتی قرار می‌گیرد.',
       maxAudios: 5,
       audioMimeTypes: _audioTypes,
       keepsAudioBytes: true,
@@ -93,9 +90,8 @@ class WordPressAdapter extends PlatformAdapter {
     ),
     defaultQuotas: [],
     personalAccountOk: true,
-    accountRequirements: 'A self-hosted WordPress 5.6 or newer site served over https, and a user with at least the Author '
-        'role (Contributors can only submit drafts for review). No developer account or app review is needed.',
-    apiCostSummary: 'Free. WordPress has no API quota of its own; your web host may limit uploads or requests.',
+    accountRequirements: 'سایت وردپرس مستقل نسخه ۵٫۶ یا جدیدتر با HTTPS و کاربری حداقل با نقش نویسنده لازم است. مشارکت‌کننده فقط پیش‌نویس برای بررسی می‌فرستد. حساب توسعه‌دهنده یا بررسی برنامه لازم نیست.',
+    apiCostSummary: 'رایگان؛ وردپرس سهمیه API مستقل ندارد، اما میزبان ممکن است درخواست یا بارگذاری را محدود کند.',
     setupGuide: 'docs/platforms/wordpress.md',
     serverSideScheduling: true,
     supportsLinkField: false,

@@ -79,10 +79,7 @@ class LinkedInAdapter extends PlatformAdapter {
       supportsHashtags: true,
       hashtagsAsField: false,
       linkInText: true,
-      notes: 'Up to 3000 characters. LinkedIn does not document the counting unit, so NEFORUM counts '
-          'UTF-16 code units (emoji count as 2). Special characters ( ) [ ] { } < > @ | ~ _ * # are escaped '
-          'automatically; the extra backslashes may count toward the limit. The title is only used as the '
-          'link-card title or the video title. No threads, no content warnings.',
+      notes: 'حداکثر ۳۰۰۰ کاراکتر؛ نشرینو واحد UTF-16 را می‌شمارد و ایموجی دو واحد است. نویسه‌های ویژه خودکار escape می‌شوند و ممکن است در سقف شمارش شوند. عنوان فقط برای کارت پیوند یا ویدیو استفاده می‌شود. رشته پست و هشدار محتوا پشتیبانی نمی‌شوند.',
     ),
     media: MediaRules(
       // Sound goes as a video of one still picture, made by the app.
@@ -98,8 +95,7 @@ class LinkedInAdapter extends PlatformAdapter {
       requiresPublicMediaUrl: false,
       // 1.4.3: images in the order of their paragraphs, numbered in the text.
       paragraphMedia: ParagraphMediaStyle.markers,
-      notes: 'JPG, PNG or GIF (GIF up to 250 frames), fewer than 36,152,320 pixels; 1 image, or 2 to 20 images '
-          'as a multi-image post. One MP4 video, 3 s to 30 min, 75 KB to 500 MB. Images and video cannot be mixed.',
+      notes: 'تصویر JPG، PNG یا GIF تا ۲۵۰ فریم و کمتر از ۳۶٬۱۵۲٬۳۲۰ پیکسل؛ یک تصویر یا ۲ تا ۲۰ تصویر. یک ویدیو MP4 از ۳ ثانیه تا ۳۰ دقیقه و ۷۵ کیلوبایت تا ۵۰۰ مگابایت. ترکیب تصویر و ویدیو مجاز نیست.',
     ),
     defaultQuotas: [
       QuotaRule(
@@ -111,10 +107,8 @@ class LinkedInAdapter extends PlatformAdapter {
       ),
     ],
     personalAccountOk: true,
-    accountRequirements: 'A normal LinkedIn profile is enough. For automatic posting you create a free LinkedIn '
-        'developer app, which must be linked to a LinkedIn company Page you administer (creating a Page is free).',
-    apiCostSummary: 'Free. LinkedIn allows about 150 API calls per member per day, and you must reconnect every '
-        '60 days because LinkedIn sign-ins expire and cannot be renewed automatically.',
+    accountRequirements: 'حساب عادی لینکدین کافی است. انتشار خودکار به برنامه توسعه‌دهنده رایگان متصل به صفحه شرکتی تحت مدیریت شما نیاز دارد؛ ساخت صفحه رایگان است.',
+    apiCostSummary: 'رایگان؛ حدود ۱۵۰ درخواست API روزانه برای هر عضو. هر ۶۰ روز اتصال مجدد لازم است، زیرا ورود خودکار تمدید نمی‌شود.',
     setupGuide: 'docs/platforms/linkedin.md',
     serverSideScheduling: false,
     supportsLinkField: true,

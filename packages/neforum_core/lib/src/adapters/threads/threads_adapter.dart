@@ -125,8 +125,7 @@ class ThreadsAdapter extends PlatformAdapter {
       videoMimeTypes: {'video/mp4', 'video/quicktime'},
       supportsAltText: true,
       requiresPublicMediaUrl: true,
-      notes: 'JPEG/PNG up to 8 MB (320-1440 px wide, aspect ratio up to 10:1); MP4/MOV up to 1 GB and 5 minutes. '
-          'Up to 20 items in a carousel. Meta downloads media from a public URL, so a media host is required.',
+      notes: 'تصویر JPEG یا PNG تا ۸ مگابایت، عرض ۳۲۰ تا ۱۴۴۰ پیکسل و نسبت حداکثر ۱۰:۱؛ ویدیو MP4 یا MOV تا ۱ گیگابایت و ۵ دقیقه. کاروسل تا ۲۰ مورد. متا رسانه را از نشانی عمومی دریافت می‌کند؛ میزبان رسانه لازم است.',
     ),
     defaultQuotas: [
       QuotaRule(
@@ -138,11 +137,8 @@ class ThreadsAdapter extends PlatformAdapter {
       ),
     ],
     personalAccountOk: true,
-    accountRequirements: 'Any Threads profile works. For automatic posting you create your own free Meta developer app '
-        'with the "Access the Threads API" use case and add your profile as its Threads Tester, so no App Review '
-        'is needed.',
-    apiCostSummary: 'The Threads API is free. Each profile can publish up to 250 posts per day through it; '
-        'images and videos must first be uploaded to a public media host you configure.',
+    accountRequirements: 'هر حساب تردز قابل استفاده است. برای انتشار خودکار برنامه رایگان متا با گزینه Access the Threads API بسازید و حساب خود را به‌عنوان Threads Tester اضافه کنید؛ بررسی برنامه لازم نیست.',
+    apiCostSummary: 'API تردز رایگان است؛ هر حساب تا ۲۵۰ پست روزانه. تصویر و ویدیو ابتدا باید در میزبان عمومی تنظیم‌شده توسط شما بارگذاری شوند.',
     setupGuide: 'docs/platforms/threads.md',
     serverSideScheduling: false,
     supportsLinkField: false,

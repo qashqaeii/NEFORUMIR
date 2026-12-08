@@ -110,9 +110,7 @@ class XAdapter extends PlatformAdapter {
       supportsThreads: true,
       supportsHashtags: true,
       linkInText: true,
-      notes: 'Weighted count: most Latin/Cyrillic characters count 1, CJK and emoji count 2, every link counts 23. '
-          'Longer posts need X Premium on the posting account, so NEFORUM splits long text into a thread unless '
-          'the account has an X Premium plan (read from X, or set on the account card).',
+      notes: 'شمارش وزنی: بیشتر نویسه‌های لاتین و سیریلیک یک واحد، نویسه‌های شرق آسیا و ایموجی دو واحد و هر پیوند ۲۳ واحد است. متن بلند به X Premium نیاز دارد؛ در غیر این صورت نشرینو متن را به رشته پست تقسیم می‌کند.',
     ),
     media: media,
     defaultQuotas: [
@@ -140,11 +138,8 @@ class XAdapter extends PlatformAdapter {
       ),
     ],
     personalAccountOk: true,
-    accountRequirements: 'Any X account works. Automatic posting needs your own X developer app (created at '
-        'console.x.com, no review) with credits on it; hand-off needs only the X app or website.',
-    apiCostSummary: 'Since February 2026 new X developer accounts are pay-per-use with no free tier: each post '
-        'costs about \$0.015, or \$0.20 if it contains a link, paid from credits you buy at console.x.com. '
-        'Hand-off is free because you press Post yourself.',
+    accountRequirements: 'هر حساب X قابل استفاده است. انتشار خودکار به برنامه توسعه‌دهنده در console.x.com و اعتبار خریداری‌شده نیاز دارد؛ انتشار دستی فقط به برنامه یا وب‌سایت X نیاز دارد.',
+    apiCostSummary: 'طبق تعرفه ثبت‌شده در سورس از فوریه ۲۰۲۶، API حساب‌های توسعه‌دهنده جدید پرداخت به‌ازای مصرف دارد و رایگان نیست. انتشار دستی رایگان است؛ نشرینو هزینه API پرداخت نمی‌کند.',
     setupGuide: 'docs/platforms/x.md',
     serverSideScheduling: false,
     supportsLinkField: false,

@@ -42,3 +42,6 @@ Restricted Chrome and Firefox content-script host matches to approved existing s
 
 ## Selected adapter localization follow-up
 Translated exact user-facing authentication, configuration, validation and publishing failure literals in 10 selected adapter files. Preserved error kinds, identifiers and API payloads. WhatsApp and YouTube Posts were inspected but no matching literals changed. Multiline descriptor notes, dynamic errors, related helper files and regression expectations remain to audit. CI not verified; phase 1 not complete.
+
+## Descriptor localization
+Localized remaining English descriptor notes, requirements and API cost summaries in WordPress, Telegram, LinkedIn, Threads and X. X paid API is explicitly distinguished from free manual publishing. CI and full localization acceptance remain pending.
