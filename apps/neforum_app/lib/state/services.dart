@@ -18,6 +18,7 @@ import '../platform/ui_bridge.dart';
 import 'cloud_sync.dart';
 import 'composer_draft.dart' show kComposerDraftFile;
 import 'demo.dart';
+import 'network_scope.dart';
 import 'media_host_config.dart';
 import 'publish_result_notices.dart';
 import 'settings.dart';
@@ -103,7 +104,7 @@ class AppServices {
   static Future<AppServices> create({required bool demo, AppStorage? storage, BrowserBridge? browserBridge, @visibleForTesting String? journalProcess}) async {
     final st = storage ?? await openAppStorage();
     final settings = AppSettings.fromJson(await st.readJson('settings.json') ?? const {});
-    final real = builtinRegistry();
+    final real = nashrinoRegistry();
 
     late final AccountRepository accounts;
     late final PostRepository posts;

@@ -33,3 +33,6 @@ Only X, Threads, Facebook, LinkedIn, Instagram, TikTok, YouTube Posts, Pinterest
 
 ## Approved scope follow-up
 Added a product-facing account provider; account management and composer destination picker use it. Default and automatic selections and explicit new selections use the allowlist. Raw account lookup, existing post targets, history and scheduler remain unchanged to preserve legacy data and prior commitments. Existing legacy drafts and scheduled posts are not migrated or cancelled. Further audit of direct connection services, dashboard, extension and legacy draft editing remains open. CI pending.
+
+## Runtime scope enforcement
+Owner confirmed there is no user data in the app. Production and demo AppServices now instantiate only the 12 approved adapters, rather than exposing the full registry to runtime consumers. Demo seeds use approved destinations only. Source adapters remain intact; no database deletion. Added exact runtime registry regression test. Extension permissions and independent build/test verification remain pending.

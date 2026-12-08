@@ -219,17 +219,13 @@ Future<void> seedDemo({
     await accounts.upsert(a);
   }
 
-  await add('mastodon', PlatformTier.openApi, 'Robin Okafor', '@robin@fosstodon.org');
-  await add('bluesky', PlatformTier.openApi, 'Robin Okafor', '@robin.bsky.social');
   await add('x', PlatformTier.byokApi, 'Robin Okafor', '@robinmakes');
   await add('threads', PlatformTier.byokApi, 'Robin Okafor', '@robin.makes');
   await add('instagram', PlatformTier.handoff, 'robin.makes', '@robin.makes');
   await add('linkedin', PlatformTier.byokApi, 'Robin Okafor', 'Maker · Open source');
-  await add('reddit', PlatformTier.openApi, 'u/robinmakes', 'r/selfhosted');
   await add('telegram', PlatformTier.openApi, 'Robin\'s Workshop', '@robinsworkshop');
   await add('tiktok', PlatformTier.handoff, 'robin.makes', '@robin.makes');
   await add('youtube_posts', PlatformTier.handoff, 'Robin Makes', '@robinmakes');
-  await add('nostr', PlatformTier.openApi, 'Robin', 'npub1robin…k2x');
 
   String? id(String platform) => made.where((a) => a.platformId == platform).map((a) => a.id).firstOrNull;
   List<PostTarget> targets(List<String> platforms, {TargetStatus status = TargetStatus.pending, Map<String, TargetStatus> special = const {}}) => [
@@ -254,7 +250,7 @@ Future<void> seedDemo({
     createdAt: now.subtract(const Duration(days: 2, hours: 3)),
     updatedAt: now.subtract(const Duration(days: 2, hours: 3)),
     status: PostStatus.published,
-    targets: targets(['mastodon', 'bluesky', 'x', 'linkedin', 'reddit', 'nostr'], status: TargetStatus.published),
+    targets: targets(['x', 'linkedin', 'threads'], status: TargetStatus.published),
   ));
 
   await posts.upsert(Post(
@@ -265,7 +261,7 @@ Future<void> seedDemo({
     updatedAt: now.subtract(const Duration(hours: 19)),
     status: PostStatus.partial,
     targets: targets(
-      ['mastodon', 'bluesky', 'threads', 'instagram', 'tiktok', 'x'],
+      ['threads', 'instagram', 'tiktok', 'x'],
       status: TargetStatus.published,
       special: {'instagram': TargetStatus.awaitingHandoff, 'tiktok': TargetStatus.awaitingHandoff, 'x': TargetStatus.failed},
     ),
@@ -281,16 +277,7 @@ Future<void> seedDemo({
     updatedAt: now.subtract(const Duration(hours: 2)),
     scheduledAt: streamAt,
     status: PostStatus.scheduled,
-    targets: [
-      // Mastodon holds this one itself (server-side scheduling).
-      for (final t in targets(['mastodon', 'bluesky', 'x', 'threads', 'telegram', 'instagram']))
-        t.accountId == id('mastodon')
-            ? t.copyWith(
-                status: TargetStatus.heldByPlatform,
-                result: PublishResult.scheduled(remoteId: 'demo-held-1', scheduledFor: streamAt, remoteUrl: registry.descriptor('mastodon')?.homepage),
-              )
-            : t,
-    ],
+    targets: targets(['x', 'threads', 'telegram', 'instagram']),
   ));
 
   await posts.upsert(Post(
@@ -300,7 +287,7 @@ Future<void> seedDemo({
     updatedAt: now.subtract(const Duration(hours: 1)),
     scheduledAt: DateTime(now.year, now.month, now.day + 3, 12, 0),
     status: PostStatus.scheduled,
-    targets: targets(['mastodon', 'bluesky', 'linkedin', 'reddit']),
+    targets: targets(['linkedin', 'telegram']),
   ));
 
   await posts.upsert(Post(
@@ -309,7 +296,7 @@ Future<void> seedDemo({
     createdAt: now.subtract(const Duration(minutes: 30)),
     updatedAt: now.subtract(const Duration(minutes: 30)),
     status: PostStatus.draft,
-    targets: targets(['mastodon', 'bluesky']),
+    targets: targets(['x', 'threads']),
   ));
 
   // Quota usage so the meters have something to show.
