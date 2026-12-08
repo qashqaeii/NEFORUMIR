@@ -113,7 +113,7 @@ class _SignInsScreenState extends ConsumerState<SignInsScreen> {
 
     return PageBody(maxWidth: 980, children: [
       Align(
-        alignment: Alignment.centerLeft,
+        alignment: AlignmentDirectional.centerStart,
         child: TextButton.icon(
           onPressed: () => context.go(AppSection.accounts.path),
           icon: const Icon(Icons.arrow_back_rounded, size: 18),
@@ -163,7 +163,7 @@ class _SignInsScreenState extends ConsumerState<SignInsScreen> {
           ],
       if (accounts.isNotEmpty)
         Align(
-          alignment: Alignment.centerLeft,
+          alignment: AlignmentDirectional.centerStart,
           child: TextButton.icon(
             onPressed: () => showGuideSheet(context, 'sign-in-lifetimes', asset: 'sign-in-lifetimes.md'),
             icon: const Icon(Icons.menu_book_outlined, size: 18),
@@ -281,7 +281,7 @@ class _SignInRowView extends StatelessWidget {
             when,
             const SizedBox(height: Space.sm),
             words,
-            if (hasActions) ...[const SizedBox(height: Space.sm), Align(alignment: Alignment.centerLeft, child: actions)],
+            if (hasActions) ...[const SizedBox(height: Space.sm), Align(alignment: AlignmentDirectional.centerStart, child: actions)],
           ]);
         }
         return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -290,10 +290,10 @@ class _SignInRowView extends StatelessWidget {
             const SizedBox(width: Space.lg),
             Expanded(flex: 4, child: when),
             const SizedBox(width: Space.lg),
-            Expanded(flex: 4, child: hasActions ? Align(alignment: Alignment.topRight, child: actions) : const SizedBox.shrink()),
+            Expanded(flex: 4, child: hasActions ? Align(alignment: AlignmentDirectional.topEnd, child: actions) : const SizedBox.shrink()),
           ]),
           const SizedBox(height: Space.sm),
-          Padding(padding: const EdgeInsets.only(left: 36 + Space.md), child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 680), child: words)),
+          Padding(padding: const EdgeInsetsDirectional.only(start: 36 + Space.md), child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 680), child: words)),
         ]);
       }),
     );

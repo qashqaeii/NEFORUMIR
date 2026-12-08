@@ -181,7 +181,7 @@ class _DetailsBody extends StatelessWidget {
         ),
         const SizedBox(height: Space.md),
         Align(
-          alignment: Alignment.centerLeft,
+          alignment: AlignmentDirectional.centerStart,
           child: OutlinedButton.icon(
             onPressed: copy,
             icon: const Icon(Icons.copy_rounded, size: 16),

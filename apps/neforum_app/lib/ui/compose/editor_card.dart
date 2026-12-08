@@ -1,3 +1,4 @@
+import '../activity/persian_date.dart';
 import 'package:desktop_drop/desktop_drop.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -226,7 +227,7 @@ class _EditorCardState extends ConsumerState<EditorCard> {
               if (c.poll != null)
                 _MetaChip(
                   icon: c.poll!.isQuiz ? Icons.quiz_outlined : Icons.poll_outlined,
-                  label: '${c.poll!.isQuiz ? 'آزمون' : (c.poll!.imageOptions ? 'نظرسنجی تصویری' : 'نظرسنجی')} · ${c.poll!.cleanOptions.length} پاسخ'
+                  label: '${c.poll!.isQuiz ? 'آزمون' : (c.poll!.imageOptions ? 'نظرسنجی تصویری' : 'نظرسنجی')} · ${persianDigits(c.poll!.cleanOptions.length)} پاسخ'
                       '${pollNetworks.isEmpty ? ' · هیچ شبکه‌ای از نظرسنجی پشتیبانی نمی‌کند' : ''}',
                   tone: pollNetworks.isEmpty ? nf.warning : nf.accent,
                   onTap: () => _editPoll(context, pollNetworks),
@@ -556,7 +557,7 @@ class _ThreadPartEditorsState extends ConsumerState<ThreadPartEditors> {
         Padding(
           padding: const EdgeInsets.only(top: Space.sm),
           child: Align(
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             child: TextButton.icon(
               onPressed: _add,
               icon: const Icon(Icons.add_rounded, size: 18),
@@ -575,9 +576,9 @@ class _ThreadConnector extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(left: Space.xl + 6),
+        padding: const EdgeInsetsDirectional.only(start: Space.xl + 6),
         child: Align(
-          alignment: Alignment.centerLeft,
+          alignment: AlignmentDirectional.centerStart,
           child: Container(width: 2, height: Space.md, color: context.nf.borderStrong),
         ),
       );
@@ -621,14 +622,14 @@ class _PartEditor extends ConsumerWidget {
         Row(children: [
           Icon(Icons.subdirectory_arrow_right_rounded, size: 16, color: nf.textFaint),
           const SizedBox(width: Space.xs),
-          Expanded(child: Text('بخش $number', style: context.text.labelMedium?.copyWith(color: nf.textMuted))),
+          Expanded(child: Text('بخش ${persianDigits(number)}', style: context.text.labelMedium?.copyWith(color: nf.textMuted))),
           CharRing(used: budget.used, max: budget.max, parts: budget.parts, size: 20, alwaysShowCount: true),
           const SizedBox(width: Space.xs),
           if (perPart)
             ToolButton(
               key: ValueKey('part-add-media-$index'),
               icon: Icons.add_photo_alternate_outlined,
-              tooltip: 'افزودن تصویر، ویدیو یا صدا به بخش $number',
+              tooltip: 'افزودن تصویر، ویدیو یا صدا به بخش ${persianDigits(number)}',
               size: 32,
               badge: own.isEmpty ? null : '${own.length}',
               onPressed: () => pickAndAttachMedia(context, ref, part: index),
@@ -636,18 +637,18 @@ class _PartEditor extends ConsumerWidget {
           ToolButton(
             key: ValueKey('part-move-up-$index'),
             icon: Icons.arrow_upward_rounded,
-            tooltip: 'انتقال بخش $number به بالا',
+            tooltip: 'انتقال بخش ${persianDigits(number)} به بالا',
             size: 32,
             onPressed: onMoveUp,
           ),
           ToolButton(
             key: ValueKey('part-move-down-$index'),
             icon: Icons.arrow_downward_rounded,
-            tooltip: 'انتقال بخش $number به پایین',
+            tooltip: 'انتقال بخش ${persianDigits(number)} به پایین',
             size: 32,
             onPressed: onMoveDown,
           ),
-          ToolButton(icon: Icons.close_rounded, tooltip: 'حذف بخش $number', size: 32, onPressed: onRemove),
+          ToolButton(icon: Icons.close_rounded, tooltip: 'حذف بخش ${persianDigits(number)}', size: 32, onPressed: onRemove),
         ]),
         EmojiTargetField(
           controller: field.controller,
@@ -909,7 +910,7 @@ class _MetaChip extends StatelessWidget {
         customBorder: Radii.stadium,
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.only(left: Space.sm, right: 2, top: 2, bottom: 2),
+          padding: const EdgeInsetsDirectional.only(start: Space.sm, end: 2, top: 2, bottom: 2),
           child: Row(mainAxisSize: MainAxisSize.min, children: [
             Icon(icon, size: 14, color: tone),
             const SizedBox(width: Space.xs),

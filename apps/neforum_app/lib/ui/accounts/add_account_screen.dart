@@ -1,3 +1,4 @@
+import '../activity/persian_date.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -210,7 +211,7 @@ class _Stepper extends StatelessWidget {
             if (i < current || step == _Step.done)
               Icon(Icons.check_rounded, size: 14, color: nf.success)
             else
-              Text('${i + 1}', style: context.text.labelSmall?.copyWith(color: i == current ? nf.accent : nf.textFaint)),
+              Text(persianDigits(i + 1), style: context.text.labelSmall?.copyWith(color: i == current ? nf.accent : nf.textFaint)),
             const SizedBox(width: Space.xs + 2),
             Text(labels[i], style: context.text.labelMedium?.copyWith(color: i <= current ? nf.text : nf.textFaint)),
           ]),
@@ -257,7 +258,7 @@ class _Success extends ConsumerWidget {
           ]),
         ),
         const SizedBox(height: Space.xl),
-        Text('${d?.name ?? 'Account'} is connected', textAlign: TextAlign.center, style: context.text.headlineMedium),
+        Text('${d?.name ?? 'حساب'} متصل شد', textAlign: TextAlign.center, style: context.text.headlineMedium),
         const SizedBox(height: Space.xs),
         Text(account.handle ?? account.displayName, style: context.text.bodyMedium?.copyWith(color: nf.textFaint)),
         const SizedBox(height: Space.md),

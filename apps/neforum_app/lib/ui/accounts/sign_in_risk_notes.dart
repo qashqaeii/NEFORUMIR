@@ -1,3 +1,4 @@
+import '../activity/persian_date.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -107,7 +108,7 @@ Future<bool> confirmSignInRisks(BuildContext context, List<SignInRisk> risks) as
   final go = await showDialog<bool>(
     context: context,
     builder: (c) => AlertDialog(
-      title: Text(missing.length == 1 ? 'ممکن است انتشار در ${missing.single.network} انجام نشود' : 'ممکن است انتشار در ${missing.length} شبکه انجام نشود'),
+      title: Text(missing.length == 1 ? 'ممکن است انتشار در ${missing.single.network} انجام نشود' : 'ممکن است انتشار در ${persianDigits(missing.length)} شبکه انجام نشود'),
       content: SingleChildScrollView(
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
           for (final r in missing) Padding(padding: const EdgeInsets.only(bottom: Space.sm), child: Text(r.text)),

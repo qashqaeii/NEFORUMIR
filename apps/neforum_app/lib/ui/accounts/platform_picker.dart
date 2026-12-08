@@ -1,3 +1,4 @@
+import '../activity/persian_date.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:neforum_core/neforum_core.dart' hide Visibility;
@@ -187,7 +188,7 @@ class _PlatformTileCard extends StatelessWidget {
                   child: Row(mainAxisSize: MainAxisSize.min, children: [
                     Icon(Icons.check_circle_rounded, size: 15, color: nf.success),
                     const SizedBox(width: Space.xxs),
-                    Text(accounts == 1 ? '۱ حساب' : '$accounts حساب', style: context.text.labelSmall?.copyWith(color: nf.textFaint)),
+                    Text(accounts == 1 ? '۱ حساب' : '${persianDigits(accounts)} حساب', style: context.text.labelSmall?.copyWith(color: nf.textFaint)),
                   ]),
                 ),
               ],
