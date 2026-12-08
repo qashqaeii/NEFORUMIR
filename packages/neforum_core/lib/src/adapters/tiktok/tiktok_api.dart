@@ -179,7 +179,7 @@ PublishError mapTikTokError({
   final msg = '$context failed ($detail)';
   switch (code) {
     case 'access_token_invalid':
-      return PublishError.auth('TikTok access token is invalid or expired; reconnect the account',
+      return PublishError.auth('توکن دسترسی تیک‌تاک نامعتبر یا منقضی است؛ دوباره متصل شوید',
           raw: raw, statusCode: status);
     case 'scope_not_authorized':
       return PublishError.auth('TikTok did not grant the video.publish / video.upload permission; reconnect and tick every permission',
@@ -188,16 +188,16 @@ PublishError mapTikTokError({
       return PublishError.quota('TikTok rate limit hit ($context)',
           raw: raw, statusCode: status, retryAfter: retryAfter ?? const Duration(minutes: 1));
     case 'spam_risk_too_many_posts':
-      return PublishError.quota('This TikTok account reached its daily posting cap; try again tomorrow',
+      return PublishError.quota('سقف انتشار روزانه حساب تیک‌تاک پر شده است؛ فردا تلاش کنید',
           raw: raw, statusCode: status, retryAfter: retryAfter);
     case 'spam_risk_too_many_pending_share':
-      return PublishError.quota('TikTok allows at most 5 pending drafts per 24 hours; finish or delete some in the TikTok inbox',
+      return PublishError.quota('تیک‌تاک در ۲۴ ساعت حداکثر ۵ پیش‌نویس معلق می‌پذیرد؛ برخی را در صندوق تیک‌تاک تکمیل یا حذف کنید',
           raw: raw, statusCode: status, retryAfter: retryAfter);
     case 'reached_active_user_cap':
-      return PublishError.quota('Your TikTok developer app reached its daily limit of posting users',
+      return PublishError.quota('برنامه توسعه‌دهنده تیک‌تاک به سقف روزانه کاربران منتشرکننده رسیده است',
           raw: raw, statusCode: status, retryAfter: retryAfter);
     case 'spam_risk_user_banned_from_posting':
-      return PublishError.platform('TikTok has banned this account from posting', raw: raw, statusCode: status);
+      return PublishError.platform('تیک‌تاک انتشار محتوا را برای این حساب مسدود کرده است', raw: raw, statusCode: status);
     case 'unaudited_client_can_only_post_to_private_accounts':
       return PublishError(
           kind: PublishErrorKind.configuration,
@@ -212,9 +212,9 @@ PublishError mapTikTokError({
           raw: raw,
           statusCode: status);
     case 'privacy_level_option_mismatch':
-      return PublishError.validation('The chosen TikTok privacy level is not allowed for this account', raw: raw, statusCode: status);
+      return PublishError.validation('سطح حریم خصوصی انتخاب‌شده برای این حساب مجاز نیست', raw: raw, statusCode: status);
     case 'app_version_check_failed':
-      return PublishError.validation('Photo drafts need TikTok app version 31.8 or newer on your phone', raw: raw, statusCode: status);
+      return PublishError.validation('پیش‌نویس تصویر به نسخه ۳۱٫۸ یا جدیدتر تیک‌تاک نیاز دارد', raw: raw, statusCode: status);
     case 'invalid_param':
       return PublishError.validation(msg, raw: raw, statusCode: status);
     case 'internal_error':

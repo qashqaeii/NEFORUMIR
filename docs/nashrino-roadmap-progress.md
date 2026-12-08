@@ -54,3 +54,6 @@ Synchronized all 12 Persian quick-start guides into checked-in offline assets. A
 
 ## Browser extension dynamic messages
 Localized nine remaining dynamic messages for automatic posting, tags, age ratings, AI labels, poll and quiz fields in source and both bundled browser copies. Preserved site selectors and protocol values. APK run 48002477943 pending at inspection; browser runtime tests and remaining localization audit not complete.
+
+## API helper localization
+Translated 50 exact error literals across eight selected API helper files. Preserved raw diagnostic fields, error kinds, interpolation and retry flags. Remaining multiline messages, upstream error details and test expectations require audit. CI run 48002477943 cancelled; latest run 48002781273 pending at inspection. Phase 1 remains open.

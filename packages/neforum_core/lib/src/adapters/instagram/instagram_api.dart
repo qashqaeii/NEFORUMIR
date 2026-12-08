@@ -93,7 +93,7 @@ class InstagramApi {
     final body = unwrapData(res.jsonMap);
     final token = body['access_token'];
     if (token is! String || token.isEmpty) {
-      throw const AdapterException(PublishError.auth('Instagram did not return an access token'));
+      throw const AdapterException(PublishError.auth('اینستاگرام توکن دسترسی را برنگرداند'));
     }
     return InstagramShortToken(token, _string(body['user_id']), _permissions(body['permissions']));
   }
@@ -131,7 +131,7 @@ class InstagramApi {
     final userId = _string(body['user_id']) ?? _string(body['id']);
     final username = _string(body['username']);
     if (userId == null || username == null) {
-      throw const AdapterException(PublishError.platform('Instagram did not return your account id'));
+      throw const AdapterException(PublishError.platform('اینستاگرام شناسه حساب را برنگرداند'));
     }
     return InstagramProfile(
       userId: userId,
@@ -149,7 +149,7 @@ class InstagramApi {
     final res = await _guard('creating ${label ?? 'the media container'}',
         () => ctx.http.postForm(graph('$igUserId/media'), fields, headers: _auth(token)));
     final id = _string(res.jsonMap['id']);
-    if (id == null) throw const AdapterException(PublishError.platform('Instagram returned no container id'));
+    if (id == null) throw const AdapterException(PublishError.platform('شناسه محفظه رسانه اینستاگرام دریافت نشد'));
     return id;
   }
 
@@ -178,9 +178,9 @@ class InstagramApi {
         if (sub == 2207008 && ++notYetAvailable <= maxNotYetAvailable && i < pollSchedule.length - 1) continue;
         throw AdapterException(mapHttpFailure(f, context: what));
       } on TimeoutException {
-        throw AdapterException(PublishError.network('Timed out while $what'));
+        throw AdapterException(PublishError.network('مهلت عملیات $what به پایان رسید'));
       } on http.ClientException catch (e) {
-        throw AdapterException(PublishError.network('The connection failed while $what.', raw: NeforumHttp.transportDetails(e)));
+        throw AdapterException(PublishError.network('ارتباط هنگام عملیات $what قطع شد.', raw: NeforumHttp.transportDetails(e)));
       }
       final body = res.jsonMap;
       final code = _string(body['status_code']) ?? 'IN_PROGRESS';
@@ -208,7 +208,7 @@ class InstagramApi {
     final res = await _guard('publishing the post',
         () => ctx.creating(label, () => ctx.http.postForm(graph('$igUserId/media_publish'), {'creation_id': containerId}, headers: _auth(token))));
     final id = _string(res.jsonMap['id']);
-    if (id == null) throw const AdapterException(PublishError.platform('Instagram returned no media id'));
+    if (id == null) throw const AdapterException(PublishError.platform('شناسه رسانه اینستاگرام دریافت نشد'));
     return id;
   }
 
@@ -231,16 +231,16 @@ class InstagramApi {
     } on HttpFailure catch (f) {
       throw AdapterException(mapHttpFailure(f, context: what));
     } on TimeoutException {
-      throw AdapterException(PublishError.network('Timed out while $what'));
+      throw AdapterException(PublishError.network('مهلت عملیات $what به پایان رسید'));
     } on http.ClientException catch (e) {
-      throw AdapterException(PublishError.network('The connection failed while $what.', raw: NeforumHttp.transportDetails(e)));
+      throw AdapterException(PublishError.network('ارتباط هنگام عملیات $what قطع شد.', raw: NeforumHttp.transportDetails(e)));
     }
   }
 
   InstagramLongToken _longToken(Map<String, dynamic> json) {
     final token = json['access_token'];
     if (token is! String || token.isEmpty) {
-      throw const AdapterException(PublishError.auth('Instagram did not return a long-lived token'));
+      throw const AdapterException(PublishError.auth('اینستاگرام توکن بلندمدت را برنگرداند'));
     }
     final secs = json['expires_in'];
     final n = secs is int ? secs : int.tryParse('$secs');
@@ -312,14 +312,14 @@ PublishError mapHttpFailure(HttpFailure f, {String? context}) {
     case 102: // session error
     case 10: // permission not granted
     case 200: // permission error
-      return PublishError.auth('$msg (reconnect your Instagram account)', raw: raw, statusCode: status, notAllowed: code == 10 || code == 200 ? true : null);
+      return PublishError.auth('$msg (حساب اینستاگرام را دوباره متصل کنید)', raw: raw, statusCode: status, notAllowed: code == 10 || code == 200 ? true : null);
     case 4: // app-level throttling
     case 17: // user-level throttling
     case 32:
     case 613:
     case 341:
     case 80002: // Instagram Business Use Case rate limit (Graph rate-limiting doc)
-      return PublishError.quota('$msg (Instagram rate limit)',
+      return PublishError.quota('$msg (محدودیت نرخ درخواست اینستاگرام)',
           raw: raw, statusCode: status, retryAfter: f.response.retryAfter ?? _bucRetryAfter(f.response.headers));
     case 1:
     case 2:

@@ -119,7 +119,7 @@ class XApi {
     final id = _str(data['id']);
     final username = _str(data['username']);
     if (id == null || username == null) {
-      throw const AdapterException(PublishError.platform('X did not return the signed-in user'));
+      throw const AdapterException(PublishError.platform('اطلاعات کاربر واردشده به X دریافت نشد'));
     }
     return XUser(
       id: id,
@@ -171,7 +171,7 @@ class XApi {
     final res = await _call('POST', XEndpoints.tweets, json: body);
     final id = _str(_map(res.jsonMap['data'])['id']);
     if (id == null) {
-      throw AdapterException(PublishError.platform('X accepted the post but returned no id', raw: _snippet(res.body)));
+      throw AdapterException(PublishError.platform('X پست را پذیرفت اما شناسه آن را برنگرداند', raw: _snippet(res.body)));
     }
     return id;
   }
@@ -183,7 +183,7 @@ class XApi {
     final res = await _call('POST', XEndpoints.articleDraft, json: body);
     final id = _str(_map(res.jsonMap['data'])['id']);
     if (id == null) {
-      throw AdapterException(PublishError.platform('X saved the Article but returned no id', raw: _snippet(res.body)));
+      throw AdapterException(PublishError.platform('X مقاله را ذخیره کرد اما شناسه آن را برنگرداند', raw: _snippet(res.body)));
     }
     return id;
   }
@@ -194,7 +194,7 @@ class XApi {
     final res = await _call('POST', XEndpoints.articlePublish(articleId), json: const {});
     final id = _str(_map(res.jsonMap['data'])['post_id']);
     if (id == null) {
-      throw AdapterException(PublishError.platform('X published the Article but returned no post id', raw: _snippet(res.body)));
+      throw AdapterException(PublishError.platform('X مقاله را منتشر کرد اما شناسه پست را برنگرداند', raw: _snippet(res.body)));
     }
     return id;
   }
@@ -265,7 +265,7 @@ class XApi {
       if (state == 'failed') {
         final err = _map(p['error']);
         final why = _str(err['message']) ?? _str(err['name']) ?? 'unknown reason';
-        throw AdapterException(PublishError.validation('X could not process the media: $why'));
+        throw AdapterException(PublishError.validation('X نتوانست رسانه را پردازش کند: $why'));
       }
       if (waited >= _maxProcessingWait) break;
       final secs = (_int(p['check_after_secs']) ?? 2).clamp(0, 30);
@@ -276,7 +276,7 @@ class XApi {
       final res = await _call('GET', XEndpoints.mediaStatus(id));
       current = _map(res.jsonMap['data'])['processing_info'];
     }
-    throw const AdapterException(PublishError.network('X is still processing the media; try again later'));
+    throw const AdapterException(PublishError.network('X همچنان در حال پردازش رسانه است؛ بعداً تلاش کنید'));
   }
 
   /// Alt text is a nicety: a failure here must not lose the whole post.
@@ -316,7 +316,7 @@ class XApi {
   static String _requireMediaId(Map<String, dynamic> data, NeforumResponse res) {
     final id = _str(data['id']) ?? _str(data['media_id_string']);
     if (id == null) {
-      throw AdapterException(PublishError.platform('X accepted the upload but returned no media id', raw: _snippet(res.body)));
+      throw AdapterException(PublishError.platform('X بارگذاری را پذیرفت اما شناسه رسانه را برنگرداند', raw: _snippet(res.body)));
     }
     return id;
   }

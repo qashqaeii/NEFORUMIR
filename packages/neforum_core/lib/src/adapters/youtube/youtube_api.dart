@@ -170,7 +170,7 @@ PublishError mapYouTubeError(NeforumResponse res, {required String context, requ
         notAllowed: true);
   }
   if (status == 401 || reason == 'authError' || reason == 'UNAUTHENTICATED') {
-    return PublishError.auth('Your YouTube sign-in is no longer valid; reconnect the account',
+    return PublishError.auth('اعتبار ورود یوتیوب پایان یافته است؛ دوباره متصل شوید',
         raw: raw, statusCode: status);
   }
   if (_validationReasons.contains(reason)) {
@@ -296,7 +296,7 @@ class YouTubeResumableUpload {
     if (!res.ok) throw AdapterException(mapYouTubeError(res, context: 'YouTube upload start', now: ctx.now()));
     final location = Uri.tryParse(res.headers['location'] ?? '');
     if (location == null || !location.hasScheme) {
-      throw const AdapterException(PublishError.platform('YouTube did not return an upload session URL'));
+      throw const AdapterException(PublishError.platform('نشانی نشست بارگذاری یوتیوب دریافت نشد'));
     }
     return location;
   }
@@ -359,7 +359,7 @@ class YouTubeResumableUpload {
       }
       if (res.statusCode == 200 || res.statusCode == 201) return res.jsonMap;
       if (res.statusCode == 308) {
-        lastError = const PublishError.network('YouTube upload incomplete');
+        lastError = const PublishError.network('بارگذاری یوتیوب ناقص ماند');
         continue;
       }
       final err = _sessionError(res);
@@ -367,7 +367,7 @@ class YouTubeResumableUpload {
       lastError = err;
     }
     if (unanswered) throw AdapterException(ctx.outcomeUnknownError(details: lastError?.raw));
-    throw AdapterException(lastError ?? const PublishError.network('YouTube upload failed'));
+    throw AdapterException(lastError ?? const PublishError.network('بارگذاری یوتیوب ناموفق بود'));
   }
 
   /// Asks the session how many bytes arrived.
@@ -389,7 +389,7 @@ class YouTubeResumableUpload {
 
   PublishError _sessionError(NeforumResponse res) {
     if (_expired(res)) {
-      return PublishError.platform('The YouTube upload session expired; publish again to start over',
+      return PublishError.platform('اعتبار نشست بارگذاری یوتیوب پایان یافت؛ برای شروع مجدد دوباره منتشر کنید',
           raw: snippet(res.body), statusCode: res.statusCode, retryable: true);
     }
     return mapYouTubeError(res, context: 'YouTube video upload', now: ctx.now());

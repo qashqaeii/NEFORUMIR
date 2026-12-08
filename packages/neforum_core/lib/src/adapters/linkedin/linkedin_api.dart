@@ -85,7 +85,7 @@ class LinkedInApi {
     final uploadUrl = value['uploadUrl'] as String?;
     final image = value['image'] as String?;
     if (uploadUrl == null || image == null) {
-      throw AdapterException(PublishError.platform('LinkedIn returned no image upload URL', raw: init.body));
+      throw AdapterException(PublishError.platform('نشانی بارگذاری تصویر لینکدین دریافت نشد', raw: init.body));
     }
     final bytes = await ctx.readMedia(media);
     await _guard(
@@ -117,7 +117,7 @@ class LinkedInApi {
     final video = value['video'] as String?;
     final instructions = (value['uploadInstructions'] as List?) ?? const <Object?>[];
     if (video == null || instructions.isEmpty) {
-      throw AdapterException(PublishError.platform('LinkedIn returned no video upload instructions', raw: init.body));
+      throw AdapterException(PublishError.platform('دستورالعمل بارگذاری ویدیوی لینکدین دریافت نشد', raw: init.body));
     }
     final etags = <String>[];
     for (var i = 0; i < instructions.length; i++) {
@@ -134,7 +134,7 @@ class LinkedInApi {
       );
       final etag = res.headers['etag'];
       if (etag == null || etag.isEmpty) {
-        throw AdapterException(PublishError.platform('LinkedIn did not acknowledge video part ${i + 1} (no ETag)'));
+        throw AdapterException(PublishError.platform('لینکدین بخش ${i + 1} ویدیو را تأیید نکرد (ETag دریافت نشد)'));
       }
       etags.add(_unquote(etag));
     }
@@ -169,7 +169,7 @@ class LinkedInApi {
       if (status == 'AVAILABLE') return;
       if (status == 'PROCESSING_FAILED') {
         final why = res.jsonMap['processingFailureReason'] as String? ?? 'unknown reason';
-        throw AdapterException(PublishError.validation('LinkedIn could not process the video ($why)', raw: res.body));
+        throw AdapterException(PublishError.validation('لینکدین نتوانست ویدیو را پردازش کند ($why)', raw: res.body));
       }
       if (i == 0) ctx.serverWait('Waiting for LinkedIn to process the video');
       await ctx.wait(videoPollInterval);
@@ -250,7 +250,7 @@ class LinkedInApi {
       );
     }
     if (code == 'MEDIA_ASSET_WAITING_UPLOAD' || lowerBody.contains('media_asset_waiting_upload')) {
-      return PublishError.network('LinkedIn is still processing the media; try again in a minute',
+      return PublishError.network('لینکدین همچنان در حال پردازش رسانه است؛ یک دقیقه دیگر تلاش کنید',
           raw: raw, statusCode: status, retryAfter: const Duration(minutes: 1));
     }
     if (status == 409) {

@@ -152,7 +152,7 @@ class ThreadsApi {
       if (i >= delays.length) {
         final total = delays.fold<int>(0, (a, d) => a + d.inSeconds);
         final took = total >= 120 ? '${total ~/ 60} minutes' : '$total seconds';
-        throw AdapterException(PublishError.network('Threads is still processing $what after $took; try again later'));
+        throw AdapterException(PublishError.network('تردز پس از $took همچنان در حال پردازش $what است؛ بعداً تلاش کنید'));
       }
       final wait = delays[i];
       onWait?.call('Threads is processing $what (waiting ${wait.inSeconds}s)');
@@ -164,7 +164,7 @@ class ThreadsApi {
     if (st.status == 'ERROR') throw AdapterException(containerError(st.errorMessage, mediaUrl: mediaUrl));
     if (st.status == 'EXPIRED') {
       throw const AdapterException(
-          PublishError.platform('The Threads media container expired before it could be published', retryable: true));
+          PublishError.platform('اعتبار محفظه رسانه تردز پیش از انتشار پایان یافت', retryable: true));
     }
   }
 
@@ -228,7 +228,7 @@ class ThreadsApi {
   static String _idOf(NeforumResponse res, String what) {
     final id = res.jsonMap['id'];
     if (id == null) {
-      throw AdapterException(PublishError.platform('Threads returned no $what id', raw: res.body));
+      throw AdapterException(PublishError.platform('تردز شناسه $what را برنگرداند', raw: res.body));
     }
     return '$id';
   }
@@ -280,7 +280,7 @@ class ThreadsApi {
   static OAuthTokens _tokensOf(NeforumResponse res, DateTime now) {
     final j = res.jsonMap;
     if (j['access_token'] is! String) {
-      throw AdapterException(PublishError.auth('Threads returned no access token', raw: res.body));
+      throw AdapterException(PublishError.auth('توکن دسترسی تردز دریافت نشد', raw: res.body));
     }
     final t = OAuthTokens.fromTokenResponse(j, now: now);
     // Meta returns `bearer` in lower case; normalise for the header helper.
@@ -366,7 +366,7 @@ PublishError threadsErrorFrom(HttpFailure f, {String? context}) {
   final status = f.statusCode;
 
   if (metaMsg.contains('LINK_LIMIT_EXCEEDED')) {
-    return PublishError.validation('${prefix}Threads allows at most 5 links per post', raw: raw, statusCode: status);
+    return PublishError.validation('${prefix}هر پست تردز حداکثر ۵ پیوند می‌پذیرد', raw: raw, statusCode: status);
   }
   // Only reaches here once [ThreadsApi] has waited and retried; nothing is
   // wrong with the post itself, so this is a retryable network-type error.
@@ -380,7 +380,7 @@ PublishError threadsErrorFrom(HttpFailure f, {String? context}) {
   switch (code) {
     case ThreadsErrorCodes.invalidToken:
     case ThreadsErrorCodes.sessionKey:
-      return PublishError.auth('${prefix}Your Threads sign-in has expired or was revoked; reconnect the account',
+      return PublishError.auth('${prefix}اعتبار ورود تردز پایان یافته یا لغو شده است؛ دوباره متصل شوید',
           raw: raw, statusCode: status);
     case ThreadsErrorCodes.permissionDenied:
       return PublishError.auth(
@@ -399,7 +399,7 @@ PublishError threadsErrorFrom(HttpFailure f, {String? context}) {
       return PublishError.platform('${prefix}Threads temporarily blocked this action ($metaMsg)',
           raw: raw, statusCode: status);
     case ThreadsErrorCodes.duplicate:
-      return PublishError.validation('${prefix}Threads rejected this as a duplicate post', raw: raw, statusCode: status);
+      return PublishError.validation('${prefix}تردز این پست را تکراری تشخیص داد', raw: raw, statusCode: status);
     case ThreadsErrorCodes.invalidParameter:
       return PublishError.validation(msg, raw: raw, statusCode: status);
   }

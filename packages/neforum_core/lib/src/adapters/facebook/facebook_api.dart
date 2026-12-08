@@ -63,7 +63,7 @@ class GraphError {
     if (e is! Map) return null;
     final m = Map<String, dynamic>.from(e);
     return GraphError(
-      message: m['message']?.toString() ?? 'Unknown Facebook error',
+      message: m['message']?.toString() ?? 'خطای ناشناخته فیسبوک',
       type: m['type']?.toString(),
       code: _int(m['code']),
       subcode: _int(m['error_subcode']),
@@ -105,11 +105,11 @@ PublishError mapGraphFailure(HttpFailure f, {String? context}) {
   // Token expired / revoked / checkpoint: reconnect.
   const authSubcodes = {458, 459, 460, 463, 464, 467};
   if (code == 190 || code == 102 || authSubcodes.contains(sub)) {
-    return PublishError.auth('$msg. Reconnect the Facebook account.', raw: raw, statusCode: status);
+    return PublishError.auth('$msg؛ حساب فیسبوک را دوباره متصل کنید.', raw: raw, statusCode: status);
   }
   // Missing permission (pages_manage_posts not granted, Page role lost).
   if (code == 10 || (code >= 200 && code <= 299)) {
-    return PublishError.auth('$msg. Reconnect and grant all requested Page permissions.', raw: raw, statusCode: status, notAllowed: true);
+    return PublishError.auth('$msg؛ دوباره متصل شوید و همه مجوزهای درخواستی صفحه را بدهید.', raw: raw, statusCode: status, notAllowed: true);
   }
   // Throttling: app (4), user (17), Pages BUC (32 / 80001), custom (613),
   // application limit (341), "posting too fast" (1390008).
@@ -118,14 +118,14 @@ PublishError mapGraphFailure(HttpFailure f, {String? context}) {
   }
   // Temporarily blocked for policy violations: wait and retry.
   if (code == 368) {
-    return PublishError.quota('$msg. Facebook temporarily blocked posting from this Page.',
+    return PublishError.quota('$msg؛ فیسبوک انتشار از این صفحه را موقتاً محدود کرده است.',
         raw: raw, statusCode: status, retryAfter: _retryAfter(f.response));
   }
   if (code == 506) {
-    return PublishError.validation('$msg. Facebook rejects a post identical to a recent one.', raw: raw, statusCode: status);
+    return PublishError.validation('$msg؛ فیسبوک پست تکراری را نمی‌پذیرد.', raw: raw, statusCode: status);
   }
   if (code == 1609005 || sub == 1609008) {
-    return PublishError.validation('$msg. Facebook would not attach this link.', raw: raw, statusCode: status);
+    return PublishError.validation('$msg؛ فیسبوک این پیوند را نپذیرفت.', raw: raw, statusCode: status);
   }
   // 1 / 2: "Temporary issue due to downtime. Wait and retry"; 6001 (/videos):
   // "There was a problem uploading your video. Please try again."
@@ -178,7 +178,7 @@ String requireString(Map<String, dynamic> json, String key, String what) {
   final v = json[key];
   if (v is String && v.isNotEmpty) return v;
   if (v is num) return v.toString();
-  throw AdapterException(PublishError.platform('Facebook did not return $what', raw: jsonEncode(json)));
+  throw AdapterException(PublishError.platform('فیسبوک $what را برنگرداند', raw: jsonEncode(json)));
 }
 
 /// Optional string field.

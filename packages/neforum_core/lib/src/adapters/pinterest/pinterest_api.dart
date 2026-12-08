@@ -160,7 +160,7 @@ class PinterestApi {
     final j = res.jsonMap;
     final id = j['id']?.toString();
     if (id == null || id.isEmpty) {
-      throw AdapterException(PublishError.platform('Pinterest did not return a board id', raw: _snippet(res.body)));
+      throw AdapterException(PublishError.platform('شناسه تابلوی پینترست دریافت نشد', raw: _snippet(res.body)));
     }
     return PinterestBoard(id: id, name: (j['name'] as String?) ?? name, privacy: j['privacy'] as String?);
   }
@@ -185,7 +185,7 @@ class PinterestApi {
     }
     final id = res.jsonMap['id']?.toString();
     if (id == null || id.isEmpty) {
-      throw AdapterException(PublishError.platform('Pinterest did not return a Pin id', raw: _snippet(res.body)));
+      throw AdapterException(PublishError.platform('شناسه پین دریافت نشد', raw: _snippet(res.body)));
     }
     return id;
   }
@@ -226,7 +226,7 @@ class PinterestApi {
     final params = (j['upload_parameters'] as Map? ?? const {})
         .map((k, v) => MapEntry(k.toString(), v.toString()));
     if (mediaId == null || uploadUrl == null) {
-      throw AdapterException(PublishError.platform('Pinterest did not return a video upload slot', raw: _snippet(reg.body)));
+      throw AdapterException(PublishError.platform('پینترست محل بارگذاری ویدیو را اختصاص نداد', raw: _snippet(reg.body)));
     }
 
     final bytes = await ctx.readMedia(video);
