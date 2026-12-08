@@ -51,3 +51,6 @@ Added Persian quick-start, connection, limits and troubleshooting sections to al
 
 ## Offline guides and locale regression
 Synchronized all 12 Persian quick-start guides into checked-in offline assets. Applied Persian locale and delegates to startup MaterialApp as well as existing main router. Added Nowruz, digit and relative time regression tests. Previous APK run 48002301443 pending at inspection. Full page audit and test execution remain open.
+
+## Browser extension dynamic messages
+Localized nine remaining dynamic messages for automatic posting, tags, age ratings, AI labels, poll and quiz fields in source and both bundled browser copies. Preserved site selectors and protocol values. APK run 48002477943 pending at inspection; browser runtime tests and remaining localization audit not complete.

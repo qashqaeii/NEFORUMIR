@@ -561,8 +561,8 @@
       automatic: outcome === 'stopped' ? 'stopped' : 'manual',
       message: {
         stopped: 'پیش از انتشار در صفحه متوقف شد.',
-        greyed: `${job.platformName}'s Post button stayed greyed out.`,
-        missing: `Could not find ${job.platformName}'s Post button.`,
+        greyed: `دکمه انتشار ${job.platformName} غیرفعال باقی ماند.`,
+        missing: `دکمه انتشار ${job.platformName} پیدا نشد.`,
       }[outcome] ?? '',
     });
   }

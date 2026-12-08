@@ -129,7 +129,7 @@
           const field = await waitFor(() => findField(spec.tags ?? /tags?|keywords?|タグ/i), { timeout: 4000 });
           const n = field ? await insertTags(field, tags, { separator: spec.tagSeparator ?? null }) : 0;
           if (n >= tags.length) lines.push(`${tags.length === 1 ? 'Tag' : `${tags.length} tags`} added.`);
-          else problems.push(field ? `Only ${n} of ${tags.length} tags went in: add the rest yourself.` : missing('tags'));
+          else problems.push(field ? `فقط ${n} از ${tags.length} برچسب درج شد؛ بقیه را دستی اضافه کنید.` : missing('tags'));
         }
         if (art) {
           const m = spec.maturity;
@@ -146,14 +146,14 @@
           }
           if (rated) lines.push(`Rated ${level === 'general' ? 'for everyone' : level}.`);
           // A site that rates for everyone by default needs nothing for general work.
-          else if (level !== 'general' || m?.required) problems.push(`Could not set the ${level === 'general' ? 'age' : level} rating: set it yourself before posting.`);
+          else if (level !== 'general' || m?.required) problems.push(`تنظیم رده‌بندی ${level === 'general' ? 'سنی' : level} ممکن نشد؛ پیش از انتشار آن را دستی تنظیم کنید.`);
 
           if (spec.aiBox || spec.aiGroup) {
             let labelled = false;
             if (spec.aiBox) labelled = await setChecked(findField(spec.aiBox, { kind: 'choice' }), !!art.aiGenerated);
             else labelled = await choose(art.aiGenerated ? spec.aiYes ?? /^yes$|^はい$|あり/i : spec.aiNo ?? /^no$|^いいえ$|なし/i, { group: spec.aiGroup });
             if (labelled && art.aiGenerated) lines.push('Marked as made with AI.');
-            if (!labelled && (art.aiGenerated || spec.aiRequired)) problems.push('Could not set the "made with AI" label: set it yourself before posting.');
+            if (!labelled && (art.aiGenerated || spec.aiRequired)) problems.push('تنظیم برچسب ساخته‌شده با هوش مصنوعی ممکن نشد؛ پیش از انتشار آن را دستی فعال کنید.');
           } else if (art.aiGenerated && !spec.aiTag) {
             lines.push('This site has no "made with AI" label NEFORUM knows of: say so in the description if its rules ask.');
           }
@@ -347,17 +347,17 @@
           if (boxes[i] && (await insertText(boxes[i], poll.options[i], { replace: true }))) filled++;
         }
         if (filled === poll.options.length) lines.push(`The ${kind}'s ${filled} ${poll.imageOptions ? 'captions' : 'answers'} added.`);
-        else problems.push(`Only ${filled} of ${poll.options.length} ${poll.imageOptions ? 'captions' : 'answers'} went in: Insert the rest from this panel.`);
+        else problems.push(`فقط ${filled} از ${poll.options.length} ${poll.imageOptions ? 'عنوان تصویر' : 'پاسخ'} درج شد؛ بقیه را از این پنل وارد کنید.`);
         if (poll.kind === 'quiz' && Number.isInteger(poll.correctIndex)) {
           const marks = [...editor.querySelectorAll('input[type="radio"], [role="radio"], tp-yt-paper-radio-button, [aria-label*="correct" i]')].filter((e) => visible(e) || visible(e.parentElement));
           const mark = marks[poll.correctIndex];
           if (mark && (await setChecked(mark, true))) lines.push(`Answer ${poll.correctIndex + 1} marked as correct.`);
-          else problems.push(`Mark answer ${poll.correctIndex + 1} as correct yourself.`);
+          else problems.push(`پاسخ شماره ${poll.correctIndex + 1} را دستی به‌عنوان پاسخ درست انتخاب کنید.`);
         }
         if (poll.kind === 'quiz' && poll.explanation) {
           const field = findField(/explanation|explain/i, { root: editor }) ?? findField(/explanation|explain/i, { root: youTubePostBox() });
           if (field && (await insertText(field, poll.explanation, { replace: true }))) lines.push('Explanation added.');
-          else problems.push('Could not find the explanation field: Insert it from this panel.');
+          else problems.push('فیلد توضیح پیدا نشد؛ متن را از این پنل وارد کنید.');
         }
         return { lines, problems };
       },
@@ -398,7 +398,7 @@
         }
         const field = await waitFor(() => document.querySelector('ytcp-free-text-chip-bar input, #tags-container input, input[aria-label="Tags" i]') ?? findField(/^tags|add tag/i), { timeout: 4000 });
         const n = field ? await insertTags(field, tags) : 0;
-        return n >= tags.length ? { lines: [`${tags.length === 1 ? 'Tag' : `${tags.length} tags`} added.`], problems: [] } : { lines: [], problems: [field ? `Only ${n} of ${tags.length} tags went in.` : missing('tags')] };
+        return n >= tags.length ? { lines: [`${tags.length === 1 ? 'Tag' : `${tags.length} tags`} added.`], problems: [] } : { lines: [], problems: [field ? `فقط ${n} از ${tags.length} برچسب درج شد.` : missing('tags')] };
       },
       manualPublish: 'YouTube asks whether the video is made for kids: answer it, go through the next screens and publish.',
       postWords: ['publish', 'save'],
@@ -721,7 +721,7 @@
         const field = await waitFor(() => findField(/tags?/i, { root: dialog() ?? document }), { timeout: 5000 });
         const n = field ? await insertTags(field, tags) : 0;
         if (n >= tags.length) result.lines.push(`${tags.length === 1 ? 'Tag' : `${tags.length} tags`} added.`);
-        else result.problems.push(field ? `Only ${n} of ${tags.length} tags went in.` : missing('tags'));
+        else result.problems.push(field ? `فقط ${n} از ${tags.length} برچسب درج شد.` : missing('tags'));
       },
       postWords: ['publish', 'publish now'],
     }),
