@@ -1,3 +1,25 @@
+# راهنمای اتصال یوتیوب — پست‌ها به نشرینو
+
+## شروع سریع و انتشار دستی
+
+حساب YouTube Posts را اضافه کنید، شناسه @ کانال یا پیوند آن را وارد کنید و متن، تصویر یا نظرسنجی را در تب Posts تکمیل کنید.
+
+## اتصال و امکانات انتشار خودکار
+
+API رسمی انتشار پست‌های انجمن در این آداپتور وجود ندارد. افزونه مرورگر می‌تواند فرم را تکمیل کند؛ انتشار خودکار افزونه فقط با فعال‌سازی صریح کاربر انجام می‌شود.
+
+## محدودیت‌ها و رفع مشکل
+
+امکانات پیشرفته کانال باید فعال باشد؛ برای ویدیو و Shorts آداپتور جداگانه را انتخاب کنید.
+
+پیش از انتشار، مقصد و محتوای نهایی را بررسی کنید. کلیدها و توکن‌ها را در پیام، تصویر یا مخزن کد منتشر نکنید. نام گزینه‌های انگلیسی پنل مقصد برای یافتن دقیق آن‌ها حفظ شده است.
+
+---
+
+## مرجع فنی اصلی (انگلیسی)
+
+جزئیات کامل مراحل، مجوزها، محدودیت‌ها و منابع اصلی برای بررسی فنی در ادامه حفظ شده‌اند.
+
 # YouTube Posts setup guide
 
 This guide connects **YouTube Posts**, the text, image, poll and quiz posts on your channel's **Posts** tab (called the Community tab until 2025). For videos and Shorts, connect **YouTube videos** instead; you can have both. NEFORUM copies your text and opens YouTube for you to post; on a computer with the NEFORUM browser extension, it can also post for you automatically once you turn that on.

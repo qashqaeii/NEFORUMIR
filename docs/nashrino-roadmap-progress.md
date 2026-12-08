@@ -45,3 +45,6 @@ Translated exact user-facing authentication, configuration, validation and publi
 
 ## Descriptor localization
 Localized remaining English descriptor notes, requirements and API cost summaries in WordPress, Telegram, LinkedIn, Threads and X. X paid API is explicitly distinguished from free manual publishing. CI and full localization acceptance remain pending.
+
+## Persian quick-start guides
+Added Persian quick-start, connection, limits and troubleshooting sections to all 12 selected platform guides, preserving original English technical reference. Full Persian translation of detailed reference remains open. Prior APK run 48001814887 in progress when checked. No phase completion claimed.

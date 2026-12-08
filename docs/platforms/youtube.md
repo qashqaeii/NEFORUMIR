@@ -1,3 +1,25 @@
+# راهنمای اتصال یوتیوب — ویدیو به نشرینو
+
+## شروع سریع و انتشار دستی
+
+حساب YouTube videos را اضافه کنید، یک ویدیو و عنوان وارد کنید و بارگذاری را در YouTube Studio تکمیل کنید.
+
+## اتصال و امکانات انتشار خودکار
+
+در Google Cloud پروژه بسازید، YouTube Data API v3 را فعال کنید، صفحه رضایت OAuth و شناسه کلاینت مناسب را مطابق مرجع فنی تنظیم کنید و حساب کانال را متصل کنید.
+
+## محدودیت‌ها و رفع مشکل
+
+برنامه تأییدنشده ممکن است فقط ویدیوی خصوصی منتشر کند؛ سهمیه و محدودیت کانال را بررسی کنید.
+
+پیش از انتشار، مقصد و محتوای نهایی را بررسی کنید. کلیدها و توکن‌ها را در پیام، تصویر یا مخزن کد منتشر نکنید. نام گزینه‌های انگلیسی پنل مقصد برای یافتن دقیق آن‌ها حفظ شده است.
+
+---
+
+## مرجع فنی اصلی (انگلیسی)
+
+جزئیات کامل مراحل، مجوزها، محدودیت‌ها و منابع اصلی برای بررسی فنی در ادامه حفظ شده‌اند.
+
 # YouTube videos setup guide
 
 **YouTube videos** uploads videos to your channel: NEFORUM uploads them automatically with your own Google app, or prepares the upload for you to finish in YouTube (hand-off). Each upload is **one video** with a **title** (required) and a **description**.

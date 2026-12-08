@@ -1,3 +1,25 @@
+# راهنمای اتصال فیسبوک به نشرینو
+
+## شروع سریع و انتشار دستی
+
+برای پروفایل شخصی یا گروه از انتشار دستی استفاده کنید و مقصد را در فیسبوک انتخاب کنید.
+
+## اتصال و امکانات انتشار خودکار
+
+برای صفحه تحت مدیریت خود در پنل Meta برنامه با کاربرد Manage everything on your Page بسازید. مجوزهای صفحه را مطابق مرجع فنی فعال کنید و از Graph API Explorer توکن مناسب صفحه بگیرید. صفحه را در نشرینو انتخاب کنید.
+
+## محدودیت‌ها و رفع مشکل
+
+انتشار API به صفحه و مجوز معتبر محدود است؛ وضعیت انتشار برنامه و دسترسی صفحه را بررسی کنید.
+
+پیش از انتشار، مقصد و محتوای نهایی را بررسی کنید. کلیدها و توکن‌ها را در پیام، تصویر یا مخزن کد منتشر نکنید. نام گزینه‌های انگلیسی پنل مقصد برای یافتن دقیق آن‌ها حفظ شده است.
+
+---
+
+## مرجع فنی اصلی (انگلیسی)
+
+جزئیات کامل مراحل، مجوزها، محدودیت‌ها و منابع اصلی برای بررسی فنی در ادامه حفظ شده‌اند.
+
 # Facebook setup guide
 
 This guide connects a **Facebook Page you manage** to NEFORUM through a free Meta developer app that you create yourself, so NEFORUM posts to the Page automatically (about 10 minutes, once). No app can post to a personal profile or a group: for those, use the hand-off steps, where NEFORUM copies your text, opens Facebook and you tap **Post** yourself.

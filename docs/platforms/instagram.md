@@ -1,3 +1,25 @@
+# راهنمای اتصال اینستاگرام به نشرینو
+
+## شروع سریع و انتشار دستی
+
+برای حساب شخصی یا حرفه‌ای انتشار دستی را انتخاب کنید. کپشن و رسانه را بررسی کنید و در اینستاگرام Share را بزنید.
+
+## اتصال و امکانات انتشار خودکار
+
+برای حساب حرفه‌ای در Meta برنامه با Instagram Login بسازید، حساب را به Instagram Tester اضافه و دعوت را قبول کنید. در API setup with Instagram login توکن Generate token را دریافت و در نشرینو وارد کنید. میزبان عمومی رسانه را در صورت نیاز تنظیم کنید.
+
+## محدودیت‌ها و رفع مشکل
+
+حساب شخصی از انتشار مستقیم API پشتیبانی نمی‌کند؛ مجوز و اعتبار توکن را بررسی کنید.
+
+پیش از انتشار، مقصد و محتوای نهایی را بررسی کنید. کلیدها و توکن‌ها را در پیام، تصویر یا مخزن کد منتشر نکنید. نام گزینه‌های انگلیسی پنل مقصد برای یافتن دقیق آن‌ها حفظ شده است.
+
+---
+
+## مرجع فنی اصلی (انگلیسی)
+
+جزئیات کامل مراحل، مجوزها، محدودیت‌ها و منابع اصلی برای بررسی فنی در ادامه حفظ شده‌اند.
+
 # Instagram setup guide
 
 This guide connects Instagram to NEFORUM in one of two ways: hand-off works with any account, **personal included**, and you tap **Share** in Instagram; your own API keys let NEFORUM post for you, but only to a **professional** account. You can add the same Instagram account twice, once per way.

@@ -1,3 +1,25 @@
+# راهنمای اتصال پینترست به نشرینو
+
+## شروع سریع و انتشار دستی
+
+تصویر یا ویدیو، عنوان و توضیح پین را آماده کنید، تابلو را در پینترست انتخاب کنید و Save را بزنید.
+
+## اتصال و امکانات انتشار خودکار
+
+در developers.pinterest.com برنامه بسازید. App ID و کلید محرمانه یا توکن Sandbox را مطابق سطح دسترسی وارد کنید. برای انتشار عمومی باید Standard access دریافت کنید.
+
+## محدودیت‌ها و رفع مشکل
+
+Trial فقط پین آزمایشی می‌سازد؛ هر پین به رسانه نیاز دارد و ترکیب تصویر و ویدیو مجاز نیست.
+
+پیش از انتشار، مقصد و محتوای نهایی را بررسی کنید. کلیدها و توکن‌ها را در پیام، تصویر یا مخزن کد منتشر نکنید. نام گزینه‌های انگلیسی پنل مقصد برای یافتن دقیق آن‌ها حفظ شده است.
+
+---
+
+## مرجع فنی اصلی (انگلیسی)
+
+جزئیات کامل مراحل، مجوزها، محدودیت‌ها و منابع اصلی برای بررسی فنی در ادامه حفظ شده‌اند.
+
 # Pinterest setup guide
 
 This guide connects Pinterest, so NEFORUM creates **Pins on one of your boards**, automatically with your own API keys or by hand-off. Every Pin needs an image or a video; NEFORUM uses your text as the Pin **description**, your post title as the Pin **title**, and your post link as the page the Pin **links to**.
