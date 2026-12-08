@@ -60,3 +60,6 @@ Translated 50 exact error literals across eight selected API helper files. Prese
 
 ## In-app connection instructions
 Translated seven descriptor notes and full embedded BYOK setup instructions for TikTok and YouTube, plus Pinterest notes and account placeholders. Preserved OAuth scopes, redirect and API identifiers. Tests not awaited; remaining localization audit and acceptance open.
+
+## Facebook and Instagram setup and validation
+Localized Facebook descriptor, connection forms and embedded guides; Instagram media notes and 14 validation messages. Preserved field keys, validation codes and OAuth scopes. Remaining GIF message, other resources and test audit open; no phase closure claimed.

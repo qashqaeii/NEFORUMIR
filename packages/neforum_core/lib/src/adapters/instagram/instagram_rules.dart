@@ -56,8 +56,7 @@ class InstagramRules {
       supportsHashtags: true,
       maxHashtags: maxHashtags,
       linkInText: false,
-      notes: 'Caption up to 2,200 characters, 30 hashtags and 20 @mentions. Links in captions are not '
-          'clickable. Stories have no caption.',
+      notes: 'کپشن تا ۲۲۰۰ کاراکتر، ۳۰ هشتگ و ۲۰ منشن؛ پیوند کپشن قابل کلیک نیست و استوری کپشن ندارد.',
     ),
     media: MediaRules(
       // Sound goes as a video of one still picture, made by the app.
@@ -78,10 +77,7 @@ class InstagramRules {
       // 1.4.3: carousel items (and story frames) in the order of their
       // paragraphs, numbered in the caption.
       paragraphMedia: ParagraphMediaStyle.markers,
-      notes: 'One photo, one video (posted as a Reel) or a carousel of 2-10 items. The API takes JPEG only, '
-          'up to 8 MB, aspect ratio 4:5 to 1.91:1. Reels: MP4/MOV, 3 s to 15 min, up to 300 MB. '
-          'Story videos: 3-60 s, up to 100 MB. The API takes no GIF: NEFORUM makes an animated GIF an MP4 video '
-          '(a Reel, a carousel video or a video story).',
+      notes: 'یک تصویر، یک ریلز یا کاروسل ۲ تا ۱۰ موردی. API تصویر JPEG تا ۸ مگابایت با نسبت ۴:۵ تا ۱٫۹۱:۱ می‌پذیرد. ریلز MP4/MOV از ۳ ثانیه تا ۱۵ دقیقه و ۳۰۰ مگابایت؛ استوری ویدیویی ۳ تا ۶۰ ثانیه و ۱۰۰ مگابایت. GIF متحرک به ویدیوی MP4 تبدیل می‌شود.',
     ),
     defaultQuotas: [
       QuotaRule(
@@ -127,7 +123,7 @@ class InstagramRules {
     if (handoff) {
       for (final m in v.media.where((m) => m.isImage)) {
         if (!handoffImageTypes.contains(m.mimeType)) {
-          out.add(ValidationIssue.error('media.image_type', '${m.mimeType} cannot be shared to Instagram', field: 'media'));
+          out.add(ValidationIssue.error('media.image_type', 'اشتراک ${m.mimeType} در اینستاگرام ممکن نیست', field: 'media'));
         }
       }
     }
@@ -135,13 +131,13 @@ class InstagramRules {
     final mentions = RegExp(r'(?<![\w@])@[A-Za-z0-9._]+').allMatches(v.text).length;
     if (mentions > maxMentions) {
       out.add(ValidationIssue.error('instagram.too_many_mentions',
-          '$mentions @mentions; Instagram allows $maxMentions per caption',
+          '$mentions منشن؛ سقف هر کپشن $maxMentions است',
           field: 'text'));
     }
 
     if (v.media.length > carouselMax && !story) {
       out.add(ValidationIssue.error('instagram.carousel_too_big',
-          '${v.media.length} files; an Instagram carousel holds at most $carouselMax',
+          '${v.media.length} فایل؛ سقف کاروسل $carouselMax است',
           field: 'media'));
     }
 
@@ -149,12 +145,12 @@ class InstagramRules {
       final alt = m.altText ?? '';
       if (alt.length > altTextMax) {
         out.add(ValidationIssue.error('instagram.alt_too_long',
-            'Alt text for ${_name(m)} is ${alt.length}/$altTextMax characters',
+            'متن جایگزین ${_name(m)} دارای ${alt.length}/$altTextMax کاراکتر است',
             field: 'media'));
       }
       if (m.isVideo && m.durationMs != null && m.durationMs! < videoMinSeconds * 1000) {
         out.add(ValidationIssue.error('instagram.video_too_short',
-            '${_name(m)} is shorter than $videoMinSeconds seconds',
+            '${_name(m)} کوتاه‌تر از $videoMinSeconds ثانیه است',
             field: 'media'));
       }
     }
@@ -171,20 +167,20 @@ class InstagramRules {
     final out = <ValidationIssue>[];
     if (v.media.length > 1) {
       out.add(ValidationIssue.info('instagram.story_frames',
-          'Each of the ${v.media.length} files becomes a story frame of its own', field: 'media'));
+          'هر یک از ${v.media.length} فایل به یک قاب استوری تبدیل می‌شود', field: 'media'));
     }
     if (v.text.trim().isNotEmpty && !handoff) {
       out.add(const ValidationIssue.warning('instagram.story_no_caption',
-          'Instagram stories have no caption; the text will not be posted', field: 'text'));
+          'استوری اینستاگرام کپشن ندارد؛ متن منتشر نمی‌شود', field: 'text'));
     }
     for (final m in v.media.where((m) => m.isVideo)) {
       if (m.sizeBytes > storyVideoMaxBytes) {
         out.add(ValidationIssue.error('instagram.story_video_too_large',
-            '${_name(m)} is larger than 100 MB, the limit for story videos', field: 'media'));
+            '${_name(m)} از سقف ۱۰۰ مگابایت استوری بیشتر است', field: 'media'));
       }
       if (m.durationMs != null && m.durationMs! > storyVideoMaxSeconds * 1000) {
         out.add(ValidationIssue.error('instagram.story_video_too_long',
-            '${_name(m)} is longer than $storyVideoMaxSeconds seconds, the limit for story videos', field: 'media'));
+            '${_name(m)} از سقف $storyVideoMaxSeconds ثانیه استوری طولانی‌تر است', field: 'media'));
       }
     }
     return out;
@@ -198,12 +194,12 @@ class InstagramRules {
       if (r == null) continue;
       if (r < minFeedRatio - _ratioTolerance || r > maxFeedRatio + _ratioTolerance) {
         out.add(ValidationIssue.error('instagram.aspect_ratio',
-            '${_name(m)} has aspect ratio ${r.toStringAsFixed(2)}:1; Instagram feed photos must be between 4:5 and 1.91:1',
+            'نسبت تصویر ${_name(m)} برابر ${r.toStringAsFixed(2)}:1 است؛ نسبت مجاز ۴:۵ تا ۱٫۹۱:۱ است',
             field: 'media'));
       }
       if (m.width != null && m.width! < 320) {
         out.add(ValidationIssue.warning('instagram.image_small',
-            '${_name(m)} is ${m.width} px wide; Instagram scales photos narrower than 320 px up', field: 'media'));
+            'عرض ${_name(m)} برابر ${m.width} پیکسل است؛ اینستاگرام تصاویر باریک‌تر از ۳۲۰ پیکسل را بزرگ می‌کند', field: 'media'));
       }
     }
     if (v.media.length > 1) {
@@ -212,19 +208,19 @@ class InstagramRules {
           v.media.skip(1).any((m) => m.aspectRatio != null && (m.aspectRatio! - first).abs() > 0.02);
       if (differs) {
         out.add(const ValidationIssue.info('instagram.carousel_crop',
-            'Instagram crops every carousel item to the aspect ratio of the first one', field: 'media'));
+            'اینستاگرام همه تصاویر کاروسل را با نسبت تصویر اول برش می‌دهد', field: 'media'));
       }
     } else if (v.media.length == 1 && v.media.first.isVideo) {
       final r = v.media.first.aspectRatio;
       if (r != null && (r - 9 / 16).abs() > 0.02) {
         out.add(const ValidationIssue.info('instagram.reel_ratio',
-            'This video will be posted as a Reel; 9:16 (vertical) looks best', field: 'media'));
+            'این ویدیو به‌صورت ریلز منتشر می‌شود؛ نسبت عمودی ۹:۱۶ پیشنهاد می‌شود', field: 'media'));
       }
     }
     final noAltNeeded = v.media.length == 1 && v.media.first.isVideo;
     if (noAltNeeded && (v.media.first.altText ?? '').isNotEmpty) {
       out.add(const ValidationIssue.info('instagram.alt_ignored',
-          'Instagram does not take alt text for Reels; it will be dropped', field: 'media'));
+          'ریلز متن جایگزین نمی‌پذیرد؛ این متن ارسال نمی‌شود', field: 'media'));
     }
     return out;
   }
