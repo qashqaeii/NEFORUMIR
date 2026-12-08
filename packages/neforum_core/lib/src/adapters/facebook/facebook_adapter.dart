@@ -519,7 +519,7 @@ class FacebookAdapter extends PlatformAdapter {
       ConnectedAccount account, Map<String, String> secrets, AdapterContext ctx) async {
     if (account.tier != PlatformTier.byokApi) return null;
     if (OAuthTokens.fromSecrets(secrets) == null) {
-      throw const AdapterException(PublishError.auth('No Facebook Page token stored; reconnect the account.'));
+      throw const AdapterException(PublishError.auth('توکن صفحه فیسبوک ذخیره نشده است؛ حساب را دوباره متصل کنید.'));
     }
     return null;
   }
@@ -658,7 +658,7 @@ class FacebookAdapter extends PlatformAdapter {
       PostVariant variant, ConnectedAccount account, Map<String, String> secrets, AdapterContext ctx) async {
     try {
       if (account.tier != PlatformTier.byokApi) {
-        return PublishResult.failure(const PublishError.unsupported('This Facebook account is set up for hand-off only.'));
+        return PublishResult.failure(const PublishError.unsupported('این حساب فیسبوک فقط برای انتشار دستی تنظیم شده است.'));
       }
       final pageId = account.configString(cfgPageId);
       if (pageId.isEmpty) {
@@ -666,7 +666,7 @@ class FacebookAdapter extends PlatformAdapter {
       }
       final tokens = OAuthTokens.fromSecrets(secrets);
       if (tokens == null) {
-        return PublishResult.failure(const PublishError.auth('No Facebook Page token stored; reconnect the account.'));
+        return PublishResult.failure(const PublishError.auth('توکن صفحه فیسبوک ذخیره نشده است؛ حساب را دوباره متصل کنید.'));
       }
       final call = _PageCall(ctx, pageId, tokens.accessToken, secrets[secAppSecret]);
       final placement = variant.placement;
@@ -728,7 +728,7 @@ class FacebookAdapter extends PlatformAdapter {
     } on HttpFailure catch (f) {
       return PublishResult.failure(mapGraphFailure(f));
     } on TimeoutException catch (e) {
-      return PublishResult.failure(PublishError.network('Facebook did not answer in time', raw: NeforumHttp.transportDetails(e)));
+      return PublishResult.failure(PublishError.network('فیسبوک در مهلت مقرر پاسخ نداد', raw: NeforumHttp.transportDetails(e)));
     } on Exception catch (e) {
       return PublishResult.failure(PublishError.network('Could not reach Facebook: ${NeforumHttp.transportMessage(e)}', raw: NeforumHttp.transportDetails(e)));
     }
@@ -762,7 +762,7 @@ class FacebookAdapter extends PlatformAdapter {
     final images = variant.media.where((m) => m.isImage).toList();
     if (videos.isNotEmpty) {
       if (images.isNotEmpty || videos.length > 1) {
-        throw const AdapterException(PublishError.validation('Facebook posts take one video and no photos alongside it.'));
+        throw const AdapterException(PublishError.validation('هر پست فیسبوک فقط یک ویدیو بدون تصویر همراه می‌پذیرد.'));
       }
       return _publishVideo(call, videos.single, variant, _withLink(text, variant.link), schedule);
     }
@@ -787,14 +787,14 @@ class FacebookAdapter extends PlatformAdapter {
       final videoId = requireString(start, 'video_id', 'a video id');
       final uploadUrl = Uri.tryParse(requireString(start, 'upload_url', 'an upload address'));
       if (uploadUrl == null || uploadUrl.scheme != 'https') {
-        throw const AdapterException(PublishError.platform('Facebook returned an unusable upload address for the story video'));
+        throw const AdapterException(PublishError.platform('فیسبوک نشانی نامعتبر برای بارگذاری ویدیوی استوری برگرداند'));
       }
       final sent = await call.ctx.http.send('POST', uploadUrl,
           headers: {'Authorization': 'OAuth ${call.token}', 'offset': '0', 'file_size': '${bytes.length}'},
           bytes: bytes,
           timeout: _videoTimeout);
       if (sent.jsonMap['success'] == false) {
-        throw AdapterException(PublishError.platform('Facebook did not take the story video', raw: sent.body));
+        throw AdapterException(PublishError.platform('فیسبوک ویدیوی استوری را نپذیرفت', raw: sent.body));
       }
       final done = await call.ctx.creating('Publishing $label', () => call.form('video_stories', {'upload_phase': 'finish', 'video_id': videoId}));
       return _storyPostId(done, videoId);
@@ -810,7 +810,7 @@ class FacebookAdapter extends PlatformAdapter {
   /// with it.
   static String _storyPostId(Map<String, dynamic> json, String mediaId) {
     if (json['success'] == false) {
-      throw AdapterException(PublishError.platform('Facebook did not publish the story', raw: '$json'));
+      throw AdapterException(PublishError.platform('فیسبوک استوری را منتشر نکرد', raw: '$json'));
     }
     return optString(json, 'post_id') ?? mediaId;
   }
@@ -820,7 +820,7 @@ class FacebookAdapter extends PlatformAdapter {
   static PublishError? _errorOf(Object e) => switch (e) {
         AdapterException(:final error) => error,
         HttpFailure() => mapGraphFailure(e),
-        TimeoutException() => PublishError.network('Facebook did not answer in time', raw: NeforumHttp.transportDetails(e)),
+        TimeoutException() => PublishError.network('فیسبوک در مهلت مقرر پاسخ نداد', raw: NeforumHttp.transportDetails(e)),
         OperationCancelledException() => const PublishError(kind: PublishErrorKind.cancelled, message: 'Cancelled'),
         Exception() => PublishError.network('Could not reach Facebook: ${NeforumHttp.transportMessage(e)}', raw: NeforumHttp.transportDetails(e)),
         _ => null,
@@ -949,7 +949,7 @@ class FacebookAdapter extends PlatformAdapter {
   Future<void> cancelScheduled(
       PublishResult held, ConnectedAccount account, Map<String, String> secrets, AdapterContext ctx) async {
     if (account.tier != PlatformTier.byokApi) {
-      throw const AdapterException(PublishError.unsupported('This Facebook account is set up for hand-off only.'));
+      throw const AdapterException(PublishError.unsupported('این حساب فیسبوک فقط برای انتشار دستی تنظیم شده است.'));
     }
     final ids = [for (final id in held.allRemoteIds) if (id.trim().isNotEmpty) id.trim()];
     if (ids.isEmpty) {
@@ -958,7 +958,7 @@ class FacebookAdapter extends PlatformAdapter {
     }
     final tokens = OAuthTokens.fromSecrets(secrets);
     if (tokens == null) {
-      throw const AdapterException(PublishError.auth('No Facebook Page token stored; reconnect the account.'));
+      throw const AdapterException(PublishError.auth('توکن صفحه فیسبوک ذخیره نشده است؛ حساب را دوباره متصل کنید.'));
     }
     // Every copy recorded for the target (stories next to the post included).
     for (final id in ids) {
@@ -974,13 +974,13 @@ class FacebookAdapter extends PlatformAdapter {
       res = await ctx.http.delete(graphUri(id, withToken(const {}, token, appSecret)),
           throwOnError: false);
     } on TimeoutException catch (e) {
-      throw AdapterException(PublishError.network('Facebook did not answer in time', raw: NeforumHttp.transportDetails(e)));
+      throw AdapterException(PublishError.network('فیسبوک در مهلت مقرر پاسخ نداد', raw: NeforumHttp.transportDetails(e)));
     } on Exception catch (e) {
       throw AdapterException(PublishError.network('Could not reach Facebook: ${NeforumHttp.transportMessage(e)}', raw: NeforumHttp.transportDetails(e)));
     }
     if (res.ok) {
       if (res.jsonMap['success'] == false) {
-        throw AdapterException(PublishError.platform('Facebook did not delete the scheduled post', raw: res.body));
+        throw AdapterException(PublishError.platform('فیسبوک پست زمان‌بندی‌شده را حذف نکرد', raw: res.body));
       }
       return;
     }

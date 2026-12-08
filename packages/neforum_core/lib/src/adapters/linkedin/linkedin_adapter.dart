@@ -477,7 +477,7 @@ LinkedIn sign-ins expire after **60 days**; NEFORUM will ask you to reconnect th
       PostVariant variant, ConnectedAccount account, Map<String, String> secrets, AdapterContext ctx) async {
     if (account.tier == PlatformTier.handoff) {
       return PublishResult.failure(
-          const PublishError.unsupported('Hand-off LinkedIn accounts are posted through the share sheet'));
+          const PublishError.unsupported('انتشار دستی لینکدین از طریق صفحه اشتراک‌گذاری انجام می‌شود'));
     }
     if (variant.isThread) {
       return PublishResult.failure(
@@ -491,7 +491,7 @@ LinkedIn sign-ins expire after **60 days**; NEFORUM will ask you to reconnect th
     final author = _authorUrn(account);
     if (author == null) {
       return PublishResult.failure(
-          const PublishError.configuration('This LinkedIn account has no member id; reconnect it'));
+          const PublishError.configuration('شناسه عضو لینکدین موجود نیست؛ حساب را دوباره متصل کنید'));
     }
 
     final api = LinkedInApi(

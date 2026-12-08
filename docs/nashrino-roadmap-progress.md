@@ -39,3 +39,6 @@ Owner confirmed there is no user data in the app. Production and demo AppService
 
 ## Browser extension scope
 Restricted Chrome and Firefox content-script host matches to approved existing supported hosts; source and bundled manifests synchronized. Content scripts reject jobs outside the approved platform IDs, including on manually injected pages. Existing recipes retained in source. CI and live browser tests pending.
+
+## Selected adapter localization follow-up
+Translated exact user-facing authentication, configuration, validation and publishing failure literals in 10 selected adapter files. Preserved error kinds, identifiers and API payloads. WhatsApp and YouTube Posts were inspected but no matching literals changed. Multiline descriptor notes, dynamic errors, related helper files and regression expectations remain to audit. CI not verified; phase 1 not complete.

@@ -439,9 +439,9 @@ class YouTubeAdapter extends PlatformAdapter {
     }
     return [
       if (!thumbnailMimeTypes.contains(thumb.mimeType))
-        const ValidationIssue.error('youtube.thumbnail_type', 'The YouTube thumbnail must be a JPEG or PNG', field: 'account')
+        const ValidationIssue.error('youtube.thumbnail_type', 'تصویر بندانگشتی یوتیوب باید JPEG یا PNG باشد', field: 'account')
       else if (thumb.sizeBytes > thumbnailMaxBytes)
-        const ValidationIssue.error('youtube.thumbnail_too_big', 'The YouTube thumbnail is over 50 MB, the most YouTube takes', field: 'account')
+        const ValidationIssue.error('youtube.thumbnail_too_big', 'حجم تصویر بندانگشتی از سقف ۵۰ مگابایت یوتیوب بیشتر است', field: 'account')
       else if (thumb.sizeBytes > thumbnailAdvisedMaxBytes)
         const ValidationIssue.warning('youtube.thumbnail_large',
             'The YouTube thumbnail is over 2 MB; YouTube asks for less, and may refuse it (the video still goes)', field: 'account'),
@@ -567,9 +567,9 @@ class YouTubeAdapter extends PlatformAdapter {
     final tokens = OAuthTokens.fromSecrets(secrets);
     if (tokens == null) throw const AdapterException(PublishError.auth(_notSignedIn));
     final videos = variant.media.where((m) => m.isVideo).toList();
-    if (videos.isEmpty) throw const AdapterException(PublishError.validation('YouTube videos uploads a video, and this post has none'));
+    if (videos.isEmpty) throw const AdapterException(PublishError.validation('انتشار ویدیو در یوتیوب به فایل ویدیویی نیاز دارد'));
     if (videos.length > 1 || variant.media.length > 1) {
-      throw const AdapterException(PublishError.validation('YouTube takes exactly one video per post'));
+      throw const AdapterException(PublishError.validation('هر پست یوتیوب دقیقاً یک ویدیو می‌پذیرد'));
     }
     final video = videos.single;
     final now = ctx.now();
@@ -593,7 +593,7 @@ class YouTubeAdapter extends PlatformAdapter {
 
     final videoId = resource['id'];
     if (videoId is! String || videoId.isEmpty) {
-      throw const AdapterException(PublishError.platform('YouTube finished the upload but returned no video id'));
+      throw const AdapterException(PublishError.platform('بارگذاری یوتیوب پایان یافت اما شناسه ویدیو دریافت نشد'));
     }
     _checkStatus(resource, metadata, videoId, ctx);
     final url = 'https://youtu.be/$videoId';
@@ -620,7 +620,7 @@ class YouTubeAdapter extends PlatformAdapter {
   Future<void> cancelScheduled(
       PublishResult held, ConnectedAccount account, Map<String, String> secrets, AdapterContext ctx) async {
     if (account.tier != PlatformTier.byokApi) {
-      throw const AdapterException(PublishError.unsupported('Hand-off YouTube accounts have no scheduled uploads'));
+      throw const AdapterException(PublishError.unsupported('حساب‌های انتشار دستی یوتیوب امکان بارگذاری زمان‌بندی‌شده ندارند'));
     }
     final videoId = held.remoteId?.trim() ?? '';
     if (videoId.isEmpty) {
@@ -708,7 +708,7 @@ class YouTubeAdapter extends PlatformAdapter {
           .map((l) => l.trim())
           .firstWhere((l) => l.isNotEmpty, orElse: () => '');
     }
-    if (t.isEmpty) throw const AdapterException(PublishError.validation('YouTube videos need a title'));
+    if (t.isEmpty) throw const AdapterException(PublishError.validation('عنوان ویدیوی یوتیوب الزامی است'));
     final runes = t.runes.toList();
     if (runes.length > 100) t = '${String.fromCharCodes(runes.take(99))}…';
     return t;

@@ -167,19 +167,19 @@ class TikTokAdapter extends PlatformAdapter {
     if (account.tier != PlatformTier.byokApi) return null;
     final tokens = OAuthTokens.fromSecrets(secrets);
     if (tokens == null) {
-      throw const AdapterException(PublishError.auth('No TikTok token stored; reconnect the account'));
+      throw const AdapterException(PublishError.auth('توکن تیک‌تاک ذخیره نشده است؛ حساب را دوباره متصل کنید'));
     }
     final now = ctx.now();
     if (!tokens.isExpired(now: now, leeway: renewalLeeway)) return null;
     final refresh = tokens.refreshToken;
     final refreshExp = DateTime.tryParse(secrets[TikTokSecretKeys.refreshExpiresAt] ?? '');
     if (refresh == null || refresh.isEmpty || (refreshExp != null && !refreshExp.isAfter(now))) {
-      throw const AdapterException(PublishError.auth('TikTok sign-in expired; reconnect the account'));
+      throw const AdapterException(PublishError.auth('اعتبار ورود تیک‌تاک پایان یافته است؛ دوباره متصل شوید'));
     }
     final clientKey = account.configString('clientKey');
     final clientSecret = secrets[TikTokSecretKeys.clientSecret] ?? '';
     if (clientKey.isEmpty || clientSecret.isEmpty) {
-      throw const AdapterException(PublishError.auth('TikTok client key/secret missing; reconnect the account'));
+      throw const AdapterException(PublishError.auth('کلید یا رمز برنامه تیک‌تاک موجود نیست؛ دوباره متصل شوید'));
     }
     ctx.log.info('Refreshing TikTok access token');
     final fresh = await tiktokTokenRequest(ctx, {
@@ -233,7 +233,7 @@ class TikTokAdapter extends PlatformAdapter {
           field: 'account'));
       if (variant.extraAs<bool>('brandContent') == true) {
         issues.add(const ValidationIssue.error(
-            'tiktok.branded_private', 'TikTok does not allow paid-partnership posts to be private', field: 'account'));
+            'tiktok.branded_private', 'تیک‌تاک اجازه انتشار خصوصی محتوای همکاری تجاری را نمی‌دهد', field: 'account'));
       }
     }
     if (images.isNotEmpty) {
@@ -276,17 +276,17 @@ class TikTokAdapter extends PlatformAdapter {
 
   Future<PublishResult> _publish(PostVariant variant, Map<String, String> secrets, AdapterContext ctx) async {
     final tokens = OAuthTokens.fromSecrets(secrets);
-    if (tokens == null) throw const AdapterException(PublishError.auth('No TikTok token stored; reconnect the account'));
+    if (tokens == null) throw const AdapterException(PublishError.auth('توکن تیک‌تاک ذخیره نشده است؛ حساب را دوباره متصل کنید'));
     final token = tokens.accessToken;
     final videos = variant.media.where((m) => m.isVideo).toList();
     final images = variant.media.where((m) => m.isImage).toList();
     if (videos.isEmpty && images.isEmpty) {
-      throw const AdapterException(PublishError.validation('TikTok posts need a video or photos'));
+      throw const AdapterException(PublishError.validation('پست تیک‌تاک به ویدیو یا تصویر نیاز دارد'));
     }
     if (videos.isNotEmpty && images.isNotEmpty) {
-      throw const AdapterException(PublishError.validation('TikTok cannot mix a video and photos in one post'));
+      throw const AdapterException(PublishError.validation('ترکیب ویدیو و تصویر در یک پست تیک‌تاک مجاز نیست'));
     }
-    if (videos.length > 1) throw const AdapterException(PublishError.validation('TikTok takes one video per post'));
+    if (videos.length > 1) throw const AdapterException(PublishError.validation('هر پست تیک‌تاک یک ویدیو می‌پذیرد'));
     if (images.isNotEmpty && ctx.mediaHost == null) {
       throw const AdapterException(PublishError.unsupported(
           'TikTok photo posts need a public media host (TikTok cannot receive photo uploads directly); '
@@ -328,7 +328,7 @@ class TikTokAdapter extends PlatformAdapter {
     final publishId = init['publish_id'] as String?;
     final uploadUrl = Uri.tryParse((init['upload_url'] as String?) ?? '');
     if (publishId == null || uploadUrl == null || !uploadUrl.hasScheme) {
-      throw const AdapterException(PublishError.platform('TikTok did not return an upload URL'));
+      throw const AdapterException(PublishError.platform('تیک‌تاک نشانی بارگذاری را برنگرداند'));
     }
 
     for (var i = 0; i < plan.totalChunkCount; i++) {
@@ -362,7 +362,7 @@ class TikTokAdapter extends PlatformAdapter {
         final h = await host.upload(images[i], await ctx.readMedia(images[i]), ttl: const Duration(hours: 2), via: ctx.http);
         hosted.add(h);
         if (h.url.scheme != 'https') {
-          throw const AdapterException(PublishError.configuration('TikTok only fetches photos over HTTPS'));
+          throw const AdapterException(PublishError.configuration('تیک‌تاک تصاویر را فقط از طریق HTTPS دریافت می‌کند'));
         }
       }
       final cover = variant.extraAs<int>('photoCoverIndex') ?? 0;
@@ -390,7 +390,7 @@ class TikTokAdapter extends PlatformAdapter {
               ),
           countsAsPosted: false);
       final publishId = init['publish_id'] as String?;
-      if (publishId == null) throw const AdapterException(PublishError.platform('TikTok returned no publish_id'));
+      if (publishId == null) throw const AdapterException(PublishError.platform('تیک‌تاک شناسه انتشار را برنگرداند'));
       final status = await _poll(publishId, token, ctx);
       cleanup = status.terminal;
       return _result(publishId, status, creator, kind: 'photo', ctx: ctx);
@@ -450,7 +450,7 @@ class TikTokAdapter extends PlatformAdapter {
           'TikTok privacy "$p" is not available for this account (allowed: ${c.privacyOptions.join(', ')})'));
     }
     if (p == 'SELF_ONLY' && v.extraAs<bool>('brandContent') == true) {
-      throw const AdapterException(PublishError.validation('TikTok does not allow paid-partnership posts to be private'));
+      throw const AdapterException(PublishError.validation('تیک‌تاک اجازه انتشار خصوصی محتوای همکاری تجاری را نمی‌دهد'));
     }
     return p;
   }

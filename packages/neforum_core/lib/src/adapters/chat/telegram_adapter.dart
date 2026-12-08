@@ -399,18 +399,18 @@ class TelegramAdapter extends PlatformAdapter {
   Future<PublishResult> _publish(PostVariant variant, ConnectedAccount account, Map<String, String> secrets,
       AdapterContext ctx, ChatMessages sent) async {
     if (account.tier == PlatformTier.handoff) {
-      throw const AdapterException(PublishError.unsupported('Hand-off accounts publish through the share page'));
+      throw const AdapterException(PublishError.unsupported('انتشار دستی از طریق صفحه اشتراک‌گذاری انجام می‌شود'));
     }
     final token = secrets['bot_token'];
     if (token == null || token.isEmpty) {
-      throw const AdapterException(PublishError.auth('No Telegram bot token stored; reconnect the account'));
+      throw const AdapterException(PublishError.auth('توکن ربات تلگرام ذخیره نشده است؛ حساب را دوباره متصل کنید'));
     }
     final chat = account.configString('chatId');
     if (chat.isEmpty) {
-      throw const AdapterException(PublishError.configuration('This Telegram account has no chat; reconnect it'));
+      throw const AdapterException(PublishError.configuration('مقصد گفت‌وگوی تلگرام مشخص نیست؛ حساب را دوباره متصل کنید'));
     }
     if (variant.media.length > telegramMaxAlbum) {
-      throw const AdapterException(PublishError.validation('Telegram albums take at most 10 files'));
+      throw const AdapterException(PublishError.validation('آلبوم تلگرام حداکثر ۱۰ فایل می‌پذیرد'));
     }
     final api = TelegramApi(token, ctx);
     final markdown = account.configString('formatting', 'markdown') != 'plain';
@@ -472,7 +472,7 @@ class TelegramAdapter extends PlatformAdapter {
       sent.add(id);
       previous = id;
     }
-    if (ids.isEmpty) throw const AdapterException(PublishError.validation('Nothing to post'));
+    if (ids.isEmpty) throw const AdapterException(PublishError.validation('محتوایی برای انتشار وجود ندارد'));
     ctx.log.info('Posted ${ids.length} Telegram message(s) to $chat');
     final notice = options.pin ? await _pin(api, chat, ids.first, account, options, ctx) : null;
     return PublishResult.ok(
@@ -520,7 +520,7 @@ class TelegramAdapter extends PlatformAdapter {
           : await (ids.isEmpty ? send() : chatSendWithFloodWait(send, _telegramFloodWait, sleep: ctx.wait));
       sent.add(id);
     }
-    if (ids.isEmpty) throw const AdapterException(PublishError.validation('Nothing to post'));
+    if (ids.isEmpty) throw const AdapterException(PublishError.validation('محتوایی برای انتشار وجود ندارد'));
     ctx.log.info('Posted ${ids.length} Telegram message(s) to $chat, paragraph by paragraph');
     final notice = options.pin ? await _pin(api, chat, ids.first, account, options, ctx) : null;
     return PublishResult.ok(
@@ -665,7 +665,7 @@ class TelegramAdapter extends PlatformAdapter {
             }, files),
         uploads: true);
     if (res is! List || res.isEmpty) {
-      throw const AdapterException(PublishError.platform('Telegram did not return the album messages'));
+      throw const AdapterException(PublishError.platform('تلگرام پیام‌های آلبوم را برنگرداند'));
     }
     return _messageId(res.first);
   }
@@ -678,7 +678,7 @@ class TelegramAdapter extends PlatformAdapter {
 
   String _messageId(Object? message) {
     final id = message is Map ? chatId(message['message_id']) : null;
-    if (id == null) throw const AdapterException(PublishError.platform('Telegram did not return a message id'));
+    if (id == null) throw const AdapterException(PublishError.platform('تلگرام شناسه پیام را برنگرداند'));
     return id;
   }
 

@@ -418,16 +418,16 @@ class WordPressAdapter extends PlatformAdapter {
   /// account or its password is missing.
   WordPressApi _api(ConnectedAccount account, Map<String, String> secrets, AdapterContext ctx) {
     if (account.tier == PlatformTier.handoff) {
-      throw const AdapterException(PublishError.unsupported('Hand-off accounts publish through the WordPress editor'));
+      throw const AdapterException(PublishError.unsupported('حساب‌های انتشار دستی از طریق ویرایشگر وردپرس منتشر می‌شوند'));
     }
     final restBase = account.configString('restBase');
     final username = account.configString('username');
     if (restBase.isEmpty || username.isEmpty) {
-      throw const AdapterException(PublishError.configuration('This WordPress account is incomplete; reconnect it'));
+      throw const AdapterException(PublishError.configuration('اطلاعات حساب وردپرس ناقص است؛ دوباره متصل شوید'));
     }
     final password = secrets['app_password'] ?? '';
     if (password.isEmpty) {
-      throw const AdapterException(PublishError.auth('No WordPress application password stored; reconnect the account'));
+      throw const AdapterException(PublishError.auth('رمز برنامه وردپرس ذخیره نشده است؛ حساب را دوباره متصل کنید'));
     }
     return WordPressApi(WordPressRoot(restBase), ctx, username: username, appPassword: password);
   }
@@ -436,7 +436,7 @@ class WordPressAdapter extends PlatformAdapter {
       PostVariant variant, ConnectedAccount account, Map<String, String> secrets, AdapterContext ctx) async {
     final api = _api(account, secrets, ctx);
     final title = (variant.title ?? '').trim();
-    if (title.isEmpty) throw const AdapterException(PublishError.validation('WordPress posts need a title'));
+    if (title.isEmpty) throw const AdapterException(PublishError.validation('عنوان نوشته وردپرس الزامی است'));
 
     final uploads = <(MediaAttachment, int, String)>[];
     for (var i = 0; i < variant.media.length; i++) {
@@ -489,7 +489,7 @@ class WordPressAdapter extends PlatformAdapter {
     final post = r.jsonMap;
     final postId = blogInt(post['id']);
     if (postId == null) {
-      throw AdapterException(PublishError.platform('WordPress did not return the created post', raw: bodySnippet(r)));
+      throw AdapterException(PublishError.platform('وردپرس نوشته ایجادشده را برنگرداند', raw: bodySnippet(r)));
     }
     final remoteStatus = blogStr(post['status']) ?? status;
     final link = blogStr(post['link']);

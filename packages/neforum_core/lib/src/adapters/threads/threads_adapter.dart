@@ -463,7 +463,7 @@ Images and videos cannot be prefilled on the web; on a phone they go through the
     if (account.tier != PlatformTier.byokApi) return null;
     final tokens = OAuthTokens.fromSecrets(secrets);
     if (tokens == null) {
-      throw const AdapterException(PublishError.auth('Threads is not connected; reconnect the account'));
+      throw const AdapterException(PublishError.auth('تردز متصل نیست؛ حساب را دوباره متصل کنید'));
     }
     final now = ctx.now();
     if (tokens.isExpired(now: now, leeway: Duration.zero)) {
@@ -614,15 +614,15 @@ Images and videos cannot be prefilled on the web; on a phone they go through the
     try {
       if (account.tier == PlatformTier.handoff) {
         throw const AdapterException(
-            PublishError.unsupported('This Threads account uses hand-off; NEFORUM opens the composer instead'));
+            PublishError.unsupported('این حساب تردز انتشار دستی دارد؛ نشرینو ویرایشگر مقصد را باز می‌کند'));
       }
       final tokens = OAuthTokens.fromSecrets(secrets);
       if (tokens == null) {
-        throw const AdapterException(PublishError.auth('Threads is not connected; reconnect the account'));
+        throw const AdapterException(PublishError.auth('تردز متصل نیست؛ حساب را دوباره متصل کنید'));
       }
       final userId = account.configString(configUserId);
       if (userId.isEmpty) {
-        throw const AdapterException(PublishError.auth('The Threads user id is missing; reconnect the account'));
+        throw const AdapterException(PublishError.auth('شناسه کاربر تردز موجود نیست؛ حساب را دوباره متصل کنید'));
       }
       if (variant.hasMedia && ctx.mediaHost == null) {
         throw const AdapterException(PublishError.configuration(

@@ -311,7 +311,7 @@ class InstagramAdapter extends PlatformAdapter {
     if (account.tier != PlatformTier.byokApi) return null;
     final tokens = OAuthTokens.fromSecrets(secrets);
     if (tokens == null) {
-      throw const AdapterException(PublishError.auth('No Instagram token stored; reconnect the account'));
+      throw const AdapterException(PublishError.auth('توکن اینستاگرام ذخیره نشده است؛ حساب را دوباره متصل کنید'));
     }
     final now = ctx.now();
     final expiresAt = tokens.expiresAt;
@@ -379,7 +379,7 @@ class InstagramAdapter extends PlatformAdapter {
     } on HttpFailure catch (f) {
       return PublishResult.failure(mapHttpFailure(f));
     } on TimeoutException {
-      return PublishResult.failure(const PublishError.network('Timed out talking to Instagram'));
+      return PublishResult.failure(const PublishError.network('مهلت ارتباط با اینستاگرام به پایان رسید'));
     } on http.ClientException catch (e) {
       return PublishResult.failure(PublishError.network(e.message, raw: NeforumHttp.transportDetails(e)));
     } finally {
@@ -397,10 +397,10 @@ class InstagramAdapter extends PlatformAdapter {
     final errors = validate(v, account).errors.toList();
     if (errors.isNotEmpty) throw AdapterException(PublishError.validation(errors.first.message));
     final token = OAuthTokens.fromSecrets(secrets)?.accessToken;
-    if (token == null) throw const AdapterException(PublishError.auth('No Instagram token stored; reconnect'));
+    if (token == null) throw const AdapterException(PublishError.auth('توکن اینستاگرام ذخیره نشده است؛ دوباره متصل شوید'));
     final igUserId = account.configString('igUserId');
     if (igUserId.isEmpty) {
-      throw const AdapterException(PublishError.configuration('Instagram account id missing; reconnect the account'));
+      throw const AdapterException(PublishError.configuration('شناسه حساب اینستاگرام موجود نیست؛ حساب را دوباره متصل کنید'));
     }
 
     final placement = v.placement;
@@ -487,7 +487,7 @@ class InstagramAdapter extends PlatformAdapter {
   static PublishError? _errorOf(Object e) => switch (e) {
         AdapterException(:final error) => error,
         HttpFailure() => mapHttpFailure(e),
-        TimeoutException() => const PublishError.network('Timed out talking to Instagram'),
+        TimeoutException() => const PublishError.network('مهلت ارتباط با اینستاگرام به پایان رسید'),
         http.ClientException(:final message) => PublishError.network(message, raw: NeforumHttp.transportDetails(e)),
         OperationCancelledException() => const PublishError(kind: PublishErrorKind.cancelled, message: 'لغو شد'),
         _ => null,

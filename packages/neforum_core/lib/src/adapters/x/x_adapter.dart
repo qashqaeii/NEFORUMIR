@@ -195,7 +195,7 @@ class XAdapter extends PlatformAdapter {
     if (account.tier != PlatformTier.byokApi) return null;
     final api = _api(account, secrets, ctx);
     if (api == null) {
-      throw const AdapterException(PublishError.auth('No X sign-in stored for this account; reconnect it'));
+      throw const AdapterException(PublishError.auth('اطلاعات ورود X ذخیره نشده است؛ حساب را دوباره متصل کنید'));
     }
     try {
       return _planOf(await api.me());
@@ -498,16 +498,16 @@ Photos and videos are attached through the share sheet on Android and iOS. On Wi
     if (account.tier != PlatformTier.byokApi || usesOAuth1(account)) return null;
     final tokens = OAuthTokens.fromSecrets(secrets);
     if (tokens == null) {
-      throw const AdapterException(PublishError.auth('No X sign-in stored for this account; reconnect it'));
+      throw const AdapterException(PublishError.auth('اطلاعات ورود X ذخیره نشده است؛ حساب را دوباره متصل کنید'));
     }
     if (!tokens.isExpired(now: ctx.now())) return null;
     final refreshToken = tokens.refreshToken;
     if (refreshToken == null || refreshToken.isEmpty) {
-      throw const AdapterException(PublishError.auth('The X sign-in expired and cannot be renewed; reconnect the account'));
+      throw const AdapterException(PublishError.auth('اعتبار ورود X پایان یافته و قابل تمدید نیست؛ دوباره متصل شوید'));
     }
     final clientId = account.configString(cfgClientId);
     if (clientId.isEmpty) {
-      throw const AdapterException(PublishError.auth('This X account has no Client ID stored; reconnect it'));
+      throw const AdapterException(PublishError.auth('شناسه برنامه X ذخیره نشده است؛ دوباره متصل شوید'));
     }
     final client = _client(clientId, secrets[secretClientSecret] ?? '');
     try {
@@ -651,13 +651,13 @@ Photos and videos are attached through the share sheet on Android and iOS. On Wi
   Future<PublishResult> publish(
       PostVariant variant, ConnectedAccount account, Map<String, String> secrets, AdapterContext ctx) async {
     if (account.tier != PlatformTier.byokApi) {
-      return PublishResult.failure(const PublishError.unsupported('This X account posts through hand-off, not the API'));
+      return PublishResult.failure(const PublishError.unsupported('این حساب X از انتشار دستی استفاده می‌کند، نه API'));
     }
     final api = _api(account, secrets, ctx);
     if (api == null) {
       return PublishResult.failure(PublishError.auth(usesOAuth1(account)
           ? 'The X keys of this account are missing; reconnect it and paste the four keys again'
-          : 'No X sign-in stored for this account; reconnect it'));
+          : 'اطلاعات ورود X ذخیره نشده است؛ حساب را دوباره متصل کنید'));
     }
     // The resolver gives the variant the article only when this option is
     // on (PlatformDescriptor.articleOptionKey).
@@ -672,7 +672,7 @@ Photos and videos are attached through the share sheet on Android and iOS. On Wi
   /// The Article is published as a post, whose address is returned.
   Future<PublishResult> _publishArticle(PostVariant v, ArticleDocument doc, ConnectedAccount account, XApi api, AdapterContext ctx) async {
     final title = (v.title ?? '').trim();
-    if (title.isEmpty) return PublishResult.failure(const PublishError.validation('X Articles need a title'));
+    if (title.isEmpty) return PublishResult.failure(const PublishError.validation('عنوان مقاله در X الزامی است'));
     try {
       final images = [for (final m in v.media) if (m.isImage) m];
       final ids = images.isEmpty ? const <String>[] : await api.uploadAll(images);

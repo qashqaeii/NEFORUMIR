@@ -166,7 +166,7 @@ class PinterestAdapter extends PlatformAdapter {
             ),
             ConnectField(
               key: 'appSecret',
-              label: 'App secret key (optional with a sandbox token)',
+              label: 'کلید محرمانه برنامه (با توکن آزمایشی اختیاری است)',
               kind: FieldKind.password,
               secret: true,
               required: false,
@@ -184,7 +184,7 @@ class PinterestAdapter extends PlatformAdapter {
             ),
             ConnectField(
               key: 'accessLevel',
-              label: 'Access level of your app',
+              label: 'سطح دسترسی برنامه',
               kind: FieldKind.select,
               required: false,
               options: [accessTrial, accessStandard],
@@ -195,7 +195,7 @@ class PinterestAdapter extends PlatformAdapter {
             ),
             ConnectField(
               key: 'sandboxToken',
-              label: 'Sandbox access token (optional)',
+              label: 'توکن دسترسی محیط آزمایشی (اختیاری)',
               kind: FieldKind.password,
               secret: true,
               required: false,
@@ -205,7 +205,7 @@ class PinterestAdapter extends PlatformAdapter {
             ),
             ConnectField(
               key: 'redirectHost',
-              label: 'Redirect URI you registered',
+              label: 'نشانی بازگشت ثبت‌شده',
               kind: FieldKind.select,
               required: false,
               options: ['localhost', '127.0.0.1'],
@@ -613,14 +613,14 @@ class PinterestAdapter extends PlatformAdapter {
 
     if (variant.isThread) {
       issues.add(const ValidationIssue.error(
-          'thread.unsupported', 'Pinterest has no threads; shorten the description to 800 characters', field: 'text'));
+          'thread.unsupported', 'پینترست از رشته پست پشتیبانی نمی‌کند؛ توضیحات را به ۸۰۰ کاراکتر محدود کنید', field: 'text'));
     }
 
     if (account.tier == PlatformTier.byokApi) {
       final board = variant.extraAs<String>(extraBoardId) ?? account.configString(cfgBoardId);
       if (board.trim().isEmpty) {
         issues.add(const ValidationIssue.error(
-            'pinterest.no_board', 'No Pinterest board chosen; reconnect Pinterest and pick a board', field: 'account'));
+            'pinterest.no_board', 'تابلوی پینترست انتخاب نشده است؛ دوباره متصل شوید و تابلو را انتخاب کنید', field: 'account'));
       }
       // PinCreate.board_id / board_section_id: pattern ^\d+$.
       for (final key in const [extraBoardId, extraBoardSectionId]) {
@@ -656,10 +656,10 @@ class PinterestAdapter extends PlatformAdapter {
     if (link.isNotEmpty) {
       final u = Uri.tryParse(link);
       if (u == null || !(u.isScheme('http') || u.isScheme('https')) || u.host.isEmpty) {
-        issues.add(const ValidationIssue.error('link.invalid', 'The Pin link must be a web address (https://...)',
+        issues.add(const ValidationIssue.error('link.invalid', 'پیوند پین باید نشانی وب معتبر باشد (https://...)',
             field: 'link'));
       } else if (link.length > PinterestLimits.linkMax) {
-        issues.add(const ValidationIssue.error('link.too_long', 'Pinterest links can be at most 2048 characters',
+        issues.add(const ValidationIssue.error('link.too_long', 'پیوند پینترست حداکثر ۲۰۴۸ کاراکتر است',
             field: 'link'));
       }
     }
@@ -718,11 +718,11 @@ class PinterestAdapter extends PlatformAdapter {
       PostVariant variant, ConnectedAccount account, Map<String, String> secrets, AdapterContext ctx) async {
     if (account.tier == PlatformTier.handoff) {
       return PublishResult.failure(
-          const PublishError.unsupported('Hand-off Pinterest accounts are posted through the share sheet'));
+          const PublishError.unsupported('انتشار دستی پینترست از طریق صفحه اشتراک‌گذاری انجام می‌شود'));
     }
     if (variant.isThread) {
       return PublishResult.failure(
-          const PublishError.validation('Pinterest has no threads; shorten the description to 800 characters'));
+          const PublishError.validation('پینترست از رشته پست پشتیبانی نمی‌کند؛ توضیحات را به ۸۰۰ کاراکتر محدود کنید'));
     }
     final tokens = OAuthTokens.fromSecrets(secrets);
     if (tokens == null) return PublishResult.failure(const PublishError.auth(_reconnectMessage));
@@ -732,19 +732,19 @@ class PinterestAdapter extends PlatformAdapter {
     final boardId = (variant.extraAs<String>(extraBoardId) ?? account.configString(cfgBoardId)).trim();
     if (boardId.isEmpty) {
       return PublishResult.failure(
-          const PublishError.configuration('No Pinterest board chosen; reconnect Pinterest and pick a board'));
+          const PublishError.configuration('تابلوی پینترست انتخاب نشده است؛ دوباره متصل شوید و تابلو را انتخاب کنید'));
     }
 
     final videos = variant.media.where((m) => m.isVideo).toList();
     final images = variant.media.where((m) => m.isImage).toList();
     if (videos.isEmpty && images.isEmpty) {
-      return PublishResult.failure(const PublishError.validation('Every Pin needs an image or a video'));
+      return PublishResult.failure(const PublishError.validation('هر پین به تصویر یا ویدیو نیاز دارد'));
     }
     if (videos.isNotEmpty && images.isNotEmpty) {
-      return PublishResult.failure(const PublishError.validation('Pinterest cannot mix images and video in one Pin'));
+      return PublishResult.failure(const PublishError.validation('ترکیب تصویر و ویدیو در یک پین مجاز نیست'));
     }
     if (videos.length > 1) {
-      return PublishResult.failure(const PublishError.validation('A Pin can hold only one video'));
+      return PublishResult.failure(const PublishError.validation('هر پین فقط یک ویدیو می‌پذیرد'));
     }
     final sandbox = isSandbox(account);
     if (sandbox && videos.isNotEmpty) {
