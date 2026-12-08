@@ -72,3 +72,6 @@ Reviewed calendar, time formatter, schedule summary, schedule sheet, activity an
 
 ## Additional RTL and numeric UI pass
 Commits 9b001f3 and 966fad2 plus this change update account connection, composer, media, queue, shell, handoff and progress widgets with directional alignment/padding and Persian display counts. Kept URLs, secrets, version strings and numeric inputs unchanged. Static targeted audit only; remaining screens and visual regression verification pending.
+
+## 2026-12-08 — Character budget localization
+Previous HEAD 6dadc565 Android APK CI succeeded. Localized remaining character ring tooltips and thread/remaining counts; preserved calculation, thresholds and animation keys. Added widget regression for unlimited, bounded, overflow and thread modes. Acceptance: Persian labels/digits and unchanged remaining values; test execution pending. Phase 1 remains open; scope audit and remaining screens next.

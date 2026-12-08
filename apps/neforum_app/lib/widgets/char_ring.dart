@@ -45,13 +45,13 @@ class CharRing extends StatelessWidget {
     final showCount = showNumber && (alwaysShowCount || ratio >= 0.8 || parts > 1);
     final countColor = parts > 1 || ratio >= 0.9 ? color : nf.textFaint;
     return Tooltip(
-      message: parts > 1 ? '$used characters → $parts-part thread' : '$used / $m characters',
+      message: parts > 1 ? '${persianDigits(used)} کاراکتر؛ رشته‌پست ${persianDigits(parts)} بخشی' : '${persianDigits(used)} از ${persianDigits(m)} کاراکتر',
       child: Row(mainAxisSize: MainAxisSize.min, children: [
         if (showCount) ...[
           AnimatedSwitcher(
             duration: Motion.fast,
             child: Text(
-              parts > 1 ? '$parts parts' : '$remaining',
+              parts > 1 ? '${persianDigits(parts)} بخش' : persianDigits(remaining),
               key: ValueKey(parts > 1 ? 'p$parts' : remaining),
               style: monoStyle(context, size: 12, color: countColor, weight: FontWeight.w600),
             ),
