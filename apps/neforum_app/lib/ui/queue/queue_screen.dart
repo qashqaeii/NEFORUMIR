@@ -102,7 +102,7 @@ class _QueueScreenState extends ConsumerState<QueueScreen> {
             child: Row(children: [
               Flexible(child: Text(TimeFormatting.of(context, ref).day(e.key), style: context.text.titleLarge)),
               const SizedBox(width: Space.sm),
-              Text('${e.value.length} پست', style: context.text.bodySmall?.copyWith(color: nf.textFaint)),
+              Text('${persianDigits(e.value.length)} پست', style: context.text.bodySmall?.copyWith(color: nf.textFaint)),
             ]),
           ),
           for (var i = 0; i < e.value.length; i++) _AgendaRow(post: e.value[i], last: i == e.value.length - 1),

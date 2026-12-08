@@ -1,3 +1,4 @@
+import '../activity/persian_date.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -270,7 +271,7 @@ class _MediaItemState extends ConsumerState<_MediaItem> {
                   child: Container(
                     padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2.5),
                     decoration: BoxDecoration(color: Colors.black.withValues(alpha: 0.62), borderRadius: Radii.rXs),
-                    child: Text('¶ ${paragraph + 1}', style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: Colors.white)),
+                    child: Text('¶ ${persianDigits(paragraph + 1)}', style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: Colors.white)),
                   ),
                 ),
               ),
@@ -347,13 +348,13 @@ class _PartChip extends StatelessWidget {
         initialValue: part,
         onSelected: onSelected,
         itemBuilder: (_) => [
-          for (var i = 0; i < count; i++) PopupMenuItem(value: i, child: Text('بخش ${i + 1}')),
+          for (var i = 0; i < count; i++) PopupMenuItem(value: i, child: Text('بخش ${persianDigits(i + 1)}')),
         ],
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2.5),
           decoration: BoxDecoration(color: Colors.black.withValues(alpha: 0.62), borderRadius: Radii.rXs),
           child: Row(mainAxisSize: MainAxisSize.min, children: [
-            Text('بخش ${part + 1}', style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: Colors.white)),
+            Text('بخش ${persianDigits(part + 1)}', style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: Colors.white)),
             const Icon(Icons.arrow_drop_down_rounded, size: 13, color: Colors.white),
           ]),
         ),
@@ -513,7 +514,7 @@ class _AltDialogState extends State<_AltDialog> {
       Row(children: [
         const EmojiButton(size: 32),
         const Spacer(),
-        Text('$len / $_max', style: monoStyle(context, size: 11.5, color: len > _max * 0.9 ? nf.warning : nf.textFaint)),
+        Text('${persianDigits(len)} / ${persianDigits(_max)}', style: monoStyle(context, size: 11.5, color: len > _max * 0.9 ? nf.warning : nf.textFaint)),
       ]),
     ]);
     return AlertDialog(

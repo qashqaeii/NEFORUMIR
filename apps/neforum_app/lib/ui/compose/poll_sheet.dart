@@ -211,7 +211,7 @@ class _PollEditorState extends State<_PollEditor> {
               ...optionFields,
             if (_kind != _Kind.imagePoll && _options.length < r.maxOptions)
               Align(
-                alignment: Alignment.centerLeft,
+                alignment: AlignmentDirectional.centerStart,
                 child: TextButton.icon(
                   onPressed: () => setState(() => _options.add(TextEditingController())),
                   icon: const Icon(Icons.add_rounded, size: 18),

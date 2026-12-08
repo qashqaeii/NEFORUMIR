@@ -1,3 +1,4 @@
+import '../activity/persian_date.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -306,7 +307,7 @@ class _ChromeBadge extends StatelessWidget {
     if (count == 0) return child;
     final nf = context.nf;
     return Badge(
-      label: Text('$count'),
+      label: Text(persianDigits(count)),
       backgroundColor: urgent ? nf.chromeUrgent : nf.onChrome,
       // Opaque also on the see-through chrome.
       textColor: urgent ? nf.onChromeUrgent : nf.chrome.withValues(alpha: 1),
@@ -525,7 +526,7 @@ class _ConnectedSummary extends StatelessWidget {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             PlatformStack(accounts.map((a) => a.platformId).toList(), size: 22, max: 7),
             const SizedBox(height: Space.sm),
-            Text('${accounts.length} حساب متصل', style: context.text.labelMedium?.copyWith(color: nf.onChrome)),
+            Text('${persianDigits(accounts.length)} حساب متصل', style: context.text.labelMedium?.copyWith(color: nf.onChrome)),
             const SizedBox(height: 2),
             Text(
               '$auto automatic${hand > 0 ? ' · $hand hand-off' : ''}',

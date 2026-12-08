@@ -1,3 +1,4 @@
+import '../activity/persian_date.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -225,7 +226,7 @@ class _ComposeScreenState extends ConsumerState<ComposeScreen> with WidgetsBindi
             child: SegmentedButton<_Pane>(
               segments: [
                 const ButtonSegment(value: _Pane.write, label: Text('نوشتن'), icon: Icon(Icons.edit_outlined, size: 18)),
-                ButtonSegment(value: _Pane.preview, label: Text('پیش‌نمایش (${previews.length})'), icon: const Icon(Icons.visibility_outlined, size: 18)),
+                ButtonSegment(value: _Pane.preview, label: Text('پیش‌نمایش (${persianDigits(previews.length)})'), icon: const Icon(Icons.visibility_outlined, size: 18)),
               ],
               selected: {_pane},
               onSelectionChanged: (s) {

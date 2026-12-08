@@ -90,7 +90,7 @@ class _GroupChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final nf = context.nf;
     return Padding(
-      padding: const EdgeInsets.only(right: Space.xs),
+      padding: const EdgeInsetsDirectional.only(end: Space.xs),
       child: Semantics(
         button: true,
         selected: selected,
@@ -138,7 +138,7 @@ class _GroupRow extends StatelessWidget {
               ),
             ),
           ),
-          if (trailing != null) Padding(padding: const EdgeInsets.only(right: Space.xs), child: trailing!),
+          if (trailing != null) Padding(padding: const EdgeInsetsDirectional.only(end: Space.xs), child: trailing!),
         ]),
       );
 }
