@@ -1,3 +1,4 @@
+import 'persian_date.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -106,21 +107,21 @@ class _ActivityScreenState extends ConsumerState<ActivityScreen> {
         for (final p in history.where((p) => closedRunAccounts(p).isNotEmpty && !ref.watch(activePublishingProvider).containsKey(p.id))) ClosedRunBanner(post: p),
       const SizedBox(height: Space.xxl),
       ResponsiveGrid(minItemWidth: 200, spacing: Space.md, children: [
-        _Stat(label: 'پست‌های این هفته', value: '${recent.length}', icon: Icons.edit_note_rounded, tone: Tone.accent, spark: _perDay(history, (p) => 1)),
+        _Stat(label: 'پست‌های این هفته', value: persianDigits(recent.length), icon: Icons.edit_note_rounded, tone: Tone.accent, spark: _perDay(history, (p) => 1)),
         _Stat(label: 'شبکه‌های مقصد', value: '$reached', icon: Icons.hub_outlined, tone: Tone.info, spark: _perDay(history, (p) => p.targets.where((t) => t.status == TargetStatus.published || t.status == TargetStatus.handedOff).length)),
-        _Stat(label: 'در انتظار اقدام شما', value: '$waiting', icon: Icons.touch_app_outlined, tone: waiting > 0 ? Tone.warning : Tone.neutral, onTap: waiting > 0 ? () => setState(() => _filter = _Filter.attention) : null),
-        _Stat(label: 'ناموفق', value: '$failed', icon: Icons.error_outline_rounded, tone: failed > 0 ? Tone.danger : Tone.neutral, onTap: failed > 0 ? () => setState(() => _filter = _Filter.failed) : null),
+        _Stat(label: 'در انتظار اقدام شما', value: persianDigits(waiting), icon: Icons.touch_app_outlined, tone: waiting > 0 ? Tone.warning : Tone.neutral, onTap: waiting > 0 ? () => setState(() => _filter = _Filter.attention) : null),
+        _Stat(label: 'ناموفق', value: persianDigits(failed), icon: Icons.error_outline_rounded, tone: failed > 0 ? Tone.danger : Tone.neutral, onTap: failed > 0 ? () => setState(() => _filter = _Filter.failed) : null),
       ]),
       const SizedBox(height: Space.xxl),
       Align(
-        alignment: Alignment.centerLeft,
+        alignment: AlignmentDirectional.centerStart,
         child: SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           child: SegmentedButton<_Filter>(
             segments: [
               const ButtonSegment(value: _Filter.all, label: Text('همه')),
-              ButtonSegment(value: _Filter.attention, label: Text(waiting > 0 ? 'نیازمند اقدام ($waiting)' : 'نیازمند اقدام')),
-              ButtonSegment(value: _Filter.failed, label: Text(failed > 0 ? 'ناموفق ($failed)' : 'ناموفق')),
+              ButtonSegment(value: _Filter.attention, label: Text(waiting > 0 ? 'نیازمند اقدام (${persianDigits(waiting)})' : 'نیازمند اقدام')),
+              ButtonSegment(value: _Filter.failed, label: Text(failed > 0 ? 'ناموفق (${persianDigits(failed)})' : 'ناموفق')),
               const ButtonSegment(value: _Filter.published, label: Text('منتشرشده')),
             ],
             selected: {_filter},
@@ -132,7 +133,7 @@ class _ActivityScreenState extends ConsumerState<ActivityScreen> {
       if (_filter == _Filter.failed && failedPosts.isNotEmpty) ...[
         const SizedBox(height: Space.md),
         Align(
-          alignment: Alignment.centerLeft,
+          alignment: AlignmentDirectional.centerStart,
           child: OutlinedButton.icon(
             onPressed: () => _clearFailed(failedPosts),
             icon: const Icon(Icons.delete_sweep_outlined, size: 18),
@@ -240,7 +241,7 @@ class _Footer extends ConsumerWidget {
                 }
               },
               icon: const Icon(Icons.ios_share_rounded, size: 17),
-              label: Text('تکمیل ${waiting.length} انتشار دستی'),
+              label: Text('تکمیل ${persianDigits(waiting.length)} انتشار دستی'),
             ),
           if (retry.isNotEmpty)
             OutlinedButton.icon(

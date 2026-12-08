@@ -6,7 +6,10 @@ const _shortWeekdays = ['د', 'س', 'چ', 'پ', 'ج', 'ش', 'ی'];
 
 /// Display only: never transform identifiers, API values or persisted dates.
 String persianDigits(Object value) => value.toString().replaceAllMapped(
-  RegExp(r'[0-9]'), (m) => '۰۱۲۳۴۵۶۷۸۹'[int.parse(m[0]!)]);
+  RegExp(r'[0-9٠-٩]'), (m) {
+    final code = m[0]!.codeUnitAt(0);
+    return '۰۱۲۳۴۵۶۷۸۹'[code >= 0x660 ? code - 0x660 : code - 0x30];
+  });
 
 Jalali localJalali(DateTime value) => Jalali.fromDateTime(value.toLocal());
 

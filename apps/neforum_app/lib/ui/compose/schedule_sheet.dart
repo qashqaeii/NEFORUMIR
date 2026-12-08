@@ -335,15 +335,15 @@ class _ScheduleSheetState extends ConsumerState<ScheduleSheet> {
 
   String _rangeWords(RandomScheduleRange r, TimeFormatting format) {
     final first = r.firstMoment, last = r.lastMoment;
-    final zone = first.timeZoneName == last.timeZoneName ? first.timeZoneName : 'local time';
-    return 'Any minute from ${_moment(first, format)} to ${_moment(last, format)}, $zone. Every minute is equally likely.';
+    final zone = first.timeZoneName == last.timeZoneName ? first.timeZoneName : 'زمان محلی';
+    return 'هر دقیقه از ${_moment(first, format)} تا ${_moment(last, format)}، $zone؛ همه دقیقه‌ها احتمال یکسان دارند.';
   }
 
   /// Names the zone and, when the wall clock reads the same twice, which of the
   /// two this is.
   String _zoneWords(DateTime at) {
     final name = at.timeZoneName;
-    return otherMomentWithSameWallClock(at, zone: _env.zone) == null ? 'Time zone: $name' : 'This time happens twice that day. This is the one in $name.';
+    return otherMomentWithSameWallClock(at, zone: _env.zone) == null ? 'منطقه زمانی: $name' : 'این ساعت در آن روز دو بار رخ می‌دهد؛ زمان انتخابی در منطقه $name است.';
   }
 
   /// The zone name, only when the wall clock reads the same twice that day: a
@@ -601,7 +601,7 @@ class _ScheduleSheetState extends ConsumerState<ScheduleSheet> {
                         }),
                         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                           // Clear of the check on the chosen card.
-                          Padding(padding: const EdgeInsets.only(right: Space.lg), child: Text(_quickPickLabel(p.$1), style: context.text.labelLarge)),
+                          Padding(padding: const EdgeInsetsDirectional.only(end: Space.lg), child: Text(_quickPickLabel(p.$1), style: context.text.labelLarge)),
                           const SizedBox(height: 2),
                           Text(_quickPickWhen(p), style: context.text.bodySmall),
                         ]),
@@ -642,7 +642,7 @@ class _ScheduleSheetState extends ConsumerState<ScheduleSheet> {
                     }
                   },
                   // The time this post really goes at, whatever was typed in.
-                  child: Text(TimeOfDay.fromDateTime(picked).format(context), style: monoStyle(context, size: 15, color: nf.text, weight: FontWeight.w600)),
+                  child: Text(format.clock(picked), style: monoStyle(context, size: 15, color: nf.text, weight: FontWeight.w600)),
                 ),
               ]),
               const SizedBox(height: Space.xs),

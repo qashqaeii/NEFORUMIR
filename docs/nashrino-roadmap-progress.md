@@ -66,3 +66,6 @@ Localized Facebook descriptor, connection forms and embedded guides; Instagram m
 
 ## Subscription and media display resources
 Localized X subscription help and weighted-count/media notes, Instagram GIF validation and photo-fit labels. Reviewed YouTube Posts and WhatsApp adapter resources; their main user-facing instructions are already Persian. No tests awaited. Full localization acceptance remains open.
+
+## RTL and Persian dates/numerals audit
+Reviewed calendar, time formatter, schedule summary, schedule sheet, activity and post details. Localized activity counts, schedule summary and time-zone messages, changed physical left/right alignments to directional, normalized Arabic-Indic digits in display helper. Gregorian storage and scheduling unchanged. Wider UI audit and tests pending.

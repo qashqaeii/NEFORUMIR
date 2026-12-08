@@ -1,6 +1,7 @@
 import 'package:neforum_core/neforum_core.dart' hide Visibility;
 
 import 'time_format.dart';
+import 'persian_date.dart';
 
 /// What is still to come for a scheduled post with a different time per
 /// network, or one whose first networks already went out: "1 published ·
@@ -26,17 +27,17 @@ String? scheduleSummary(
   for (final t in p.upcomingTargets) {
     final due = p.dueAtFor(t);
     if (due == null) continue;
-    byTime.putIfAbsent(due, () => []).add(networkOf(t.accountId) ?? 'A removed account');
+    byTime.putIfAbsent(due, () => []).add(networkOf(t.accountId) ?? 'حساب حذف‌شده');
   }
   final times = byTime.keys.toList()..sort();
-  final parts = <String>[if (published > 0) '$published published'];
+  final parts = <String>[if (published > 0) '${persianDigits(published)} منتشرشده'];
   if (times.isNotEmpty) {
     final first = times.first;
     final names = byTime[first]!;
     final when = dayOf(first) == dayOf(at) ? format.clock(first) : format.scheduled(first, now: at);
-    parts.add('${names.join(', ')} at $when');
+    parts.add('${names.join('، ')} در $when');
     final later = times.skip(1).fold<int>(0, (n, t) => n + byTime[t]!.length);
-    if (later > 0) parts.add('$later more later');
+    if (later > 0) parts.add('${persianDigits(later)} مورد دیگر در آینده');
   }
   return parts.isEmpty ? null : parts.join(' · ');
 }

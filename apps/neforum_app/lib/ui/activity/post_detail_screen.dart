@@ -1,3 +1,4 @@
+import 'persian_date.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -36,7 +37,7 @@ class PostDetailScreen extends ConsumerWidget {
     void back() => ref.read(navHistoryProvider).stepBackTo(AppSection.activity.path);
 
     final backButton = Align(
-      alignment: Alignment.centerLeft,
+      alignment: AlignmentDirectional.centerStart,
       child: TextButton.icon(
         onPressed: back,
         icon: const Icon(Icons.arrow_back_rounded, size: 18),
@@ -310,7 +311,7 @@ class _TargetRowState extends ConsumerState<_TargetRow> {
                 // Retry posts only the rest when NEFORUM knows what is live;
                 // otherwise no Retry: it would post the live copies again.
                 if (t.canResume)
-                  Text('${_liveCount(t)} در ${d?.name ?? 'شبکه مقصد'} منتشر شده است؛ تلاش مجدد فقط موارد باقی‌مانده را ارسال می‌کند.', style: context.text.bodySmall)
+                  Text('${persianDigits(_liveCount(t))} در ${d?.name ?? 'شبکه مقصد'} منتشر شده است؛ تلاش مجدد فقط موارد باقی‌مانده را ارسال می‌کند.', style: context.text.bodySmall)
                 else if (t.isPartlyLive)
                   Text('بخشی از پست در ${d?.name ?? 'شبکه مقصد'} منتشر شده است؛ نشرینو آن را دوباره ارسال نمی‌کند. موارد باقی‌مانده را به‌عنوان پست جدید منتشر کنید.', style: context.text.bodySmall),
               ] else if (t.isHeldByPlatform && t.result?.scheduledFor != null) ...[
@@ -321,15 +322,15 @@ class _TargetRowState extends ConsumerState<_TargetRow> {
                 ),
               ] else if (t.result?.seriesRemoteIds.isNotEmpty ?? false) ...[
                 const SizedBox(height: Space.xs),
-                Text('در قالب ${t.result!.seriesRemoteIds.length + 1} پست پی‌درپی منتشر شد', style: context.text.bodySmall),
+                Text('در قالب ${persianDigits(t.result!.seriesRemoteIds.length + 1)} پست پی‌درپی منتشر شد', style: context.text.bodySmall),
               ] else if (t.result?.threadRemoteIds.isNotEmpty ?? false) ...[
                 const SizedBox(height: Space.xs),
-                Text('به‌صورت رشته ${t.result!.threadRemoteIds.length} بخشی منتشر شد', style: context.text.bodySmall),
+                Text('به‌صورت رشته ${persianDigits(t.result!.threadRemoteIds.length)} بخشی منتشر شد', style: context.text.bodySmall),
               ] else if (t.result?.additionalRemoteIds.isNotEmpty ?? false) ...[
                 const SizedBox(height: Space.xs),
                 Text(copiesLabel(placementOfExtra(t.overrides.extra), t.result!.additionalRemoteIds.length), style: context.text.bodySmall),
               ],
-              if (t.attempts > 1) Text('${t.attempts} تلاش', style: context.text.bodySmall?.copyWith(color: nf.textFaint, fontSize: 11)),
+              if (t.attempts > 1) Text('${persianDigits(t.attempts)} تلاش', style: context.text.bodySmall?.copyWith(color: nf.textFaint, fontSize: 11)),
             ]),
           ),
           if (_busy) const Padding(padding: EdgeInsets.all(Space.sm), child: SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))),
