@@ -106,8 +106,7 @@ class InstagramRules {
       if (!handoff && issue.code == 'media.image_type' && issue.message.startsWith('image/gif ')) {
         for (final m in v.media.where((m) => m.kind == MediaKind.gif)) {
           out.add(ValidationIssue.error('instagram.gif',
-              '${_name(m)} is a GIF, which Instagram\'s API does not take. When Settings fit photos, NEFORUM makes it a video '
-              '(a still picture on a device that cannot make videos)',
+              'فایل ${_name(m)} از نوع GIF است و API اینستاگرام آن را نمی‌پذیرد. با فعال بودن تطبیق تصویر در تنظیمات، نشرینو آن را به ویدیو یا در دستگاه فاقد امکان ساخت ویدیو به تصویر ثابت تبدیل می‌کند.',
               field: 'media'));
         }
         continue;
@@ -235,7 +234,7 @@ class InstagramRules {
       maxAspect: isStory(v) ? null : maxFeedRatio,
       mimeTypes: const {'image/jpeg'},
       maxBytes: imageMaxBytes,
-      label: isStory(v) ? 'Instagram stories' : 'Instagram feed photos',
+      label: isStory(v) ? 'استوری اینستاگرام' : 'تصاویر فید اینستاگرام',
       // 1.4.4: the API takes no GIF; an animated one goes as a video.
       gifAsVideo: true,
     );

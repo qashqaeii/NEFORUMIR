@@ -57,8 +57,7 @@ abstract final class XSubscription {
     SubscriptionTier(id: organizationId, label: 'سازمان تأییدشده', summary: _paidSummary),
   ];
 
-  static const String _help = 'Every X Premium plan takes posts up to 25,000 characters and videos up to 125 '
-      'minutes, so NEFORUM sends long text as one post instead of a thread.';
+  static const String _help = 'همه طرح‌های پریمیوم ایکس پست تا ۲۵٬۰۰۰ کاراکتر و ویدیو تا ۱۲۵ دقیقه می‌پذیرند؛ نشرینو متن بلند را به‌صورت یک پست ارسال می‌کند.';
 
   /// API accounts: X says which plan the account has when it connects.
   static const SubscriptionPlans api = SubscriptionPlans(
@@ -108,15 +107,13 @@ abstract final class XSubscription {
   /// [text] for an account on a paid plan: 25,000 characters.
   static TextRules paidText(TextRules text) => text.copyWith(
         maxLength: paidMaxLength,
-        notes: 'Weighted count: most Latin/Cyrillic characters count 1, CJK and emoji count 2, every link counts 23. '
-            'This account has an X Premium plan, so posts take up to 25,000 characters and long text goes as one '
-            'post; timelines show the first 280 before "Show more".',
+        notes: 'در شمارش وزنی بیشتر حروف لاتین و سیریلیک یک واحد، حروف شرق آسیا و ایموجی دو واحد و هر پیوند ۲۳ واحد محسوب می‌شود. حساب پریمیوم تا ۲۵٬۰۰۰ کاراکتر می‌پذیرد؛ در فید ابتدا ۲۸۰ کاراکتر نمایش داده می‌شود.',
       );
 
   /// [media] for an account on a paid plan: videos up to 125 minutes, 16 GB.
   static MediaRules paidMedia(MediaRules media) => media.copyWith(
         videoMaxSeconds: paidVideoMaxSeconds,
         videoMaxBytes: paidVideoMaxBytes,
-        notes: '${media.notes ?? ''} With this account\'s X Premium plan: videos up to 125 minutes and 16 GB.'.trim(),
+        notes: '${media.notes ?? ''} با اشتراک پریمیوم این حساب، ویدیو تا ۱۲۵ دقیقه و ۱۶ گیگابایت مجاز است.'.trim(),
       );
 }

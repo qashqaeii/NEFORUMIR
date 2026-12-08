@@ -63,3 +63,6 @@ Translated seven descriptor notes and full embedded BYOK setup instructions for 
 
 ## Facebook and Instagram setup and validation
 Localized Facebook descriptor, connection forms and embedded guides; Instagram media notes and 14 validation messages. Preserved field keys, validation codes and OAuth scopes. Remaining GIF message, other resources and test audit open; no phase closure claimed.
+
+## Subscription and media display resources
+Localized X subscription help and weighted-count/media notes, Instagram GIF validation and photo-fit labels. Reviewed YouTube Posts and WhatsApp adapter resources; their main user-facing instructions are already Persian. No tests awaited. Full localization acceptance remains open.
