@@ -3,7 +3,7 @@
 2026-12-07 — Phase 1 active. Baseline ae04619.
 
 ## Phase 1 acceptance
-- [ ] All 51 network adapters audited and user-facing strings Persian.
+- [ ] All 12 selected existing adapters audited and user-facing strings Persian.
 - [ ] Dynamic validation and errors localized.
 - [ ] Browser extension localized.
 - [ ] Full Persian help content and valid links.
@@ -27,3 +27,6 @@ Android APK run 47953565760 failed core handoff regression: four translated intr
 
 ## 2026-12-08 — iteration 5
 Android APK run 47962673458 succeeded for 47859d8. Localized browser popup, panel, bridge errors and selected content progress messages in source and bundled Chrome/Firefox copies. Pairing accepts Persian and Arabic-Indic digits; existing pairing regression now exercises mixed digits. Remaining recipe messages, raw external errors and browser test expectations require follow-up. Browser tests not run in this iteration; 0/7 full criteria verified. Next localize recipes and align browser tests, enable browser CI and verify bundled parity.
+
+## 2026-12-08 — approved product scope
+Only X, Threads, Facebook, LinkedIn, Instagram, TikTok, YouTube Posts, Pinterest, YouTube, Telegram, WhatsApp and WordPress are in scope for new connections and localization. The other 39 adapters are retained for legacy data compatibility, not offered in the new-account gallery or deep-link flow. Phase 4 remains Bale, Eitaa, Rubika, Aparat, Soroush Plus and Gap; do not advertise them as working until implemented and verified. Existing accounts and scheduled data must not be deleted. Further audit of legacy account and composer surfaces is pending. Scope regression test added; CI not yet verified. Phase 1 remains 0/7 verified.

@@ -4,6 +4,7 @@ import 'package:neforum_core/neforum_core.dart' hide Visibility;
 
 import '../../brand/platform_brand.dart';
 import '../../state/providers.dart';
+import '../../state/network_scope.dart';
 import '../../theme/tokens.dart';
 import '../../widgets/badges.dart';
 import '../../widgets/layout.dart';
@@ -11,7 +12,7 @@ import '../../widgets/platform_site_link.dart';
 import '../../widgets/surfaces.dart';
 
 /// The gallery's filters, in the order of their chips.
-enum PlatformFilter { notAdded, added, personal, noKeys, automatic, art, all }
+enum PlatformFilter { notAdded, added, personal, noKeys, automatic, all }
 
 extension PlatformFilterText on PlatformFilter {
   String get label => switch (this) {
@@ -20,7 +21,6 @@ extension PlatformFilterText on PlatformFilter {
         PlatformFilter.personal => 'حساب‌های شخصی',
         PlatformFilter.noKeys => 'بدون کلید توسعه‌دهنده',
         PlatformFilter.automatic => 'انتشار خودکار',
-        PlatformFilter.art => 'هنر و نمونه‌کار',
         PlatformFilter.all => 'همه',
       };
 
@@ -31,7 +31,6 @@ extension PlatformFilterText on PlatformFilter {
         PlatformFilter.personal => 'انتشار خودکار با حساب شخصی، بدون نیاز به حساب تجاری یا سازنده.',
         PlatformFilter.noKeys => 'انتشار خودکار بدون برنامه توسعه‌دهنده یا کلید API.',
         PlatformFilter.automatic => 'انتشار خودکار با API عمومی یا کلید اختصاصی شما.',
-        PlatformFilter.art => 'شبکه‌های نمونه‌کار و گالری، مخصوص آثار هنری.',
         PlatformFilter.all => 'تمام شبکه‌های پشتیبانی‌شده.',
       };
 
@@ -42,25 +41,15 @@ extension PlatformFilterText on PlatformFilter {
         PlatformFilter.personal => d.personalAccountOk && d.tiers.any((t) => t.isAutomatic),
         PlatformFilter.noKeys => d.supportsTier(PlatformTier.openApi),
         PlatformFilter.automatic => d.supportsTier(PlatformTier.openApi) || d.supportsTier(PlatformTier.byokApi),
-        PlatformFilter.art => d.isArtPlatform,
         PlatformFilter.all => true,
       };
 }
 
-/// The section of art sites, found by their category (PlatformCategory.art).
-const _artGroup = 'هنر و نمونه‌کار';
-
-/// Sections of the gallery, in order. [_artGroup] lists no ids: every art
-/// site goes there.
 const _groups = <String, List<String>>{
-  'شبکه‌های باز': ['mastodon', 'bluesky', 'misskey', 'nostr', 'lemmy', 'matrix'],
-  'شبکه‌های بزرگ': ['x', 'threads', 'facebook', 'linkedin', 'reddit', 'tumblr', 'parler'],
-  'تصویر و ویدیو': ['instagram', 'tiktok', 'youtube_posts', 'pinterest', 'snapchat'],
-  'سرویس‌های ویدیو': ['youtube', 'rumble', 'odysee', 'bitchute'],
-  _artGroup: [],
-  'پیام‌رسان‌ها': ['telegram', 'discord', 'whatsapp'],
-  'وبلاگ‌ها و خبرنامه‌ها': ['wordpress', 'ghost', 'emdash', 'writefreely', 'micropub', 'devto', 'hashnode', 'substack', 'locals'],
-  'کسب‌وکار': ['google_business'],
+  'شبکه‌های اجتماعی': ['instagram', 'x', 'threads', 'facebook', 'linkedin'],
+  'تصویر و ویدیو': ['tiktok', 'youtube', 'youtube_posts', 'pinterest'],
+  'پیام‌رسان‌ها': ['telegram', 'whatsapp'],
+  'وبلاگ': ['wordpress'],
 };
 
 /// Step 1: searchable, filterable gallery of platforms.
@@ -96,15 +85,14 @@ class _PlatformPickerState extends ConsumerState<PlatformPicker> {
     final registry = ref.watch(registryProvider);
     final added = <String, int>{};
     for (final a in ref.watch(accountListProvider)) {
+      if (!isNashrinoPlatform(a.platformId)) continue;
       added[a.platformId] = (added[a.platformId] ?? 0) + 1;
     }
     final filter = _chosen ?? (added.isEmpty ? PlatformFilter.all : PlatformFilter.notAdded);
-    final all = registry.descriptors;
-    final art = [for (final d in all) if (d.isArtPlatform) d];
-    final listed = {for (final g in _groups.values) ...g, for (final d in art) d.id};
+    final all = registry.descriptors.where((d) => isNashrinoPlatform(d.id)).toList();
     final groups = <String, List<PlatformDescriptor>>{
-      for (final e in _groups.entries) e.key: e.key == _artGroup ? art : [for (final id in e.value) ?registry.descriptor(id)],
-      'سایر شبکه‌ها': [for (final d in all) if (!listed.contains(d.id)) d],
+      for (final e in _groups.entries)
+        e.key: [for (final d in all) if (e.value.contains(d.id)) d],
     };
 
     final sections = <Widget>[];
@@ -129,13 +117,13 @@ class _PlatformPickerState extends ConsumerState<PlatformPicker> {
           compact: true,
           icon: Icons.done_all_rounded,
           title: 'همه شبکه‌ها اضافه شده‌اند',
-          body: 'Pick Added to add another account on one of them.',
+          body: 'برای افزودن حساب دیگر، فیلتر اضافه‌شده را انتخاب کنید.',
         ),
       PlatformFilter.added when added.isEmpty => const EmptyState(
           compact: true,
           icon: Icons.add_link_rounded,
           title: 'هنوز شبکه‌ای اضافه نشده است',
-          body: 'Pick one under Not added yet or All.',
+          body: 'از فیلتر همه یا اضافه‌نشده یک شبکه انتخاب کنید.',
         ),
       _ => const EmptyState(compact: true, icon: Icons.search_off_rounded, title: 'شبکه‌ای یافت نشد', body: 'نام دیگری جست‌وجو کنید یا فیلترها را پاک کنید.'),
     };
@@ -195,7 +183,7 @@ class _PlatformTileCard extends StatelessWidget {
               if (accounts > 0) ...[
                 const SizedBox(width: Space.xs),
                 Tooltip(
-                  message: 'Added: pick it to add another account',
+                  message: 'برای افزودن حساب دیگر انتخاب کنید',
                   child: Row(mainAxisSize: MainAxisSize.min, children: [
                     Icon(Icons.check_circle_rounded, size: 15, color: nf.success),
                     const SizedBox(width: Space.xxs),

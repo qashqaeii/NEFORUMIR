@@ -6,6 +6,7 @@ import 'package:neforum_core/neforum_core.dart' hide Visibility;
 
 import '../../state/composer.dart';
 import '../../state/providers.dart';
+import '../../state/network_scope.dart';
 import '../../theme/tokens.dart';
 import '../../widgets/account_avatar.dart';
 import '../../widgets/badges.dart';
@@ -64,7 +65,7 @@ class _AddAccountScreenState extends ConsumerState<AddAccountScreen> {
       return known ? (step: _Step.done, platform: null, tier: null, accountId: id) : start;
     }
     final platform = query['platform'];
-    final d = platform == null ? null : ref.read(registryProvider).descriptor(platform);
+    final d = platform == null || !isNashrinoPlatform(platform) ? null : ref.read(registryProvider).descriptor(platform);
     if (d == null) return start;
     var tier = PlatformTier.values.asNameMap()[query['tier']];
     if (d.tiers.length == 1) tier = d.tiers.single;
@@ -88,6 +89,7 @@ class _AddAccountScreenState extends ConsumerState<AddAccountScreen> {
   String get _platformStep => _location(const {});
 
   String _firstStepOf(String platform) {
+    if (!isNashrinoPlatform(platform)) return _platformStep;
     final d = ref.read(registryProvider).descriptor(platform)!;
     return d.tiers.length == 1
         ? _location({'step': 'connect', 'platform': platform, 'tier': d.tiers.single.name})
