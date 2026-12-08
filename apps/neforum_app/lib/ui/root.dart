@@ -246,6 +246,9 @@ class _SwitchingSplash extends StatelessWidget {
     // Keeps the current corner style while the workspace switches.
     final corners = Radii.square ? CornerStyle.square : CornerStyle.rounded;
     return MaterialApp(
+      locale: const Locale('fa', 'IR'),
+      supportedLocales: const [Locale('fa', 'IR')],
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
       debugShowCheckedModeBanner: false,
       theme: buildTheme(Brightness.light, AccentChoice.neforum, corners: corners),
       darkTheme: buildTheme(Brightness.dark, AccentChoice.neforum, corners: corners),

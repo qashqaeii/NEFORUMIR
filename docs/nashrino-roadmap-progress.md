@@ -48,3 +48,6 @@ Localized remaining English descriptor notes, requirements and API cost summarie
 
 ## Persian quick-start guides
 Added Persian quick-start, connection, limits and troubleshooting sections to all 12 selected platform guides, preserving original English technical reference. Full Persian translation of detailed reference remains open. Prior APK run 48001814887 in progress when checked. No phase completion claimed.
+
+## Offline guides and locale regression
+Synchronized all 12 Persian quick-start guides into checked-in offline assets. Applied Persian locale and delegates to startup MaterialApp as well as existing main router. Added Nowruz, digit and relative time regression tests. Previous APK run 48002301443 pending at inspection. Full page audit and test execution remain open.
