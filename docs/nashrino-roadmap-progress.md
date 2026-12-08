@@ -21,3 +21,6 @@ Previous Android APK run 47934369415: Persian localization regression passed; co
 
 ## 2026-12-08 — iteration 3
 Android APK run 47944246952 completed successfully for 26a5531. Localized descriptor notes, requirements, cost and onboarding plus selected validation and handoff strings for Google Business, Locals, Parler and Substack. Updated affected handoff assertions. Remaining manual instructions and dynamic media notes in these adapters still need translation; external UI labels retained where helpful. New CI pending; phase 1 remains 0/7 fully verified. Next finish these adapters, check CI and extension.
+
+## 2026-12-08 — iteration 4
+Android APK run 47953565760 failed core handoff regression: four translated intros still expected English. Updated those assertions and translated remaining manual instructions, media notes, Locals warnings and community help, Parler subscription help, Substack article instructions. Preserved external button labels and functional identifiers. New CI pending; 0/7 full phase criteria verified. Next audit extension and other adapters; check new CI and article-specific tests.

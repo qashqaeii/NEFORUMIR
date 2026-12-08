@@ -106,8 +106,7 @@ class GoogleBusinessAdapter extends HandoffOnlyAdapter {
     // Labels from Google's help page "How to make a post & track its status
     // for your Business Profile" (support.google.com/business/answer/7390603).
     final steps = <String>[
-      'Open your profile on **business.google.com** (phone: your Business Profile in the Google Maps app), choose '
-          '**Posts** > **Add post** and pick **Update**.',
+      'نمایه خود را در **business.google.com** (در گوشی، نقشه گوگل) باز کنید؛ پست‌ها (**Posts** > **Add post**) و سپس به‌روزرسانی (**Update**) را انتخاب کنید.',
       hasMedia
           ? 'متن را از کلیپ‌بورد جای‌گذاری و تصویر یا ویدیو را اضافه کنید.'
           : 'متن را از کلیپ‌بورد جای‌گذاری کنید.',
@@ -123,8 +122,7 @@ class GoogleBusinessAdapter extends HandoffOnlyAdapter {
       iosScheme: iosScheme,
       desktopUrl: desktopUrl,
       instructions: [for (var i = 0; i < steps.length; i++) '${i + 1}. ${steps[i]}'].join('\n'),
-      mediaNote: 'Google has no link that opens a prefilled update, so your text is on the clipboard'
-          '${hasMedia ? ' and you add the photo or video yourself' : ''}.',
+      mediaNote: 'گوگل لینک فرم آماده ندارد؛ متن در کلیپ‌بورد است${hasMedia ? ' و تصویر یا ویدیو را خودتان اضافه کنید' : ''}.',
     );
   }
 }

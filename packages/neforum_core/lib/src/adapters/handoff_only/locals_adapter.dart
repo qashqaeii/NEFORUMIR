@@ -164,8 +164,7 @@ class LocalsAdapter extends HandoffOnlyAdapter {
             label: 'انجمن',
             required: false,
             placeholder: 'locals.com/name',
-            help: 'Optional. The community you post in, as in its address (locals.com/name): enter name, or paste the '
-                'link. Empty: NEFORUM opens your Locals news feed and you go to the community yourself.',
+            help: 'اختیاری؛ نام یا لینک انجمن (locals.com/name) را وارد کنید. اگر خالی باشد، نشرینو فید عمومی را باز می‌کند و باید خودتان به انجمن بروید.',
           ),
         ],
       ),
@@ -203,8 +202,7 @@ class LocalsAdapter extends HandoffOnlyAdapter {
     if (photos > smallCommunityMaxImages && photos <= maxImages) {
       issues.add(const ValidationIssue.warning(
         'locals.photo_limit_varies',
-        'Some Locals communities take only $smallCommunityMaxImages photos per post; if yours does, keep '
-            '$smallCommunityMaxImages and post the others separately',
+        'برخی انجمن‌ها فقط $smallCommunityMaxImages تصویر می‌پذیرند؛ در این صورت بقیه را جداگانه منتشر کنید',
         field: 'media',
       ));
     }
@@ -214,8 +212,7 @@ class LocalsAdapter extends HandoffOnlyAdapter {
     if (big.isNotEmpty) {
       issues.add(const ValidationIssue.warning(
         'locals.member_media_limit',
-        'Locals members can post videos and sound up to 5 minutes and under 200 MB; a creator\'s limit depends '
-            'on the community\'s plan',
+        'اعضا می‌توانند ویدیو و صوت تا ۵ دقیقه و کمتر از ۲۰۰ مگابایت منتشر کنند؛ سقف مدیران تابع طرح انجمن است',
         field: 'media',
       ));
     }
@@ -230,15 +227,12 @@ class LocalsAdapter extends HandoffOnlyAdapter {
     final community = communityUrl(account);
     final steps = [
       community == null
-          ? 'Your Locals news feed opens (sign in if asked). It has no composer: open your community\'s feed '
-              '(locals.com/your community/feed).'
+          ? 'فید عمومی Locals باز می‌شود؛ در صورت نیاز وارد شوید. این صفحه ویرایشگر ندارد؛ فید انجمن خود را باز کنید (locals.com/name/feed).'
           : 'صفحه انجمن باز می‌شود؛ در صورت نیاز وارد شوید.',
-      '${text.isEmpty ? 'Click **Regular Post**' : 'Click **Regular Post** and press Ctrl+V (⌘V on a Mac) in the post: your '
-          'text is on the clipboard'}. In the app: My Communities, then **+**.',
+      '${text.isEmpty ? 'پست عادی (**Regular Post**) را انتخاب کنید' : 'پست عادی (**Regular Post**) را انتخاب و متن کلیپ‌بورد را با Ctrl+V (در مک ⌘V) جای‌گذاری کنید'}. در برنامه: انجمن‌های من (My Communities)، سپس **+**.',
       if (title.isNotEmpty) 'عنوان را از اینجا در کادر **Title** جای‌گذاری کنید.',
       if (hasMedia)
-        'Add your photos, video or sound with the buttons under the post: click **Save media to Downloads** here, '
-            'then pick them on Locals. Keep the page open until the upload ends.',
+        'با دکمه‌های زیر پست تصویر، ویدیو یا صوت اضافه کنید؛ ابتدا **ذخیره رسانه در دانلودها** را بزنید، سپس فایل‌ها را در Locals انتخاب کنید. تا پایان بارگذاری صفحه را باز نگه دارید.',
       '**Publish** (انتشار) را بزنید.',
     ];
     return HandoffPlan(
@@ -252,9 +246,7 @@ class LocalsAdapter extends HandoffOnlyAdapter {
       desktopUrl: community ?? feedUrl,
       snippets: [if (title.isNotEmpty) HandoffSnippet('عنوان', title)],
       instructions: [for (var i = 0; i < steps.length; i++) '${i + 1}. ${steps[i]}'].join('\n'),
-      mediaNote: 'Locals has no posting API and no link that fills in a post, so your text is on the clipboard'
-          '${hasMedia ? ' and you add the media yourself' : ''}. With the NEFORUM browser extension, the post is '
-          'filled in for you.',
+      mediaNote: 'Locals API انتشار یا لینک فرم آماده ندارد؛ متن در کلیپ‌بورد است${hasMedia ? ' و رسانه را خودتان اضافه کنید' : ''}. افزونه مرورگر نشرینو فرم را تکمیل می‌کند.',
     );
   }
 }

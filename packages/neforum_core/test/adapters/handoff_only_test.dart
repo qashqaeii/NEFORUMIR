@@ -70,7 +70,7 @@ void main() {
             expect(field.required, isFalse, reason: field.key);
             expect(field.secret, isFalse, reason: field.key);
           }
-          expect(spec.intro, contains(['snapchat', 'whatsapp'].contains(a.id) ? 'انتشار دستی' : 'hand-off only'));
+          expect(spec.intro, contains(['snapchat', 'whatsapp', 'google_business', 'substack', 'parler', 'locals'].contains(a.id) ? 'دستی' : 'hand-off only'));
           expect(spec.intro.toLowerCase(), contains('api'));
         });
 
@@ -442,7 +442,7 @@ void main() {
       expect(plan.shareFiles, [img]);
       expect(plan.instructions.split('\n'), hasLength(4));
       expect(plan.instructions, contains('**Attach media**'));
-      expect(plan.mediaNote, contains('add the media yourself'));
+      expect(plan.mediaNote, contains('رسانه را خودتان اضافه کنید'));
       final mediaOnly = a.buildHandoff(PostVariant(text: '', media: [img]))!;
       expect(mediaOnly.clipboardText, isNull);
       expect(mediaOnly.instructions, isNot(contains('Ctrl+V')));
@@ -529,12 +529,12 @@ void main() {
       expect(a.buildHandoff(const PostVariant(text: 'Hello supporters'), account: older)!.desktopUrl, 'https://locals.com/mycommunity/feed');
       final feed = a.buildHandoff(const PostVariant(text: 'Hello supporters'), account: acct)!;
       expect(feed.desktopUrl, 'https://locals.com/_/feed');
-      expect(feed.instructions, startsWith('1. Your Locals news feed opens'));
-      expect(feed.instructions, contains('open your community\'s feed'));
+      expect(feed.instructions, startsWith('1. فید عمومی Locals باز می‌شود'));
+      expect(feed.instructions, contains('فید انجمن خود را باز کنید'));
       expect(a.buildHandoff(const PostVariant(text: 'Hello supporters'))!.desktopUrl, 'https://locals.com/_/feed');
       final media = a.buildHandoff(PostVariant(text: 'Pics', media: [fakeImage()]), account: community)!;
       expect(media.instructions.split('\n'), hasLength(4));
-      expect(media.instructions, contains('**Save media to Downloads**'));
+      expect(media.instructions, contains('**ذخیره رسانه در دانلودها**'));
       final titled = a.buildHandoff(const PostVariant(text: 'Hello supporters', title: 'News'), account: community)!;
       expect([for (final s in titled.snippets) (s.label, s.text)], [('عنوان', 'News')]);
       expect(titled.instructions.split('\n'), hasLength(4));

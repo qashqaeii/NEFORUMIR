@@ -54,8 +54,7 @@ class ParlerAdapter extends HandoffOnlyAdapter {
   /// Parler has no API that could say.
   static const SubscriptionPlans plans = SubscriptionPlans(
     fieldLabel: 'Parler Premium',
-    help: 'Turn on if this account has Parler Premium: posts can then be $premiumMaxLength characters instead of '
-        '$freeMaxLength.',
+    help: 'اگر اشتراک ویژه پارلر دارید، فعال کنید؛ سقف متن از $freeMaxLength به $premiumMaxLength کاراکتر افزایش می‌یابد.',
     tiers: [
       SubscriptionTier(id: SubscriptionTier.freeId, label: 'پارلر رایگان', summary: 'پست تا $freeMaxLength کاراکتر'),
       SubscriptionTier(id: premiumTierId, label: 'Parler Premium', summary: 'پست تا $premiumMaxLength کاراکتر'),
@@ -184,11 +183,10 @@ class ParlerAdapter extends HandoffOnlyAdapter {
     final text = handoffFullText(variant);
     final hasMedia = variant.media.isNotEmpty;
     final steps = [
-      "Parler's composer opens at app.parler.com (sign in if asked).",
-      if (text.isNotEmpty) "Click **What's on your mind?** and press Ctrl+V (⌘V on a Mac): your text is on the clipboard.",
+      "ویرایشگر پارلر در app.parler.com باز می‌شود؛ در صورت نیاز وارد شوید.",
+      if (text.isNotEmpty) "کادر «چه در ذهن دارید؟» (**What's on your mind?**) را انتخاب و متن کلیپ‌بورد را با Ctrl+V (در مک ⌘V) جای‌گذاری کنید.",
       if (hasMedia)
-        'Add your photos or video: click **Save media to Downloads** here, then **Attach media** in Parler and pick '
-            'them (or drag them in).',
+        'برای افزودن تصویر یا ویدیو، **ذخیره رسانه در دانلودها** را بزنید؛ سپس پیوست رسانه (**Attach media**) را در پارلر انتخاب کنید یا فایل‌ها را بکشید و رها کنید.',
       '**Post** (انتشار) را بزنید.',
     ];
     return HandoffPlan(
@@ -199,9 +197,7 @@ class ParlerAdapter extends HandoffOnlyAdapter {
       shareFiles: variant.media,
       desktopUrl: composerUrl,
       instructions: [for (var i = 0; i < steps.length; i++) '${i + 1}. ${steps[i]}'].join('\n'),
-      mediaNote: 'Parler has no posting API and documents no link that fills in its composer, so your text is on the clipboard'
-          '${hasMedia ? ' and you add the media yourself' : ''}. With the NEFORUM browser extension paired, '
-          'it fills in the composer for you.',
+      mediaNote: 'پارلر API انتشار یا لینک مستند فرم آماده ندارد؛ متن در کلیپ‌بورد است${hasMedia ? ' و رسانه را خودتان اضافه کنید' : ''}. افزونه متصل نشرینو فرم را تکمیل می‌کند.',
     );
   }
 }

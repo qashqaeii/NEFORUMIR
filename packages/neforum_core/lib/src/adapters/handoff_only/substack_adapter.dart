@@ -97,13 +97,10 @@ class SubstackAdapter extends HandoffOnlyAdapter {
       shareFiles: variant.media,
       androidPackage: androidPackage,
       desktopUrl: desktopUrl,
-      instructions: '1. On Substack Notes, click **What\'s on your mind?** at the top (or **Create** > **Note**; in the app: '
-          'the Notes tab, then **+**).\n'
-          '2. Press Ctrl+V (⌘V on a Mac): your text is on the clipboard.\n'
-          '${hasMedia ? '3. Add your images: copy each with its button in NEFORUM and paste it into the note if the '
-              'composer takes pasted images, or use the photo icon (after **Save media to Downloads**).\n4. Click **Post**.' : '3. Click **Post**.'}',
-      mediaNote: 'Substack has no link that opens the note composer or fills it in, so your text is on the clipboard'
-          '${hasMedia ? ' and you add the media yourself' : ''}.',
+      instructions: '1. در یادداشت‌های ساب‌استک کادر «چه در ذهن دارید؟» (**What\'s on your mind?**) یا ایجاد ← یادداشت (Create > Note) را بزنید؛ در برنامه، تب یادداشت‌ها و سپس **+**.\n'
+          '2. متن کلیپ‌بورد را با Ctrl+V (در مک ⌘V) جای‌گذاری کنید.\n'
+          '${hasMedia ? '3. تصاویر را با دکمه کپی نشرینو در صورت پشتیبانی ویرایشگر جای‌گذاری کنید؛ یا پس از ذخیره رسانه در دانلودها، از آیکن تصویر استفاده کنید.\n4. انتشار (**Post**) را بزنید.' : '3. انتشار (**Post**) را بزنید.'}',
+      mediaNote: 'ساب‌استک لینک باز کردن فرم آماده یادداشت ندارد؛ متن در کلیپ‌بورد است${hasMedia ? ' و رسانه را خودتان اضافه کنید' : ''}.',
     );
   }
 
@@ -118,10 +115,10 @@ class SubstackAdapter extends HandoffOnlyAdapter {
     final subtitle = articleText(doc.subtitle);
     final hasMedia = variant.media.isNotEmpty;
     final steps = <String>[
-      'On Substack, open your publication\'s dashboard and press **Create new** > **Text post**.',
-      if (title.isNotEmpty) 'Copy the title into the title field${subtitle == null ? '' : ', and the subtitle under it'}.',
-      'Click the body and press Ctrl+V (⌘V on a Mac): the article is on the clipboard with its formatting.',
-      if (hasMedia) 'Replace each [Photo: ...] marker with that file (the image button, after **Save media to Downloads**).',
+      'در ساب‌استک داشبورد نشریه را باز کنید و ایجاد جدید (**Create new**) ← پست متنی (**Text post**) را بزنید.',
+      if (title.isNotEmpty) 'عنوان را در کادر عنوان${subtitle == null ? '' : ' و زیرعنوان را در کادر زیر آن'} جای‌گذاری کنید.',
+      'کادر متن را انتخاب و مقاله را با قالب‌بندی از کلیپ‌بورد با Ctrl+V (در مک ⌘V) جای‌گذاری کنید.',
+      if (hasMedia) 'پس از ذخیره رسانه در دانلودها، هر نشانگر [Photo: ...] را با فایل مربوطه از طریق دکمه تصویر جایگزین کنید.',
       '**Continue** (ادامه) را بزنید و منتشر کنید.',
     ];
     return HandoffPlan(
@@ -138,8 +135,7 @@ class SubstackAdapter extends HandoffOnlyAdapter {
         if (subtitle != null) HandoffSnippet('زیرعنوان', subtitle),
       ],
       instructions: [for (var i = 0; i < steps.length; i++) '${i + 1}. ${steps[i]}'].join('\n'),
-      mediaNote: 'Substack has no API for posts, so the article is on the clipboard'
-          '${hasMedia ? ' and you add its photos where the [Photo: ...] markers are' : ''}.',
+      mediaNote: 'ساب‌استک API انتشار پست ندارد؛ مقاله در کلیپ‌بورد است${hasMedia ? ' و تصاویر را در محل نشانگرهای [Photo: ...] اضافه کنید' : ''}.',
     );
   }
 }
