@@ -35,7 +35,9 @@
   /** NEFORUM's job for this page as it is now; null when there is none (or no answer). */
   async function jobNow() {
     try {
-      return (await ask('job', { host: location.host, page: PAGE })).job ?? null;
+      const job = (await ask('job', { host: location.host, page: PAGE })).job ?? null;
+      const supported = new Set(['x', 'threads', 'facebook', 'linkedin', 'instagram', 'tiktok', 'youtube_posts', 'pinterest', 'youtube', 'telegram', 'whatsapp', 'wordpress']);
+      return job && supported.has(job.platformId) ? job : null;
     } catch {
       return null;
     }

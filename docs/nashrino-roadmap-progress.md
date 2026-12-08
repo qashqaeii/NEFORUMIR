@@ -36,3 +36,6 @@ Added a product-facing account provider; account management and composer destina
 
 ## Runtime scope enforcement
 Owner confirmed there is no user data in the app. Production and demo AppServices now instantiate only the 12 approved adapters, rather than exposing the full registry to runtime consumers. Demo seeds use approved destinations only. Source adapters remain intact; no database deletion. Added exact runtime registry regression test. Extension permissions and independent build/test verification remain pending.
+
+## Browser extension scope
+Restricted Chrome and Firefox content-script host matches to approved existing supported hosts; source and bundled manifests synchronized. Content scripts reject jobs outside the approved platform IDs, including on manually injected pages. Existing recipes retained in source. CI and live browser tests pending.
