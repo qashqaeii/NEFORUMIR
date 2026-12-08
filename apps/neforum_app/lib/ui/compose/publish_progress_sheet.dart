@@ -1,3 +1,4 @@
+import '../activity/persian_date.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:neforum_core/neforum_core.dart' hide Visibility;
@@ -202,7 +203,7 @@ class PublishProgressSheet extends ConsumerWidget {
                 if (fresh != null) ref.read(publishRunProvider.notifier).finish(fresh);
               },
               icon: const Icon(Icons.ios_share_rounded, size: 18),
-              label: Text('تکمیل $waiting انتشار دستی'),
+              label: Text('تکمیل ${persianDigits(waiting)} انتشار دستی'),
             ),
           if (done)
             FilledButton(
@@ -328,7 +329,7 @@ class _Row extends StatelessWidget {
                 // Only the smaller copy is under way this early, and it has its own number.
                 if (before && status == TargetStatus.publishing)
                   Padding(
-                    padding: const EdgeInsets.only(top: 3, right: Space.xs + 2),
+                    padding: const EdgeInsetsDirectional.only(top: 3, end: Space.xs + 2),
                     child: ExcludeSemantics(child: SizedBox(width: 12, height: 12, child: CircularProgressIndicator(strokeWidth: 1.6, color: nf.accent))),
                   ),
                 Expanded(

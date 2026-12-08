@@ -1,3 +1,4 @@
+import '../activity/persian_date.dart';
 import '../../l10n/fa.dart';
 import 'dart:async';
 import 'dart:ui' show ImageFilter;
@@ -313,12 +314,12 @@ class _CustomizeSheetState extends ConsumerState<CustomizeSheet> {
               for (final opt in upFront) _optionRow(opt, c),
               if (more.isNotEmpty) ...[
                 Align(
-                  alignment: Alignment.centerLeft,
+                  alignment: AlignmentDirectional.centerStart,
                   child: TextButton.icon(
                     key: const Key('more-options'),
                     onPressed: () => setState(() => _showMore = !_showMore),
                     icon: Icon(_showMore ? Icons.expand_less_rounded : Icons.expand_more_rounded, size: 18),
-                    label: Text(_showMore ? 'گزینه‌های کمتر' : 'گزینه‌های بیشتر (${more.length})'),
+                    label: Text(_showMore ? 'گزینه‌های کمتر' : 'گزینه‌های بیشتر (${persianDigits(more.length)})'),
                   ),
                 ),
                 AnimatedSize(

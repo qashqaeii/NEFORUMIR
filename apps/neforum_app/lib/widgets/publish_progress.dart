@@ -129,7 +129,7 @@ class _TargetProgressLineState extends ConsumerState<TargetProgressLine> {
       Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
         if (view.activity) ...[
           Padding(
-            padding: const EdgeInsets.only(top: 3, right: Space.xs + 2),
+            padding: const EdgeInsetsDirectional.only(top: 3, end: Space.xs + 2),
             child: ExcludeSemantics(child: SizedBox(width: 12, height: 12, child: CircularProgressIndicator(strokeWidth: 1.6, color: nf.accent))),
           ),
         ],

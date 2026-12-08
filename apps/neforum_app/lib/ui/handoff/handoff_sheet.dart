@@ -1,3 +1,4 @@
+import '../activity/persian_date.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -426,7 +427,7 @@ class _HandoffSheetState extends ConsumerState<HandoffSheet> {
       if (ClipboardMedia.supported)
         for (var i = 0; i < photos.length; i++)
           (
-            label: photos.length == 1 ? 'تصویر' : 'تصویر ${i + 1} از ${photos.length}',
+            label: photos.length == 1 ? 'تصویر' : 'تصویر ${persianDigits(i + 1)} از ${persianDigits(photos.length)}',
             photo: photos[i],
             copy: ({bool quiet = false}) => _copyPhoto(photos[i], quiet: quiet),
           ),

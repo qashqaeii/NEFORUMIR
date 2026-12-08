@@ -1,3 +1,4 @@
+import '../ui/activity/persian_date.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -29,7 +30,7 @@ class CharRing extends StatelessWidget {
   Widget build(BuildContext context) {
     final nf = context.nf;
     if (max == null) {
-      return Text('$used', style: monoStyle(context, size: 12, color: nf.textFaint));
+      return Text(persianDigits(used), style: monoStyle(context, size: 12, color: nf.textFaint));
     }
     final m = max!;
     final ratio = m == 0 ? 1.0 : used / m;

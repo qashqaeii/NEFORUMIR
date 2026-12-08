@@ -69,3 +69,6 @@ Localized X subscription help and weighted-count/media notes, Instagram GIF vali
 
 ## RTL and Persian dates/numerals audit
 Reviewed calendar, time formatter, schedule summary, schedule sheet, activity and post details. Localized activity counts, schedule summary and time-zone messages, changed physical left/right alignments to directional, normalized Arabic-Indic digits in display helper. Gregorian storage and scheduling unchanged. Wider UI audit and tests pending.
+
+## Additional RTL and numeric UI pass
+Commits 9b001f3 and 966fad2 plus this change update account connection, composer, media, queue, shell, handoff and progress widgets with directional alignment/padding and Persian display counts. Kept URLs, secrets, version strings and numeric inputs unchanged. Static targeted audit only; remaining screens and visual regression verification pending.
