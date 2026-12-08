@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:neforum_core/neforum_core.dart' hide Visibility;
 
 import 'services.dart';
+import 'network_scope.dart';
 import 'settings.dart';
 
 /// The services container. Overridden at the root of the app.
@@ -49,6 +50,10 @@ Stream<List<T>> liveList<T>(Future<List<T>> Function() load, Stream<void> change
 
 /// Accounts as a synchronous list (empty while loading).
 final accountListProvider = Provider<List<ConnectedAccount>>((ref) => ref.watch(accountsProvider).value ?? const []);
+
+/// Product-facing accounts only. Keep the unfiltered list for history and legacy data.
+final supportedAccountListProvider = Provider<List<ConnectedAccount>>((ref) =>
+    ref.watch(accountListProvider).where((a) => isNashrinoPlatform(a.platformId)).toList());
 
 /// False until the accounts have been read once: "no accounts yet" screens
 /// wait for this so a slow read never looks like an empty workspace.

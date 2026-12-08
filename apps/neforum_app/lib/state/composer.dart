@@ -558,7 +558,7 @@ class ComposerNotifier extends Notifier<ComposerState> {
   ComposerState build() {
     // Accounts load asynchronously; pick the default targets once they
     // arrive, unless the user already started choosing.
-    ref.listen(accountListProvider, (prev, next) {
+    ref.listen(supportedAccountListProvider, (prev, next) {
       if ((prev == null || prev.isEmpty) && next.isNotEmpty && state.selected.isEmpty && state.isEmpty) {
         final selected = _defaultTargets(next);
         state = state.copyWith(selected: selected, overrides: _withRememberedPlacements(state.overrides, selected, accounts: next));
@@ -595,7 +595,7 @@ class ComposerNotifier extends Notifier<ComposerState> {
   /// An empty post with the default targets.
   ComposerState _fresh() {
     final settings = ref.read(settingsProvider);
-    final selected = _defaultTargets(ref.read(accountListProvider));
+    final selected = _defaultTargets(ref.read(supportedAccountListProvider));
     return ComposerState(
       visibility: settings.defaultVisibility,
       selected: selected,
@@ -639,7 +639,7 @@ class ComposerNotifier extends Notifier<ComposerState> {
     final choices = {...s.targetChoices};
     final added = <String>[];
     var changed = false;
-    for (final a in automaticTargetCandidates(ref.read(accountListProvider), registry, artwork: s.isArtwork)) {
+    for (final a in automaticTargetCandidates(ref.read(supportedAccountListProvider), registry, artwork: s.isArtwork)) {
       final choice = choices[a.id];
       if (choice == TargetChoice.ticked || choice == TargetChoice.unticked) continue;
       final fits = s.skipReasonFor(a, registry, settings) == null;
@@ -1264,6 +1264,7 @@ class ComposerNotifier extends Notifier<ComposerState> {
   void toggleAccount(String accountId) {
     final s = {...state.selected};
     final on = !s.remove(accountId);
+    if (on && !ref.read(supportedAccountListProvider).any((a) => a.id == accountId)) return;
     if (on) s.add(accountId);
     state = state.copyWith(
       selected: s,
@@ -1275,7 +1276,8 @@ class ComposerNotifier extends Notifier<ComposerState> {
   /// Exactly [ids], chosen as a whole: the targets no longer follow the post.
   /// See [toggleAccount] for the accounts this adds.
   void selectAccounts(Iterable<String> ids) {
-    final selected = ids.toSet();
+    final allowed = ref.read(supportedAccountListProvider).map((a) => a.id).toSet();
+    final selected = ids.where(allowed.contains).toSet();
     state = state.copyWith(
       selected: selected,
       overrides: _withRememberedPlacements(state.overrides, selected.difference(state.selected)),
@@ -1295,7 +1297,7 @@ class ComposerNotifier extends Notifier<ComposerState> {
     final scope = among?.toSet();
     final registry = ref.read(registryProvider);
     final settings = ref.read(settingsProvider);
-    final accounts = ref.read(accountListProvider);
+    final accounts = ref.read(supportedAccountListProvider);
     final selected = <String>{};
     final choices = <String, TargetChoice>{};
     if (scope != null) {
@@ -1478,7 +1480,7 @@ final automaticSkipReasonsProvider = Provider<Map<String, String>>((ref) {
   final registry = ref.watch(registryProvider);
   final settings = ref.watch(settingsProvider);
   return {
-    for (final a in automaticTargetCandidates(ref.watch(accountListProvider), registry, artwork: c.isArtwork))
+    for (final a in automaticTargetCandidates(ref.watch(supportedAccountListProvider), registry, artwork: c.isArtwork))
       if (!c.selected.contains(a.id)) a.id: ?c.skipReasonFor(a, registry, settings),
   };
 });

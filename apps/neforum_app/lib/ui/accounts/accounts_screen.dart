@@ -26,7 +26,7 @@ class AccountsScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final accounts = ref.watch(accountListProvider);
+    final accounts = ref.watch(supportedAccountListProvider);
     final loading = ref.watch(accountsProvider).isLoading && accounts.isEmpty;
     final auto = accounts.where((a) => a.tier != PlatformTier.handoff).length;
     void add() => context.go('${AppSection.accounts.path}/add');

@@ -28,7 +28,7 @@ import 'publishing_order_sheet.dart';
 void setArtworkMode(WidgetRef ref, {required bool on, String? accountId}) {
   final notifier = ref.read(composerProvider.notifier);
   final composer = ref.read(composerProvider);
-  final accounts = ref.read(accountListProvider);
+  final accounts = ref.read(supportedAccountListProvider);
   final registry = ref.read(registryProvider);
   final settings = ref.read(settingsProvider);
   if (!on) {
@@ -71,7 +71,7 @@ class TargetPicker extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final nf = context.nf;
-    final accounts = ref.watch(accountListProvider);
+    final accounts = ref.watch(supportedAccountListProvider);
     final selected = ref.watch(composerProvider.select((c) => c.selected));
     final artwork = ref.watch(composerProvider.select((c) => c.artwork));
     final notifier = ref.read(composerProvider.notifier);

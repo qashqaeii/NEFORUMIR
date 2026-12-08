@@ -30,3 +30,6 @@ Android APK run 47962673458 succeeded for 47859d8. Localized browser popup, pane
 
 ## 2026-12-08 — approved product scope
 Only X, Threads, Facebook, LinkedIn, Instagram, TikTok, YouTube Posts, Pinterest, YouTube, Telegram, WhatsApp and WordPress are in scope for new connections and localization. The other 39 adapters are retained for legacy data compatibility, not offered in the new-account gallery or deep-link flow. Phase 4 remains Bale, Eitaa, Rubika, Aparat, Soroush Plus and Gap; do not advertise them as working until implemented and verified. Existing accounts and scheduled data must not be deleted. Further audit of legacy account and composer surfaces is pending. Scope regression test added; CI not yet verified. Phase 1 remains 0/7 verified.
+
+## Approved scope follow-up
+Added a product-facing account provider; account management and composer destination picker use it. Default and automatic selections and explicit new selections use the allowlist. Raw account lookup, existing post targets, history and scheduler remain unchanged to preserve legacy data and prior commitments. Existing legacy drafts and scheduled posts are not migrated or cancelled. Further audit of direct connection services, dashboard, extension and legacy draft editing remains open. CI pending.
