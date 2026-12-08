@@ -25,9 +25,7 @@ const tiktokDescriptor = PlatformDescriptor(
     hashtagsAsField: false,
     // Links in TikTok captions are not clickable.
     linkInText: false,
-    notes: 'The caption is the video "title" (max 2200 UTF-16 code units; #hashtags and @mentions inline). '
-        'Photo posts use the text as the description (max 4000) and the post title as the photo title (max 90). '
-        'Links in captions are not clickable.',
+    notes: 'کپشن ویدیو تا ۲۲۰۰ واحد UTF-16 است و هشتگ و منشن در متن قرار می‌گیرند. پست تصویری توضیح تا ۴۰۰۰ و عنوان تا ۹۰ کاراکتر دارد. پیوندهای کپشن قابل کلیک نیستند.',
   ),
   media: MediaRules(
     // Sound goes as a video of one still picture, made by the app.
@@ -45,9 +43,7 @@ const tiktokDescriptor = PlatformDescriptor(
     // Videos are uploaded directly (FILE_UPLOAD); only photos need a public
     // URL, which validate()/publish() check separately.
     requiresPublicMediaUrl: false,
-    notes: 'One video (MP4/MOV/WebM, 360-4096 px per side, 23-60 fps, up to 10 min and 4 GB) or 1-35 photos '
-        '(JPEG/WebP, max 1080p, 20 MB each). Via the API, photos can only be pulled by TikTok from an HTTPS URL '
-        'on a domain you verified in your TikTok developer app.',
+    notes: 'یک ویدیو MP4/MOV/WebM با ابعاد ۳۶۰ تا ۴۰۹۶ پیکسل، ۲۳ تا ۶۰ فریم بر ثانیه، تا ۱۰ دقیقه و ۴ گیگابایت؛ یا ۱ تا ۳۵ تصویر JPEG/WebP تا ۱۰۸۰p و هرکدام ۲۰ مگابایت. دریافت تصویر از API فقط از نشانی HTTPS دامنه تأییدشده در برنامه توسعه‌دهنده ممکن است.',
   ),
   defaultQuotas: [
     QuotaRule(
@@ -77,16 +73,16 @@ const tiktokDescriptor = PlatformDescriptor(
 );
 
 const _byokIntro = '''
-**Heads-up: with your own TikTok app, posts are PRIVATE.** TikTok forces every post made by an *unaudited* app to "Only me", and the TikTok account must itself be set to private. Public posting needs TikTok's Content Posting audit, which individual apps rarely pass. If you want public posts, use the Hand-off tier instead.
+**توجه: انتشار با برنامه اختصاصی تأییدنشده تیک‌تاک خصوصی است.** حساب نیز باید خصوصی باشد. انتشار عمومی نیازمند تأیید Content Posting است؛ برای انتشار عمومی از روش دستی استفاده کنید.
 
-1. Sign in at [developers.tiktok.com](https://developers.tiktok.com/apps) and create an app (**Manage apps > Connect an app**).
-2. Add the products **Login Kit** and **Content Posting API** (turn on **Direct Post**).
-3. Unreviewed apps cannot sign anyone in, so open **Sandbox**, create a sandbox and under **Target users** add your own TikTok account (it can take up to an hour to show up).
-4. In the sandbox's **Login Kit** settings choose **Desktop** and add this redirect URI exactly: `http://127.0.0.1:52771/callback`
-5. Tick the scopes **user.info.basic**, **video.publish** and **video.upload**.
-6. Copy the sandbox's **Client key** and **Client secret** into the fields below, then click Connect and approve in the browser.
+1. در [پنل توسعه‌دهندگان](https://developers.tiktok.com/apps) وارد شوید و از **Manage apps > Connect an app** برنامه بسازید.
+2. محصولات **Login Kit** و **Content Posting API** را اضافه و **Direct Post** را فعال کنید.
+3. در **Sandbox** محیط آزمایشی بسازید و حساب خود را در **Target users** اضافه کنید؛ ممکن است یک ساعت طول بکشد.
+4. در تنظیمات **Login Kit > Desktop** نشانی بازگشت را دقیقاً `http://127.0.0.1:52771/callback` وارد کنید.
+5. مجوزهای **user.info.basic**، **video.publish** و **video.upload** را انتخاب کنید.
+6. **Client key** و **Client secret** محیط آزمایشی را وارد کنید و اتصال مرورگری را تأیید کنید.
 
-TikTok does not accept `neforum://` redirects, so connect this account from NEFORUM on Windows or macOS.
+تیک‌تاک نشانی neforum:// را نمی‌پذیرد؛ اتصال را در ویندوز یا macOS انجام دهید.
 ''';
 
 /// Connect specs: hand-off (no setup) and BYOK Content Posting API.
@@ -99,7 +95,7 @@ const tiktokConnectSpecs = <ConnectSpec>[
         key: 'display_name',
         label: 'نام نمایشی حساب',
         required: false,
-        placeholder: 'My TikTok',
+        placeholder: 'تیک‌تاک من',
         help: 'فقط در نشرینو نمایش داده می‌شود.',
       ),
     ],

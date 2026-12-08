@@ -46,9 +46,7 @@ const youtubeDescriptor = PlatformDescriptor(
     // validate(); there is no count limit).
     hashtagsAsField: true,
     linkInText: true,
-    notes: 'Title max 100 characters, description max 5000 bytes (UTF-8); neither may contain < or >. '
-        'Tags go into the tags field: all tags together max 500 characters, counting the commas between them '
-        'and two quote marks for every tag that contains a space.',
+    notes: 'عنوان تا ۱۰۰ کاراکتر و توضیح تا ۵۰۰۰ بایت UTF-8؛ هیچ‌کدام نباید علامت کوچک‌تر یا بزرگ‌تر داشته باشند. مجموع برچسب‌ها تا ۵۰۰ کاراکتر با احتساب ویرگول‌ها و دو علامت نقل‌قول برای هر برچسب دارای فاصله.',
   ),
   media: MediaRules(
     // Sound goes as a video of one still picture, made by the app.
@@ -64,9 +62,7 @@ const youtubeDescriptor = PlatformDescriptor(
     videoMimeTypes: youtubeVideoMimeTypes,
     supportsAltText: false,
     requiresPublicMediaUrl: false,
-    notes: 'A video upload, not a post: exactly one video (up to 12 hours / 256 GB; channels that are not phone-verified are limited '
-        'to 15 minutes). Vertical or square clips of 3 minutes or less automatically become Shorts. Text and image posts go to '
-        'YouTube Posts. A custom thumbnail (JPEG or PNG) can go with the video: Customize > YouTube video.',
+    notes: 'دقیقاً یک ویدیو تا ۱۲ ساعت یا ۲۵۶ گیگابایت؛ کانال تأییدنشده تلفنی تا ۱۵ دقیقه. ویدیوهای عمودی یا مربعی حداکثر ۳ دقیقه خودکار Shorts می‌شوند. پست متنی و تصویری را در بخش پست‌های یوتیوب بسازید. تصویر بندانگشتی JPEG یا PNG از بخش سفارشی‌سازی ویدیو قابل افزودن است.',
   ),
   defaultQuotas: [
     QuotaRule(
@@ -99,7 +95,7 @@ abstract final class YouTubeLongUploads {
   static const int standardVideoMaxSeconds = 15 * 60;
 
   static const SubscriptionPlans plans = SubscriptionPlans(
-    fieldLabel: 'Verified YouTube channel',
+    fieldLabel: 'کانال تأییدشده یوتیوب',
     help: 'یوتیوب ویدیوهای بیش از ۱۵ دقیقه (تا ۱۲ ساعت) را فقط از کانال‌های تأییدشده تلفنی می‌پذیرد. وضعیت هنگام اتصال از یوتیوب دریافت می‌شود.',
     detectedBy: 'YouTube',
     // Channels connected before 1.4.4 keep their 12 hours until a reconnect
@@ -123,9 +119,7 @@ abstract final class YouTubeLongUploads {
   static final PlatformDescriptor standardDescriptor = youtubeDescriptor.copyWith(
     media: youtubeDescriptor.media.copyWith(
       videoMaxSeconds: standardVideoMaxSeconds,
-      notes: 'A video upload, not a post: exactly one video, up to 15 minutes on this channel (YouTube takes up to 12 '
-          'hours once the channel is verified by phone at youtube.com/verify; reconnect it afterwards). Vertical or '
-          'square clips of 3 minutes or less automatically become Shorts. Text and image posts go to YouTube Posts.',
+      notes: 'این کانال فقط یک ویدیو تا ۱۵ دقیقه می‌پذیرد. پس از تأیید تلفنی در youtube.com/verify و اتصال مجدد، سقف تا ۱۲ ساعت افزایش می‌یابد. ویدیوهای عمودی یا مربعی تا ۳ دقیقه Shorts می‌شوند. پست متنی و تصویری در بخش پست‌های یوتیوب قرار می‌گیرد.',
     ),
   );
 }
@@ -134,18 +128,18 @@ abstract final class YouTubeLongUploads {
 const youtubeLoopbackRedirect = 'http://127.0.0.1:52771/callback';
 
 const _byokIntro = '''
-**Heads-up: YouTube may make these uploads PRIVATE.** YouTube's help pages say videos uploaded through an API project that Google has not audited are locked as private (no appeal; you would re-upload them in YouTube). Your own project is unaudited. Google's API reference changed its wording on 2026-10-08, so NEFORUM checks what YouTube reports after each upload and warns you. For guaranteed public videos, use the Hand-off tier.
+**توجه: ممکن است ویدیوهای پروژه تأییدنشده گوگل خصوصی باقی بمانند.** نشرینو وضعیت گزارش‌شده پس از بارگذاری را بررسی می‌کند. برای انتشار عمومی از روش دستی استفاده کنید.
 
-1. Open [console.cloud.google.com/projectcreate](https://console.cloud.google.com/projectcreate) and create a project (any name, e.g. "NEFORUM for me").
-2. Enable **YouTube Data API v3**: [APIs & Services > Library > YouTube Data API v3](https://console.cloud.google.com/apis/library/youtube.googleapis.com) > **Enable**.
-3. Open **Google Auth Platform** (formerly "OAuth consent screen"): [console.cloud.google.com/auth/overview](https://console.cloud.google.com/auth/overview) > **Get started**. Enter an app name and your e-mail, choose **External**, finish.
-4. Under **Audience**, click **Publish app** so it is *In production*. (In *Testing* mode Google signs you out every 7 days; if you stay in Testing, add your own Google address as a test user.)
-5. Under **Data Access** > **Add or remove scopes**, add `https://www.googleapis.com/auth/youtube.upload`, `https://www.googleapis.com/auth/youtube.readonly` and `https://www.googleapis.com/auth/youtube.force-ssl`, then **Save**. (The last one lets NEFORUM delete a video YouTube is holding for a scheduled post when you edit or cancel that post.)
-6. Under **Clients** > **Create client**, pick Application type **Desktop app**. Desktop clients need no redirect URI: NEFORUM signs in through `$youtubeLoopbackRedirect` automatically.
-7. Copy the **Client ID** and **Client secret** into the fields below and click Connect.
-8. Google will warn "Google hasn't verified this app". That is your own app: click **Advanced** > **Go to (your app name)**, then tick **every** YouTube box. Without the "manage your videos" box, scheduled posts stay on this device and are uploaded at their time.
+1. در [Google Cloud](https://console.cloud.google.com/projectcreate) پروژه بسازید.
+2. از [کتابخانه API](https://console.cloud.google.com/apis/library/youtube.googleapis.com) گزینه **YouTube Data API v3 > Enable** را فعال کنید.
+3. در [Google Auth Platform](https://console.cloud.google.com/auth/overview) گزینه **Get started** را بزنید، نام برنامه و ایمیل را وارد و **External** را انتخاب کنید.
+4. در **Audience > Publish app** وضعیت را به **In production** تغییر دهید؛ در حالت Testing ورود هر ۷ روز منقضی می‌شود و باید ایمیل خود را به کاربران آزمایشی اضافه کنید.
+5. در **Data Access > Add or remove scopes** مجوزهای `https://www.googleapis.com/auth/youtube.upload`، `https://www.googleapis.com/auth/youtube.readonly` و `https://www.googleapis.com/auth/youtube.force-ssl` را اضافه و ذخیره کنید. مجوز آخر برای حذف ویدیوی زمان‌بندی‌شده هنگام لغو یا ویرایش لازم است.
+6. در **Clients > Create client** نوع **Desktop app** را انتخاب کنید. نشانی بازگشت خودکار نشرینو `$youtubeLoopbackRedirect` است.
+7. **Client ID** و **Client secret** را وارد و اتصال را آغاز کنید.
+8. پس از بررسی اینکه برنامه متعلق به خودتان است، در صفحه هشدار گوگل **Advanced > Go to (your app name)** را انتخاب و همه مجوزهای یوتیوب را بررسی کنید. بدون مجوز مدیریت ویدیو، زمان‌بندی روی دستگاه باقی می‌ماند.
 
-Google only accepts `http://127.0.0.1` sign-ins for this kind of client (not `neforum://`), so connect from NEFORUM on Windows or macOS.
+اتصال این نوع کلاینت با نشانی محلی http://127.0.0.1 در ویندوز یا macOS انجام می‌شود.
 ''';
 
 /// Connect specs: BYOK YouTube Data API, and hand-off (no setup).
@@ -182,7 +176,7 @@ const youtubeConnectSpecs = <ConnectSpec>[
         key: 'display_name',
         label: 'نام نمایشی حساب',
         required: false,
-        placeholder: 'My channel',
+        placeholder: 'کانال من',
         help: 'فقط داخل نشرینو نمایش داده می‌شود.',
       ),
     ],

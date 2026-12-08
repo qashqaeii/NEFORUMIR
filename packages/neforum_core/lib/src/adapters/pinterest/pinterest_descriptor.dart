@@ -44,9 +44,7 @@ const PlatformDescriptor pinterestDescriptor = PlatformDescriptor(
     supportsHashtags: true,
     hashtagsAsField: false,
     linkInText: false,
-    notes: 'A Pin has a title (up to 100 characters), a description (up to 800) and a separate link field '
-        '(the page the Pin leads to). Hashtags are plain text in the description. No threads or content warnings. '
-        'When Pinterest is opened through the web hand-off only 500 characters of description are prefilled.',
+    notes: 'هر پین عنوان تا ۱۰۰ کاراکتر، توضیح تا ۸۰۰ کاراکتر و فیلد پیوند جداگانه دارد. هشتگ در متن توضیح درج می‌شود. رشته پست و هشدار محتوا پشتیبانی نمی‌شوند. در انتشار دستی وب فقط ۵۰۰ کاراکتر توضیح از پیش درج می‌شود.',
   ),
   media: MediaRules(
     // Sound goes as a video of one still picture, made by the app.
@@ -61,9 +59,7 @@ const PlatformDescriptor pinterestDescriptor = PlatformDescriptor(
     videoMimeTypes: {'video/mp4', 'video/x-m4v'},
     supportsAltText: true,
     requiresPublicMediaUrl: false,
-    notes: 'Every Pin needs an image or a video. One image, or 2 to 5 images as a carousel; JPEG or PNG, up to 20 MB. '
-        'Or one MP4/M4V video, 4 seconds to 5 minutes. Images and video cannot be mixed. Recommended shape 2:3 '
-        '(1000 x 1500 px), 9:16 for video. Alt text up to 500 characters (single-image Pins).',
+    notes: 'هر پین به تصویر یا ویدیو نیاز دارد: یک تصویر یا کاروسل ۲ تا ۵ تصویر JPEG یا PNG تا ۲۰ مگابایت؛ یا یک ویدیو MP4/M4V از ۴ ثانیه تا ۵ دقیقه. ترکیب تصویر و ویدیو مجاز نیست. نسبت پیشنهادی تصویر ۲:۳ (۱۰۰۰ در ۱۵۰۰ پیکسل) و ویدیو ۹:۱۶ است. متن جایگزین پین تک‌تصویری تا ۵۰۰ کاراکتر.',
   ),
   defaultQuotas: [
     QuotaRule(

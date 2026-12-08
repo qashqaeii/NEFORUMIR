@@ -57,3 +57,6 @@ Localized nine remaining dynamic messages for automatic posting, tags, age ratin
 
 ## API helper localization
 Translated 50 exact error literals across eight selected API helper files. Preserved raw diagnostic fields, error kinds, interpolation and retry flags. Remaining multiline messages, upstream error details and test expectations require audit. CI run 48002477943 cancelled; latest run 48002781273 pending at inspection. Phase 1 remains open.
+
+## In-app connection instructions
+Translated seven descriptor notes and full embedded BYOK setup instructions for TikTok and YouTube, plus Pinterest notes and account placeholders. Preserved OAuth scopes, redirect and API identifiers. Tests not awaited; remaining localization audit and acceptance open.
