@@ -56,8 +56,7 @@ class GoogleBusinessAdapter extends HandoffOnlyAdapter {
       maxLength: summaryMax,
       counting: CountingRule.utf16,
       supportsHashtags: false,
-      notes: 'Updates allow about 1,500 characters (widely cited; Google does not publish the number). '
-          'Event and offer posts also have a title, which you type in Google.',
+      notes: 'حدود ۱۵۰۰ کاراکتر؛ گوگل سقف رسمی اعلام نکرده است. عنوان رویداد و پیشنهاد را در گوگل وارد کنید.',
     ),
     media: MediaRules(
       maxImages: 1,
@@ -67,14 +66,11 @@ class GoogleBusinessAdapter extends HandoffOnlyAdapter {
       videoMaxSeconds: videoMaxSeconds,
       imageMimeTypes: {'image/jpeg', 'image/png'},
       videoMimeTypes: {'video/mp4', 'video/quicktime'},
-      notes: 'Photos JPG/PNG, 10 KB to 5 MB, at least 250 x 250 px (720 x 720 recommended). '
-          'Videos up to 30 seconds and 75 MB, 720p or higher.',
+      notes: 'تصویر JPG/PNG از ۱۰ کیلوبایت تا ۵ مگابایت، حداقل ۲۵۰×۲۵۰ (پیشنهادی ۷۲۰×۷۲۰). ویدیو تا ۳۰ ثانیه و ۷۵ مگابایت، حداقل 720p.',
     ),
     personalAccountOk: false,
-    accountRequirements: 'You must be an owner or manager of a verified Google Business Profile. '
-        'NEFORUM never signs in to Google; you add the update on business.google.com or in Google Maps.',
-    apiCostSummary: "Free. Google's Business Profile API only works after Google approves a separate access "
-        'request for your own Google Cloud project, so NEFORUM uses hand-off: it copies your text and opens Google.',
+    accountRequirements: 'مالک یا مدیر نمایه تأییدشده باشید. انتشار در گوگل یا نقشه گوگل انجام می‌شود.',
+    apiCostSummary: 'رایگان؛ دسترسی API نیازمند تأیید جداگانه گوگل است؛ نشرینو از انتشار دستی استفاده می‌کند.',
     setupGuide: 'docs/platforms/google_business.md',
     supportsLinkField: true,
   );
@@ -87,16 +83,7 @@ class GoogleBusinessAdapter extends HandoffOnlyAdapter {
 
   @override
   String get connectIntro => '''
-**Google Business Profile works by hand-off only.** There is nothing to create or sign in to.
-
-Google does have a Business Profile API, but every new Google Cloud project starts with a quota of **0 requests** until
-Google approves an *Application for Basic API Access*. To apply you must manage a profile that has been verified and
-active for 60+ days and have a website for the business. NEFORUM is a free, open-source app and cannot share one approved
-project between its users, so it does not use the API.
-
-When you publish, NEFORUM copies your text and opens [business.google.com](https://business.google.com/) (on a phone:
-your Business Profile in the Google Maps app). Choose **Posts** > **Add post** > **Update**, paste, add your photo and
-select **Post**. You need to be an owner or manager of a verified Business Profile.''';
+**نمایه کسب‌وکار گوگل فقط انتشار دستی دارد.** نیازی به ساخت برنامه یا ورود در نشرینو نیست. سهمیه API پروژه جدید صفر است تا گوگل درخواست دسترسی را تأیید کند؛ برای درخواست باید نمایه تأییدشده و فعال حداقل ۶۰ روزه و وب‌سایت کسب‌وکار داشته باشید. نشرینو متن را کپی و [نمایه گوگل](https://business.google.com/) را باز می‌کند. پست‌ها (Posts)، افزودن پست (Add post)، به‌روزرسانی (Update) را انتخاب کنید و پس از افزودن محتوا انتشار را بزنید.''';
 
   @override
   List<ValidationIssue> validate(PostVariant variant, ConnectedAccount account) {
@@ -104,7 +91,7 @@ select **Post**. You need to be an owner or manager of a verified Business Profi
     if (hasPhoneNumber(variant.text)) {
       issues.add(const ValidationIssue.warning(
         'google_business.phone_in_text',
-        'Google may remove posts with unverified contact details; add a "Call now" button instead of a phone number',
+        'گوگل ممکن است پست دارای اطلاعات تماس تأییدنشده را حذف کند؛ به‌جای شماره تلفن دکمه تماس را اضافه کنید',
         field: 'text',
       ));
     }
@@ -122,10 +109,10 @@ select **Post**. You need to be an owner or manager of a verified Business Profi
       'Open your profile on **business.google.com** (phone: your Business Profile in the Google Maps app), choose '
           '**Posts** > **Add post** and pick **Update**.',
       hasMedia
-          ? 'Paste your text (it is on the clipboard) and add your photo or video.'
-          : 'Paste your text: it is on the clipboard.',
-      if (link.isNotEmpty) 'Under **Button**, pick **Learn more** and enter $link',
-      'Select **Post**.',
+          ? 'متن را از کلیپ‌بورد جای‌گذاری و تصویر یا ویدیو را اضافه کنید.'
+          : 'متن را از کلیپ‌بورد جای‌گذاری کنید.',
+      if (link.isNotEmpty) 'در بخش دکمه، **Learn more** (اطلاعات بیشتر) را انتخاب و $link را وارد کنید',
+      '**Post** (انتشار) را بزنید.',
     ];
     return HandoffPlan(
       platformId: descriptor.id,

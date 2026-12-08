@@ -18,3 +18,6 @@ This iteration: fixed malformed shared handoff label getter (stray English suffi
 
 ## 2026-12-07 — iteration 2
 Previous Android APK run 47934369415: Persian localization regression passed; core handoff tests failed on stale English expectation for Snapchat intro; APK skipped. Localized remaining Snapchat and WhatsApp adapter instructions, notes and validation, and updated affected assertions while retaining functional checks. New CI not yet verified. Phase 1 remains 0/7 fully verified. Next: other handoff adapters, remaining dynamic strings, extension and CI follow-up.
+
+## 2026-12-08 — iteration 3
+Android APK run 47944246952 completed successfully for 26a5531. Localized descriptor notes, requirements, cost and onboarding plus selected validation and handoff strings for Google Business, Locals, Parler and Substack. Updated affected handoff assertions. Remaining manual instructions and dynamic media notes in these adapters still need translation; external UI labels retained where helpful. New CI pending; phase 1 remains 0/7 fully verified. Next finish these adapters, check CI and extension.

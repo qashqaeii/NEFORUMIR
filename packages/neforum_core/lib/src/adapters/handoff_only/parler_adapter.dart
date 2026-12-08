@@ -57,8 +57,8 @@ class ParlerAdapter extends HandoffOnlyAdapter {
     help: 'Turn on if this account has Parler Premium: posts can then be $premiumMaxLength characters instead of '
         '$freeMaxLength.',
     tiers: [
-      SubscriptionTier(id: SubscriptionTier.freeId, label: 'Parler free', summary: 'Posts up to $freeMaxLength characters'),
-      SubscriptionTier(id: premiumTierId, label: 'Parler Premium', summary: 'Posts up to $premiumMaxLength characters'),
+      SubscriptionTier(id: SubscriptionTier.freeId, label: 'پارلر رایگان', summary: 'پست تا $freeMaxLength کاراکتر'),
+      SubscriptionTier(id: premiumTierId, label: 'Parler Premium', summary: 'پست تا $premiumMaxLength کاراکتر'),
     ],
   );
 
@@ -72,9 +72,7 @@ class ParlerAdapter extends HandoffOnlyAdapter {
         text: TextRules(
           maxLength: maxLength,
           counting: CountingRule.codePoints,
-          notes: 'Posts take $freeMaxLength characters on a free account and $premiumMaxLength with Parler Premium '
-              '(turn on Premium for the account in NEFORUM). Parler counts every character as one, emoji included. '
-              'Read from parler.com\'s composer; its help centre states no limit.',
+          notes: 'حساب رایگان $freeMaxLength و ویژه $premiumMaxLength کاراکتر؛ هر نویسه از جمله ایموجی یک واحد است. سقف از ویرایشگر استخراج شده است.',
         ),
         media: const MediaRules(
           maxImages: maxAttachments,
@@ -87,14 +85,11 @@ class ParlerAdapter extends HandoffOnlyAdapter {
           videoMimeTypes: {'video/mp4', 'video/quicktime', 'video/webm'},
           // Sound goes as a video of one still picture, made by the app.
           audioAsVideo: true,
-          notes: 'Up to 4 photos, GIFs and videos per post, together. Photos (JPEG, PNG, GIF, WebP) up to 20 MB; '
-              'videos (MP4, MOV, WebM) up to 500 MB and 60 minutes. Read from parler.com\'s composer.',
+          notes: 'حداکثر ۴ تصویر، GIF و ویدیو مجموعاً؛ تصویر JPEG/PNG/GIF/WebP تا ۲۰ مگابایت و ویدیو MP4/MOV/WebM تا ۵۰۰ مگابایت و ۶۰ دقیقه.',
         ),
         personalAccountOk: true,
-        accountRequirements: 'Any Parler account. NEFORUM never signs in to Parler; you post from app.parler.com '
-            'or the Parler app.',
-        apiCostSummary: 'Free. Parler has no public posting API, so NEFORUM copies your post and opens Parler\'s '
-            'composer; you click Post.',
+        accountRequirements: 'هر حساب Parler؛ انتشار در وب یا برنامه مقصد انجام می‌شود.',
+        apiCostSummary: 'رایگان؛ API عمومی انتشار ندارد و تأیید انتشار با شماست.',
         setupGuide: 'docs/platforms/parler.md',
       );
 
@@ -142,16 +137,7 @@ class ParlerAdapter extends HandoffOnlyAdapter {
 
   @override
   String get connectIntro => '''
-**Parler works by hand-off only.** There is nothing to create or sign in to.
-
-Parler publishes **no API for posting**, and the unofficial tool that posted for you has been archived. NEFORUM does
-not use your Parler login.
-
-When you publish, NEFORUM copies your text and opens [Parler's composer](https://app.parler.com/compose). Press
-Ctrl+V (⌘V on a Mac), add your photos or video and click **Post**. With the NEFORUM browser extension paired, the
-composer is filled in for you.
-
-Parler posts take 300 characters, or 2000 with **Parler Premium**: turn on **Parler Premium** below if you have it.''';
+**انتشار در Parler دستی است.** API عمومی انتشار ندارد و ابزار غیررسمی بایگانی شده است. نشرینو وارد حساب نمی‌شود. متن را در [ویرایشگر](https://app.parler.com/compose) جای‌گذاری کنید و رسانه را اضافه کنید. افزونه متصل فرم را تکمیل می‌کند. سقف رایگان ۳۰۰ و اشتراک **Parler Premium** برابر ۲۰۰۰ کاراکتر است؛ در صورت داشتن اشتراک آن را فعال کنید.''';
 
   @override
   List<ConnectSpec> get connectSpecs {
@@ -186,7 +172,7 @@ Parler posts take 300 characters, or 2000 with **Parler Premium**: turn on **Par
     if (n > maxAttachments) {
       issues.add(ValidationIssue.error(
         'parler.too_many_attachments',
-        '$n photos and videos; Parler takes at most $maxAttachments per post, together',
+        '$n تصویر و ویدیو؛ سقف مجموع پیوست‌ها $maxAttachments است',
         field: 'media',
       ));
     }
@@ -203,7 +189,7 @@ Parler posts take 300 characters, or 2000 with **Parler Premium**: turn on **Par
       if (hasMedia)
         'Add your photos or video: click **Save media to Downloads** here, then **Attach media** in Parler and pick '
             'them (or drag them in).',
-      'Click **Post**.',
+      '**Post** (انتشار) را بزنید.',
     ];
     return HandoffPlan(
       platformId: descriptor.id,

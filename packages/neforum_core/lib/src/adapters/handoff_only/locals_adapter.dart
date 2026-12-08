@@ -76,9 +76,7 @@ class LocalsAdapter extends HandoffOnlyAdapter {
       counting: CountingRule.utf16,
       titleSupported: true,
       titleMax: titleMax,
-      notes: 'Up to 15,000 characters, plain text (no bold, links or lists), and an optional title of up to 255. '
-          'The Locals app needs at least 10 characters before Publish works. Articles (with a cover) are a separate '
-          'kind of post you write on Locals.',
+      notes: 'حداکثر ۱۵۰۰۰ کاراکتر متن ساده و عنوان اختیاری ۲۵۵ کاراکتری؛ حداقل متن در برنامه ۱۰ کاراکتر است. مقاله با کاور نوع جداگانه‌ای است.',
     ),
     media: MediaRules(
       maxImages: maxImages,
@@ -95,15 +93,11 @@ class LocalsAdapter extends HandoffOnlyAdapter {
       maxAudios: 1,
       audioMimeTypes: {AudioMimeTypes.mp3, AudioMimeTypes.m4a, AudioMimeTypes.wav},
       audioWithOtherMedia: false,
-      notes: 'Up to 10 photos (JPEG, PNG, GIF, WebP; 20 MB each) per post; some communities allow 5. Or one video, '
-          'one sound file or one PDF, on its own: one kind of media per post. Videos and sound files: up to 5 '
-          'minutes and under 200 MB for members, by the community\'s plan for creators. NEFORUM does not send PDFs.',
+      notes: 'حداکثر ۱۰ تصویر JPEG/PNG/GIF/WebP هرکدام ۲۰ مگابایت؛ برخی انجمن‌ها فقط ۵ تصویر می‌پذیرند. یا یک ویدیو، صوت یا PDF به‌تنهایی؛ اعضا تا ۵ دقیقه و کمتر از ۲۰۰ مگابایت، مدیران طبق طرح انجمن. نشرینو PDF ارسال نمی‌کند.',
     ),
     personalAccountOk: true,
-    accountRequirements: 'A Locals account that can post in a community: its creator or team, or a supporter '
-        'where the community lets members post. NEFORUM never signs in to Locals.',
-    apiCostSummary: 'Free. Locals has no public posting API, so NEFORUM copies your post and opens your '
-        'community on locals.com, where the NEFORUM browser extension can fill it in; you click Publish.',
+    accountRequirements: 'حساب دارای مجوز انتشار در انجمن؛ نشرینو وارد حساب نمی‌شود.',
+    apiCostSummary: 'رایگان؛ API عمومی انتشار ندارد. افزونه می‌تواند فرم را تکمیل کند و شما انتشار را تأیید می‌کنید.',
     setupGuide: 'docs/platforms/locals.md',
   );
 
@@ -115,15 +109,7 @@ class LocalsAdapter extends HandoffOnlyAdapter {
 
   @override
   String get connectIntro => '''
-**Locals works by hand-off only.** There is nothing to create or sign in to.
-
-Locals has **no public API for posting**, so NEFORUM does not post for you. When you publish, NEFORUM copies your text
-and opens your community's feed on locals.com (or the Locals app on Android). With the NEFORUM browser extension, the
-post is filled in for you; otherwise click **Regular Post**, press Ctrl+V (⌘V on a Mac), add your photos or video and
-click **Publish**.
-
-Only a community's creator and team, and supporters in communities that allow member posts, can post on Locals. Enter
-your **community** below so NEFORUM opens the right one.''';
+**انتشار در Locals دستی است.** API عمومی انتشار وجود ندارد. نشرینو متن را کپی و انجمن را باز می‌کند. افزونه مرورگر فرم را تکمیل می‌کند؛ در غیر این صورت پست عادی (Regular Post) را انتخاب و متن را جای‌گذاری کنید. فقط مدیران، تیم و اعضای مجاز انجمن می‌توانند منتشر کنند. نام انجمن را وارد کنید.''';
 
   /// [input] as a community (the `name` of `locals.com/name`), or null when
   /// empty. Takes the name, a link to any page of the community
@@ -148,7 +134,7 @@ your **community** below so NEFORUM opens the right one.''';
     }
     if (!RegExp(r'^[a-z0-9](?:[a-z0-9_-]{0,61}[a-z0-9])?$').hasMatch(name) || _reservedPaths.contains(name)) {
       throw const ConnectException(
-        'Enter the community as it is in its address: for locals.com/name, enter name.',
+        'نام انجمن را مطابق آدرس آن وارد کنید؛ برای locals.com/name مقدار name را وارد کنید.',
         field: communityKey,
       );
     }
@@ -175,7 +161,7 @@ your **community** below so NEFORUM opens the right one.''';
           ...base.fields,
           const ConnectField(
             key: communityKey,
-            label: 'Community',
+            label: 'انجمن',
             required: false,
             placeholder: 'locals.com/name',
             help: 'Optional. The community you post in, as in its address (locals.com/name): enter name, or paste the '
@@ -209,7 +195,7 @@ your **community** below so NEFORUM opens the right one.''';
     if (text.isNotEmpty && text.length < minTextLength) {
       issues.add(const ValidationIssue.warning(
         'locals.text_too_short',
-        'The Locals app needs at least $minTextLength characters before you can publish',
+        'برای انتشار در Locals حداقل $minTextLength کاراکتر لازم است',
         field: 'text',
       ));
     }
@@ -246,14 +232,14 @@ your **community** below so NEFORUM opens the right one.''';
       community == null
           ? 'Your Locals news feed opens (sign in if asked). It has no composer: open your community\'s feed '
               '(locals.com/your community/feed).'
-          : 'Your community\'s feed opens on locals.com (sign in if asked).',
+          : 'صفحه انجمن باز می‌شود؛ در صورت نیاز وارد شوید.',
       '${text.isEmpty ? 'Click **Regular Post**' : 'Click **Regular Post** and press Ctrl+V (⌘V on a Mac) in the post: your '
           'text is on the clipboard'}. In the app: My Communities, then **+**.',
-      if (title.isNotEmpty) 'Copy the **Title** from here into **Title:**.',
+      if (title.isNotEmpty) 'عنوان را از اینجا در کادر **Title** جای‌گذاری کنید.',
       if (hasMedia)
         'Add your photos, video or sound with the buttons under the post: click **Save media to Downloads** here, '
             'then pick them on Locals. Keep the page open until the upload ends.',
-      'Click **Publish**.',
+      '**Publish** (انتشار) را بزنید.',
     ];
     return HandoffPlan(
       platformId: descriptor.id,
@@ -264,7 +250,7 @@ your **community** below so NEFORUM opens the right one.''';
       shareFiles: variant.media,
       androidPackage: androidPackage,
       desktopUrl: community ?? feedUrl,
-      snippets: [if (title.isNotEmpty) HandoffSnippet('Title', title)],
+      snippets: [if (title.isNotEmpty) HandoffSnippet('عنوان', title)],
       instructions: [for (var i = 0; i < steps.length; i++) '${i + 1}. ${steps[i]}'].join('\n'),
       mediaNote: 'Locals has no posting API and no link that fills in a post, so your text is on the clipboard'
           '${hasMedia ? ' and you add the media yourself' : ''}. With the NEFORUM browser extension, the post is '

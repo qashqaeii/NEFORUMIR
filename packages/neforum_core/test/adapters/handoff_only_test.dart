@@ -287,17 +287,17 @@ void main() {
       // Labels from support.google.com/business/answer/7390603.
       expect(plan.instructions, contains('**Posts** > **Add post**'));
       expect(plan.instructions, isNot(contains('Add update')));
-      expect(plan.instructions, contains('Under **Button**, pick **Learn more** and enter https://example.org/menu'));
+      expect(plan.instructions, contains('در بخش دکمه، **Learn more** (اطلاعات بیشتر) را انتخاب و https://example.org/menu را وارد کنید'));
       expect(plan.instructions.split('\n'), hasLength(4));
       expect(plan.instructions, startsWith('1. '));
-      expect(plan.instructions, contains('\n4. Select **Post**.'));
+      expect(plan.instructions, contains('\n4. **Post** (انتشار) را بزنید.'));
     });
 
     test('hand-off without link or media has three steps', () {
       final plan = a.buildHandoff(const PostVariant(text: 'Closed Monday'))!;
       expect(plan.instructions.split('\n'), hasLength(3));
       expect(plan.instructions, isNot(contains('**Button**')));
-      expect(a.connectSpecs.single.intro, contains('**Posts** > **Add post**'));
+      expect(a.connectSpecs.single.intro, contains('افزودن پست'));
     });
   });
 
@@ -433,7 +433,7 @@ void main() {
       expect(plan.shareFiles, isEmpty);
       expect(plan.instructions.split('\n'), hasLength(3));
       expect(plan.instructions, contains('Ctrl+V'));
-      expect(plan.instructions, endsWith('3. Click **Post**.'));
+      expect(plan.instructions, endsWith('3. **Post** (انتشار) را بزنید.'));
     });
 
     test('hand-off with media adds the Attach media step', () {
@@ -475,7 +475,7 @@ void main() {
       expect(d.media.audioMimeTypes, {AudioMimeTypes.mp3, AudioMimeTypes.m4a, AudioMimeTypes.wav});
       expect(d.media.videoMaxBytes, isNull, reason: 'creators\' limits depend on their plan: a warning, not an error');
       expect(d.media.videoMaxSeconds, isNull);
-      expect(d.media.notes, allOf(contains('some communities allow 5'), contains('PDF')));
+      expect(d.media.notes, allOf(contains('برخی انجمن‌ها فقط ۵ تصویر'), contains('PDF')));
     });
 
     test('parseCommunity takes the name, a locals.com link or the older name.locals.com', () {
@@ -523,7 +523,7 @@ void main() {
       expect(plan.snippets, isEmpty);
       expect(plan.instructions, contains('**Regular Post**'));
       expect(plan.instructions.split('\n'), hasLength(3));
-      expect(plan.instructions, endsWith('3. Click **Publish**.'));
+      expect(plan.instructions, endsWith('3. **Publish** (انتشار) را بزنید.'));
       // An account connected before 1.4.3 keeps its community: the new address is built from it.
       final older = ConnectedAccount(id: 'l', platformId: 'locals', tier: PlatformTier.handoff, displayName: 'mycommunity.locals.com', createdAt: DateTime.utc(2026), config: const {'community': 'mycommunity'});
       expect(a.buildHandoff(const PostVariant(text: 'Hello supporters'), account: older)!.desktopUrl, 'https://locals.com/mycommunity/feed');
@@ -536,7 +536,7 @@ void main() {
       expect(media.instructions.split('\n'), hasLength(4));
       expect(media.instructions, contains('**Save media to Downloads**'));
       final titled = a.buildHandoff(const PostVariant(text: 'Hello supporters', title: 'News'), account: community)!;
-      expect([for (final s in titled.snippets) (s.label, s.text)], [('Title', 'News')]);
+      expect([for (final s in titled.snippets) (s.label, s.text)], [('عنوان', 'News')]);
       expect(titled.instructions.split('\n'), hasLength(4));
       expect(titled.instructions, contains('**Title**'));
       expect(titled.clipboardText, 'Hello supporters', reason: 'the title is not pasted into the post');

@@ -40,22 +40,18 @@ class SubstackAdapter extends HandoffOnlyAdapter {
       maxLength: null,
       counting: CountingRule.utf16,
       supportsHashtags: false,
-      notes: 'Substack publishes no character limit for Notes. Bold, italic and @mentions are added in the '
-          'composer; a pasted URL becomes a link preview.',
+      notes: 'سقف رسمی طول یادداشت اعلام نشده است. قالب ضخیم، مورب و اشاره به حساب در ویرایشگر اضافه می‌شود؛ لینک پیش‌نمایش دارد.',
     ),
     media: MediaRules(
       maxImages: maxImages,
       maxVideos: 1,
       imageMimeTypes: {'image/jpeg', 'image/png', 'image/gif', 'image/webp'},
       videoMimeTypes: {'video/mp4', 'video/quicktime'},
-      notes: 'Up to 6 images or GIFs per note (GIFs from the web only). Video in notes is newer and only '
-          'documented in the app; images and video cannot be mixed.',
+      notes: 'حداکثر ۶ تصویر یا GIF (GIF فقط در وب). ویدیو در برنامه پشتیبانی می‌شود؛ تصویر و ویدیو هم‌زمان مجاز نیست.',
     ),
     personalAccountOk: true,
-    accountRequirements: 'Any Substack account (you do not need your own publication). NEFORUM never signs in '
-        'to Substack; you post from substack.com or the Substack app.',
-    apiCostSummary: 'Free. Substack has no API for posting Notes, so NEFORUM copies your text and opens Substack; '
-        'you paste it and tap Post.',
+    accountRequirements: 'هر حساب ساب‌استک؛ داشتن نشریه شخصی لازم نیست. نشرینو وارد حساب نمی‌شود.',
+    apiCostSummary: 'رایگان؛ API انتشار یادداشت ندارد و انتشار با تأیید شما انجام می‌شود.',
     setupGuide: 'docs/platforms/substack.md',
     articleFormat: ArticleFormat.handoffHtml,
   );
@@ -68,15 +64,7 @@ class SubstackAdapter extends HandoffOnlyAdapter {
 
   @override
   String get connectIntro => '''
-**Substack Notes work by hand-off only.** There is nothing to create or sign in to.
-
-Substack has **no API for posting**. Its official Developer API only reads public profile data, and the unofficial
-tools that post for you use your browser login on undocumented parts of the site, which Substack's terms of use do not
-allow. NEFORUM does not do that.
-
-When you publish, NEFORUM copies your text and opens [Substack Notes](https://substack.com/notes). Click
-**What's on your mind?** at the top (or **Create** > **Note**), press Ctrl+V (⌘V on a Mac), add your images and click
-**Post**. Substack has no link that opens the composer by itself, so that one click is yours.''';
+**انتشار یادداشت ساب‌استک دستی است.** API رسمی فقط اطلاعات عمومی نمایه را می‌خواند؛ استفاده از مسیرهای مستندنشده با نشست مرورگر برخلاف شرایط سرویس است و نشرینو چنین نمی‌کند. متن را در [یادداشت‌ها](https://substack.com/notes) جای‌گذاری کنید؛ کادر «چه در ذهن دارید؟» یا ایجاد ← یادداشت را بزنید، تصاویر را اضافه و منتشر کنید.''';
 
   @override
   List<ValidationIssue> validate(PostVariant variant, ConnectedAccount account) {
@@ -84,7 +72,7 @@ When you publish, NEFORUM copies your text and opens [Substack Notes](https://su
     if (variant.media.any((m) => m.mimeType == 'image/gif')) {
       issues.add(const ValidationIssue.info(
         'substack.gif_web_only',
-        'Substack lets you add GIFs to a note on the web only, not in the app',
+        'افزودن GIF به یادداشت ساب‌استک فقط در وب ممکن است',
         field: 'media',
       ));
     }
@@ -134,7 +122,7 @@ When you publish, NEFORUM copies your text and opens [Substack Notes](https://su
       if (title.isNotEmpty) 'Copy the title into the title field${subtitle == null ? '' : ', and the subtitle under it'}.',
       'Click the body and press Ctrl+V (⌘V on a Mac): the article is on the clipboard with its formatting.',
       if (hasMedia) 'Replace each [Photo: ...] marker with that file (the image button, after **Save media to Downloads**).',
-      'Press **Continue** and publish.',
+      '**Continue** (ادامه) را بزنید و منتشر کنید.',
     ];
     return HandoffPlan(
       platformId: descriptor.id,
@@ -146,8 +134,8 @@ When you publish, NEFORUM copies your text and opens [Substack Notes](https://su
       androidPackage: androidPackage,
       desktopUrl: articleUrl,
       snippets: [
-        if (title.isNotEmpty) HandoffSnippet('Title', title),
-        if (subtitle != null) HandoffSnippet('Subtitle', subtitle),
+        if (title.isNotEmpty) HandoffSnippet('عنوان', title),
+        if (subtitle != null) HandoffSnippet('زیرعنوان', subtitle),
       ],
       instructions: [for (var i = 0; i < steps.length; i++) '${i + 1}. ${steps[i]}'].join('\n'),
       mediaNote: 'Substack has no API for posts, so the article is on the clipboard'
