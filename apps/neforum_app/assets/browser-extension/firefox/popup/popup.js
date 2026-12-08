@@ -53,7 +53,7 @@ async function refresh() {
 
 $('pair-form').addEventListener('submit', async (e) => {
   e.preventDefault();
-  setStatus('Pairing…');
+  setStatus('در حال اتصال…');
   try {
     await ask('pair', { code: $('code').value });
     $('code').value = '';

@@ -66,7 +66,7 @@ async function findApp(token) {
 /** Calls the app with the stored token; finds it again if it moved. */
 async function call(path, { method = 'GET', body } = {}) {
   const token = await getToken();
-  if (!token) throw new BridgeError('not-paired', 'Pair this browser with NEFORUM first.');
+  if (!token) throw new BridgeError('not-paired', 'ابتدا مرورگر را به نشرینو متصل کنید.');
   const send = () =>
     fetch(base + path, {
       method,
@@ -74,17 +74,17 @@ async function call(path, { method = 'GET', body } = {}) {
       body: body ? JSON.stringify(body) : undefined,
       cache: 'no-store',
     });
-  if (!base && !(await findApp(token))) throw new BridgeError('no-app', 'NEFORUM is not running on this computer.');
+  if (!base && !(await findApp(token))) throw new BridgeError('no-app', 'نشرینو روی این رایانه اجرا نشده است.');
   let r;
   try {
     r = await send();
   } catch {
-    if (!(await findApp(token))) throw new BridgeError('no-app', 'NEFORUM is not running on this computer.');
+    if (!(await findApp(token))) throw new BridgeError('no-app', 'نشرینو روی این رایانه اجرا نشده است.');
     r = await send();
   }
   if (r.status === 401) {
     await api.storage.local.remove('token');
-    throw new BridgeError('not-paired', 'NEFORUM no longer knows this browser. Pair it again.');
+    throw new BridgeError('not-paired', 'نشرینو این مرورگر را نمی‌شناسد؛ دوباره متصل شوید.');
   }
   return r;
 }
@@ -116,9 +116,9 @@ const handlers = {
   },
 
   async pair({ code }) {
-    const digits = String(code ?? '').replace(/\D/g, '');
-    if (digits.length !== 6) throw new BridgeError('bad-code', 'The pairing code has 6 digits.');
-    if (!base && !(await findApp(null))) throw new BridgeError('no-app', 'NEFORUM is not running on this computer.');
+    const digits = String(code ?? '').replace(/[۰-۹]/g, d => String(d.charCodeAt(0) - 0x06f0)).replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 0x0660)).replace(/\D/g, '');
+    if (digits.length !== 6) throw new BridgeError('bad-code', 'کد اتصال ۶ رقمی است.');
+    if (!base && !(await findApp(null))) throw new BridgeError('no-app', 'نشرینو روی این رایانه اجرا نشده است.');
     const r = await fetch(`${base}/v1/pair`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -126,7 +126,7 @@ const handlers = {
       cache: 'no-store',
     });
     const j = await r.json().catch(() => ({}));
-    if (!r.ok || typeof j.token !== 'string') throw new BridgeError('pair-refused', j.error ?? `NEFORUM said no (HTTP ${r.status}).`);
+    if (!r.ok || typeof j.token !== 'string') throw new BridgeError('pair-refused', j.error ?? `اتصال توسط نشرینو رد شد (HTTP ${r.status}).`);
     await api.storage.local.set({ token: j.token });
     return { paired: true };
   },
@@ -146,7 +146,7 @@ const handlers = {
     if (!(await getToken())) return { job: null, reason: 'not-paired' };
     const r = await call(`/v1/job?host=${encodeURIComponent(host)}${page ? `&page=${encodeURIComponent(page)}` : ''}`);
     if (r.status === 204) return { job: null };
-    if (!r.ok) throw new BridgeError('job-failed', `NEFORUM answered HTTP ${r.status}.`);
+    if (!r.ok) throw new BridgeError('job-failed', `نشرینو خطای HTTP ${r.status} برگرداند.`);
     return { job: await r.json() };
   },
 
@@ -155,7 +155,7 @@ const handlers = {
     const r = await call(`/v1/job/${encodeURIComponent(jobId)}/result`, { method: 'POST', body: result });
     if (!r.ok) {
       const j = await r.json().catch(() => ({}));
-      throw new BridgeError('result-refused', j.error ?? `NEFORUM answered HTTP ${r.status}.`);
+      throw new BridgeError('result-refused', j.error ?? `نشرینو خطای HTTP ${r.status} برگرداند.`);
     }
     return { ok: true };
   },
@@ -163,9 +163,9 @@ const handlers = {
   /** Popup: run the filler in the current tab (any site, via activeTab). */
   async fillTab() {
     const [tab] = await api.tabs.query({ active: true, currentWindow: true });
-    if (!tab?.id || !/^https?:/.test(tab.url ?? '')) throw new BridgeError('no-tab', 'Open the platform\'s page in this tab first.');
+    if (!tab?.id || !/^https?:/.test(tab.url ?? '')) throw new BridgeError('no-tab', 'ابتدا صفحه شبکه مقصد را در این تب باز کنید.');
     const { job } = await handlers.job({ host: new URL(tab.url).host });
-    if (!job) throw new BridgeError('no-job', 'Nothing is waiting for this site. In NEFORUM, open the post\'s hand-off and click Open.');
+    if (!job) throw new BridgeError('no-job', 'پستی برای این سایت در انتظار نیست؛ در نشرینو انتشار دستی پست را باز کنید و «باز کردن» را بزنید.');
     // Mark the injection as manual so the scripts wait for fillNow instead
     // of filling in on their own as well.
     await api.scripting.executeScript({ target: { tabId: tab.id }, func: () => { (globalThis.NEFORUM_EXT ??= {}).manual = true; } });
@@ -203,7 +203,7 @@ api.runtime.onConnect.addListener((port) => {
   port.onMessage.addListener(async ({ jobId, index }) => {
     try {
       const r = await call(`/v1/job/${encodeURIComponent(jobId)}/media/${Number(index)}`);
-      if (!r.ok) throw new BridgeError('media-failed', `NEFORUM answered HTTP ${r.status} for file ${index + 1}.`);
+      if (!r.ok) throw new BridgeError('media-failed', `خطای HTTP ${r.status} نشرینو برای فایل ${index + 1}.`);
       const bytes = new Uint8Array(await r.arrayBuffer());
       const type = r.headers.get('Content-Type') ?? 'application/octet-stream';
       for (let at = 0; at < bytes.length || at === 0; at += CHUNK) {

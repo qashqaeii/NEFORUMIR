@@ -57,7 +57,7 @@
     .b { padding: 10px 12px 12px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
     .s { color: #e8dcff; }
     .s.ok { color: #b6f5c8; } .s.warn { color: #ffe08a; } .s.err { color: #ffb3b3; }
-    ul { margin: 0; padding-left: 18px; color: #d9ccff; } li { margin: 2px 0; }
+    ul { margin: 0; padding-inline-start: 18px; color: #d9ccff; } li { margin: 2px 0; }
     .row { display: flex; flex-wrap: wrap; gap: 6px; }
     button.a { all: unset; cursor: pointer; padding: 6px 10px; border-radius: 9px; background: #2c0f5c; color: #fff; font-weight: 600; font-size: 12px; }
     button.a.primary { background: #FFFF00; color: #16062F; }
@@ -105,8 +105,8 @@
     const parts = Array.isArray(job.parts) && job.parts.length > 1 ? job.parts.slice(1).map((text, i) => ({ label: `بخش ${i + 2} از ${job.parts.length}`, text })) : [];
     const snippets = [...(job.snippets ?? []), ...parts].map((s) =>
       el('div', { class: 'snip' }, el('span', { title: s.text }, `${s.label}: ${s.text}`),
-        el('button', { class: 'a', onclick: () => navigator.clipboard.writeText(s.text).catch(() => {}) }, 'Copy'),
-        el('button', { class: 'a', onclick: () => actions.insertSnippet(s.text) }, 'Insert')),
+        el('button', { class: 'a', onclick: () => navigator.clipboard.writeText(s.text).catch(() => {}) }, 'کپی'),
+        el('button', { class: 'a', onclick: () => actions.insertSnippet(s.text) }, 'درج')),
     );
 
     // Post now: only a real click (a script's click is not trusted) posts.
@@ -127,8 +127,8 @@
           : 'نشرینو فرم را تکمیل می‌کند؛ بررسی کنید و دکمه انتشار را بزنید.');
 
     const box = el('div', { class: 'p', role: 'dialog', 'aria-label': `نشرینو: انتشار در ${job.platformName}` },
-      el('div', { class: 'h' }, logo.firstChild, el('b', {}, 'NEFORUM'), el('span', {}, job.platformName),
-        el('button', { class: 'x', title: 'Hide', 'aria-label': 'Hide', onclick: close }, '×')),
+      el('div', { class: 'h' }, logo.firstChild, el('b', {}, 'نشرینو'), el('span', {}, job.platformName),
+        el('button', { class: 'x', title: 'پنهان کردن', 'aria-label': 'پنهان کردن', onclick: close }, '×')),
       el('div', { class: 'b' },
         status,
         list,

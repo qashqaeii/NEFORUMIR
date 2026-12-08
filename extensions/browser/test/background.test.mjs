@@ -137,7 +137,7 @@ test('pairing, status, job, media in chunks, result, and a revoked token', async
   r = await bg.send({ type: 'pair', code: '000000' });
   assert.equal(r.ok, false);
   assert.match(r.error, /wrong or has expired/);
-  r = await bg.send({ type: 'pair', code: '12 34 56' });
+  r = await bg.send({ type: 'pair', code: '۱۲ ٣٤ ۵۶' });
   assert.equal(r.ok, true);
   assert.equal(bg.store.token, TOKEN);
 

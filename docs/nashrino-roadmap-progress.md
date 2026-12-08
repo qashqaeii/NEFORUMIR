@@ -24,3 +24,6 @@ Android APK run 47944246952 completed successfully for 26a5531. Localized descri
 
 ## 2026-12-08 — iteration 4
 Android APK run 47953565760 failed core handoff regression: four translated intros still expected English. Updated those assertions and translated remaining manual instructions, media notes, Locals warnings and community help, Parler subscription help, Substack article instructions. Preserved external button labels and functional identifiers. New CI pending; 0/7 full phase criteria verified. Next audit extension and other adapters; check new CI and article-specific tests.
+
+## 2026-12-08 — iteration 5
+Android APK run 47962673458 succeeded for 47859d8. Localized browser popup, panel, bridge errors and selected content progress messages in source and bundled Chrome/Firefox copies. Pairing accepts Persian and Arabic-Indic digits; existing pairing regression now exercises mixed digits. Remaining recipe messages, raw external errors and browser test expectations require follow-up. Browser tests not run in this iteration; 0/7 full criteria verified. Next localize recipes and align browser tests, enable browser CI and verify bundled parity.

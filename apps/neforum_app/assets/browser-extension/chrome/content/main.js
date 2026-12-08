@@ -135,7 +135,7 @@
       () => true,
       (e) => {
         if (current?.job.id === job.id) {
-          current.panel.set(`NEFORUM did not take this report: ${e.message}${extra.posted ? ' If the post went up, mark it as posted in NEFORUM.' : ''}`, 'warn');
+          current.panel.set(`نشرینو گزارش را نپذیرفت: ${e.message}${extra.posted ? ' اگر پست منتشر شده، در نشرینو آن را منتشرشده علامت بزنید.' : ''}`, 'warn');
         }
         return false;
       },
@@ -166,7 +166,7 @@
       done.text = !text;
 
       if (job.media?.length && !files) {
-        files = await loadMedia(job, (i) => panel.set(`Getting ${job.media.length === 1 ? 'the file' : `file ${i + 1} of ${job.media.length}`} from NEFORUM…`));
+        files = await loadMedia(job, (i) => panel.set(`در حال دریافت فایل ${i + 1} از ${job.media.length} از نشرینو…`));
       }
 
       const doText = async () => {
@@ -198,7 +198,7 @@
           done.notes.push('فایل‌ها قبلاً اضافه شده‌اند؛ دوباره اضافه نشدند (پیوست برای افزودن مجدد).');
           return;
         }
-        panel.set(`Adding ${files.length === 1 ? 'the file' : `${files.length} files`}…`);
+        panel.set(`در حال افزودن ${files.length} فایل…`);
         // A recipe that places the files itself (an image poll: one per answer).
         if (await recipe.attach?.(files, job)) {
           done.media = files.length;
@@ -220,7 +220,7 @@
           attached = mediaKey(job);
           await recipe.afterMedia?.();
         } else {
-          done.problems.push(recipe.mediaHelp?.(files) ?? 'Could not add the files here: use Attach again after opening the media option, or drag them in from NEFORUM\'s Save media to Downloads.');
+          done.problems.push(recipe.mediaHelp?.(files) ?? 'افزودن فایل‌ها ممکن نشد؛ گزینه رسانه را باز و دوباره پیوست را بزنید یا فایل‌های ذخیره‌شده در دانلودها را بکشید.');
         }
       };
 
@@ -273,7 +273,7 @@
     const lines = [];
     if (job.text) lines.push(done.text ? 'متن درج شد.' : 'متن درج نشد.');
     if (job.title) lines.push(done.title ? 'عنوان درج شد.' : 'عنوان را دستی اضافه کنید.');
-    if (job.media?.length) lines.push(done.media ? `${done.media === 1 ? 'File' : `${done.media} files`} added.` : 'فایل‌ها اضافه نشدند.');
+    if (job.media?.length) lines.push(done.media ? `${done.media} فایل اضافه شد.` : 'فایل‌ها اضافه نشدند.');
     lines.push(...done.notes, ...done.problems);
     const all = done.text && (!job.media?.length || done.media > 0) && (!titleExpected || done.title);
     const status = all && !done.problems.length ? 'filled' : done.text || done.media ? 'partial' : 'failed';
@@ -503,7 +503,7 @@
       // new page before this script can report, so that page reports it.
       posted = true;
       remember(`neforum-posted-${job.id}`, JSON.stringify({ from: location.href, at: Date.now() }));
-      panel.set('Posting…');
+      panel.set('در حال انتشار…');
       pressPost(t.button);
       await confirmAfterPost(job, t.button);
       const ok = await waitPosted({ button: t.button, editor: t.editor, text: job.text, posted: NF.recipeFor(job.platformId).postedPattern ?? null });
@@ -588,7 +588,7 @@
     const target = locate(c.job);
     // No button found: leave the key to the site (some post on Ctrl+Enter themselves).
     if (!target) {
-      c.panel.set(`Could not find ${c.job.platformName}'s Post button: press it on the page. NEFORUM moves on when it sees the post go; if it does not, click I posted it here.`, 'warn');
+      c.panel.set(`دکمه انتشار ${c.job.platformName} پیدا نشد؛ آن را در صفحه بزنید. اگر نشرینو انتشار را تشخیص نداد، «منتشر کردم» را انتخاب کنید.`, 'warn');
       return;
     }
     if (focusedElsewhere(target.scope)) return;
@@ -689,7 +689,7 @@
         if (how && how !== 'picker') attached = mediaKey(job);
         panel.set(
           how === 'picker'
-            ? `Choose ${files.length === 1 ? 'the file' : 'the files'} in the window that opened (NEFORUM's Save media to Downloads puts ${files.length === 1 ? 'it' : 'them'} in Downloads).`
+            ? `فایل‌ها را در پنجره بازشده انتخاب کنید؛ رسانه‌های ذخیره‌شده نشرینو در پوشه دانلودها قرار دارند.`
             : how
               ? 'فایل‌ها اضافه شدند.'
               : 'گزینه تصویر یا ویدیو را در ویرایشگر باز کنید و دوباره پیوست را بزنید.',
